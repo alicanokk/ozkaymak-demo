@@ -74,51 +74,51 @@
 </header>
 
 <main id="icerik">
-<!-- 1-2 · HERO + BAGAJ HİKÂYESİ + LACİVERT YÜKSELİŞ -->
+<!-- 1-2 · HERO: başlık + sefer arama (sol), Konya terminali kalkış panosu (sağ) + LACİVERT YÜKSELİŞ. Açılışta otobüs görseli yok (Alican'ın ilk şartı). -->
 <section class="sahne" id="sahne" data-tema="acik">
   <div class="sahne-ic">
-    <div class="hero-yazi" id="heroYazi">
-      <h1 class="hero-baslik">YOLU BİZ<br>DÜŞÜNÜRÜZ.</h1>
-      <form class="arama" id="arama" autocomplete="off" action="bilet.html">
-        <label><span>Nereden</span>
-          <select name="nereden" id="nereden"></select></label>
-        <label><span>Nereye</span>
-          <select name="nereye" id="nereye"></select></label>
-        <label><span>Tarih</span>
-          <input type="date" name="tarih" id="tarih"></label>
-        <button type="submit">Sefer Ara <span class="ok" aria-hidden="true">→</span></button>
-        <p class="arama-not" id="aramaNot" aria-live="polite"></p>
-      </form>
+    <div class="hero-izgara">
+      <div class="hero-yazi" id="heroYazi">
+        <h1 class="hero-baslik">YOLU BİZ<br>DÜŞÜNÜRÜZ.</h1>
+        <form class="arama" id="arama" autocomplete="off" action="bilet.html">
+          <label><span>Nereden</span>
+            <select name="nereden" id="nereden"></select></label>
+          <label><span>Nereye</span>
+            <select name="nereye" id="nereye"></select></label>
+          <label><span>Tarih</span>
+            <input type="date" name="tarih" id="tarih"></label>
+          <button type="submit">Sefer Ara <span class="ok" aria-hidden="true">→</span></button>
+          <p class="arama-not" id="aramaNot" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="pano-kap" id="panoKap">
+        <section class="pano" id="pano" aria-labelledby="panoBaslik">
+          <header class="pano-ust">
+            <div>
+              <p class="pano-etiket">Kalkışlar</p>
+              <h2 class="pano-baslik" id="panoBaslik">Konya Terminali</h2>
+            </div>
+            <p class="pano-saat"><time id="panoSaat">--:--</time><small>Terminal No 23–24</small></p>
+          </header>
+          <div class="pano-sutun" aria-hidden="true"><span>Saat</span><span>Varış</span><span>Peron</span><span><b class="uzun">Boş koltuk</b><b class="kisa">Boş</b></span></div>
+          <ol class="pano-satirlar" id="panoSatirlar" aria-label="Örnek kalkış seferleri; satıra basınca koltuk planı açılır"></ol>
+          <p class="pano-not"><b>Örnek sefer.</b> Saat, peron ve boş koltuk temsilîdir; varışlar ozkaymak.com.tr Konya hatlarından. Satıra dokunun, koltuk planını görün.</p>
+          <div class="pano-onizleme" id="panoOnizleme" hidden>
+            <div class="po-ust">
+              <p class="po-baslik" id="poBaslik"></p>
+              <button type="button" class="po-kapat" id="poKapat" aria-label="Koltuk planını kapat">×</button>
+            </div>
+            <div class="po-plan" id="poPlan"></div>
+            <div class="po-lejant" aria-hidden="true"><span><i class="b"></i>Boş</span><span><i class="d"></i>Dolu</span><span><i class="k"></i>Dolu · bayan</span><span><i class="o"></i>Önerilen</span></div>
+            <a class="po-git" id="poGit" href="bilet/index.html?mod=kus&amp;koltuk=12"><span id="poGitYazi">Koltuk 12 · kuş bakışı seç</span> <span class="ok" aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <p class="pano-alt" id="sayac"><b><span id="sayacSayi">0</span>+ yıl</b> · 1960'lardan beri</p>
+      </div>
     </div>
-    <div class="sayac" id="sayac">
-      <b><span id="sayacSayi">0</span>+</b>
-      <span>yıldır yolda · 1960'lardan beri</span>
-    </div>
-
-    <div class="hiz" id="hiz1"><span>0</span> KM/SA</div>
 
     <div class="marki" id="marki1" aria-hidden="true"><span>HİZMETLER HİZMETLER HİZMETLER</span></div>
-
-    <div class="zemin" id="zemin"></div>
     <div class="lacivert-yukselen" id="yukselen"></div>
-
-    <div class="arac" id="arac">
-      <img class="arac-govde" src="img/otobus-yan.webp" alt="Özkaymak otobüsü, yandan" width="1800" height="607">
-      <div class="bagaj-ic" aria-hidden="true"></div>
-      <div class="valiz" id="valiz" aria-hidden="true">
-        <svg viewBox="0 0 80 120" width="100%" height="100%">
-          <rect x="30" y="2" width="20" height="16" rx="4" fill="none" stroke="#21396a" stroke-width="5"/>
-          <rect x="6" y="14" width="68" height="96" rx="8" fill="#2d4191"/>
-          <rect x="6" y="14" width="68" height="96" rx="8" fill="url(#vg)"/>
-          <rect x="6" y="56" width="68" height="7" fill="#db1f1c"/>
-          <line x1="24" y1="20" x2="24" y2="104" stroke="#21396a" stroke-width="2"/>
-          <line x1="56" y1="20" x2="56" y2="104" stroke="#21396a" stroke-width="2"/>
-          <circle cx="18" cy="114" r="5" fill="#383839"/><circle cx="62" cy="114" r="5" fill="#383839"/>
-          <defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
-        </svg>
-      </div>
-      <div class="bagaj-kapak" id="kapak" aria-hidden="true"></div>
-    </div>
   </div>
 </section>
 
@@ -162,13 +162,17 @@
     <h2 class="yol-baslik" id="yolBaslik">HER DURAKTA<br>ZAMANINDA</h2>
 
     <div class="hat-ust" id="hatUst">
-      <p class="etiket">Konya çıkışlı popüler seferler</p>
+      <p class="etiket" id="hatEtiket">Özkaymak hat ağı</p>
       <h2 class="hat-baslik"><span>HATTINI SEÇ,</span><br>YOLU İZLE.</h2>
     </div>
     <div class="hat-alt" id="hatAlt">
+      <div class="hat-secim">
+        <label><span>Kalkış</span><select id="hatNereden"></select></label>
+        <label><span>Tüm varışlar</span><select id="hatNereye"></select></label>
+      </div>
       <ul class="hat-liste" id="hatListe" aria-label="Hat seçin"></ul>
       <a class="dugme hat-dugme" id="hatBag" href="bilet.html?nereden=Konya&amp;nereye=Ankara">Bu hatta sefer ara <span class="ok" aria-hidden="true">→</span></a>
-      <p class="hat-not">Çizgi temsili güzergâhtır; ara duraklar ve süre sefere göre değişir.</p>
+      <p class="hat-not" id="hatNot">Hatlar ve sefer sayısı ozkaymak.com.tr sefer aramasından (örnek gün 02.12.2026). Çizgi temsilî güzergâhtır.</p>
     </div>
 
     <div class="panel panel-sol" id="panelSol" data-tema="acik">
