@@ -1,0 +1,324 @@
+<!doctype html>
+<!-- ÜRETİLDİ: olustur.py — elle düzenleme; kaynak sayfalar/uyelik.html -->
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Üyelik | Özkaymak</title>
+<meta name="description" content="Özkaymak üyeliği: giriş yap, üye ol, şifreni yenile; biletlerin ve +PARA puanın tek hesapta. Demo site, form hiçbir veri göndermez.">
+<meta name="theme-color" content="#21396a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="css/uyelik.css">
+<script>document.documentElement.classList.replace('js-yok', 'js');</script>
+
+</head>
+<body class="s-uyelik" data-sayfa="uyelik">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<!-- ÜST MENÜ (eski site menü yapısı) -->
+<header class="ust" id="ust">
+  <a class="ust-logo" href="index.html" aria-label="Özkaymak ana sayfa"><img src="img/ozkaymak_logo_alt.png" alt="Özkaymak" width="221" height="43"></a>
+  <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+    <div class="ust-oge" data-grup="online-islemler bilet uyelik">
+      <button type="button" aria-expanded="false" aria-controls="alt-online">Online İşlemler <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-online">
+        <li><a href="bilet.html">Bilet Al</a></li>
+        <li><a href="online-islemler.html#pnr">PNR ile Arama</a></li>
+        <li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li>
+        <li><a href="uyelik.html#giris">Üye Girişi</a></li>
+        <li><a href="uyelik.html#uye-ol">Üye Ol</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="kampanyalar"><a href="kampanyalar.html">Kampanyalar</a></div>
+    <div class="ust-oge" data-grup="kurumsal">
+      <button type="button" aria-expanded="false" aria-controls="alt-kurumsal">Kurumsal <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-kurumsal">
+        <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li>
+        <li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="kurumsal.html#belgeler">Belgelerimiz</a></li>
+        <li><a href="kurumsal.html#haberler">Haberler</a></li>
+        <li><a href="kurumsal.html#makaleler">Makaleler</a></li>
+        <li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="seyahat-bilgileri filo">
+      <button type="button" aria-expanded="false" aria-controls="alt-seyahat">Seyahat Bilgileri <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-seyahat">
+        <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li>
+        <li><a href="filo.html">Filomuz</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="oteller">
+      <button type="button" aria-expanded="false" aria-controls="alt-oteller">Oteller <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-oteller">
+        <li><a href="oteller.html">Tüm Oteller</a></li>
+        <li><a href="oteller.html#select">Select Resort · Alanya</a></li>
+        <li><a href="oteller.html#incekum">İncekum · Alanya</a></li>
+        <li><a href="oteller.html#falez">Falez · Antalya</a></li>
+        <li><a href="oteller.html#otem">Otem · Kemer</a></li>
+        <li><a href="oteller.html#marina">Marina · Kemer</a></li>
+        <li><a href="oteller.html#park">Park · Konya</a></li>
+        <li><a href="oteller.html#konya">Konya Hotel · Konya</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="iletisim"><a href="iletisim.html">İletişim</a></div>
+  </nav>
+  <a class="ust-bilet" href="bilet.html">Bilet Al</a>
+  <button class="ust-ac" id="menuAc" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ustMenu"><span></span><span></span></button>
+</header>
+
+<main id="icerik">
+<header class="sayfa-bas" data-tema="acik">
+  <p class="sayfa-bas__iz"><a href="index.html">Ana sayfa</a> / ÜYELİK</p>
+  <div class="sayfa-bas__ust">
+    <div>
+      <h1>HESABIN,<br>YOLCULUĞUN.</h1>
+      <p class="sayfa-bas__giris">Giriş yap, biletlerini tek yerden yönet, +PARA puanlarını takip et.</p>
+      <div class="uye-bas__eylem">
+        <a class="dugme" href="#giris">Giriş yap <span class="ok" aria-hidden="true">→</span></a>
+        <a class="dugme dugme--hayalet" href="#uye-ol">Üye ol</a>
+      </div>
+    </div>
+    <div class="sayfa-bas__olcu"><b>+PARA</b><span>her seyahatte puan biriktir</span></div>
+  </div>
+  <div class="sayfa-bas__zemin"></div>
+  <div class="sayfa-bas__arac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+</header>
+
+<nav class="sekmeler" aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#giris">Giriş Yap</a></li>
+    <li><a href="#uye-ol">Üye Ol</a></li>
+    <li><a href="#sifremi-unuttum">Şifremi Unuttum</a></li>
+  </ul>
+</nav>
+
+<section class="bolum" id="giris" aria-labelledby="giris-baslik">
+  <p class="dev-yazi" aria-hidden="true">GİRİŞ</p>
+  <div class="bolum-bas">
+    <p class="etiket">01 — Giriş yap</p>
+    <h2 class="baslik-2" id="giris-baslik"><span class="soluk">TEKRAR</span><br>HOŞ GELDİN.</h2>
+  </div>
+  <div class="uye-izgara">
+    <div class="uye-form-kap belir">
+      <p class="demo-serit"><span class="rozet rozet--demo">Demo</span> <span>Bu form <b>hiçbir veri göndermez ve saklamaz</b>; yalnız tasarım gösterimidir.</span></p>
+      <form class="form uye-form" id="giris-formu" data-demo novalidate autocomplete="off">
+        <div class="alan alan--tam">
+          <span id="giris-tur-etiket">Giriş yöntemi</span>
+          <div class="parcali uye-tur" role="group" aria-labelledby="giris-tur-etiket">
+            <button type="button" aria-pressed="true" data-tur="eposta">E-posta</button>
+            <button type="button" aria-pressed="false" data-tur="telefon">Cep telefonu</button>
+          </div>
+        </div>
+        <div class="alan" data-tur-alan="eposta">
+          <label for="giris-eposta">E-posta</label>
+          <input class="girdi" id="giris-eposta" name="eposta" type="email" inputmode="email" autocomplete="off" placeholder="ad@ornek.com" required>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="alan" data-tur-alan="telefon" hidden>
+          <label for="giris-telefon">Cep telefonu</label>
+          <input class="girdi" id="giris-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="off" placeholder="05xx xxx xx xx" pattern="0?5[0-9 ]{9,12}" disabled required>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="alan">
+          <label for="giris-sifre">Şifre</label>
+          <div class="sifre-kap">
+            <input class="girdi" id="giris-sifre" type="password" autocomplete="off" required minlength="1" data-sifre>
+            <button type="button" class="sifre-goster" aria-controls="giris-sifre" aria-pressed="false">Göster</button>
+          </div>
+          <span class="alan__ipucu">Şifre bu sayfada hiçbir yere yazılmaz, gönderilmez.</span>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="form__alt">
+          <button class="dugme" type="submit">Giriş yap <span class="ok" aria-hidden="true">→</span></button>
+          <a class="baglanti-ok" href="#sifremi-unuttum">Şifremi unuttum</a>
+        </div>
+        <p class="form-sonuc" aria-live="polite"></p>
+        <p class="uye-not">Hesabın yok mu? <a href="#uye-ol">Hemen üye ol</a></p>
+      </form>
+    </div>
+
+    <aside class="uye-hesap uye-hesap--koyu belir belir--olcek" aria-label="Hesabım: örnek görünüm">
+      <div class="uye-hesap__ust">
+        <img src="varliklar/ozkaymak/logo/ozkaymak_logo_alt.png" alt="Özkaymak" width="200" height="40">
+        <span class="rozet rozet--ornek">Örnek görünüm</span>
+      </div>
+      <p class="etiket">Hesabım</p>
+      <div class="uye-puan">
+        <span>+PARA puanın</span>
+        <b>— puan</b>
+        <small>Giriş yapınca görünür</small>
+      </div>
+      <ul class="uye-hesap__liste">
+        <li><img src="varliklar/ozkaymak/ikon/ikon-ekran.png" alt="" width="31" height="26"><div><b>Biletlerim</b><span>Aktif ve geçmiş biletler, PNR</span></div></li>
+        <li><img src="varliklar/ozkaymak/ikon/ikon-koltuk.png" alt="" width="31" height="26"><div><b>Koltuk tercihlerim</b><span>Cam kenarı, tekli koltuk</span></div></li>
+        <li><img src="varliklar/ozkaymak/ikon/ikon-memnuniyet.png" alt="" width="31" height="26"><div><b>Kayıtlı yolcular</b><span>Ailen için hızlı bilet</span></div></li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="uye-fayda">
+    <h3 class="baslik-3 uye-fayda__bas">Üyelikle neler kolaylaşır?</h3>
+    <ol class="numarali" data-sirali>
+      <li><b>01</b><h3>+PARA</h3><p>Her seyahatinde puan biriktir; biriken puanla bir sonraki seyahatini ücret ödemeden yap.</p></li>
+      <li><b>02</b><h3>Biletlerim</h3><p>E-biletine ve PNR’ına tek yerden ulaş.</p></li>
+      <li><b>03</b><h3>Hızlı bilet</h3><p>Yolcu bilgilerin hazır gelsin, koltuğunu seçip öde.</p></li>
+    </ol>
+    <p class="kaynak-not">+PARA açıklaması Özkaymak’ın mevcut kampanya sayfasından. <a class="baglanti-ok" href="kampanyalar.html#para-puan">+PARA nasıl çalışır? <span aria-hidden="true">→</span></a> · Üye olmadan da <a class="uye-alt-cizgi" href="online-islemler.html#pnr">PNR ile bilet sorgulayabilirsin</a>.</p>
+  </div>
+</section>
+
+<section class="bolum bolum--beyaz" id="uye-ol" aria-labelledby="uye-ol-baslik">
+  <p class="dev-yazi" aria-hidden="true">ÜYE OL</p>
+  <div class="bolum-bas">
+    <p class="etiket">02 — Üye ol</p>
+    <h2 class="baslik-2" id="uye-ol-baslik"><span class="soluk">BİR DAKİKADA</span><br>ÜYE OL.</h2>
+    <p class="metin">Bilgilerini bir kez yaz, her bilette hazır gelsin.</p>
+  </div>
+  <div class="uye-izgara uye-izgara--genis">
+    <div class="uye-form-kap belir">
+      <p class="demo-serit"><span class="rozet rozet--demo">Demo</span> <span>Bu form <b>hiçbir veri göndermez ve saklamaz</b>. Gerçek üyelik bu sitede açılmaz.</span></p>
+      <form class="form form--2 uye-form" id="uye-formu" data-demo novalidate autocomplete="off">
+        <div class="alan">
+          <label for="uye-ad">Ad</label>
+          <input class="girdi" id="uye-ad" name="ad" type="text" autocomplete="off" required>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="alan">
+          <label for="uye-soyad">Soyad</label>
+          <input class="girdi" id="uye-soyad" name="soyad" type="text" autocomplete="off" required>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="alan">
+          <label for="uye-eposta">E-posta</label>
+          <input class="girdi" id="uye-eposta" name="eposta" type="email" inputmode="email" autocomplete="off" placeholder="ad@ornek.com" required>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="alan">
+          <label for="uye-telefon">Cep telefonu</label>
+          <input class="girdi" id="uye-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="off" placeholder="05xx xxx xx xx" pattern="0?5[0-9 ]{9,12}" required>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="alan alan--tam uye-cinsiyet">
+          <span id="uye-cinsiyet-etiket">Cinsiyet</span>
+          <div class="parcali" role="radiogroup" aria-labelledby="uye-cinsiyet-etiket">
+            <label class="parcali-secim"><input type="radio" name="cinsiyet" value="kadin" required><span>Kadın</span></label>
+            <label class="parcali-secim"><input type="radio" name="cinsiyet" value="erkek"><span>Erkek</span></label>
+          </div>
+          <span class="alan__ipucu">Koltuk seçiminde «bayan yanı» kuralı için kullanılır.</span>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="alan">
+          <label for="uye-sifre">Şifre</label>
+          <div class="sifre-kap">
+            <input class="girdi" id="uye-sifre" type="password" autocomplete="off" required minlength="8" pattern="(?=.*[A-Za-zÇĞİÖŞÜçğıöşü])(?=.*[0-9]).{8,}" data-sifre aria-describedby="uye-sifre-ipucu">
+            <button type="button" class="sifre-goster" aria-controls="uye-sifre" aria-pressed="false">Göster</button>
+          </div>
+          <span class="alan__ipucu" id="uye-sifre-ipucu">En az 8 karakter; harf ve rakam karışık olsun.</span>
+          <span class="sifre-guc" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="alan">
+          <label for="uye-sifre2">Şifre (tekrar)</label>
+          <div class="sifre-kap">
+            <input class="girdi" id="uye-sifre2" type="password" autocomplete="off" required data-sifre data-esle="uye-sifre">
+            <button type="button" class="sifre-goster" aria-controls="uye-sifre2" aria-pressed="false">Göster</button>
+          </div>
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <label class="onay"><input type="checkbox" name="kullanim" required><span><a href="yasal.html#kullanim-sartlari">Kullanım şartlarını</a> okudum, kabul ediyorum.</span></label>
+        <label class="onay"><input type="checkbox" name="kvkk" required><span><a href="yasal.html#kvkk">Kişisel verilerin korunması</a> metnini okudum.</span></label>
+        <label class="onay"><input type="checkbox" name="ileti"><span>Kampanya ve +PARA duyurularını e-posta ve SMS ile almak istiyorum. (isteğe bağlı)</span></label>
+        <div class="form__alt">
+          <button class="dugme dugme--kirmizi" type="submit">Üye ol <span class="ok" aria-hidden="true">→</span></button>
+        </div>
+        <p class="form-sonuc" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <ol class="uye-adim" data-sirali aria-label="Üyelik adımları">
+      <li><b>01</b><div><h3>Bilgilerini yaz</h3><p>Ad, iletişim ve şifre. Kimlik bilgisi bilet alırken istenir.</p></div></li>
+      <li><b>02</b><div><h3>Hesabını doğrula</h3><p>Önerilen akışta e-postana bir doğrulama bağlantısı gelir.</p></div></li>
+      <li><b>03</b><div><h3>Puan biriktir</h3><p>Her bilette +PARA puanın hesabına işlenir.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bolum" id="sifremi-unuttum" aria-labelledby="sifre-baslik">
+  <p class="dev-yazi" aria-hidden="true">ŞİFRE</p>
+  <div class="bolum-bas">
+    <p class="etiket">03 — Şifremi unuttum</p>
+    <h2 class="baslik-2" id="sifre-baslik"><span class="soluk">ŞİFRENİ</span><br>YENİLE.</h2>
+    <p class="metin">E-posta adresini ya da cep telefonunu yaz; canlı sistemde buradan yenileme bağlantısı gönderilir.</p>
+  </div>
+  <div class="uye-izgara">
+    <div class="uye-form-kap belir">
+      <p class="demo-serit"><span class="rozet rozet--demo">Demo</span> <span>Bu form <b>hiçbir şey göndermez</b>; bağlantı ya da SMS gitmez.</span></p>
+      <form class="form uye-form" id="sifre-formu" data-demo novalidate autocomplete="off">
+        <div class="alan">
+          <label for="sifre-kimlik">E-posta ya da cep telefonu</label>
+          <input class="girdi" id="sifre-kimlik" name="kimlik" type="text" autocomplete="off" required pattern="([^@\s]+@[^@\s]+\.[^@\s]+)|(0?5[0-9 ]{9,12})">
+          <span class="alan__hata" aria-live="polite"></span>
+        </div>
+        <div class="form__alt">
+          <button class="dugme" type="submit">Yenileme bağlantısı gönder <span class="ok" aria-hidden="true">→</span></button>
+        </div>
+        <p class="form-sonuc" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="uye-cagri belir">
+      <p class="etiket">Hesabına ulaşamıyor musun?</p>
+      <p class="uye-cagri__metin">Çağrı merkezi: <a href="tel:4444206">444 42 06</a></p>
+      <ul class="cizgi-liste uye-cagri__liste">
+        <li><a href="online-islemler.html#pnr"><span>PNR ile bilet sorgula</span><em>→</em></a></li>
+        <li><a href="online-islemler.html#ebilet"><span>E-biletini görüntüle</span><em>→</em></a></li>
+      </ul>
+      <p class="kucuk">Biletine üye olmadan da ulaşabilirsin.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- İLETİŞİM / ALT BİLGİ -->
+<footer class="alt" data-tema="koyu">
+  <div class="alt-ust">
+    <div>
+      <p class="etiket">Çağrı merkezi · 7/24</p>
+      <a class="alt-tel" href="tel:4444206">444 42 06</a>
+    </div>
+    <div class="alt-bilgi">
+      <p>Konya Şehirlerarası Otobüs Terminali No: 23-24<br>Selçuklu / Konya</p>
+      <p><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a><br>WhatsApp <a href="https://wa.me/905496200642">0549 620 06 42</a> · <a href="https://wa.me/905497416625">0549 741 66 25</a></p>
+    </div>
+  </div>
+  <nav class="alt-harita" aria-label="Site haritası">
+    <div><h4><a href="online-islemler.html">Online İşlemler</a></h4><ul>
+      <li><a href="bilet.html">Bilet Al</a></li><li><a href="online-islemler.html#pnr">PNR ile Arama</a></li><li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li><li><a href="uyelik.html">Üyelik</a></li></ul></div>
+    <div><h4><a href="kurumsal.html">Kurumsal</a></h4><ul>
+      <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li><li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li><li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li><li><a href="kurumsal.html#haberler">Haberler</a></li><li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li></ul></div>
+    <div><h4><a href="seyahat-bilgileri.html">Seyahat Bilgileri</a></h4><ul>
+      <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li><li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li><li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li><li><a href="filo.html">Filomuz</a></li></ul></div>
+    <div><h4><a href="oteller.html">Oteller</a></h4><ul>
+      <li><a href="oteller.html#select">Select Resort</a></li><li><a href="oteller.html#incekum">İncekum</a></li><li><a href="oteller.html#falez">Falez</a></li><li><a href="oteller.html#otem">Otem</a></li><li><a href="oteller.html#marina">Marina</a></li><li><a href="oteller.html#park">Park</a></li><li><a href="oteller.html#konya">Konya Hotel</a></li></ul></div>
+    <div><h4><a href="kampanyalar.html">Kampanyalar</a></h4><ul>
+      <li><a href="kampanyalar.html#para-puan">+PARA puan</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+  </nav>
+  <div class="alt-son">
+    <img src="img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27">
+    <nav aria-label="Yasal metinler">
+      <a href="yasal.html#kvkk">KVKK</a><a href="yasal.html#gizlilik-cerez">Gizlilik ve çerez</a><a href="yasal.html#on-bilgilendirme">Ön bilgilendirme</a><a href="yasal.html#mesafeli-satis">Mesafeli satış</a><a href="yasal.html#kullanim-sartlari">Kullanım şartları</a>
+    </nav>
+    <span>Tasarım önerisi, demo site: satış yapılmaz.</span>
+  </div>
+</footer>
+
+<script src="js/ortak.js"></script>
+<script src="js/uyelik.js" defer></script>
+</body>
+</html>

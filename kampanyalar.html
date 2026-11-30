@@ -1,0 +1,202 @@
+<!doctype html>
+<!-- ÜRETİLDİ: olustur.py — elle düzenleme; kaynak sayfalar/kampanyalar.html -->
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampanyalar | Özkaymak</title>
+<meta name="description" content="Özkaymak +PARA: her seyahatte puan biriktirin, bir sonraki yolculuğunuzu puanla yapın. Demo site, satış yapılmaz.">
+<meta name="theme-color" content="#21396a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="css/kampanyalar.css">
+<script>document.documentElement.classList.replace('js-yok', 'js');</script>
+
+</head>
+<body class="s-kampanyalar" data-sayfa="kampanyalar">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<!-- ÜST MENÜ (eski site menü yapısı) -->
+<header class="ust" id="ust">
+  <a class="ust-logo" href="index.html" aria-label="Özkaymak ana sayfa"><img src="img/ozkaymak_logo_alt.png" alt="Özkaymak" width="221" height="43"></a>
+  <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+    <div class="ust-oge" data-grup="online-islemler bilet uyelik">
+      <button type="button" aria-expanded="false" aria-controls="alt-online">Online İşlemler <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-online">
+        <li><a href="bilet.html">Bilet Al</a></li>
+        <li><a href="online-islemler.html#pnr">PNR ile Arama</a></li>
+        <li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li>
+        <li><a href="uyelik.html#giris">Üye Girişi</a></li>
+        <li><a href="uyelik.html#uye-ol">Üye Ol</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="kampanyalar"><a href="kampanyalar.html">Kampanyalar</a></div>
+    <div class="ust-oge" data-grup="kurumsal">
+      <button type="button" aria-expanded="false" aria-controls="alt-kurumsal">Kurumsal <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-kurumsal">
+        <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li>
+        <li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="kurumsal.html#belgeler">Belgelerimiz</a></li>
+        <li><a href="kurumsal.html#haberler">Haberler</a></li>
+        <li><a href="kurumsal.html#makaleler">Makaleler</a></li>
+        <li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="seyahat-bilgileri filo">
+      <button type="button" aria-expanded="false" aria-controls="alt-seyahat">Seyahat Bilgileri <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-seyahat">
+        <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li>
+        <li><a href="filo.html">Filomuz</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="oteller">
+      <button type="button" aria-expanded="false" aria-controls="alt-oteller">Oteller <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-oteller">
+        <li><a href="oteller.html">Tüm Oteller</a></li>
+        <li><a href="oteller.html#select">Select Resort · Alanya</a></li>
+        <li><a href="oteller.html#incekum">İncekum · Alanya</a></li>
+        <li><a href="oteller.html#falez">Falez · Antalya</a></li>
+        <li><a href="oteller.html#otem">Otem · Kemer</a></li>
+        <li><a href="oteller.html#marina">Marina · Kemer</a></li>
+        <li><a href="oteller.html#park">Park · Konya</a></li>
+        <li><a href="oteller.html#konya">Konya Hotel · Konya</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="iletisim"><a href="iletisim.html">İletişim</a></div>
+  </nav>
+  <a class="ust-bilet" href="bilet.html">Bilet Al</a>
+  <button class="ust-ac" id="menuAc" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ustMenu"><span></span><span></span></button>
+</header>
+
+<main id="icerik">
+<header class="sayfa-bas" data-tema="acik">
+  <p class="sayfa-bas__iz"><a href="index.html">Ana sayfa</a> / Kampanyalar</p>
+  <p class="p1-hiz" aria-hidden="true"><span>0</span> KM/SA</p>
+  <div class="sayfa-bas__ust">
+    <div>
+      <h1>HER YOLCULUK<br>PUAN KAZANDIRIR.</h1>
+      <p class="sayfa-bas__giris">+PARA ile her seyahatinizde puan biriktirin. Biriken puanla bir sonraki yolculuğunuzu ücret ödemeden yapın.</p>
+    </div>
+    <div class="sayfa-bas__olcu"><b>+PARA</b><span>puan sistemi</span></div>
+  </div>
+  <div class="sayfa-bas__zemin"></div>
+  <div class="sayfa-bas__arac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+</header>
+
+<nav class="sekmeler" aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#para-puan">+PARA Puan</a></li>
+    <li><a href="#nasil">Nasıl Kazanılır</a></li>
+  </ul>
+</nav>
+
+<!-- 01 · +PARA — lacivert bölüm, ortada yankılı dev cümle (ref-4 «LOGISTICS THAT WORKS…» karesi) -->
+<section class="bolum bolum--koyu pp" id="para-puan" data-tema="koyu">
+  <div class="dev-yazi" aria-hidden="true">+PARA · +PARA · +PARA</div>
+  <div class="bolum-bas">
+    <p class="etiket">01 — +PARA Puan</p>
+    <p class="pp-durum"><span class="rozet rozet--dolu pp-rozet">Güncel kampanya</span></p>
+  </div>
+  <h2 class="pp-cumle"><span class="pp-yanki" aria-hidden="true">BİR SONRAKİ<br>YOLCULUK<br>PUANDAN.</span><span class="pp-asil">BİR SONRAKİ<br>YOLCULUK<br>PUANDAN.</span></h2>
+
+  <div class="pp-alt">
+    <figure class="pp-gorsel belir belir--olcek">
+      <img src="varliklar/ozkaymak-ek/page_580_1589198388_1.jpg" alt="+PARA yazılı yol görseli" width="720" height="351" loading="lazy">
+      <figcaption class="kim">+PARA · Özkaymak kampanya görseli</figcaption>
+    </figure>
+    <div class="pp-metin belir">
+      <h3 class="baslik-3">+PARA kazandırıyor</h3>
+      <p class="buyuk">Şimdi +PARA ile seyahat etmek daha hesaplı. Her seyahatiniz için puan biriktiren +PARA ile bir sonraki seyahatinizi ücret ödemeden yapabilirsiniz.</p>
+      <div class="pp-dugmeler">
+        <a class="dugme dugme--beyaz" href="bilet.html">Bilet al, puan biriktir <span class="ok" aria-hidden="true">→</span></a>
+        <a class="baglanti-ok pp-bag" href="#nasil">Nasıl kazanılır <span class="ok" aria-hidden="true">→</span></a>
+      </div>
+      <p class="kucuk">Puan oranı ve kullanım koşulları eski sitede yazmıyor; ayrıntı için çağrı merkezi 444 42 06.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · NASIL KAZANILIR — yer çizgisi üzerinde yürüyen otobüs, üç durak -->
+<section class="bolum bolum--beyaz" id="nasil" data-tema="acik">
+  <div class="bolum-bas">
+    <p class="etiket">02 — Nasıl Kazanılır</p>
+    <h2 class="baslik-2"><span class="soluk">Üç durak,</span><br>tek yolculuk.</h2>
+  </div>
+
+  <div class="nasil-yol" id="nasilYol">
+    <div class="nasil-dev" id="nasilDev" aria-hidden="true">PUAN · PUAN · PUAN</div>
+    <p class="nasil-hiz" aria-hidden="true"><span id="nasilHiz">0</span> KM/SA</p>
+    <ol class="nasil-duraklar">
+      <li class="durak" data-durak="0"><b>01</b><h3>Biletinizi alın</h3><p>İnternet sitesinden ya da mobil şubeden biletinizi alın; koltuğunuzu görerek seçin.</p></li>
+      <li class="durak" data-durak="1"><b>02</b><h3>Puan biriksin</h3><p>Her seyahatiniz +PARA hesabınıza puan olarak eklenir.</p></li>
+      <li class="durak" data-durak="2"><b>03</b><h3>Puanla yolculuk</h3><p>Biriken puanla bir sonraki seyahatinizi ücret ödemeden yapın.</p></li>
+    </ol>
+    <div class="nasil-zemin" aria-hidden="true">
+      <i class="nasil-nokta" style="left:16.66%"></i><i class="nasil-nokta" style="left:50%"></i><i class="nasil-nokta" style="left:83.33%"></i>
+      <span class="nasil-iz" id="nasilIz"></span>
+    </div>
+    <div class="nasil-arac" id="nasilArac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+  </div>
+  <div class="nasil-cta">
+    <a class="dugme" href="bilet.html">Koltuğunu seç <span class="ok" aria-hidden="true">→</span></a>
+    <p class="kaynak-not">Adımlar eski sitedeki +PARA metninden derlendi. Puan oranı bu demoda yazılmadı; Özkaymak'tan teyit edilecek.</p>
+  </div>
+
+  <div class="eski-kamp">
+    <div class="bolum-bas eski-bas">
+      <p class="etiket">Arşiv</p>
+      <h3 class="baslik-3">Süresi dolan kampanyalar</h3>
+    </div>
+    <ul class="cizgi-liste eski-liste" data-sirali>
+      <li><div class="satir-ic"><span>Antalya seyahatleri %20 +PARA kazandırıyor<small>İnternet sitesi ve mobil şubeden alınan Antalya biletlerinde %20 puan</small></span><em><span class="rozet rozet--ornek">Süresi doldu</span> 20.01–20.02.2020</em></div></li>
+      <li><div class="satir-ic"><span>İstanbul seferleri şimdi daha ucuz<small>Marmara'dan Karadeniz'e indirimli seferler, 10 gün geçerli</small></span><em><span class="rozet rozet--ornek">Süresi doldu</span> 15.07.2020'den itibaren</em></div></li>
+      <li><div class="satir-ic"><span>2+1 rahat seferler<small>Tüm güzergâhlarda 2+1 seferlerde %25 indirim</small></span><em><span class="rozet rozet--ornek">Süresi doldu</span> 10–20.06.2020</em></div></li>
+      <li><div class="satir-ic"><span>Ankara seferleri 100 TL<small>Başkent seferlerinin açılışında 7 gün tüm Ankara seferleri</small></span><em><span class="rozet rozet--ornek">Süresi doldu</span> 10–17.06.2020</em></div></li>
+    </ul>
+    <p class="kucuk">Bu kampanyalar eski sitede hâlâ listeleniyor ama 2020 tarihli; yeni sitede yalnız +PARA güncel sayılır.</p>
+  </div>
+</section>
+</main>
+
+<!-- İLETİŞİM / ALT BİLGİ -->
+<footer class="alt" data-tema="koyu">
+  <div class="alt-ust">
+    <div>
+      <p class="etiket">Çağrı merkezi · 7/24</p>
+      <a class="alt-tel" href="tel:4444206">444 42 06</a>
+    </div>
+    <div class="alt-bilgi">
+      <p>Konya Şehirlerarası Otobüs Terminali No: 23-24<br>Selçuklu / Konya</p>
+      <p><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a><br>WhatsApp <a href="https://wa.me/905496200642">0549 620 06 42</a> · <a href="https://wa.me/905497416625">0549 741 66 25</a></p>
+    </div>
+  </div>
+  <nav class="alt-harita" aria-label="Site haritası">
+    <div><h4><a href="online-islemler.html">Online İşlemler</a></h4><ul>
+      <li><a href="bilet.html">Bilet Al</a></li><li><a href="online-islemler.html#pnr">PNR ile Arama</a></li><li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li><li><a href="uyelik.html">Üyelik</a></li></ul></div>
+    <div><h4><a href="kurumsal.html">Kurumsal</a></h4><ul>
+      <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li><li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li><li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li><li><a href="kurumsal.html#haberler">Haberler</a></li><li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li></ul></div>
+    <div><h4><a href="seyahat-bilgileri.html">Seyahat Bilgileri</a></h4><ul>
+      <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li><li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li><li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li><li><a href="filo.html">Filomuz</a></li></ul></div>
+    <div><h4><a href="oteller.html">Oteller</a></h4><ul>
+      <li><a href="oteller.html#select">Select Resort</a></li><li><a href="oteller.html#incekum">İncekum</a></li><li><a href="oteller.html#falez">Falez</a></li><li><a href="oteller.html#otem">Otem</a></li><li><a href="oteller.html#marina">Marina</a></li><li><a href="oteller.html#park">Park</a></li><li><a href="oteller.html#konya">Konya Hotel</a></li></ul></div>
+    <div><h4><a href="kampanyalar.html">Kampanyalar</a></h4><ul>
+      <li><a href="kampanyalar.html#para-puan">+PARA puan</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+  </nav>
+  <div class="alt-son">
+    <img src="img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27">
+    <nav aria-label="Yasal metinler">
+      <a href="yasal.html#kvkk">KVKK</a><a href="yasal.html#gizlilik-cerez">Gizlilik ve çerez</a><a href="yasal.html#on-bilgilendirme">Ön bilgilendirme</a><a href="yasal.html#mesafeli-satis">Mesafeli satış</a><a href="yasal.html#kullanim-sartlari">Kullanım şartları</a>
+    </nav>
+    <span>Tasarım önerisi, demo site: satış yapılmaz.</span>
+  </div>
+</footer>
+
+<script src="js/ortak.js"></script>
+<script src="js/kampanyalar.js" defer></script>
+</body>
+</html>

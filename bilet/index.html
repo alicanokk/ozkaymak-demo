@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koltuğunu Seç · Özkaymak</title>
+<meta name="description" content="Otobüsün içinde gezerek ya da kuş bakışı koltuk seç; koltuğa otur, oradan gerçek görüntüye bak. DEMO: ödeme alınmaz, veri gönderilmez.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/bilet.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body class="mod-giris">
+
+<!-- Sahne: 3D kabin (three.js) + koltuktan gerçek fotoğraf katmanı -->
+<div id="sahne" aria-hidden="true">
+  <canvas id="tuval"></canvas>
+  <img id="plan-kare" alt="">
+  <div id="foto" class="foto">
+    <img id="foto-a" alt="">
+    <img id="foto-b" alt="">
+    <div id="foto-tabela" class="foto-tabela" aria-hidden="true">
+      <div class="ft-serit"><b>KONYA</b> › <b>ANKARA</b><i>•</i>BUGÜN <b>19:30</b></div>
+      <div class="ft-ekran"><strong>KONYA → ANKARA</strong><em>BUGÜN 19:30</em></div>
+      <div class="ft-serit"><b>KONYA</b> › <b>ANKARA</b><i>•</i>BUGÜN <b>19:30</b><i>•</i><b>ÖZKAYMAK</b></div>
+    </div>
+    <p id="kare-etiket" class="kare-etiket"></p>
+  </div>
+  <svg id="plan-cizgi" class="cizgi"></svg>
+  <div id="vinyet"></div>
+</div>
+
+<!-- Üst çubuk (Df7: sol logo, sağ menü) -->
+<header class="ust">
+  <a class="logo" href="../index.html" aria-label="Özkaymak ana sayfa">ÖZKAYMAK <b>BİLET</b></a>
+  <div class="ust-sag">
+    <span class="sefer-ust">KONYA → ANKARA · BUGÜN 19:30</span>
+    <div class="mod-sec" role="group" aria-label="Görünüm">
+      <button type="button" data-mod="plan" class="secili">Kuş bakışı</button>
+      <button type="button" data-mod="gez">İçeride gez</button>
+    </div>
+  </div>
+</header>
+
+<!-- S1: giriş başlığı -->
+<h1 class="giris-baslik">KOLTUĞUNU <em>SEÇ</em></h1>
+<div class="kaydir"><span>İÇERİ GİRMEK İÇİN KAYDIR</span><i></i></div>
+<div class="kaydir-alan" aria-hidden="true"></div>
+
+<!-- Plan ipucu -->
+<div id="ipucu" class="ipucu" role="status" aria-live="polite"><b></b><span></span></div>
+
+<!-- Bölüm çubuğu (Df7 13.0) / mobil bölüm kartı (Df8CS 6.75) -->
+<div id="bolum-cubugu" class="hap gizli" role="region" aria-label="Seçili bölüm">
+  <div class="hap-sol"><strong data-bolum-ad></strong><small data-bolum-alt></small></div>
+  <span class="hap-orta">ALTIN KOLTUKLAR BOŞ</span>
+  <button type="button" class="hap-dugme cerceve" data-geri="plan">← Tüm bölümler</button>
+</div>
+
+<!-- Koltuk kartı (Df7 15.5) -->
+<div id="koltuk-karti" class="hap gizli" role="region" aria-label="Seçili koltuk">
+  <div class="hap-sol"><strong data-koltuk-ad></strong><small data-koltuk-alt></small></div>
+  <div class="hap-dugmeler">
+    <button type="button" class="hap-dugme cerceve" data-geri="bolum">← Diğer koltuklar</button>
+    <button type="button" class="hap-dugme dolu" data-al>Bu koltuğu al →</button>
+  </div>
+</div>
+
+<!-- İçeride gez ipucu -->
+<div id="gez-ipucu" class="gez-ipucu gizli">Kaydırarak koridorda ilerle · sürükleyerek etrafına bak · altın koltuğa tıkla</div>
+<div id="bak-ipucu" class="gez-ipucu gizli">Sürükleyerek etrafına bak</div>
+
+<div class="demo-etiket">DEMO · örnek fiyat · veri gönderilmez</div>
+
+<!-- Bilet / DEMO ödeme -->
+<div id="odeme" class="odeme gizli" role="dialog" aria-modal="true" aria-labelledby="o-baslik">
+  <div class="odeme-kutu">
+    <button type="button" class="odeme-kapat" data-kapat aria-label="Kapat">×</button>
+    <div class="odeme-adim" data-adim="1">
+      <span class="etiket-demo">DEMO</span>
+      <h2 id="o-baslik">Biletin</h2>
+      <dl class="ozet">
+        <div><dt>Sefer</dt><dd>Konya → Ankara</dd></div>
+        <div><dt>Kalkış</dt><dd>Bugün 19:30 · Konya Otogarı</dd></div>
+        <div><dt>Araç</dt><dd>Mercedes Tourismo · 2+1</dd></div>
+        <div><dt>Koltuk</dt><dd data-o-koltuk></dd></div>
+        <div><dt>Ücret</dt><dd><b data-o-fiyat></b> <small>örnek fiyat</small></dd></div>
+      </dl>
+      <fieldset class="cinsiyet">
+        <legend>Yolcu</legend>
+        <label><input type="radio" name="cins" value="E"> Bay</label>
+        <label><input type="radio" name="cins" value="K"> Bayan</label>
+      </fieldset>
+      <label class="alan"><span>Ad soyad (isteğe bağlı, kaydedilmez)</span><input type="text" name="ad" autocomplete="off" maxlength="40"></label>
+      <p class="uyari gizli" role="alert" data-o-uyari></p>
+      <button type="button" class="odeme-tamam" data-o-tamam disabled>Demo ödemeyi tamamla</button>
+      <p class="kucuk">Bu bir tanıtım demosudur. Kart bilgisi istenmez, ödeme alınmaz, hiçbir veri gönderilmez. Fiyat kaynağı: ozkaymak.com.tr ana sayfa «Popüler Seferler», 30.11.2026.</p>
+    </div>
+    <div class="odeme-adim gizli" data-adim="2">
+      <div class="bilet-kart">
+        <div class="bk-ust"><span>ÖZKAYMAK</span><span class="etiket-demo">DEMO BİLET</span></div>
+        <div class="bk-guzergah"><b>KONYA</b><i>→</i><b>ANKARA</b></div>
+        <div class="bk-satir"><div><small>Tarih</small><b>Bugün</b></div><div><small>Saat</small><b>19:30</b></div><div><small>Koltuk</small><b data-b-koltuk></b></div></div>
+        <div class="bk-satir"><div><small>Yolcu</small><b data-b-yolcu></b></div><div><small>PNR</small><b data-b-pnr></b></div><div><small>Ücret</small><b data-b-fiyat></b></div></div>
+        <div class="bk-qr" data-b-qr></div>
+      </div>
+      <p class="kucuk">Ödeme alınmadı, veri gönderilmedi. Bu bilet geçerli değildir.</p>
+      <button type="button" class="odeme-tamam" data-kapat>Kapat</button>
+    </div>
+  </div>
+</div>
+
+<div id="yukleme" class="yukleme"><b>Otobüs hazırlanıyor</b><span id="y-oran">0%</span></div>
+
+<script type="module" src="js/bilet.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* bilet.html (site sayfası). 3D akışın kendi stili bilet/css/bilet.css'te. */
+.s-bilet main>.bolum{overflow-x:clip}
+.bl-sefer{margin-top:2.4vw}
+.bl-sefer a{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.bl-sefer small{display:block;font-size:12px;letter-spacing:.08em;color:var(--gri);font-weight:600;margin-bottom:6px}
+.bl-sefer b{font-size:clamp(22px,2.4vw,36px);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.bl-sefer em{font-style:normal;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bl-istek{margin-top:16px;max-width:70ch}
+.bl-modlar{margin-top:2.4vw}
+.bl-mod .kart__govde{padding:clamp(22px,2.6vw,44px);display:flex;flex-direction:column;gap:14px;min-height:clamp(240px,22vw,340px)}
+.bl-mod .dugme{margin-top:auto;align-self:flex-start;pointer-events:none}
+.bl-mod.kart--koyu .metin,.bl-mod.kart--koyu .etiket{color:rgba(255,255,255,.8)}
+.bl-not{margin-top:2vw;max-width:78ch}

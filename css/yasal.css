@@ -1,0 +1,112 @@
+/* Özkaymak site v3 — YASAL (P3). Uzun metin okunur biçimde; dil tasarim.css (v4). Metin içeriği kaynakla aynı. */
+
+.yasal-ilerleme{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;pointer-events:none}
+.yasal-ilerleme span{display:block;height:100%;width:100%;background:var(--kir);transform-origin:0 50%;transform:scaleX(0)}
+
+.yasal-izgara{display:grid;grid-template-columns:minmax(0,27.5vw) minmax(0,1fr);gap:0 4vw;align-items:start}
+.yasal-kunye-kap{position:sticky;top:calc(var(--ust-h) + 80px)}
+body.ust-gizli .yasal-kunye-kap{top:80px}
+.yasal-kunye-kap .buyuk{font-size:clamp(16px,1.3vw,20px)}
+.yasal-bilgi{margin-top:4vh;border-top:1px solid var(--cizgi)}
+.yasal-bilgi div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--cizgi);font-size:12.5px}
+.yasal-bilgi dt{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);padding-top:2px}
+.yasal-bilgi a{text-decoration:underline;text-underline-offset:2px}
+.yasal-bilgi a:hover{color:var(--kir)}
+.yasal-arac{display:flex;flex-wrap:wrap;gap:10px;margin-top:3vh}
+
+.yasal-govde{min-width:0;max-width:820px}
+.yasal-giris{margin-bottom:4vh}
+.yasal-giris p{font-size:15px;line-height:1.65;max-width:72ch}
+.yasal-giris p+p{margin-top:.8em}
+.yasal-ad{font-weight:800;font-size:clamp(18px,1.6vw,24px)!important;line-height:1.15!important;color:var(--logo);text-transform:uppercase;letter-spacing:.01em}
+.yasal-ad--alt{font-size:13px!important;letter-spacing:.1em;color:var(--gri)}
+
+/* açılır bölümler (tasarim .acilir üstüne) */
+.yasal-acilir summary{justify-content:flex-start;align-items:baseline;gap:18px;padding:20px 0;line-height:1.3}
+.yasal-acilir summary>span:nth-child(2){flex:1}
+.yasal-no{flex:none;width:28px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--kir)}
+.yasal-acilir summary:hover{color:var(--kir)}
+.yasal-acilir details>div{padding:0 0 30px 46px;max-width:none}
+.yasal-acilir details>div p{margin-top:.75em;line-height:1.7}
+.yasal-acilir details>div>p:first-child{margin-top:0}
+.yasal-acilir h4{margin:1.8em 0 .2em;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--logo);line-height:1.4}
+.yasal-acilir h4:first-child{margin-top:0}
+.yasal-madde{color:var(--kir)!important;letter-spacing:.12em!important}
+.yasal-etiket{margin-top:1.2em!important;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gri)}
+.yasal-etiket+p{margin-top:.15em!important}
+.yasal-kunye{font-size:12.5px;margin-top:.35em!important}
+.yasal-kunye b{font-weight:700;letter-spacing:.06em;color:var(--logo)}
+.yasal-liste{margin:.8em 0 0 1.1em;display:grid;gap:.45em;line-height:1.6}
+.yasal-liste li::marker{color:var(--kir)}
+.yasal-tanim{border-top:1px solid var(--cizgi)}
+.yasal-tanim div{display:grid;grid-template-columns:minmax(120px,.36fr) 1fr;gap:6px 20px;padding:11px 0;border-bottom:1px solid var(--cizgi)}
+.yasal-tanim dt{font-weight:700;color:var(--logo);font-size:13.5px}
+.yasal-tanim dd{font-size:14px;line-height:1.6}
+.yasal-tanim--tek{margin-top:.75em}
+.yasal-tablo{margin-top:1em;font-size:12.5px}
+.yasal-tablo td{line-height:1.45}
+.yasal-ornek{color:var(--gri);font-size:11px}
+.yasal-taslak{font-size:11.5px;color:var(--gri);font-style:italic}
+.yasal-uyari{font-size:12.5px;line-height:1.55;padding:14px 16px;border-left:2px solid var(--kir);background:rgba(219,31,28,.04);margin-bottom:3vh}
+.degisken{font-family:ui-monospace,Consolas,monospace;font-size:.92em;padding:1px 5px;border:1px dashed var(--gri);color:var(--logo);white-space:nowrap}
+.yasal-govde a{text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.yasal-govde a:hover{color:var(--kir)}
+
+/* KVKK merkezi menüsü */
+.yasal-merkez{border:1px solid var(--cizgi);padding:22px 24px;margin-bottom:4vh;background:#fff}
+.yasal-merkez__bas{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);margin-bottom:14px}
+.yasal-merkez__izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.yasal-merkez h4{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--logo);margin-bottom:8px}
+.yasal-merkez ul{list-style:none;font-size:12.5px;line-height:1.45;display:grid;gap:6px}
+.yasal-merkez .dipnot{margin-top:14px}
+
+/* beyaz bölüm: kutular zemin rengi */
+.bolum--beyaz .yasal-merkez{background:var(--zemin)}
+
+/* koyu bölüm */
+.bolum--koyu .acilir,.bolum--koyu .acilir details{border-color:var(--cizgi-koyu)}
+.bolum--koyu .acilir summary,.bolum--koyu .yasal-acilir h4,.bolum--koyu .yasal-ad,.bolum--koyu .yasal-kunye b,.bolum--koyu .yasal-tanim dt{color:#fff}
+.bolum--koyu .yasal-no,.bolum--koyu .yasal-madde{color:var(--kir-acik)!important}
+.bolum--koyu .yasal-acilir summary:hover{color:var(--kir-acik)}
+.bolum--koyu .acilir summary::after{color:var(--kir-acik)}
+.bolum--koyu .yasal-giris p,.bolum--koyu .yasal-acilir details>div{color:rgba(255,255,255,.88)}
+.bolum--koyu .yasal-etiket,.bolum--koyu .yasal-bilgi dt,.bolum--koyu .yasal-ad--alt{color:rgba(255,255,255,.55)}
+.bolum--koyu .yasal-bilgi,.bolum--koyu .yasal-bilgi div{border-color:var(--cizgi-koyu)}
+.bolum--koyu .tablo th{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.6)}
+.bolum--koyu .tablo td{border-color:var(--cizgi-koyu)}
+.bolum--koyu .dugme--hayalet{color:#fff}
+.bolum--koyu .dugme--hayalet:hover{background:#fff;color:var(--koyu)}
+.bolum--koyu .degisken{color:#fff;border-color:rgba(255,255,255,.5)}
+.bolum--koyu .yasal-uyari{background:rgba(255,255,255,.06);border-color:var(--kir-acik)}
+
+/* son: iletişim */
+.yasal-son{border-top:1px solid var(--cizgi)}
+.yasal-son__ic{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 40px}
+.yasal-son__tel{font-weight:800;font-size:clamp(40px,6vw,96px);line-height:.95;color:var(--logo);letter-spacing:-.01em}
+.yasal-son__tel:hover{color:var(--kir)}
+
+@media (max-width:900px){
+  .yasal-izgara{grid-template-columns:1fr}
+  .yasal-kunye-kap{position:static;margin-bottom:5vh}
+  .yasal-merkez__izgara{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .yasal-acilir details>div{padding-left:0}
+  .yasal-tanim div{grid-template-columns:1fr}
+  .yasal-tablo{font-size:12px}
+  .yasal-merkez{padding:18px 16px}
+}
+
+/* yazdır: yalnız seçilen belge */
+@media print{
+  .ust,.alt,.sekmeler,.sayfa-bas,.yasal-ilerleme,.yasal-arac,.dev-yazi,.yasal-son{display:none!important}
+  body.yazdir-tek .yasal-belge:not(.yazdirilan){display:none!important}
+  .bolum{padding:0 0 24px!important;background:#fff!important;color:#000!important}
+  .bolum *{color:#000!important}
+  .yasal-izgara{display:block}
+  .yasal-kunye-kap{position:static}
+  .acilir details>div{display:block!important}
+}
+
+/* .dev-yazi kayarken sayfayı yatay taşırmasın (ortak dosyaya dokunmadan, yalnız bu sayfa) */
+.bolum{overflow-x:clip}

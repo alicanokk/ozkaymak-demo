@@ -1,0 +1,305 @@
+{
+ "not": "Orijinal kareler; montaj, maske, bulanıklaştırma, keskinleştirme yok. Yalnız kadraj kırpma + küçültme. Koltuk-bölge eşlemesi tahmin (plaket yok).",
+ "kareler": {
+  "IMG_1202": {
+   "kaynak": "jpg/IMG_1202.jpg",
+   "islem": "küçültme 8064x6048->1920x1440",
+   "boyut": [
+    1920,
+    1440
+   ],
+   "laplace_1920": 507
+  },
+  "IMG_1203": {
+   "kaynak": "jpg/IMG_1203.jpg",
+   "islem": "kadraj (0.4, 0.0, 1.0, 1.0), küçültme 8064x6048->1920x2400",
+   "boyut": [
+    1920,
+    2400
+   ],
+   "laplace_1920": 94
+  },
+  "IMG_1204": {
+   "kaynak": "jpg/IMG_1204.jpg",
+   "islem": "küçültme 8064x6048->1920x1440",
+   "boyut": [
+    1920,
+    1440
+   ],
+   "laplace_1920": 556
+  },
+  "IMG_1205": {
+   "kaynak": "jpg/IMG_1205.jpg",
+   "islem": "kadraj (0.0, 0.0, 0.54, 1.0), küçültme 8064x6048->1920x2666",
+   "boyut": [
+    1920,
+    2666
+   ],
+   "laplace_1920": 174
+  },
+  "IMG_1206": {
+   "kaynak": "jpg/IMG_1206.jpg",
+   "islem": "kadraj (0.49, 0.0, 1.0, 1.0), küçültme 8064x6048->1920x2823",
+   "boyut": [
+    1920,
+    2823
+   ],
+   "laplace_1920": 75
+  },
+  "IMG_1207": {
+   "kaynak": "jpg/IMG_1207.jpg",
+   "islem": "küçültme 8064x6048->1920x1440",
+   "boyut": [
+    1920,
+    1440
+   ],
+   "laplace_1920": 391
+  },
+  "IMG_1209": {
+   "kaynak": "jpg/IMG_1209.jpg",
+   "islem": "küçültme 8064x6048->1920x1440",
+   "boyut": [
+    1920,
+    1440
+   ],
+   "laplace_1920": 524
+  },
+  "IMG_1213": {
+   "kaynak": "jpg/IMG_1213.jpg",
+   "islem": "küçültme 8064x6048->1920x1440",
+   "boyut": [
+    1920,
+    1440
+   ],
+   "laplace_1920": 491
+  },
+  "IMG_1225": {
+   "kaynak": "jpg/IMG_1225.jpg",
+   "islem": "küçültme 8064x6048->1920x1440",
+   "boyut": [
+    1920,
+    1440
+   ],
+   "laplace_1920": 721
+  },
+  "IMG_1231": {
+   "kaynak": "jpg/IMG_1231.jpg",
+   "islem": "küçültme 8064x6048->1920x1440",
+   "boyut": [
+    1920,
+    1440
+   ],
+   "laplace_1920": 157
+  },
+  "IMG_1233": {
+   "kaynak": "jpg/IMG_1233.jpg",
+   "islem": "kadraj (0.16, 0.08, 1.0, 0.92), küçültme 8064x6048->1920x1440",
+   "boyut": [
+    1920,
+    1440
+   ],
+   "laplace_1920": 367
+  }
+ },
+ "kare_notlari": {
+  "IMG_1202": "Soldaki «BEYŞEHİR KONYA KULU ANKARA» Özkaymak’ın kendi güzergâh tabelası (rakip değil), bilerek kalır. %200: aynada «…R GEÇGEL / X-LINE», sağ camda «Ü» parçası okunuyor (Alican kararı bekliyor).",
+  "IMG_1233": "%200: cam arkasındaki otobüste soluk «MİLKO» parçası (Kâmil Koç yazısının parçası) seçiliyor; ≤%25 kırpmayla çıkmıyor. Bölgede daha temiz/keskin kare yok (1219 videosunda da Premium/Havaş var).",
+  "IMG_1231": "%200: yazı/logo yok; mavi-beyaz otobüs boyası ve camda tanınmayan fotoğrafçı yansıması.",
+  "IMG_1225": "%200: dış otobüste «100. yıl» grafiğinin parçası (firma adı yok).",
+  "IMG_1205": "%200: «…AL» parçası (Ünal ön yazısının ucu) küçük seçiliyor.",
+  "IMG_1206": "%200: uzakta «Jumbo PAM…» (Pamukkale) okunuyor.",
+  "IMG_1203": "%200: sağda «Premium 50 YIL» okunuyor (mevcut kadraj gizlemiyor).",
+  "IMG_1204": "%200: ön camdan Premium, Kale, Enuygun, Havaş okunuyor.",
+  "IMG_1207": "%200: ön camdan Premium, Kale, Enuygun, Havaş; sağ camda «ÜNAL», «…EÇGEL».",
+  "IMG_1209": "%200: ön camdan Premium, Enuygun, Havaş; sağda «ÜNAL», «ENVER G…».",
+  "IMG_1213": "%200: ön camdan Premium, Havaş, Enuygun okunuyor."
+ },
+ "birakilan_video_kareleri": {
+  "IMG_1215_t6": {
+   "neden": "cam 1–3: «ADIYAMAN Ünal» kadrajın ortasında, ≤%25 kırpmayla gizlenmiyor → 1205/1206",
+   "olcum": {
+    "eski_t": 6,
+    "eski_laplace": 118,
+    "en_keskin_t": 6.76,
+    "en_keskin_laplace": 201,
+    "kare_sayisi": 117
+   }
+  },
+  "IMG_1217_t3": {
+   "neden": "ileri 6: ±1 sn en keskin kare <350 → 5 numaranın fotoğrafı (IMG_1202)",
+   "olcum": {
+    "eski_t": 3,
+    "eski_laplace": 101,
+    "en_keskin_t": 3.705,
+    "en_keskin_laplace": 171,
+    "kare_sayisi": 120
+   }
+  },
+  "IMG_1219_t4": {
+   "neden": "ileri 19–36: ±1 sn en keskin kare <350 → aynı bölgenin fotoğrafı IMG_1233 (ikram dolabı yanı)",
+   "olcum": {
+    "eski_t": 4,
+    "eski_laplace": 89,
+    "en_keskin_t": 3.102,
+    "en_keskin_laplace": 145,
+    "kare_sayisi": 60
+   }
+  },
+  "IMG_1221_t1": {
+   "neden": "cam 19–36: en keskin kare (≈1,87 sn) ≥350 ama «KÂMİLKOÇ» ve «Premium 50 YIL» okunuyor → IMG_1231 (aynı mavi otobüs, logosuz)",
+   "olcum": {
+    "eski_t": 1,
+    "eski_laplace": 141,
+    "en_keskin_t": 1.868,
+    "en_keskin_laplace": 429,
+    "kare_sayisi": 60
+   }
+  }
+ },
+ "koltuk": {
+  "1": {
+   "ileri": "IMG_1213",
+   "cam": "IMG_1205"
+  },
+  "2": {
+   "ileri": "IMG_1204",
+   "cam": "IMG_1206"
+  },
+  "3": {
+   "ileri": "IMG_1209",
+   "cam": "IMG_1206"
+  },
+  "4": {
+   "ileri": "IMG_1207",
+   "cam": "IMG_1206"
+  },
+  "5": {
+   "ileri": "IMG_1202",
+   "cam": "IMG_1206"
+  },
+  "6": {
+   "ileri": "IMG_1202",
+   "cam": "IMG_1206"
+  },
+  "7": {
+   "ileri": "IMG_1203",
+   "cam": "IMG_1205"
+  },
+  "8": {
+   "ileri": "IMG_1203",
+   "cam": "IMG_1206"
+  },
+  "9": {
+   "ileri": "IMG_1203",
+   "cam": "IMG_1206"
+  },
+  "10": {
+   "ileri": "IMG_1203",
+   "cam": "IMG_1205"
+  },
+  "11": {
+   "ileri": "IMG_1203",
+   "cam": "IMG_1206"
+  },
+  "12": {
+   "ileri": "IMG_1203",
+   "cam": "IMG_1206"
+  },
+  "13": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1225"
+  },
+  "14": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1225"
+  },
+  "15": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1225"
+  },
+  "16": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1225"
+  },
+  "17": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1225"
+  },
+  "18": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1225"
+  },
+  "19": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "20": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "21": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "22": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "23": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "24": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "25": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "26": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "27": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "28": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "29": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "30": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "31": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "32": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "33": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "34": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "35": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  },
+  "36": {
+   "ileri": "IMG_1233",
+   "cam": "IMG_1231"
+  }
+ }
+}

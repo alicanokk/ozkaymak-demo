@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -24 1290 303" width="1290" height="303">
+  <!-- Mercedes-Benz Tourismo (Özkaymak), kuş bakışı dış görünüm. Ölçek 100 birim = 1 m: gövde 12,10 x 2,55 m, ön sağda (+x).
+       Beyaz çatı (yanlara doğru kavisli gölge), iki yanda koyu cam kenar şeridi, önde geniş kavisli ön cam, arkada küçük arka cam,
+       orta-önde alçak klima ünitesi (iki fan + kondenser ızgaraları), önde ve arkada iki acil çıkış kapağı, yağmur olukları,
+       «boynuz» dikiz aynaları, yumuşak yer gölgesi. Logo ve yazı yok. viewBox değişmez (index.html ve gece tuvali buna göre). -->
+  <defs>
+    <linearGradient id="cati" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9cfd9"/>
+      <stop offset=".08" stop-color="#e9ecf1"/>
+      <stop offset=".24" stop-color="#fbfcfd"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset=".76" stop-color="#f7f8fa"/>
+      <stop offset=".92" stop-color="#e2e5eb"/>
+      <stop offset="1" stop-color="#bfc5d0"/>
+    </linearGradient>
+    <linearGradient id="boy" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".09"/>
+      <stop offset=".05" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="camUst" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3548"/>
+      <stop offset=".55" stop-color="#121a28"/>
+      <stop offset="1" stop-color="#0a0f18"/>
+    </linearGradient>
+    <linearGradient id="camAlt" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#2b3548"/>
+      <stop offset=".55" stop-color="#121a28"/>
+      <stop offset="1" stop-color="#0a0f18"/>
+    </linearGradient>
+    <linearGradient id="oncam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d131e"/>
+      <stop offset=".45" stop-color="#1a2335"/>
+      <stop offset=".8" stop-color="#2c3850"/>
+      <stop offset="1" stop-color="#3b4862"/>
+    </linearGradient>
+    <linearGradient id="arkacam" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#0d131e"/>
+      <stop offset="1" stop-color="#2a3346"/>
+    </linearGradient>
+    <linearGradient id="yansima" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="klima" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6dae2"/>
+      <stop offset=".14" stop-color="#f3f4f7"/>
+      <stop offset=".5" stop-color="#fdfdfe"/>
+      <stop offset=".86" stop-color="#eef0f4"/>
+      <stop offset="1" stop-color="#cfd4dd"/>
+    </linearGradient>
+    <radialGradient id="fan" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#9aa1ae"/>
+      <stop offset=".35" stop-color="#5d6575"/>
+      <stop offset=".9" stop-color="#3a4150"/>
+      <stop offset="1" stop-color="#cfd4dc"/>
+    </radialGradient>
+    <linearGradient id="kapak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfdfe"/>
+      <stop offset="1" stop-color="#e3e6ec"/>
+    </linearGradient>
+    <filter id="golge" x="-8%" y="-40%" width="116%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="govdeKirp">
+      <path id="govdeYol" d="M18 0 H1128 C1176 0 1203 30 1208 74 C1211 100 1211 155 1208 181 C1203 225 1176 255 1128 255 H18 C7 255 0 248 0 237 V18 C0 7 7 0 18 0 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- yer gölgesi (gövdenin altına, hafif sağ-alt) -->
+  <rect x="10" y="14" width="1204" height="250" rx="30" fill="#0b1222" opacity=".30" filter="url(#golge)"/>
+
+  <!-- dikiz aynaları (Tourismo «boynuz» kollar) -->
+  <g fill="none" stroke="#1b2130" stroke-width="7" stroke-linecap="round">
+    <path d="M1168 8 C1192 -8 1216 -15 1232 -11"/>
+    <path d="M1168 247 C1192 263 1216 270 1232 266"/>
+  </g>
+  <rect x="1220" y="-22" width="17" height="24" rx="6" fill="#1b2130"/>
+  <rect x="1220" y="253" width="17" height="24" rx="6" fill="#1b2130"/>
+  <rect x="1223" y="-19" width="5" height="18" rx="2" fill="#4a5468"/>
+  <rect x="1223" y="256" width="5" height="18" rx="2" fill="#4a5468"/>
+
+  <!-- gövde / çatı -->
+  <path d="M18 0 H1128 C1176 0 1203 30 1208 74 C1211 100 1211 155 1208 181 C1203 225 1176 255 1128 255 H18 C7 255 0 248 0 237 V18 C0 7 7 0 18 0 Z" fill="url(#cati)"/>
+  <g clip-path="url(#govdeKirp)">
+    <rect x="0" y="0" width="1212" height="255" fill="url(#boy)"/>
+
+    <!-- yan cam kenar şeridi: yandan taşan koyu cam, önde Tourismo'nun yukarı kalkan cam çizgisiyle genişler -->
+    <path d="M30 0 H1060 C1074 0 1084 4 1090 12 L1090 14 C1070 13 1050 12.5 1030 12.5 H60 C44 12.5 34 11 30 9 Z" fill="url(#camUst)"/>
+    <path d="M30 255 H1060 C1074 255 1084 251 1090 243 L1090 241 C1070 242 1050 242.5 1030 242.5 H60 C44 242.5 34 244 30 246 Z" fill="url(#camAlt)"/>
+    <!-- cam şeridinde dikmeler (pencere araları) -->
+    <g fill="#3b4558" opacity=".7">
+      <rect x="150" y="0" width="5" height="12"/><rect x="330" y="0" width="5" height="12"/><rect x="520" y="0" width="5" height="12"/><rect x="705" y="0" width="5" height="12"/><rect x="890" y="0" width="5" height="12"/>
+      <rect x="150" y="243" width="5" height="12"/><rect x="330" y="243" width="5" height="12"/><rect x="520" y="243" width="5" height="12"/><rect x="705" y="243" width="5" height="12"/><rect x="890" y="243" width="5" height="12"/>
+    </g>
+    <!-- cam şeridinde ince parlama -->
+    <path d="M60 5 H1040" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+    <path d="M60 250 H1040" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+    <!-- yağmur olukları (çatı kenarı) -->
+    <path d="M40 15.5 H1050" stroke="#b7bdc8" stroke-width="2.2" fill="none"/>
+    <path d="M40 239.5 H1050" stroke="#b7bdc8" stroke-width="2.2" fill="none"/>
+
+    <!-- ön cam: geniş, kavisli; tepeden kısalmış görünür -->
+    <path d="M1072 0 C1100 32 1110 82 1110 127.5 C1110 173 1100 223 1072 255 H1215 V0 Z" fill="url(#oncam)"/>
+    <path d="M1072 0 C1100 32 1110 82 1110 127.5 C1110 173 1100 223 1072 255" fill="none" stroke="#e9ecf1" stroke-width="3"/>
+    <path d="M1126 22 C1142 56 1147 92 1147 127.5 C1147 163 1142 199 1126 233" fill="none" stroke="url(#yansima)" stroke-width="12"/>
+    <path d="M1160 40 C1170 70 1172 100 1172 127.5 C1172 155 1170 185 1160 215" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+    <!-- ön cam alt kenar şeridi -->
+    <path d="M1190 34 C1199 64 1202 100 1202 127.5 C1202 155 1199 191 1190 221" fill="none" stroke="#05080d" stroke-opacity=".5" stroke-width="4"/>
+
+    <!-- arka cam (motor kapağı üstünde küçük) -->
+    <path d="M0 38 H10 C14 70 15 100 15 127.5 C15 155 14 185 10 217 H0 Z" fill="url(#arkacam)"/>
+    <line x1="22" y1="12" x2="22" y2="243" stroke="#c3c9d3" stroke-width="2"/>
+    <!-- arka motor havalandırma panjuru -->
+    <g stroke="#cdd2db" stroke-width="2">
+      <line x1="34" y1="34" x2="34" y2="221"/><line x1="44" y1="34" x2="44" y2="221"/><line x1="54" y1="34" x2="54" y2="221"/>
+    </g>
+
+    <!-- boyuna çatı birleşim çizgileri -->
+    <g stroke="#e3e6eb" stroke-width="1.6">
+      <line x1="70" y1="64" x2="1040" y2="64"/><line x1="70" y1="191" x2="1040" y2="191"/>
+    </g>
+  </g>
+
+  <!-- klima ünitesi (alçak kaporta, önde incelir) -->
+  <path d="M404 46 C404 38 410 34 420 34 H690 C752 34 806 56 852 92 C862 100 862 155 852 163 C806 199 752 221 690 221 H420 C410 221 404 217 404 209 Z" fill="#0b1222" opacity=".12" transform="translate(7 9)" filter="url(#golge)"/>
+  <path d="M404 46 C404 38 410 34 420 34 H690 C752 34 806 56 852 92 C862 100 862 155 852 163 C806 199 752 221 690 221 H420 C410 221 404 217 404 209 Z" fill="url(#klima)" stroke="#c5cbd5" stroke-width="2"/>
+  <path d="M414 42 H690 C748 42 798 62 842 96" fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".9"/>
+  <!-- kondenser ızgaraları -->
+  <g fill="#e9ecf0" stroke="#bfc5cf" stroke-width="2">
+    <rect x="424" y="58" width="72" height="139" rx="7"/>
+    <rect x="616" y="58" width="72" height="139" rx="7"/>
+  </g>
+  <g stroke="#c9ced7" stroke-width="2.2">
+    <line x1="434" y1="70" x2="486" y2="70"/><line x1="434" y1="82" x2="486" y2="82"/><line x1="434" y1="94" x2="486" y2="94"/><line x1="434" y1="106" x2="486" y2="106"/><line x1="434" y1="118" x2="486" y2="118"/><line x1="434" y1="130" x2="486" y2="130"/><line x1="434" y1="142" x2="486" y2="142"/><line x1="434" y1="154" x2="486" y2="154"/><line x1="434" y1="166" x2="486" y2="166"/><line x1="434" y1="178" x2="486" y2="178"/>
+    <line x1="626" y1="70" x2="678" y2="70"/><line x1="626" y1="82" x2="678" y2="82"/><line x1="626" y1="94" x2="678" y2="94"/><line x1="626" y1="106" x2="678" y2="106"/><line x1="626" y1="118" x2="678" y2="118"/><line x1="626" y1="130" x2="678" y2="130"/><line x1="626" y1="142" x2="678" y2="142"/><line x1="626" y1="154" x2="678" y2="154"/><line x1="626" y1="166" x2="678" y2="166"/><line x1="626" y1="178" x2="678" y2="178"/>
+  </g>
+  <!-- fanlar -->
+  <g>
+    <circle cx="556" cy="92" r="29" fill="#f1f3f6" stroke="#bfc5cf" stroke-width="2"/>
+    <circle cx="556" cy="163" r="29" fill="#f1f3f6" stroke="#bfc5cf" stroke-width="2"/>
+    <circle cx="556" cy="92" r="22" fill="url(#fan)"/>
+    <circle cx="556" cy="163" r="22" fill="url(#fan)"/>
+    <g stroke="#d6dae1" stroke-width="1.6" opacity=".8">
+      <line x1="534" y1="92" x2="578" y2="92"/><line x1="556" y1="70" x2="556" y2="114"/><line x1="540" y1="76" x2="572" y2="108"/><line x1="572" y1="76" x2="540" y2="108"/>
+      <line x1="534" y1="163" x2="578" y2="163"/><line x1="556" y1="141" x2="556" y2="185"/><line x1="540" y1="147" x2="572" y2="179"/><line x1="572" y1="147" x2="540" y2="179"/>
+    </g>
+    <circle cx="556" cy="92" r="6" fill="#e4e7ec"/><circle cx="556" cy="163" r="6" fill="#e4e7ec"/>
+  </g>
+  <!-- klima önü: hava girişi -->
+  <g stroke="#c2c8d2" stroke-width="2" fill="none">
+    <path d="M738 72 C770 86 796 104 812 127.5 C796 151 770 169 738 183"/>
+    <path d="M762 82 C784 94 800 110 810 127.5 C800 145 784 161 762 173"/>
+  </g>
+
+  <!-- acil çıkış çatı kapakları (önde ve arkada) -->
+  <g>
+    <rect x="214" y="91" width="88" height="73" rx="9" fill="#0b1222" opacity=".10" transform="translate(3 4)"/>
+    <rect x="214" y="91" width="88" height="73" rx="9" fill="url(#kapak)" stroke="#bcc2cc" stroke-width="2"/>
+    <rect x="224" y="101" width="68" height="53" rx="5" fill="none" stroke="#d6dae1" stroke-width="2"/>
+    <rect x="214" y="122" width="6" height="11" rx="2" fill="#c8cdd6"/>
+    <rect x="928" y="91" width="88" height="73" rx="9" fill="#0b1222" opacity=".10" transform="translate(3 4)"/>
+    <rect x="928" y="91" width="88" height="73" rx="9" fill="url(#kapak)" stroke="#bcc2cc" stroke-width="2"/>
+    <rect x="938" y="101" width="68" height="53" rx="5" fill="none" stroke="#d6dae1" stroke-width="2"/>
+    <rect x="928" y="122" width="6" height="11" rx="2" fill="#c8cdd6"/>
+  </g>
+
+  <!-- antenler -->
+  <path d="M1040 120 C1040 116 1044 114 1060 120 L1060 135 C1044 141 1040 139 1040 135 Z" fill="#232a3a"/>
+  <ellipse cx="320" cy="205" rx="9" ry="5" fill="#8d9099"/>
+  <!-- tavan lambası / marş lambaları -->
+  <g fill="#f0a23a" opacity=".85">
+    <rect x="1090" y="16" width="10" height="5" rx="2"/><rect x="1090" y="234" width="10" height="5" rx="2"/>
+  </g>
+  <g fill="#c4252a" opacity=".85">
+    <rect x="6" y="20" width="8" height="5" rx="2"/><rect x="6" y="230" width="8" height="5" rx="2"/>
+  </g>
+</svg>

@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- ÜRETİLDİ: olustur.py — elle düzenleme; kaynak sayfalar/filo.html -->
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filomuz | Özkaymak</title>
+<meta name="description" content="Özkaymak filosu: Mercedes-Benz Tourismo ve Travego, Neoplan Tourliner ve Cityliner; 2+1 kabin gerçek görüntülerle. Demo site, satış yapılmaz.">
+<meta name="theme-color" content="#21396a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="css/filo.css">
+<script>document.documentElement.classList.replace('js-yok', 'js');</script>
+
+</head>
+<body class="s-filo" data-sayfa="filo">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<!-- ÜST MENÜ (eski site menü yapısı) -->
+<header class="ust" id="ust">
+  <a class="ust-logo" href="index.html" aria-label="Özkaymak ana sayfa"><img src="img/ozkaymak_logo_alt.png" alt="Özkaymak" width="221" height="43"></a>
+  <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+    <div class="ust-oge" data-grup="online-islemler bilet uyelik">
+      <button type="button" aria-expanded="false" aria-controls="alt-online">Online İşlemler <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-online">
+        <li><a href="bilet.html">Bilet Al</a></li>
+        <li><a href="online-islemler.html#pnr">PNR ile Arama</a></li>
+        <li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li>
+        <li><a href="uyelik.html#giris">Üye Girişi</a></li>
+        <li><a href="uyelik.html#uye-ol">Üye Ol</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="kampanyalar"><a href="kampanyalar.html">Kampanyalar</a></div>
+    <div class="ust-oge" data-grup="kurumsal">
+      <button type="button" aria-expanded="false" aria-controls="alt-kurumsal">Kurumsal <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-kurumsal">
+        <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li>
+        <li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="kurumsal.html#belgeler">Belgelerimiz</a></li>
+        <li><a href="kurumsal.html#haberler">Haberler</a></li>
+        <li><a href="kurumsal.html#makaleler">Makaleler</a></li>
+        <li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="seyahat-bilgileri filo">
+      <button type="button" aria-expanded="false" aria-controls="alt-seyahat">Seyahat Bilgileri <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-seyahat">
+        <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li>
+        <li><a href="filo.html">Filomuz</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="oteller">
+      <button type="button" aria-expanded="false" aria-controls="alt-oteller">Oteller <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-oteller">
+        <li><a href="oteller.html">Tüm Oteller</a></li>
+        <li><a href="oteller.html#select">Select Resort · Alanya</a></li>
+        <li><a href="oteller.html#incekum">İncekum · Alanya</a></li>
+        <li><a href="oteller.html#falez">Falez · Antalya</a></li>
+        <li><a href="oteller.html#otem">Otem · Kemer</a></li>
+        <li><a href="oteller.html#marina">Marina · Kemer</a></li>
+        <li><a href="oteller.html#park">Park · Konya</a></li>
+        <li><a href="oteller.html#konya">Konya Hotel · Konya</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="iletisim"><a href="iletisim.html">İletişim</a></div>
+  </nav>
+  <a class="ust-bilet" href="bilet.html">Bilet Al</a>
+  <button class="ust-ac" id="menuAc" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ustMenu"><span></span><span></span></button>
+</header>
+
+<main id="icerik">
+<header class="sayfa-bas" data-tema="acik">
+  <p class="sayfa-bas__iz"><a href="index.html">Ana sayfa</a> / <a href="seyahat-bilgileri.html">Seyahat bilgileri</a> / FİLOMUZ</p>
+  <div class="sayfa-bas__ust">
+    <div>
+      <h1>İÇİNE BİNMEDEN<br>TANIYIN.</h1>
+      <p class="sayfa-bas__giris">Mercedes-Benz Tourismo ve Travego, Neoplan Tourliner ve Cityliner otobüslerimizle 1960'lardan beri yoldayız. Kabini gerçek görüntülerle görün, koltuğunuzu içeride gezerek seçin.</p>
+    </div>
+    <div class="sayfa-bas__olcu"><b>2+1</b><span>konfor düzeni · Mercedes-Benz Tourismo</span></div>
+  </div>
+  <div class="sayfa-bas__zemin"></div>
+  <div class="sayfa-bas__arac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+</header>
+
+<nav class="sekmeler" aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#modeller">Modeller</a></li>
+    <li><a href="#kabin">Kabin</a></li>
+    <li><a href="#konfor">Konfor</a></li>
+  </ul>
+</nav>
+
+<!-- 01 MODELLER -->
+<section class="bolum" id="modeller">
+  <p class="dev-yazi" aria-hidden="true">FİLOMUZ</p>
+  <div class="bolum-bas belir">
+    <p class="etiket">01 — Modeller</p>
+    <h2 class="baslik-2"><span class="soluk">İki marka,</span><br>dört model.</h2>
+    <p class="metin">Bir modele dokunun; görsel ve bilgiler değişsin. Yeni 2+1 otobüslerimiz, yolculuğu daha konforlu kılan teknolojilerle hizmetinizde.</p>
+  </div>
+
+  <div class="fl-model">
+    <ul class="cizgi-liste fl-liste" id="flListe" aria-label="Filodaki modeller">
+      <li><button type="button" data-model="tourismo" aria-pressed="true"><span><small>01 · Mercedes-Benz</small>Tourismo</span><em>Gerçek çekim</em></button></li>
+      <li><button type="button" data-model="travego" aria-pressed="false"><span><small>02 · Mercedes-Benz</small>Travego</span><em>Temsili</em></button></li>
+      <li><button type="button" data-model="tourliner" aria-pressed="false"><span><small>03 · Neoplan</small>Tourliner</span><em>Temsili</em></button></li>
+      <li><button type="button" data-model="cityliner" aria-pressed="false"><span><small>04 · Neoplan</small>Cityliner</span><em>Temsili</em></button></li>
+    </ul>
+
+    <div class="fl-sahne" aria-live="polite">
+      <figure class="fl-gorsel fl-gorsel--foto" data-panel="tourismo">
+        <div class="fl-foto fl-foto--ana"><img src="varliklar/cekim/dis-yan-tam_2560.jpg" srcset="varliklar/cekim/dis-yan-tam_1280.jpg 1280w, varliklar/cekim/dis-yan-tam_2560.jpg 2560w" sizes="(max-width:900px) 92vw, 58vw" alt="Özkaymak Mercedes-Benz Tourismo otobüsü, yandan görünüm" width="2560" height="1263"></div>
+        <div class="fl-foto fl-foto--ek"><img src="varliklar/cekim/dis-on-uc-ceyrek_1280.jpg" srcset="varliklar/cekim/dis-on-uc-ceyrek_1280.jpg 1280w, varliklar/cekim/dis-on-uc-ceyrek_2560.jpg 2560w" sizes="(max-width:900px) 92vw, 28vw" alt="Özkaymak Tourismo, önden üç çeyrek görünüm" width="1280" height="717" loading="lazy"></div>
+        <figcaption><span class="rozet">Gerçek çekim</span> Özkaymak Tourismo, 30.11.2026</figcaption>
+      </figure>
+      <figure class="fl-gorsel fl-gorsel--cizim" data-panel="diger" hidden>
+        <svg class="fl-cizim" viewBox="0 0 640 230" role="img" aria-labelledby="flCizimAd">
+          <title id="flCizimAd">Temsili otobüs çizimi</title>
+          <line class="fl-zemin" x1="0" y1="206" x2="640" y2="206"/>
+          <path class="fl-govde" d="M38 188 V70 Q38 44 66 40 L520 34 Q566 34 584 64 L606 112 Q612 124 612 140 V188 Z"/>
+          <path class="fl-cam" d="M56 60 H520 Q548 60 560 82 L572 108 H56 Z"/>
+          <g class="fl-ayrac"><line x1="140" y1="60" x2="140" y2="108"/><line x1="226" y1="60" x2="226" y2="108"/><line x1="312" y1="60" x2="312" y2="108"/><line x1="398" y1="60" x2="398" y2="108"/><line x1="476" y1="60" x2="476" y2="108"/></g>
+          <path class="fl-kapi" d="M488 118 H530 V188 H488 Z M250 128 H286 V188 H250 Z"/>
+          <line class="fl-serit" x1="56" y1="150" x2="470" y2="150"/>
+          <circle class="fl-teker" cx="132" cy="188" r="22"/><circle class="fl-teker" cx="198" cy="188" r="22"/><circle class="fl-teker" cx="520" cy="188" r="22"/>
+          <circle class="fl-gobek" cx="132" cy="188" r="7"/><circle class="fl-gobek" cx="198" cy="188" r="7"/><circle class="fl-gobek" cx="520" cy="188" r="7"/>
+          <circle class="fl-isik" cx="600" cy="160" r="4"/>
+        </svg>
+        <figcaption><span class="rozet rozet--ornek">Temsili çizim</span> <span id="flCizimNot">Bu modelin Özkaymak fotoğrafı henüz yok.</span></figcaption>
+      </figure>
+      <div class="fl-bilgi">
+        <p class="etiket" id="flMarka">Mercedes-Benz</p>
+        <h3 class="fl-ad" id="flAd">Tourismo</h3>
+        <p class="metin" id="flMetin">Kabin görüntülerini bu sayfada gördüğünüz, 2+1 koltuk düzenli Tourismo'muz. Koltuk arkası ekran, kumaş koltuklar ve ahşap görünümlü zemin.</p>
+        <a class="dugme" href="bilet.html?mod=ic">Koltuğunu içeride gezerek seç <span class="ok" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+  <p class="kaynak-not">Model listesi eski site ana sayfasındaki «Filomuz» bölümünden. Tourismo fotoğrafları Özkaymak aracında 30.11.2026'da çekildi; Travego, Tourliner ve Cityliner için Özkaymak fotoğrafı henüz yok, temsili çizim gösterilir.</p>
+</section>
+
+<!-- 02 KABİN -->
+<section class="bolum bolum--siyah fl-kabin" id="kabin" data-tema="koyu">
+  <div class="fl-panel fl-panel--sol belir belir--sol">
+    <p class="etiket">02 — Kabin</p>
+    <h2 class="fl-panel__baslik"><span class="soluk">Kabini</span><br>gerçek<br>görüntüyle<br>görün.</h2>
+    <div class="fl-panel__alt">
+      <p>Kareler Özkaymak'ın 2+1 Mercedes-Benz Tourismo aracında çekildi. Noktalara dokunun, ayrıntıyı görün. Bilet alırken aynı kabinin içinde koridorda yürüyüp koltuğunuza oturabilirsiniz.</p>
+      <div class="fl-panel__eylem">
+        <a class="dugme dugme--kirmizi" href="bilet.html?mod=ic">İçeride gezerek seç <span class="ok" aria-hidden="true">→</span></a>
+        <a class="dugme dugme--hayalet" href="bilet.html?mod=kus">Kuş bakışı plan <span class="ok" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="fl-panel fl-panel--sag">
+    <figure class="fl-noktali belir">
+      <img src="varliklar/cekim/ic-koltuk-sirtligi_1280.jpg" srcset="varliklar/cekim/ic-koltuk-sirtligi_1280.jpg 1200w, varliklar/cekim/ic-koltuk-sirtligi_2560.jpg 2400w" sizes="(max-width:900px) 92vw, 40vw" alt="Tourismo kabininde koltuk sırtlığı: ekran, katlanır masa, priz ve ahşap görünümlü zemin" width="1200" height="1280" loading="lazy">
+      <button type="button" class="fl-nokta" style="left:89%;top:15%" data-n="1" aria-label="Koltuk arkası ekran" aria-describedby="flN1"><span>1</span></button>
+      <button type="button" class="fl-nokta" style="left:72%;top:28%" data-n="2" aria-label="Katlanır masa" aria-describedby="flN2"><span>2</span></button>
+      <button type="button" class="fl-nokta" style="left:42.5%;top:58%" data-n="3" aria-label="Koltuk altında priz" aria-describedby="flN3"><span>3</span></button>
+      <button type="button" class="fl-nokta" style="left:71%;top:62%" data-n="4" aria-label="Ayak desteği" aria-describedby="flN4"><span>4</span></button>
+      <button type="button" class="fl-nokta" style="left:30%;top:86%" data-n="5" aria-label="Kumaş koltuk" aria-describedby="flN5"><span>5</span></button>
+      <figcaption><span class="rozet">Gerçek çekim</span> Koltuk sırtlığı · Tourismo</figcaption>
+    </figure>
+    <ol class="fl-lejant" id="flLejant">
+      <li id="flN1" data-n="1"><b>1</b><span><strong>Koltuk arkası ekran</strong>Her koltuğun önünde kişisel ekran ve kulaklık girişi.</span></li>
+      <li id="flN2" data-n="2"><b>2</b><span><strong>Katlanır masa</strong>Sırtlıkta, bardak yuvalı katlanır masa.</span></li>
+      <li id="flN3" data-n="3"><b>3</b><span><strong>Priz</strong>Koltuk altında 220 volt priz.</span></li>
+      <li id="flN4" data-n="4"><b>4</b><span><strong>Ayak desteği</strong>Ön koltuğun altında katlanır ayak desteği.</span></li>
+      <li id="flN5" data-n="5"><b>5</b><span><strong>Kumaş koltuk</strong>Özkaymak kırmızısı desenli kumaş, ahşap görünümlü zemin.</span></li>
+    </ol>
+  </div>
+
+  <div class="fl-koridor" data-sirali>
+    <figure>
+      <div class="fl-foto"><img src="varliklar/cekim/ic-bilet-koridor-a-yatay_1280.jpg" srcset="varliklar/cekim/ic-bilet-koridor-a-yatay_1280.jpg 1280w, varliklar/cekim/ic-bilet-koridor-a-yatay_2160.jpg 2160w" sizes="(max-width:760px) 92vw, 46vw" alt="Tourismo koridoru ve koltuk sırtlıklarındaki ekranlar" width="1280" height="720" loading="lazy"></div>
+      <figcaption><span class="rozet">Gerçek çekim</span> Koridor</figcaption>
+    </figure>
+    <figure>
+      <div class="fl-foto"><img src="varliklar/cekim/ic-bilet-koridor-b-yatay_1280.jpg" srcset="varliklar/cekim/ic-bilet-koridor-b-yatay_1280.jpg 1280w, varliklar/cekim/ic-bilet-koridor-b-yatay_2160.jpg 2160w" sizes="(max-width:760px) 92vw, 46vw" alt="Tourismo kabininde iki sıra koltuk ve geniş koridor" width="1280" height="720" loading="lazy"></div>
+      <figcaption><span class="rozet">Gerçek çekim</span> Koltuk sıraları</figcaption>
+    </figure>
+  </div>
+  <p class="kaynak-not">«Gerçek çekim»: Özkaymak Tourismo, 30.11.2026; kişi, plaka ve başka firma görünmeyen kareler. Donanım araca göre değişebilir.</p>
+</section>
+
+<!-- 03 KONFOR -->
+<section class="bolum bolum--koyu" id="konfor" data-tema="koyu">
+  <p class="dev-yazi" aria-hidden="true">KONFOR</p>
+  <div class="bolum-bas belir">
+    <p class="etiket">03 — Konfor</p>
+    <h2 class="baslik-2"><span class="fl-soluk">Yolda sizi</span><br>neler bekliyor.</h2>
+  </div>
+  <ol class="numarali" data-sirali>
+    <li><b>01</b><h3>2+1 konfor</h3><p>Tek ve çift koltuk sıralarıyla daha geniş oturma alanı.</p></li>
+    <li><b>02</b><h3>220 volt priz</h3><p>Telefonunuzu ve bilgisayarınızı yolda şarj edin.</p></li>
+    <li><b>03</b><h3>Koltuk arkası TV</h3><p>Koltuk arkasındaki ekranla yolculuk daha keyifli.</p></li>
+    <li><b>04</b><h3>Sınırsız internet</h3><p>Yolculuk boyunca internete bağlı kalın.</p></li>
+    <li><b>05</b><h3>Geniş otobüs ağı</h3><p>Konya merkezli hatlarımız ve <a class="fl-bag" href="seyahat-bilgileri.html#subeler">şubelerimiz</a>.</p></li>
+    <li><b>06</b><h3>YHT bağlantısı</h3><p>Hızlı tren ile Konya'ya, oradan Özkaymak otobüsüyle Akdeniz'e. <a class="fl-bag" href="index.html#yht">Bağlantılı seyahat</a></p></li>
+  </ol>
+
+  <article class="fl-guven belir">
+    <div class="fl-guven__sol">
+      <p class="etiket">Güvenlik · Haberler</p>
+      <h3 class="baslik-3">Emniyet kemeri<br>hayat kurtarır</h3>
+    </div>
+    <div class="fl-guven__sag">
+      <p class="buyuk">Trafik kazalarında can kayıplarının en büyük nedenlerinden biri emniyet kemerinin kullanılmaması. Sevdiklerinizi üzmemek ve daha güvenli yolculuk etmek için seyahatlerinizde emniyet kemerinizi takın.</p>
+      <a class="baglanti-ok" href="kurumsal.html#haberler">Tüm haberler <span class="ok" aria-hidden="true">→</span></a>
+    </div>
+  </article>
+  <p class="kaynak-not">Hizmet başlıkları eski site ana sayfası ve Hizmetlerimiz sayfasından; güvenlik metni «Emniyet Kemeri Hayat Kurtarır» haberinden, 30.11.2026. Donanım araca göre değişebilir.</p>
+</section>
+</main>
+
+<!-- İLETİŞİM / ALT BİLGİ -->
+<footer class="alt" data-tema="koyu">
+  <div class="alt-ust">
+    <div>
+      <p class="etiket">Çağrı merkezi · 7/24</p>
+      <a class="alt-tel" href="tel:4444206">444 42 06</a>
+    </div>
+    <div class="alt-bilgi">
+      <p>Konya Şehirlerarası Otobüs Terminali No: 23-24<br>Selçuklu / Konya</p>
+      <p><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a><br>WhatsApp <a href="https://wa.me/905496200642">0549 620 06 42</a> · <a href="https://wa.me/905497416625">0549 741 66 25</a></p>
+    </div>
+  </div>
+  <nav class="alt-harita" aria-label="Site haritası">
+    <div><h4><a href="online-islemler.html">Online İşlemler</a></h4><ul>
+      <li><a href="bilet.html">Bilet Al</a></li><li><a href="online-islemler.html#pnr">PNR ile Arama</a></li><li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li><li><a href="uyelik.html">Üyelik</a></li></ul></div>
+    <div><h4><a href="kurumsal.html">Kurumsal</a></h4><ul>
+      <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li><li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li><li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li><li><a href="kurumsal.html#haberler">Haberler</a></li><li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li></ul></div>
+    <div><h4><a href="seyahat-bilgileri.html">Seyahat Bilgileri</a></h4><ul>
+      <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li><li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li><li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li><li><a href="filo.html">Filomuz</a></li></ul></div>
+    <div><h4><a href="oteller.html">Oteller</a></h4><ul>
+      <li><a href="oteller.html#select">Select Resort</a></li><li><a href="oteller.html#incekum">İncekum</a></li><li><a href="oteller.html#falez">Falez</a></li><li><a href="oteller.html#otem">Otem</a></li><li><a href="oteller.html#marina">Marina</a></li><li><a href="oteller.html#park">Park</a></li><li><a href="oteller.html#konya">Konya Hotel</a></li></ul></div>
+    <div><h4><a href="kampanyalar.html">Kampanyalar</a></h4><ul>
+      <li><a href="kampanyalar.html#para-puan">+PARA puan</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+  </nav>
+  <div class="alt-son">
+    <img src="img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27">
+    <nav aria-label="Yasal metinler">
+      <a href="yasal.html#kvkk">KVKK</a><a href="yasal.html#gizlilik-cerez">Gizlilik ve çerez</a><a href="yasal.html#on-bilgilendirme">Ön bilgilendirme</a><a href="yasal.html#mesafeli-satis">Mesafeli satış</a><a href="yasal.html#kullanim-sartlari">Kullanım şartları</a>
+    </nav>
+    <span>Tasarım önerisi, demo site: satış yapılmaz.</span>
+  </div>
+</footer>
+
+<script src="js/ortak.js"></script>
+<script src="js/filo.js" defer></script>
+</body>
+</html>

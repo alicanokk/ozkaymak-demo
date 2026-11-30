@@ -1,0 +1,120 @@
+/* Özkaymak site v3 — OTELLER (P3). Yalnız bu sayfa. Dil: tasarim.css (v4 «Beyaz kurumsal çizgi»). */
+
+/* sayfa başı */
+.otel-bas__slogan{margin-top:2.4vh;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--kir)}
+
+/* 01 — dizin: sol liste, sağ önizleme + şematik harita */
+.otel-dizin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:start}
+.otel-dizin__sol .buyuk{max-width:30ch;margin-bottom:5vh}
+.otel-suzgec{margin-bottom:4vh;flex-wrap:wrap}
+.otel-liste>li>a{padding:16px 0}
+.otel-liste>li>a span{font-weight:700;color:var(--logo);text-transform:uppercase;letter-spacing:.01em;transition:transform .35s var(--egri),color .25s}
+.otel-liste>li>a em{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gri)}
+.otel-liste>li>a:hover span,.otel-liste>li>a:focus-visible span,.otel-liste>li.secili>a span{transform:translateX(10px);color:var(--kir)}
+.otel-liste>li[hidden]{display:none}
+.otel-liste__bos{padding:16px 0;font-size:14px;color:var(--gri)}
+.otel-dizin__sag{position:sticky;top:calc(var(--ust-h) + 80px)}
+.otel-onizleme{margin:0}
+.otel-onizleme__kap{aspect-ratio:16/9;overflow:hidden;background:var(--zemin2)}
+.otel-onizleme__kap img{width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform 1.2s var(--egri)}
+.otel-onizleme__kap img.degisiyor{opacity:0;transform:scale(1.03)}
+.otel-onizleme figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 0 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.otel-onizleme figcaption b{color:var(--logo);font-weight:800}
+.otel-onizleme figcaption span{color:var(--gri);font-weight:600}
+/* şematik harita (2D, lacivert çizgi, kırmızı nokta) */
+.otel-harita{width:100%;height:auto;margin-top:4vh;overflow:visible}
+.hr-deniz{fill:var(--zemin2)}
+.hr-kiyi{fill:none;stroke:var(--logo);stroke-width:1.2}
+.hr-hat{fill:none;stroke:var(--logo);stroke-width:1.4;stroke-dasharray:5 6;opacity:.55}
+.hr-hat--ince{stroke-width:1;opacity:.4}
+.hr-deniz-ad{font-size:10px;font-weight:700;letter-spacing:.4em;fill:var(--acik-mavi);text-anchor:middle}
+.hr-nokta{cursor:pointer;outline:none;pointer-events:bounding-box}
+.hr-nokta circle{fill:var(--kir)}
+.hr-nokta .hr-hale{fill:var(--kir);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .3s,transform .4s var(--egri)}
+.hr-nokta:hover .hr-hale,.hr-nokta:focus-visible .hr-hale,.hr-nokta.etkin .hr-hale{opacity:.18;transform:scale(1)}
+.hr-nokta text{font-size:11px;font-weight:800;letter-spacing:.08em;fill:var(--logo)}
+.hr-nokta .hr-sayi{font-size:10px;font-weight:600;letter-spacing:.06em;fill:var(--gri)}
+.otel-harita.suzuldu .hr-nokta:not(.etkin){opacity:.35}
+.otel-dizin__sag .dipnot{margin-top:8px}
+
+/* otel bölümleri */
+.otel .bolum-bas{margin-bottom:8vh}
+.otel .satir{margin:0 calc(-1*var(--kenar)) 10vh}
+.otel .satir-sol h3{font-size:13px}
+.otel .kim a:hover{color:var(--kir)}
+.otel-bilgi{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:6vh}
+.otel-bilgi__bas{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);margin-bottom:12px}
+.otel-oda td:last-child,.otel-oda th:last-child{text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.otel-oda td{font-size:13.5px;padding-top:10px;padding-bottom:10px}
+.otel-olanak{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.otel-olanak li{font-size:11px;font-weight:600;letter-spacing:.04em;padding:7px 10px;border:1px solid var(--cizgi);line-height:1.2}
+.otel-kunye{margin-top:22px;display:grid;gap:10px;font-size:13px;line-height:1.5}
+.otel-kunye dt{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gri)}
+.otel-kunye a:hover{color:var(--kir)}
+.otel-eylem{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:6vh;padding-top:4vh;border-top:1px solid var(--cizgi)}
+.otel-eylem__baglanti{display:flex;flex-wrap:wrap;gap:12px 24px}
+.otel .satir-sag .kucuk{margin-top:14px}
+
+/* galeri: tam genişlik yatay şerit */
+.galeri{margin:0 calc(-1*var(--kenar))}
+.galeri__ust{display:flex;justify-content:space-between;align-items:center;padding:0 var(--kenar) 18px}
+.galeri__sayac b{color:var(--kir);font-weight:800}
+.galeri__oklar{display:flex;gap:8px}
+.galeri__ok{width:46px;height:46px;background:none;border:1.5px solid currentColor;color:var(--logo);font-size:16px;font-weight:700;transition:background .25s,color .25s,border-color .25s}
+.galeri__ok:hover{background:var(--koyu);border-color:var(--koyu);color:#fff}
+.galeri__ok:disabled{opacity:.3;pointer-events:none}
+.galeri__serit{list-style:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--kenar);padding:0 var(--kenar) 6px;scrollbar-width:none;outline-offset:-2px}
+.galeri__serit::-webkit-scrollbar{display:none}
+.galeri__serit li{flex:none;scroll-snap-align:start}
+.galeri__serit li:last-child{padding-right:var(--kenar)}
+.galeri__oge{all:unset;display:block;cursor:zoom-in;height:44vh;aspect-ratio:16/9;overflow:hidden;background:var(--zemin2);position:relative}
+.galeri__serit li:first-child .galeri__oge{height:44vh}
+.galeri__oge img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--egri)}
+.galeri__oge:hover img{transform:scale(1.04)}
+.galeri__oge:focus-visible{outline:2px solid var(--kir);outline-offset:-2px}
+
+/* koyu bölümde */
+.bolum--koyu .otel-liste span,.bolum--koyu .otel-bilgi__bas{color:#fff}
+.bolum--koyu .otel-oda th{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.6)}
+.bolum--koyu .otel-oda td{border-color:var(--cizgi-koyu)}
+.bolum--koyu .otel-olanak li{border-color:var(--cizgi-koyu)}
+.bolum--koyu .otel-kunye dt,.bolum--koyu .otel-bilgi__bas{color:rgba(255,255,255,.6)}
+.bolum--koyu .otel-eylem{border-color:var(--cizgi-koyu)}
+.bolum--koyu .baglanti-ok{color:var(--kir-acik)}
+.bolum--koyu .galeri__ok{color:#fff}
+.bolum--koyu .galeri__ok:hover{background:#fff;color:var(--koyu);border-color:#fff}
+.bolum--koyu .galeri__sayac b{color:var(--kir-acik)}
+.bolum--koyu .satir-sol h3{color:#fff}
+.bolum--koyu .kucuk-gorsel{background:rgba(255,255,255,.08)}
+
+/* ışık kutusu */
+.isik-kutusu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:rgba(6,10,20,.96);color:#fff}
+.isik-kutusu[open]{display:grid;place-items:center}
+.isik-kutusu::backdrop{background:rgba(6,10,20,.96)}
+.isik-kutusu figure{margin:0;max-width:min(88vw,1600px)}
+.isik-kutusu img{max-width:100%;max-height:80vh;width:auto;margin:0 auto}
+.isik-kutusu figcaption{margin-top:14px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.75;text-align:center}
+.isik-kutusu__kapat{position:absolute;top:18px;right:var(--kenar);width:46px;height:46px;background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-size:24px;line-height:1}
+.isik-kutusu__ok{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-size:18px;font-weight:700}
+.isik-kutusu__ok--sol{left:var(--kenar)}.isik-kutusu__ok--sag{right:var(--kenar)}
+.isik-kutusu__kapat:hover,.isik-kutusu__ok:hover{background:var(--kir);border-color:var(--kir)}
+
+/* mobil */
+@media (max-width:900px){
+  .otel-dizin{grid-template-columns:1fr}
+  .otel-dizin__sag{position:static}
+  .otel-onizleme{display:none}
+}
+@media (max-width:760px){
+  .otel-bilgi{grid-template-columns:1fr;gap:5vh}
+  .otel .satir{margin-bottom:7vh}
+  .galeri__oge,.galeri__serit li:first-child .galeri__oge{height:auto;width:82vw}
+  .galeri__ok{width:40px;height:40px}
+  .otel-eylem{gap:16px}
+  .otel-eylem .dugme{width:100%;justify-content:center}
+  .isik-kutusu__ok{top:auto;bottom:18px;transform:none}
+  .otel-suzgec button{padding:10px 12px}
+}
+
+/* .dev-yazi kayarken sayfayı yatay taşırmasın (ortak dosyaya dokunmadan, yalnız bu sayfa) */
+.bolum{overflow-x:clip}

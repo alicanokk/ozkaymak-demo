@@ -1,0 +1,68 @@
+/* Kampanyalar — P1. Yalnız bu sayfaya özel; ortak dil css/tasarim.css'te. */
+
+.p1-hiz{position:absolute;right:var(--kenar);top:calc(var(--ust-h) + 2.2vh);font-size:10px;letter-spacing:.14em;font-weight:600;color:var(--metin);font-variant-numeric:tabular-nums}
+
+/* 01 +PARA: ortada yankılı dev cümle */
+.pp{overflow:hidden;padding-bottom:16vh}
+.pp .bolum-bas{margin-bottom:6vh}
+.pp-durum{grid-column:2;justify-self:end}
+.pp-rozet{background:#fff;color:var(--koyu);border-color:#fff}
+.pp-cumle{position:relative;text-align:center;font-weight:800;font-size:clamp(44px,7.4vw,118px);line-height:.94;letter-spacing:-.005em;text-transform:uppercase;margin:4vh auto 14vh}
+.pp-asil{position:relative;display:block;color:#fff}
+.pp-yanki{position:absolute;inset:0;display:block;color:var(--acik-mavi);opacity:.55;transform:translate(.04em,.16em);will-change:transform}
+.pp-alt{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:5vw;align-items:center}
+.pp-gorsel img{width:100%;height:auto;aspect-ratio:720/351;object-fit:cover}
+.pp-gorsel figcaption{margin-top:12px}
+.pp-metin .baslik-3{margin-bottom:18px;color:#fff}
+.pp-dugmeler{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:5vh}
+.pp-bag{color:var(--kir-acik)}
+
+/* 02 nasıl: yer çizgisinde yürüyen otobüs, arkada soluk dev yazı (ref-4 kare 04) */
+#nasil{overflow:hidden}
+.nasil-dev{position:absolute;left:0;bottom:calc(6vh - .06em);white-space:nowrap;font-weight:800;font-size:26vh;line-height:1;letter-spacing:-.01em;color:var(--logo);opacity:.06;pointer-events:none;will-change:transform;z-index:0}
+.nasil-hiz{position:absolute;left:0;top:-5vh;font-size:10px;letter-spacing:.14em;font-weight:600;color:var(--metin);font-variant-numeric:tabular-nums}
+.nasil-duraklar,.nasil-zemin,.nasil-arac{z-index:1}
+.nasil-duraklar{position:relative}
+.nasil-yol{position:relative;padding-bottom:calc(min(28vw,380px) * 607 / 1800 + 6vh)}
+.nasil-duraklar{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:7vh}
+.durak{padding:0 2.4vw 0 0;display:grid;grid-template-columns:52px 1fr;gap:6px 10px;opacity:.32;transition:opacity .5s var(--egri)}
+.durak.gecti{opacity:1}
+.durak b{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--kir);padding-top:7px}
+.durak h3{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.01em;color:var(--logo)}
+.durak p{grid-column:2;font-size:14.5px;line-height:1.6;opacity:.85;max-width:32ch}
+.nasil-zemin{position:absolute;left:0;right:0;bottom:6vh;height:1px;background:rgba(56,56,57,.55)}
+.nasil-iz{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--kir)}
+.nasil-nokta{position:absolute;top:-5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#fff;border:1.5px solid var(--logo)}
+.nasil-nokta.gecti{background:var(--kir);border-color:var(--kir)}
+.nasil-arac{position:absolute;left:0;bottom:6vh;width:min(28vw,380px);aspect-ratio:1800/607;will-change:transform;pointer-events:none}
+.nasil-arac img{width:100%;height:100%}
+.nasil-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:2vh}
+.nasil-cta .kaynak-not{margin-top:0;max-width:52ch}
+
+/* arşiv: süresi dolan kampanyalar */
+.eski-kamp{margin-top:14vh}
+.eski-bas{margin-bottom:5vh}
+.eski-bas .baslik-3{grid-column:2}
+.eski-liste span small{display:block;margin-top:4px}
+.eski-liste>li>.satir-ic{color:var(--gri)}
+.eski-liste>li>.satir-ic>span{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(56,56,57,.35)}
+.eski-liste>li>.satir-ic>span small{text-decoration:none}
+.eski-liste em{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:13px;color:var(--gri);white-space:nowrap}
+
+@media (max-width:760px){
+  .p1-hiz{display:none}
+  .pp-durum{grid-column:1;justify-self:start}
+  .pp-cumle{font-size:clamp(38px,12vw,64px);margin:3vh 0 9vh}
+  .pp-alt{grid-template-columns:1fr}
+  .nasil-duraklar{grid-template-columns:1fr;gap:26px}
+  .durak{padding:0}
+  .nasil-yol{padding-bottom:calc(min(64vw,300px) * 607 / 1800 + 8vh);margin-top:2vh}
+  .nasil-arac{width:min(64vw,300px)}
+  .nasil-dev{font-size:16vh}
+  .eski-bas .baslik-3{grid-column:1}
+  .eski-liste>li>.satir-ic{flex-direction:column;gap:8px;font-size:16px}
+  .eski-liste em{justify-content:flex-start;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  .durak{opacity:1}
+}

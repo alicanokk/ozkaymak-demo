@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- ÜRETİLDİ: olustur.py — elle düzenleme; kaynak sayfalar/bilet.html -->
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilet Al | Özkaymak</title>
+<meta name="description" content="Koltuğunu görerek seç: otobüse kuş bakışı bak ya da içinde gez, koltuğuna otur, oradan gerçek görüntüye bak. Demo site, satış yapılmaz.">
+<meta name="theme-color" content="#21396a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="css/bilet.css">
+<script>document.documentElement.classList.replace('js-yok', 'js');</script>
+<script>(function(){var q=new URLSearchParams(location.search),h=new URLSearchParams(),m=q.get('mod'),k=parseInt(q.get('koltuk'),10);if(m==='kus'||m==='ic')h.set('mod',m);if(k>=1&&k<=36)h.set('koltuk',k);if(h.toString())location.replace('bilet/index.html?'+h);})();</script>
+</head>
+<body class="s-bilet" data-sayfa="bilet">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<!-- ÜST MENÜ (eski site menü yapısı) -->
+<header class="ust" id="ust">
+  <a class="ust-logo" href="index.html" aria-label="Özkaymak ana sayfa"><img src="img/ozkaymak_logo_alt.png" alt="Özkaymak" width="221" height="43"></a>
+  <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+    <div class="ust-oge" data-grup="online-islemler bilet uyelik">
+      <button type="button" aria-expanded="false" aria-controls="alt-online">Online İşlemler <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-online">
+        <li><a href="bilet.html">Bilet Al</a></li>
+        <li><a href="online-islemler.html#pnr">PNR ile Arama</a></li>
+        <li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li>
+        <li><a href="uyelik.html#giris">Üye Girişi</a></li>
+        <li><a href="uyelik.html#uye-ol">Üye Ol</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="kampanyalar"><a href="kampanyalar.html">Kampanyalar</a></div>
+    <div class="ust-oge" data-grup="kurumsal">
+      <button type="button" aria-expanded="false" aria-controls="alt-kurumsal">Kurumsal <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-kurumsal">
+        <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li>
+        <li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="kurumsal.html#belgeler">Belgelerimiz</a></li>
+        <li><a href="kurumsal.html#haberler">Haberler</a></li>
+        <li><a href="kurumsal.html#makaleler">Makaleler</a></li>
+        <li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="seyahat-bilgileri filo">
+      <button type="button" aria-expanded="false" aria-controls="alt-seyahat">Seyahat Bilgileri <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-seyahat">
+        <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li>
+        <li><a href="filo.html">Filomuz</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="oteller">
+      <button type="button" aria-expanded="false" aria-controls="alt-oteller">Oteller <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-oteller">
+        <li><a href="oteller.html">Tüm Oteller</a></li>
+        <li><a href="oteller.html#select">Select Resort · Alanya</a></li>
+        <li><a href="oteller.html#incekum">İncekum · Alanya</a></li>
+        <li><a href="oteller.html#falez">Falez · Antalya</a></li>
+        <li><a href="oteller.html#otem">Otem · Kemer</a></li>
+        <li><a href="oteller.html#marina">Marina · Kemer</a></li>
+        <li><a href="oteller.html#park">Park · Konya</a></li>
+        <li><a href="oteller.html#konya">Konya Hotel · Konya</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="iletisim"><a href="iletisim.html">İletişim</a></div>
+  </nav>
+  <a class="ust-bilet" href="bilet.html">Bilet Al</a>
+  <button class="ust-ac" id="menuAc" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ustMenu"><span></span><span></span></button>
+</header>
+
+<main id="icerik">
+<header class="sayfa-bas" data-tema="acik">
+  <p class="sayfa-bas__iz"><a href="index.html">Ana sayfa</a> / BİLET AL</p>
+  <div class="sayfa-bas__ust">
+    <div>
+      <h1>KOLTUĞUNU<br>GÖREREK SEÇ.</h1>
+      <p class="sayfa-bas__giris">Otobüse kuş bakışı bakın ya da kapıdan girip koridorda yürüyün. Koltuğa oturun, oradan gerçek görüntüye bakın; beğenirseniz bileti alın.</p>
+    </div>
+    <div class="sayfa-bas__olcu"><b>2</b><span>yoldan seçim · kuş bakışı ya da içeride</span></div>
+  </div>
+  <div class="sayfa-bas__zemin"></div>
+  <div class="sayfa-bas__arac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+</header>
+
+<nav class="sekmeler" aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#seferler">1 · Sefer</a></li>
+    <li><a href="#koltuk">2 · Koltuk</a></li>
+    <li><a href="#yolcu">3 · Yolcu</a></li>
+    <li><a href="#odeme">4 · Ödeme</a></li>
+    <li><a href="#bilet-karti">5 · Bilet</a></li>
+  </ul>
+</nav>
+
+<!-- 01 SEFER -->
+<section class="bolum" id="seferler">
+  <p class="dev-yazi" aria-hidden="true">SEFER</p>
+  <div class="bolum-bas belir">
+    <p class="etiket">01 — Sefer</p>
+    <h2 class="baslik-2"><span class="soluk">Nereden, nereye,</span><br>hangi gün.</h2>
+    <p class="metin">Demo, tek bir örnek seferle çalışır: Konya → Ankara, bugün 19:30. Aramada başka bir güzergâh seçtiyseniz koltuk seçimi yine bu örnek otobüsle gösterilir.</p>
+  </div>
+  <ul class="cizgi-liste bl-sefer" data-sirali>
+    <li><a href="bilet/index.html?mod=kus"><span><small id="blGuzergahNot">Örnek sefer · Mercedes-Benz Tourismo · 2+1</small><b id="blGuzergah">Konya → Ankara</b></span><em>Bugün 19:30 · 650 TL <span class="rozet rozet--ornek">örnek fiyat · 30.11.2026</span></em></a></li>
+  </ul>
+  <p class="kucuk bl-istek" id="blIstek" hidden></p>
+</section>
+
+<!-- 02 KOLTUK -->
+<section class="bolum bolum--beyaz" id="koltuk">
+  <div class="bolum-bas belir">
+    <p class="etiket">02 — Koltuk</p>
+    <h2 class="baslik-2"><span class="soluk">İki yoldan</span><br>seçin.</h2>
+    <p class="metin">İkisi de aynı otobüs. İstediğiniz an üstteki düğmeyle birinden ötekine geçersiniz.</p>
+  </div>
+  <div class="izgara-2 bl-modlar">
+    <a class="kart bl-mod" id="kus-bakisi" href="bilet/index.html?mod=kus">
+      <div class="kart__govde">
+        <p class="etiket">Kuş bakışı</p>
+        <h3 class="baslik-3">Otobüsü yukarıdan görün.</h3>
+        <p class="metin">Ön, orta, arka; tekli ya da ikili. Bölüme dokunun, içine inin, altın renkli boş koltuğu seçin.</p>
+        <span class="dugme">Kuş bakışı aç <span class="ok" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="kart kart--koyu bl-mod" id="iceride" href="bilet/index.html?mod=ic">
+      <div class="kart__govde">
+        <p class="etiket">İçeride gez</p>
+        <h3 class="baslik-3">Koridorda yürüyün, oturun.</h3>
+        <p class="metin">Kaydırarak ilerleyin, sürükleyerek etrafınıza bakın. Koltuğa tıklayınca oturur, oradan gerçek görüntüyü görürsünüz.</p>
+        <span class="dugme dugme--kirmizi">İçeride gez <span class="ok" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </div>
+  <p class="kucuk bl-not">Koltuktan görünümler Özkaymak filosundaki Mercedes-Benz Tourismo'da çekilmiş gerçek karelerdir; üzerlerinde düzenleme yoktur. Koltuk başına ayrı çekim olmadığı için yakın koltuklar aynı kareyi paylaşır, ekranda «Bu görüntü X numaralı koltuktan» diye yazar. Doluluk ve numaralar örnektir.</p>
+  <p><a class="baglanti-ok" href="bilet/index.html">Kapıdan girerek başla <span class="ok" aria-hidden="true">→</span></a></p>
+</section>
+
+<!-- 03 YOLCU -->
+<section class="bolum bolum--koyu" id="yolcu" data-tema="koyu">
+  <div class="bolum-bas belir">
+    <p class="etiket">03 — Yolcu</p>
+    <h2 class="baslik-2"><span class="soluk">Bay ya da bayan,</span><br>yan koltuğa göre.</h2>
+    <p class="metin">İkili tarafta yan koltuk doluysa, sistem yanınıza yalnız aynı cinsiyetten yolcunun oturabileceğini söyler. Ad soyad isteğe bağlıdır ve kaydedilmez.</p>
+  </div>
+</section>
+
+<!-- 04 ÖDEME -->
+<section class="bolum" id="odeme">
+  <div class="bolum-bas belir">
+    <p class="etiket">04 — Ödeme</p>
+    <h2 class="baslik-2"><span class="soluk">Demo ödeme,</span><br>kart istenmez.</h2>
+    <p class="metin">Bu bir tanıtım sitesidir. Kart bilgisi sorulmaz, ödeme alınmaz, hiçbir veri gönderilmez. Gerçek satışta bu adım Özkaymak'ın ödeme altyapısına bağlanır.</p>
+  </div>
+</section>
+
+<!-- 05 BİLET -->
+<section class="bolum bolum--beyaz" id="bilet-karti">
+  <div class="bolum-bas belir">
+    <p class="etiket">05 — Bilet</p>
+    <h2 class="baslik-2"><span class="soluk">Koltuk numarası,</span><br>PNR ve kare kod.</h2>
+    <p class="metin">Demo ödemeden sonra bilet kartı açılır: güzergâh, saat, koltuk, PNR ve kare kod. Kart «DEMO BİLET» yazılıdır, geçerli değildir.</p>
+  </div>
+  <p><a class="dugme" href="bilet/index.html">Koltuğunu seç <span class="ok" aria-hidden="true">→</span></a></p>
+</section>
+</main>
+
+<!-- İLETİŞİM / ALT BİLGİ -->
+<footer class="alt" data-tema="koyu">
+  <div class="alt-ust">
+    <div>
+      <p class="etiket">Çağrı merkezi · 7/24</p>
+      <a class="alt-tel" href="tel:4444206">444 42 06</a>
+    </div>
+    <div class="alt-bilgi">
+      <p>Konya Şehirlerarası Otobüs Terminali No: 23-24<br>Selçuklu / Konya</p>
+      <p><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a><br>WhatsApp <a href="https://wa.me/905496200642">0549 620 06 42</a> · <a href="https://wa.me/905497416625">0549 741 66 25</a></p>
+    </div>
+  </div>
+  <nav class="alt-harita" aria-label="Site haritası">
+    <div><h4><a href="online-islemler.html">Online İşlemler</a></h4><ul>
+      <li><a href="bilet.html">Bilet Al</a></li><li><a href="online-islemler.html#pnr">PNR ile Arama</a></li><li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li><li><a href="uyelik.html">Üyelik</a></li></ul></div>
+    <div><h4><a href="kurumsal.html">Kurumsal</a></h4><ul>
+      <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li><li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li><li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li><li><a href="kurumsal.html#haberler">Haberler</a></li><li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li></ul></div>
+    <div><h4><a href="seyahat-bilgileri.html">Seyahat Bilgileri</a></h4><ul>
+      <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li><li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li><li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li><li><a href="filo.html">Filomuz</a></li></ul></div>
+    <div><h4><a href="oteller.html">Oteller</a></h4><ul>
+      <li><a href="oteller.html#select">Select Resort</a></li><li><a href="oteller.html#incekum">İncekum</a></li><li><a href="oteller.html#falez">Falez</a></li><li><a href="oteller.html#otem">Otem</a></li><li><a href="oteller.html#marina">Marina</a></li><li><a href="oteller.html#park">Park</a></li><li><a href="oteller.html#konya">Konya Hotel</a></li></ul></div>
+    <div><h4><a href="kampanyalar.html">Kampanyalar</a></h4><ul>
+      <li><a href="kampanyalar.html#para-puan">+PARA puan</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+  </nav>
+  <div class="alt-son">
+    <img src="img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27">
+    <nav aria-label="Yasal metinler">
+      <a href="yasal.html#kvkk">KVKK</a><a href="yasal.html#gizlilik-cerez">Gizlilik ve çerez</a><a href="yasal.html#on-bilgilendirme">Ön bilgilendirme</a><a href="yasal.html#mesafeli-satis">Mesafeli satış</a><a href="yasal.html#kullanim-sartlari">Kullanım şartları</a>
+    </nav>
+    <span>Tasarım önerisi, demo site: satış yapılmaz.</span>
+  </div>
+</footer>
+
+<script src="js/ortak.js"></script>
+<script src="js/bilet.js" defer></script>
+</body>
+</html>

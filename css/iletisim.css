@@ -1,0 +1,63 @@
+/* İletişim (P2) — v4 dili. Yalnız bu sayfa. */
+
+/* Dev kayan yazı (.dev-yazi) bölüm dışına taşıp yatay kaydırma açmasın; clip yapışkan öğeleri bozmaz. */
+.s-iletisim main>.bolum{overflow-x:clip}
+
+/* ---------- 01 MERKEZ ---------- */
+.il-tel-kap{padding-bottom:6vh;border-bottom:1px solid var(--metin)}
+.il-tel{display:block;white-space:nowrap;font-weight:800;font-size:clamp(44px,7vw,120px);line-height:.9;margin-top:14px;letter-spacing:-.01em;color:var(--logo);transition:color .3s}
+.il-tel:hover{color:var(--kir)}
+.il-kunye{display:grid;grid-template-columns:1.4fr 1fr 1.2fr .9fr;border-bottom:1px solid var(--cizgi)}
+.il-kunye>div{padding:30px 26px 34px 0}
+.il-kunye>div+div{padding-left:26px;border-left:1px solid var(--cizgi)}
+.il-kunye dt{margin-bottom:12px}
+.il-kunye dd{font-size:clamp(15px,1.2vw,18px);line-height:1.5;font-weight:600;color:var(--logo)}
+.il-kunye dd+dd{margin-top:14px}
+.il-kunye dd a:not(.baglanti-ok):hover{color:var(--kir)}
+
+/* ---------- 02 KANALLAR ---------- */
+.il-kanal p{max-width:none}
+.il-kanal .baglanti-ok{margin-top:14px;line-height:1.5}
+.il-kanal .baglanti-ok+br+.baglanti-ok{margin-top:6px}
+.il-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4vw;margin-top:14vh;padding-top:8vh;border-top:1px solid var(--cizgi)}
+.il-form__baslik{font-weight:800;font-size:clamp(30px,3.6vw,54px);line-height:.96;text-transform:uppercase;color:var(--logo);margin-bottom:28px}
+.il-form__sol .metin+.metin{margin-top:16px}
+.il-form__sol a b{color:var(--logo)}
+.il-form .form{max-width:none}
+.il-form .demo-serit{margin-bottom:0}
+
+/* ---------- 03 HARİTA ---------- */
+.il-soluk{color:rgba(255,255,255,.45)}
+.il-harita{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:3vw;align-items:end}
+.il-harita__cizim svg{width:100%;height:auto;overflow:visible}
+.il-kara{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.6);stroke-width:1.2;stroke-linejoin:round}
+.il-sube{fill:#fff;opacity:.32}
+.il-merkez__nokta{fill:var(--kir)}
+.il-merkez__dalga{fill:none;stroke:var(--kir-acik);stroke-width:2;transform-origin:0 0;animation:ilDalga 2.4s var(--egri) infinite}
+.il-merkez line{stroke:#fff;stroke-width:1}
+.il-merkez text{fill:#fff;font-size:15px;font-weight:700;letter-spacing:.12em}
+@keyframes ilDalga{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.il-harita__kart{background:var(--zemin);color:var(--metin);padding:5vh 2.6vw 4.6vh}
+.il-harita__kart .etiket{margin-bottom:14px}
+.il-harita__kart .baslik-3{font-size:24px;color:var(--logo)}
+.il-harita__kart>p:not(.etiket){margin-top:10px;font-size:14.5px}
+.il-harita__eylem{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.il-harita__eylem .dugme{justify-content:space-between}
+.bolum--koyu .kaynak-not{color:rgba(255,255,255,.55);margin-top:5vh}
+
+/* ---------- MOBİL ---------- */
+@media (max-width:900px){
+  .il-kunye{grid-template-columns:1fr 1fr}
+  .il-kunye>div:nth-child(3){padding-left:0;border-left:0}
+  .il-kunye>div:nth-child(n+3){border-top:1px solid var(--cizgi)}
+  .il-form,.il-harita{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .il-tel{font-size:clamp(44px,15vw,84px)}
+  .il-kunye{grid-template-columns:1fr}
+  .il-kunye>div,.il-kunye>div+div{padding:22px 0;border-left:0}
+  .il-kunye>div+div{border-top:1px solid var(--cizgi)}
+  .il-form{margin-top:8vh;padding-top:6vh}
+  .il-harita__kart{padding:26px 20px}
+  .il-merkez text{font-size:22px}
+}

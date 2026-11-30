@@ -1,0 +1,262 @@
+<!doctype html>
+<!-- ÜRETİLDİ: olustur.py — elle düzenleme; kaynak sayfalar/seyahat-bilgileri.html -->
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seyahat Bilgileri | Özkaymak</title>
+<meta name="description" content="Özkaymak servis saatleri, şubeler ve yolcu hakları. Demo site, satış yapılmaz.">
+<meta name="theme-color" content="#21396a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="css/seyahat-bilgileri.css">
+<script>document.documentElement.classList.replace('js-yok', 'js');</script>
+
+</head>
+<body class="s-seyahat-bilgileri" data-sayfa="seyahat-bilgileri">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<!-- ÜST MENÜ (eski site menü yapısı) -->
+<header class="ust" id="ust">
+  <a class="ust-logo" href="index.html" aria-label="Özkaymak ana sayfa"><img src="img/ozkaymak_logo_alt.png" alt="Özkaymak" width="221" height="43"></a>
+  <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+    <div class="ust-oge" data-grup="online-islemler bilet uyelik">
+      <button type="button" aria-expanded="false" aria-controls="alt-online">Online İşlemler <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-online">
+        <li><a href="bilet.html">Bilet Al</a></li>
+        <li><a href="online-islemler.html#pnr">PNR ile Arama</a></li>
+        <li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li>
+        <li><a href="uyelik.html#giris">Üye Girişi</a></li>
+        <li><a href="uyelik.html#uye-ol">Üye Ol</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="kampanyalar"><a href="kampanyalar.html">Kampanyalar</a></div>
+    <div class="ust-oge" data-grup="kurumsal">
+      <button type="button" aria-expanded="false" aria-controls="alt-kurumsal">Kurumsal <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-kurumsal">
+        <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li>
+        <li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="kurumsal.html#belgeler">Belgelerimiz</a></li>
+        <li><a href="kurumsal.html#haberler">Haberler</a></li>
+        <li><a href="kurumsal.html#makaleler">Makaleler</a></li>
+        <li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="seyahat-bilgileri filo">
+      <button type="button" aria-expanded="false" aria-controls="alt-seyahat">Seyahat Bilgileri <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-seyahat">
+        <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li>
+        <li><a href="filo.html">Filomuz</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="oteller">
+      <button type="button" aria-expanded="false" aria-controls="alt-oteller">Oteller <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-oteller">
+        <li><a href="oteller.html">Tüm Oteller</a></li>
+        <li><a href="oteller.html#select">Select Resort · Alanya</a></li>
+        <li><a href="oteller.html#incekum">İncekum · Alanya</a></li>
+        <li><a href="oteller.html#falez">Falez · Antalya</a></li>
+        <li><a href="oteller.html#otem">Otem · Kemer</a></li>
+        <li><a href="oteller.html#marina">Marina · Kemer</a></li>
+        <li><a href="oteller.html#park">Park · Konya</a></li>
+        <li><a href="oteller.html#konya">Konya Hotel · Konya</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="iletisim"><a href="iletisim.html">İletişim</a></div>
+  </nav>
+  <a class="ust-bilet" href="bilet.html">Bilet Al</a>
+  <button class="ust-ac" id="menuAc" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ustMenu"><span></span><span></span></button>
+</header>
+
+<main id="icerik">
+<header class="sayfa-bas" data-tema="acik">
+  <p class="sayfa-bas__iz"><a href="index.html">Ana sayfa</a> / SEYAHAT BİLGİLERİ</p>
+  <div class="sayfa-bas__ust">
+    <div>
+      <h1>YOLA ÇIKMADAN<br>BİLMENİZ GEREKENLER.</h1>
+      <p class="sayfa-bas__giris">Otogara giden servisler, size en yakın şube ve yolcu olarak haklarınız. Hepsi tek sayfada, sefer saatinizden önce.</p>
+    </div>
+    <div class="sayfa-bas__olcu"><b>10 DK</b><span>servis saatinden önce durakta olun</span></div>
+  </div>
+  <div class="sayfa-bas__zemin"></div>
+  <div class="sayfa-bas__arac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+</header>
+
+<nav class="sekmeler" aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#servisler">Servislerimiz</a></li>
+    <li><a href="#subeler">Şubelerimiz</a></li>
+    <li><a href="#yolcu-haklari">Yolcu Hakları</a></li>
+  </ul>
+</nav>
+
+<!-- 01 SERVİSLER -->
+<section class="bolum" id="servisler">
+  <p class="dev-yazi" aria-hidden="true">SERVİSLER</p>
+  <div class="bolum-bas belir">
+    <p class="etiket">01 — Servislerimiz</p>
+    <h2 class="baslik-2"><span class="soluk">Otogara</span><br>servisle gelin.</h2>
+    <p class="metin">Özkaymak Turizm servis güzergâhlarına terminal girişi yaparak ulaşabilirsiniz. Şehrinizi ve otobüsünüzün kalkış saatini seçin; servisin hangi duraktan kaçta geçtiğini görün.</p>
+  </div>
+
+  <ol class="numarali" data-sirali>
+    <li><b>01</b><h3>Gelirken</h3><p>Servisler otogara gelirken yalnız belirtilen duraklardan yolcu alır.</p></li>
+    <li><b>02</b><h3>Giderken</h3><p>Servisler otogardan giderken yalnız belirtilen duraklarda yolcu bırakır.</p></li>
+    <li><b>03</b><h3>10 dakika önce</h3><p>Servis hareket saatinden 10 dakika önce belirtilen durakta hazır olmanızı öneririz.</p></li>
+  </ol>
+
+  <div class="sv" id="sv">
+    <div class="sv-ust">
+      <div class="parcali" role="group" aria-label="Servis şehri">
+        <button type="button" data-sehir="adana" aria-pressed="true">Adana</button>
+        <button type="button" data-sehir="izmir" aria-pressed="false">İzmir</button>
+      </div>
+      <p class="sv-not" id="svNot">Otobüs kalkış saatini seçin.</p>
+    </div>
+
+    <div class="sv-izgara">
+      <div class="sv-sol">
+        <p class="etiket">Otobüs kalkışı</p>
+        <ul class="sv-saatler" id="svSaatler" aria-label="Otobüs kalkış saatleri"></ul>
+      </div>
+      <div class="sv-sag" aria-live="polite">
+        <p class="etiket" id="svHatEtiket">Servis güzergâhı</p>
+        <h3 class="sv-baslik" id="svBaslik">—</h3>
+        <ol class="sv-hat" id="svHat"></ol>
+        <div id="svIlce"></div>
+      </div>
+    </div>
+
+    <div class="acilir sv-tablo">
+      <details>
+        <summary>Tüm servis saatleri (tablo)</summary>
+        <div class="tablo-kap" id="svTablo"></div>
+      </details>
+      <details id="svTelKap">
+        <summary>Adana şube ve servis telefonları</summary>
+        <div><ul class="cizgi-liste sv-tel" id="svTel"></ul></div>
+      </details>
+    </div>
+    <p class="kaynak-not">Saatler ve duraklar eski sitedeki Servislerimiz sayfasından, 30.11.2026. Sefer saatinize göre değişebilir; yolculuktan önce 444 42 06'dan teyit edin.</p>
+  </div>
+</section>
+
+<!-- 02 ŞUBELER -->
+<section class="bolum bolum--beyaz" id="subeler">
+  <div class="bolum-bas belir">
+    <p class="etiket">02 — Şubelerimiz</p>
+    <h2 class="baslik-2"><span class="soluk">Size en yakın</span><br>şubeyi bulun.</h2>
+    <p class="metin">Bilet satış ofislerimizi şehre göre süzün ya da adıyla arayın. Bir şubeye dokunun: adres, telefon ve yol tarifi açılsın.</p>
+  </div>
+
+  <div class="sb-filtre" role="search">
+    <div class="alan sb-ara">
+      <label for="sbAra">Şube, ilçe ya da adres</label>
+      <input class="girdi" id="sbAra" type="search" placeholder="Örn. Kızılay, Alanya, otogar" autocomplete="off">
+    </div>
+    <div class="alan sb-il">
+      <label for="sbIl">İl</label>
+      <select class="secim" id="sbIl"><option value="">Tüm iller</option></select>
+    </div>
+    <p class="sb-sayi" id="sbSayi" aria-live="polite"></p>
+  </div>
+  <div class="sb-hizli" id="sbHizli" aria-label="Sık aranan iller"></div>
+
+  <div class="sb-izgara">
+    <figure class="sb-harita belir belir--olcek">
+      <svg viewBox="0 0 1000 440" role="img" aria-labelledby="sbHaritaAd">
+        <title id="sbHaritaAd">Özkaymak şubeleri, sadeleştirilmiş Türkiye haritası</title>
+        <path class="tr-kara" d="M22.7 104.3 L38.6 69.8 L49.4 41.2 L37.6 36.5 L51.5 23.3 L92.7 19.9 L123.6 21.3 L154.5 63.1 L177.7 71.7 L177.7 83.0 L154.5 88.4 L97.8 88.4 L72.1 103.0 L56.6 122.9 L29.9 149.5 L48.9 116.3 L22.7 104.3 Z M180.2 71.7 L242.0 73.1 L298.7 66.4 L360.5 29.9 L396.5 19.9 L442.9 21.9 L478.9 18.6 L491.8 17.9 L494.4 39.9 L535.6 39.9 L553.6 66.4 L587.1 73.1 L633.4 83.0 L659.2 91.7 L726.2 86.4 L767.3 84.4 L821.4 51.8 L870.3 56.5 L896.1 76.4 L921.8 86.4 L932.2 146.2 L978.5 166.1 L988.8 172.7 L968.2 192.7 L952.8 219.2 L963.0 265.7 L973.3 299.0 L988.8 338.8 L957.9 345.5 L911.5 332.2 L865.2 345.5 L803.4 345.5 L751.9 358.7 L690.1 372.0 L648.9 358.7 L587.1 375.4 L571.7 365.4 L566.5 392.0 L561.3 405.3 L535.6 425.2 L530.4 421.9 L525.3 398.6 L545.9 378.7 L530.4 362.1 L515.0 378.7 L478.9 368.7 L437.8 398.6 L412.0 408.6 L370.8 415.2 L345.0 392.0 L329.6 382.0 L298.7 365.4 L262.6 360.1 L252.3 392.0 L247.2 405.3 L206.0 408.6 L180.2 378.7 L154.5 365.4 L123.6 378.7 L92.7 372.0 L87.5 352.1 L103.0 332.2 L82.4 312.2 L66.9 285.7 L36.0 265.7 L61.8 255.8 L56.6 232.5 L66.9 219.2 L54.1 199.3 L25.8 189.3 L28.3 159.4 L41.2 146.2 L56.6 129.5 L87.5 126.2 L118.4 129.5 L154.5 126.2 L175.1 126.2 L195.7 103.0 L221.4 103.0 L190.5 96.3 L177.7 86.4 L180.2 71.7 Z"/>
+        <g id="sbNoktalar"></g>
+      </svg>
+      <figcaption class="dipnot">Sadeleştirilmiş çizim. Noktalar şube konumu; «yaklaşık» işaretli olanlar ilçe ya da şehir merkezidir.</figcaption>
+    </figure>
+    <div class="sb-liste-kap">
+      <ul class="cizgi-liste sb-liste" id="sbListe"></ul>
+      <p class="sb-bos" id="sbBos" hidden>Bu aramayla eşleşen şube bulunamadı. Çağrı merkezimiz yardımcı olur: <a href="tel:4444206">444 42 06</a></p>
+    </div>
+  </div>
+  <p class="kaynak-not">Şube adları, adres ve telefonlar eski sitedeki Şubelerimiz sayfasından ve her şubenin kendi sayfasından, 30.11.2026. Adresi boş olanlar eski sitede de yazmıyor.</p>
+</section>
+
+<!-- 03 YOLCU HAKLARI -->
+<section class="bolum bolum--koyu" id="yolcu-haklari" data-tema="koyu">
+  <p class="dev-yazi" aria-hidden="true">YOLCU HAKLARI</p>
+  <div class="bolum-bas belir">
+    <p class="etiket">03 — Yolcu Hakları</p>
+    <h2 class="baslik-2"><span class="yh-soluk">Yolcu hakları ve</span><br>yapılması gerekenler.</h2>
+  </div>
+
+  <div class="yh-grup">
+    <p class="etiket yh-grup__ad">Bilet</p>
+    <ol class="numarali yh-liste" data-sirali>
+      <li><b>01</b><h3>Biletinizi kontrol edin</h3><p>Satın aldığınız biletin tarih, saat ve seyahatle ilgili diğer bilgilerinin doğruluğunu kontrol edin; biletinizi imzalayarak almayı unutmayın.</p></li>
+      <li><b>02</b><h3>İptal ve açık bilet</h3><p>Hareket saatinden 24 saat öncesine kadar yapılan iptallerde bilet ücretinin tamamı iade edilir. 12 saat öncesine kadar yapılan iptallerde 12 ay geçerli açık bilet düzenlenir.</p></li>
+      <li><b>03</b><h3>Son 6 saatte iade</h3><p>Hareket saatine 6 saat kala yapılan bilet iadelerinde firma bilet ücretinin yalnız %70'ini öder.</p></li>
+      <li><b>04</b><h3>Gününde ve saatinde</h3><p>Biletinizi üzerinde yazılı gün ve saatte kullanın. Bu gün ve saatte kullanılmayan bilet geçersiz sayılır.</p></li>
+      <li><b>05</b><h3>Gidiş-dönüş açık bilet</h3><p>Gidiş ve dönüş açık olarak alınan biletler 6 ay içinde kullanılmazsa hükümsüz olur.</p></li>
+    </ol>
+  </div>
+
+  <div class="yh-grup">
+    <p class="etiket yh-grup__ad">Bagaj ve eşya</p>
+    <ol class="numarali yh-liste" data-sirali>
+      <li><b>06</b><h3>Ücretsiz bagaj</h3><p>En fazla 2 parça ve 30 kg kişisel eşyanızı ücretsiz götürebilirsiniz. Daha fazlası bagajın doluluğuna bağlıdır. Bagajlarınız biletinizdeki koltuk numarasına göre etiketlenir.</p></li>
+      <li><b>07</b><h3>Evcil hayvan</h3><p>Taşıtın bagaj bölümleri dışında eşya taşınamaz. Evcil hayvanların sağlığı için kedi, köpek, kuş gibi her türlü evcil hayvan firma prensibi gereği bagaj ve kabin dâhil otobüslerimize kabul edilmez.</p></li>
+      <li><b>08</b><h3>Kabul edilmeyen eşya</h3><p>Ağırlığı ne olursa olsun denk, bahçe çuvalı, sandık içindeki eşya, teneke kap; akıcı, kokulu, patlayıcı, radyoaktif ve yanıcı maddeler ile sinema filmlerinin taşınmasını istemeyin. Kabul edilmemeleri hâlinde bilet iadesi yapılmaz.</p></li>
+      <li><b>09</b><h3>Yanınızdaki eşya</h3><p>El çantası, cüzdan, cep telefonu, dizüstü bilgisayar, ziynet eşyası gibi otobüs içinde taşıdığınız eşyaları yanınızdan ayırmayın. Teslim edilmeyen eşyaların hasarından ve kaybından firma sorumlu değildir.</p></li>
+      <li><b>10</b><h3>Bagaj sorumluluğu</h3><p>Makbuz karşılığı bagajda taşınan eşyanın hasarı ya da kaybında firmanın sorumluluğu en fazla bilet ücretinin iki katıdır. Kıymet takdiri yapılmayan eşya için ayrıca ödeme yapılmaz.</p></li>
+      <li><b>11</b><h3>Resmî kontroller</h3><p>Bagaja verilen eşyalar için idari ve adli makamların kontrollerinde doğacak her türlü hukuki ve cezai sorumluluk bagaj sahibine aittir.</p></li>
+    </ol>
+  </div>
+
+  <div class="yh-alt belir">
+    <p class="buyuk">Bilet iptali ve değişikliği, çocuk ve engelli bileti, genel bagaj kuralları için Hizmetlerimiz sayfasına bakın.</p>
+    <a class="dugme dugme--beyaz" href="kurumsal.html#hizmetler">Hizmetlerimiz <span class="ok" aria-hidden="true">→</span></a>
+  </div>
+  <p class="kaynak-not">Metin eski sitedeki Yolcu Hakları sayfasından, 30.11.2026; yazım düzeltildi, anlam korundu.</p>
+</section>
+</main>
+
+<!-- İLETİŞİM / ALT BİLGİ -->
+<footer class="alt" data-tema="koyu">
+  <div class="alt-ust">
+    <div>
+      <p class="etiket">Çağrı merkezi · 7/24</p>
+      <a class="alt-tel" href="tel:4444206">444 42 06</a>
+    </div>
+    <div class="alt-bilgi">
+      <p>Konya Şehirlerarası Otobüs Terminali No: 23-24<br>Selçuklu / Konya</p>
+      <p><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a><br>WhatsApp <a href="https://wa.me/905496200642">0549 620 06 42</a> · <a href="https://wa.me/905497416625">0549 741 66 25</a></p>
+    </div>
+  </div>
+  <nav class="alt-harita" aria-label="Site haritası">
+    <div><h4><a href="online-islemler.html">Online İşlemler</a></h4><ul>
+      <li><a href="bilet.html">Bilet Al</a></li><li><a href="online-islemler.html#pnr">PNR ile Arama</a></li><li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li><li><a href="uyelik.html">Üyelik</a></li></ul></div>
+    <div><h4><a href="kurumsal.html">Kurumsal</a></h4><ul>
+      <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li><li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li><li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li><li><a href="kurumsal.html#haberler">Haberler</a></li><li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li></ul></div>
+    <div><h4><a href="seyahat-bilgileri.html">Seyahat Bilgileri</a></h4><ul>
+      <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li><li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li><li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li><li><a href="filo.html">Filomuz</a></li></ul></div>
+    <div><h4><a href="oteller.html">Oteller</a></h4><ul>
+      <li><a href="oteller.html#select">Select Resort</a></li><li><a href="oteller.html#incekum">İncekum</a></li><li><a href="oteller.html#falez">Falez</a></li><li><a href="oteller.html#otem">Otem</a></li><li><a href="oteller.html#marina">Marina</a></li><li><a href="oteller.html#park">Park</a></li><li><a href="oteller.html#konya">Konya Hotel</a></li></ul></div>
+    <div><h4><a href="kampanyalar.html">Kampanyalar</a></h4><ul>
+      <li><a href="kampanyalar.html#para-puan">+PARA puan</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+  </nav>
+  <div class="alt-son">
+    <img src="img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27">
+    <nav aria-label="Yasal metinler">
+      <a href="yasal.html#kvkk">KVKK</a><a href="yasal.html#gizlilik-cerez">Gizlilik ve çerez</a><a href="yasal.html#on-bilgilendirme">Ön bilgilendirme</a><a href="yasal.html#mesafeli-satis">Mesafeli satış</a><a href="yasal.html#kullanim-sartlari">Kullanım şartları</a>
+    </nav>
+    <span>Tasarım önerisi, demo site: satış yapılmaz.</span>
+  </div>
+</footer>
+
+<script src="js/ortak.js"></script>
+<script src="js/seyahat-bilgileri.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* Kurumsal — P1. Yalnız bu sayfaya özel; ortak dil css/tasarim.css'te. */
+
+/* sayfa başı: ref-4 «39 KM/H» etiketi (kaydırınca artar) */
+.p1-hiz{position:absolute;right:var(--kenar);top:calc(var(--ust-h) + 2.2vh);font-size:10px;letter-spacing:.14em;font-weight:600;color:var(--metin);font-variant-numeric:tabular-nums}
+
+/* 01 tarihçe: dergi satırlarının başlığı */
+.p1-dergi{padding-top:14vh;scroll-margin-top:calc(var(--ust-h) + 52px)}
+.p1-dergi-bas{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:4vw;padding:0 var(--kenar);margin-bottom:16vh}
+.p1-dergi-bas .etiket{align-self:start}
+.p1-dergi-bas .baslik-2{grid-column:2}
+.p1-dergi .satir{margin-bottom:18vh}
+.p1-dergi .satir-sag .baglanti-ok{margin-top:22px}
+.p1-dergi .kucuk-gorsel--dik img{filter:grayscale(1) contrast(1.05)}
+
+/* 02 misyon-vizyon: 2x2 çizgili blok */
+.mv-izgara{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--cizgi)}
+.mv-blok{padding:5vh 3vw 6vh 0;border-bottom:1px solid var(--cizgi)}
+.mv-blok:nth-child(2n){padding-left:3vw;padding-right:0;border-left:1px solid var(--cizgi)}
+.mv-blok .baslik-3{margin:14px 0 22px;font-size:clamp(20px,1.7vw,26px)}
+.mv-liste{list-style:none;counter-reset:mv}
+.mv-liste li{counter-increment:mv;display:grid;grid-template-columns:40px 1fr;padding:12px 0;border-top:1px solid var(--cizgi);font-size:14.5px;line-height:1.6;max-width:60ch}
+.mv-liste li::before{content:counter(mv,decimal-leading-zero);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--kir);padding-top:3px}
+
+/* dev kayan yazı taşmasın */
+#hizmetler,#makaleler{overflow:hidden}
+
+/* 03 hizmetler: ayrıntı (koyu zeminde açılır) */
+.hz-ayrinti{margin-top:10vh;border-color:var(--cizgi-koyu);max-width:980px;margin-left:auto}
+.bolum--koyu .acilir details{border-color:var(--cizgi-koyu)}
+.bolum--koyu .acilir summary{color:#fff}
+.bolum--koyu .acilir summary::after{color:var(--kir-acik)}
+.hz-ayrinti details>div p+p{margin-top:.8em}
+.hz-ayrinti details>div{color:rgba(255,255,255,.82)}
+
+/* 04 belgeler */
+.belge-izgara{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;align-items:start}
+.belge-kapak a{display:block;background:#fff;border:1px solid var(--cizgi);padding:18px;transition:border-color .3s}
+.belge-kapak a:hover{border-color:var(--koyu)}
+.belge-kapak img{width:100%;height:auto}
+.belge-kapak figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:12px;color:var(--gri)}
+.belge-kapak figcaption b{font-weight:800;color:var(--logo);text-transform:uppercase;letter-spacing:.02em}
+
+/* 05 haberler */
+.haber-one{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;margin-bottom:8vh}
+.haber-one .kart__gorsel{aspect-ratio:16/10}
+.haber-one .kart__govde .etiket,.makale .kart__govde .etiket{margin-bottom:8px}
+.haber-liste>li>button{text-align:left}
+.haber-liste>li>button span{display:flex;align-items:baseline;gap:14px}
+.haber-liste>li>button span::before{content:"+";color:var(--kir);font-weight:600;transition:transform .3s;display:inline-block;width:12px}
+.haber-liste>li>button[aria-expanded="true"] span::before{transform:rotate(45deg)}
+.haber-metin{padding:0 0 20px 26px;font-size:14.5px;line-height:1.65;max-width:72ch}
+.haber-metin .baglanti-ok{margin-left:10px}
+
+/* 06 makaleler */
+.makale-izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw}
+.makale.kart--koyu{background:transparent;border:1px solid var(--cizgi-koyu)}
+.makale .kart__gorsel{aspect-ratio:16/10;background:rgba(255,255,255,.06)}
+.makale .kart__govde p{color:rgba(255,255,255,.78)}
+.makale .etiket{color:#fff}
+.makale-cizim{display:grid;place-items:center}
+.makale-cizim svg{width:78%;height:auto}
+.makale-ek{margin-top:6vh;border-color:var(--cizgi-koyu)}
+.makale-ek li{border-color:var(--cizgi-koyu)}
+.bolum--koyu .makale-ek em{color:rgba(255,255,255,.55);font-weight:500;font-size:12px}
+
+/* 07 şikâyet-öneri */
+.so-izgara{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:5vw;align-items:start}
+.so-tel{display:block;margin-top:5vh;font-weight:800;font-size:clamp(36px,3.6vw,56px);line-height:.95;color:var(--logo);letter-spacing:-.01em;white-space:nowrap}
+.so-tel:hover{color:var(--kir)}
+.so-yan .kim a{text-decoration:underline;text-underline-offset:2px}
+#soForm{max-width:none}
+#soForm ::placeholder{color:var(--gri);font-weight:500;opacity:.8}
+
+@media (max-width:900px){
+  .haber-one,.makale-izgara{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .p1-hiz{display:none}
+  .p1-dergi{padding-top:9vh}
+  .p1-dergi-bas{grid-template-columns:1fr;margin-bottom:8vh;padding:0 16px}
+  .p1-dergi-bas .baslik-2{grid-column:1}
+  .p1-dergi .satir{margin-bottom:10vh}
+  .mv-izgara{grid-template-columns:1fr}
+  .mv-blok,.mv-blok:nth-child(2n){padding:4vh 0;border-left:0}
+  .hz-ayrinti{margin-top:6vh}
+  .belge-izgara,.so-izgara{grid-template-columns:1fr}
+  .haber-one,.makale-izgara{grid-template-columns:1fr}
+  .cizgi-liste>li>a,.cizgi-liste>li>button,.cizgi-liste>li>.satir-ic{font-size:16px;flex-wrap:wrap}
+  .belge-kapak figcaption{flex-direction:column}
+}

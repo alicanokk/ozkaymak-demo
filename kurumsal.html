@@ -1,0 +1,482 @@
+<!doctype html>
+<!-- ÜRETİLDİ: olustur.py — elle düzenleme; kaynak sayfalar/kurumsal.html -->
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurumsal | Özkaymak</title>
+<meta name="description" content="Özkaymak kurumsal: 1960&#x27;lardan beri Konya&#x27;dan yola. Tarihçe, misyon ve vizyon, hizmet kuralları, belgeler, haberler, makaleler, şikâyet ve öneri. Demo site, satış yapılmaz.">
+<meta name="theme-color" content="#21396a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="css/kurumsal.css">
+<script>document.documentElement.classList.replace('js-yok', 'js');</script>
+
+</head>
+<body class="s-kurumsal" data-sayfa="kurumsal">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<!-- ÜST MENÜ (eski site menü yapısı) -->
+<header class="ust" id="ust">
+  <a class="ust-logo" href="index.html" aria-label="Özkaymak ana sayfa"><img src="img/ozkaymak_logo_alt.png" alt="Özkaymak" width="221" height="43"></a>
+  <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+    <div class="ust-oge" data-grup="online-islemler bilet uyelik">
+      <button type="button" aria-expanded="false" aria-controls="alt-online">Online İşlemler <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-online">
+        <li><a href="bilet.html">Bilet Al</a></li>
+        <li><a href="online-islemler.html#pnr">PNR ile Arama</a></li>
+        <li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li>
+        <li><a href="uyelik.html#giris">Üye Girişi</a></li>
+        <li><a href="uyelik.html#uye-ol">Üye Ol</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="kampanyalar"><a href="kampanyalar.html">Kampanyalar</a></div>
+    <div class="ust-oge" data-grup="kurumsal">
+      <button type="button" aria-expanded="false" aria-controls="alt-kurumsal">Kurumsal <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-kurumsal">
+        <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li>
+        <li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="kurumsal.html#belgeler">Belgelerimiz</a></li>
+        <li><a href="kurumsal.html#haberler">Haberler</a></li>
+        <li><a href="kurumsal.html#makaleler">Makaleler</a></li>
+        <li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="seyahat-bilgileri filo">
+      <button type="button" aria-expanded="false" aria-controls="alt-seyahat">Seyahat Bilgileri <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-seyahat">
+        <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li>
+        <li><a href="filo.html">Filomuz</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="oteller">
+      <button type="button" aria-expanded="false" aria-controls="alt-oteller">Oteller <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-oteller">
+        <li><a href="oteller.html">Tüm Oteller</a></li>
+        <li><a href="oteller.html#select">Select Resort · Alanya</a></li>
+        <li><a href="oteller.html#incekum">İncekum · Alanya</a></li>
+        <li><a href="oteller.html#falez">Falez · Antalya</a></li>
+        <li><a href="oteller.html#otem">Otem · Kemer</a></li>
+        <li><a href="oteller.html#marina">Marina · Kemer</a></li>
+        <li><a href="oteller.html#park">Park · Konya</a></li>
+        <li><a href="oteller.html#konya">Konya Hotel · Konya</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="iletisim"><a href="iletisim.html">İletişim</a></div>
+  </nav>
+  <a class="ust-bilet" href="bilet.html">Bilet Al</a>
+  <button class="ust-ac" id="menuAc" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ustMenu"><span></span><span></span></button>
+</header>
+
+<main id="icerik">
+<header class="sayfa-bas" data-tema="acik">
+  <p class="sayfa-bas__iz"><a href="index.html">Ana sayfa</a> / Kurumsal</p>
+  <p class="p1-hiz" aria-hidden="true"><span>0</span> KM/SA</p>
+  <div class="sayfa-bas__ust">
+    <div>
+      <h1>1960'LARDAN<br>BERİ YOLDA.</h1>
+      <p class="sayfa-bas__giris">Konya'da başlayan bir aile şirketi. Karayolu yolcu taşımacılığından otelciliğe, her işte aynı söz: sevgiyle, güvenle.</p>
+    </div>
+    <div class="sayfa-bas__olcu"><b>1960'lar</b><span>Konya'dan yola çıktık</span></div>
+  </div>
+  <div class="sayfa-bas__zemin"></div>
+  <div class="sayfa-bas__arac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+</header>
+
+<nav class="sekmeler" aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#tarihce">Tarihçemiz</a></li>
+    <li><a href="#misyon-vizyon">Misyon ve Vizyon</a></li>
+    <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+    <li><a href="#belgeler">Belgelerimiz</a></li>
+    <li><a href="#haberler">Haberler</a></li>
+    <li><a href="#makaleler">Makaleler</a></li>
+    <li><a href="#sikayet-oneri">Şikâyet ve Öneri</a></li>
+  </ul>
+</nav>
+
+<!-- 01 · TARİHÇE — v4 dergi satırları -->
+<section class="dergi p1-dergi" id="tarihce" data-tema="acik">
+  <div class="p1-dergi-bas">
+    <p class="etiket">01 — Tarihçemiz</p>
+    <h2 class="baslik-2"><span class="soluk">Bir aile,</span><br>bir yol hikâyesi.</h2>
+  </div>
+
+  <article class="satir">
+    <div class="satir-sol belir">
+      <div class="kucuk-gorsel kucuk-gorsel--cizim">
+        <svg viewBox="0 0 240 180" role="img" aria-labelledby="t1Baslik">
+          <title id="t1Baslik">Çizim: Konya'dan dört yöne açılan yollar</title>
+          <g fill="none" stroke="#20386c" stroke-width="2" stroke-linecap="round">
+            <path d="M120 92 C 90 70, 60 56, 22 40"/><path d="M120 92 C 150 66, 182 52, 222 34"/>
+            <path d="M120 92 C 96 120, 70 140, 30 160"/><path d="M120 92 C 148 124, 178 144, 216 162"/>
+          </g>
+          <g fill="none" stroke="#8d9099" stroke-width="1" stroke-dasharray="3 5"><circle cx="120" cy="92" r="34"/><circle cx="120" cy="92" r="62"/></g>
+          <circle cx="120" cy="92" r="6" fill="#db1f1c"/>
+          <text x="132" y="88" font-family="Montserrat, sans-serif" font-size="9" font-weight="800" fill="#20386c" letter-spacing=".6">KONYA</text>
+        </svg>
+      </div>
+      <h3>1960'LAR · KONYA</h3>
+      <p class="kim">Karayolu ile yolcu ve<br>yük taşımacılığı</p>
+    </div>
+    <div class="satir-sag belir">
+      <p class="buyuk">Her şey 1960'lı yıllarda Konya'da, karayolu ile yolcu ve yük taşımacılığıyla başladı. Özkaymak ailesi; çalışanı, emeklisi, aramızdan ayrılanıyla hep bir aile olmayı bildi. Acısıyla tatlısıyla, ticarette de bir aile gibi bugüne geldi.</p>
+      <p class="kucuk">Kaynak: Özkaymak tarihçe metni. Kesin kuruluş yılı sitede yer almıyor.</p>
+    </div>
+  </article>
+
+  <article class="satir">
+    <div class="satir-sol belir">
+      <div class="kucuk-gorsel kucuk-gorsel--dik"><img src="varliklar/ozkaymak-ek/page_601_1593068797_1.jpg" alt="Siyah beyaz arşiv fotoğrafı: fayton ve kalabalık" width="720" height="514" loading="lazy"></div>
+      <h3>FAYTONLA BAŞLAYAN KİMLİK</h3>
+      <p class="kim">Arşiv fotoğrafı<br>eski Özkaymak sitesinden</p>
+    </div>
+    <div class="satir-sag belir">
+      <p class="buyuk">Özkaymak kendini, Cumhuriyetimizin kurucusu Gazi Mustafa Kemal Atatürk'ü o günün taşıma aracı faytonla taşıyan firma kimliğiyle tanımlar. Bu kimlik bugün de aynı sözü taşır: güvenilir, zamanında ve konforlu yolculuk.</p>
+      <a class="baglanti-ok" href="#misyon-vizyon">Vizyonumuz <span class="ok" aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <article class="satir">
+    <div class="satir-sol belir">
+      <div class="kucuk-gorsel"><img src="varliklar/ozkaymak/oteller/park/dis.jpg" alt="Özkaymak Park Otel, Konya" width="1365" height="768" loading="lazy"></div>
+      <h3>1974 · PARK OTEL</h3>
+      <p class="kim">Özkaymak Park Otel<br>Konya</p>
+    </div>
+    <div class="satir-sag belir">
+      <p class="buyuk">1974'te Konya'da Özkaymak Park Otel açıldı. Grubun turizmdeki ilk kıvılcımı oldu. Bugün Antalya merkezde, Kemer'de ve Alanya'da beş, Konya'da iki tesisle yedi otel aynı çatı altında.</p>
+      <a class="baglanti-ok" href="oteller.html">Özkaymak Otelleri <span class="ok" aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <article class="satir">
+    <div class="satir-sol belir">
+      <div class="kucuk-gorsel kucuk-gorsel--koyu">
+        <svg viewBox="0 0 240 180" role="img" aria-labelledby="t4Baslik" style="width:100%;height:100%">
+          <title id="t4Baslik">Çizim: grubun çalışma alanları</title>
+          <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">
+            <rect x="34" y="50" width="44" height="34"/><path d="M40 50v-8h12v8"/>
+            <path d="M106 84V48l18-10 18 10v36z"/><path d="M118 84V66h12v18"/>
+            <rect x="166" y="46" width="44" height="30"/><path d="M180 76v8M196 76v8"/>
+            <path d="M34 128h176" stroke-opacity=".4"/>
+          </g>
+          <g fill="#ff5a57"><circle cx="56" cy="128" r="4"/><circle cx="124" cy="128" r="4"/><circle cx="188" cy="128" r="4"/></g>
+          <g font-family="Montserrat, sans-serif" font-size="7.5" font-weight="700" fill="#fff" letter-spacing=".6" text-anchor="middle">
+            <text x="56" y="146">ULAŞIM</text><text x="124" y="146">TURİZM</text><text x="188" y="146">SANAYİ</text>
+          </g>
+        </svg>
+      </div>
+      <h3>GRUP ŞİRKETLERİ</h3>
+      <p class="kim">Ulaşım · turizm · sanayi<br>otomotiv · yayıncılık · sigorta</p>
+    </div>
+    <div class="satir-sag belir">
+      <p class="buyuk">Grup, krom-magnezit ve refrakter üretimiyle sanayiye girdi; sanayicilik ve madencilik faaliyetlerini bir arada yürütüyor. Otomotiv satış, servis ve yedek parça bayiliği, televizyon yayıncılığı ve sigorta acenteliğiyle Konya ve çevresine hizmet veriyor.</p>
+      <p class="kucuk">Grup şirketlerinin logoları bu demoda gösterilmez.</p>
+    </div>
+  </article>
+
+  <article class="satir">
+    <div class="satir-sol belir">
+      <div class="kucuk-gorsel"><img src="varliklar/cekim/dis-on-uc-ceyrek_1280.jpg" alt="Özkaymak otobüsü, önden üç çeyrek görünüş" width="1280" height="717" loading="lazy"></div>
+      <h3>HEDEF VE İLKELER</h3>
+      <p class="kim">Müşterilerimiz velinimetimizdir.<br>En önemli sermayemiz insandır.</p>
+    </div>
+    <div class="satir-sag belir">
+      <p class="buyuk">Müşteri odaklı çalışmak, insan kaynağına gereken önemi vermek, gelişimin kaynak yaratmaktan geçtiğini unutmamak; iş ahlakını ve dürüstlüğü «olmazsa olmaz» saymak. Hizmette devamlılık esastır. Başarıya ulaşmak zor değildir, korumak zordur.</p>
+      <p class="kucuk">Nice yeni yatırım ve hizmetle huzurunuzda olabilmek dileğiyle.</p>
+    </div>
+  </article>
+</section>
+
+<!-- 02 · MİSYON VE VİZYON -->
+<section class="bolum bolum--beyaz" id="misyon-vizyon" data-tema="acik">
+  <div class="bolum-bas">
+    <p class="etiket">02 — Misyon ve Vizyon</p>
+    <h2 class="baslik-2"><span class="soluk">Sözümüz</span><br>yolda belli olur.</h2>
+  </div>
+  <div class="mv-izgara" data-sirali>
+    <article class="mv-blok">
+      <p class="etiket">Misyonumuz</p>
+      <h3 class="baslik-3">Yolcunun zamanına saygı</h3>
+      <ol class="mv-liste">
+        <li>Yüksek standartlı, kaliteli hizmet sunarak müşteri memnuniyetini en üst seviyeye çıkarmak.</li>
+        <li>Güvenli ve konforlu yolculuk için tüm önlemleri almak ve gelişimi sürekli kılmak.</li>
+        <li>Yolcularımızın zamanına, haklarına ve görüşlerine saygı duymak.</li>
+        <li>Çalışanlarımızın motivasyonunu ve moralini artırarak yeniliğe duyarlı, işinde uzman bir takımla Özkaymak Turizm'i sürekli daha iyiye taşımak.</li>
+        <li>İnsanlığa, çevreye ve evrensel değerlere karşı sorumluluklarımızı yerine getirmek.</li>
+      </ol>
+    </article>
+    <article class="mv-blok">
+      <p class="etiket">Vizyonumuz</p>
+      <h3 class="baslik-3">Aranan referans marka</h3>
+      <ol class="mv-liste">
+        <li>Atatürk'ü o günün taşıma aracı faytonla taşıyan firma kimliğiyle; güvenilirliği, hizmet ve ürün kalitesi, sürekli konforu, zamanında ve güvenli ulaşımıyla karayolu yolcu taşımacılığında her zaman tercih edilen, aranan referans marka olmak.</li>
+        <li>Koşulsuz müşteri memnuniyeti sağlamak.</li>
+        <li>Farklılıklar yaratarak kalıcı üstünlükler sağlamak.</li>
+      </ol>
+    </article>
+    <article class="mv-blok">
+      <p class="etiket">Kalite politikamız</p>
+      <h3 class="baslik-3">Sevgiyle, güvenle</h3>
+      <ol class="mv-liste">
+        <li>Yolcularımızın memnuniyeti için güvenli, konforlu ve rahat yolculuk imkânı sağlamak.</li>
+        <li>Gelişen teknolojiye ve çağa uyum sağlamak, her geçen gün kendimizi yenilemek.</li>
+        <li>Yıllardır «sevgiyle, güvenle» ilkesiyle kusursuz hizmet vermek.</li>
+      </ol>
+    </article>
+    <article class="mv-blok">
+      <p class="etiket">Hedeflerimiz</p>
+      <h3 class="baslik-3">Sürekli iyileşme</h3>
+      <ol class="mv-liste">
+        <li>Karayolu yolcu taşımacılığında mükemmele ulaşmak için toplam kalitede, hizmette ve yaşam tarzımızda sürekli iyileşme ve gelişme çabasında olmak.</li>
+        <li>Yolcularımızın koşulsuz memnuniyeti; çalışanlarımızın motivasyonu ve mutluluğu.</li>
+        <li>Tüm ilişkilerimizde saygılı, içten, adaletli, dürüst ve şeffaf olmak.</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<!-- 03 · HİZMETLERİMİZ — lacivert bölüm -->
+<section class="bolum bolum--koyu" id="hizmetler" data-tema="koyu">
+  <div class="dev-yazi" aria-hidden="true">HİZMETLERİMİZ · HİZMETLERİMİZ</div>
+  <div class="bolum-bas">
+    <p class="etiket">03 — Hizmetlerimiz</p>
+    <h2 class="baslik-2">Yola çıkmadan<br>bilmeniz gerekenler.</h2>
+  </div>
+  <ol class="numarali" data-sirali>
+    <li><b>01</b><h3>İptal ve değişiklik</h3><p>E-bilet hareketten 3 saat öncesine kadar iptal edilir. Şube biletinde değişiklik 6, iptal 12 saat öncesine kadar yapılır.</p></li>
+    <li><b>02</b><h3>Çocuk ve engelli</h3><p>6–12 yaş ve en az %40 engelli yolculara resmi tarife üzerinden %30 indirim. Satış şubelerden yapılır.</p></li>
+    <li><b>03</b><h3>Bagaj</h3><p>30 kilogramı aşan bagaj mevzuata göre ücretlendirilir. Kıymetli eşya bagajda taşınmaz.</p></li>
+    <li><b>04</b><h3>Yasak ürünler</h3><p>Zehirli, yanıcı, patlayıcı, akıcı ve ağır kokulu eşya araçta taşınamaz.</p></li>
+    <li><b>05</b><h3>Evcil hayvan</h3><p>Yalnız bagaj bölümünde, kendi kafesinde ve otogar yetkilisinin imzasıyla taşınır.</p></li>
+    <li><b>06</b><h3>Yolcu sorumlulukları</h3><p>Biletsiz yolculuk yapılmaz. Bilet yolculuk boyunca yanınızda olmalı.</p></li>
+  </ol>
+
+  <div class="hz-ayrinti acilir">
+    <details>
+      <summary>01 · Bilet iptali ve değişikliği</summary>
+      <div>
+        <p>E-biletlerde hareket saatinden 3 saat öncesine kadar bilet iptal işlemi yapılabilir.</p>
+        <p>Şube biletlerinde hareket saatinden 6 saat öncesine kadar bilet değişikliği, 12 saat öncesine kadar bilet iptali yapılabilir.</p>
+        <p>İptal, bilet suretlerinin şubeye teslim edilmesiyle gerçekleşir. Dilerseniz 6 ay geçerli AÇIK BİLET düzenlenir.</p>
+      </div>
+    </details>
+    <details>
+      <summary>02 · Çocuk ve engelli bileti</summary>
+      <div>
+        <p>Karayolu taşıma mevzuatına göre 6 yaş ve üzeri tüm yolcuların ayrı koltukta seyahat etmesi zorunludur. 6–12 yaş arası yolculara, Ulaştırma Bakanlığı'nın düzenlediği ücret tarifesi üzerinden %30 indirim uygulanır.</p>
+        <p>En az %40 oranında engelli olduğunu belgeleyen yolculara da aynı tarife üzerinden %30 indirim uygulanır.</p>
+        <p>Yasal indirim kapsamındaki biletleri şubelerimizden satın alabilirsiniz.</p>
+      </div>
+    </details>
+    <details>
+      <summary>03 · Genel bagaj kuralları</summary>
+      <div>
+        <p>Karayolu taşıma mevzuatına göre 30 kilogramı aşan bagajlardan ek bagaj ücreti alınır.</p>
+        <p>Bagajda taşınan kıymetli evrak ve kıymetli eşya (para, altın, döviz, mücevher, elektronik eşya vb.) firmanın sorumluluğunda değildir. Bu tür eşyalar ancak yolcunun yazılı talebi ve firmanın vereceği yazıyla taşınabilir; firma taşıyıp taşımamaya karar verme hakkına sahiptir. Yazılı tutanak olmayan taşımalarda talep reddedilmiş sayılır.</p>
+        <p>Tutanağa bağlanmamış bagajların kaybında en fazla bilet tutarının iki katı ödenir.</p>
+      </div>
+    </details>
+    <details>
+      <summary>04 · Yasak ürünler</summary>
+      <div>
+        <p>Karayolu taşıma mevzuatına göre araçlarda zehirli, yanıcı, patlayıcı, akıcı ve ağır kokulu eşya taşınamaz. Böyle bir durumda bilet iptal edilir.</p>
+      </div>
+    </details>
+    <details>
+      <summary>05 · Evcil hayvan taşınması</summary>
+      <div>
+        <p>Karayolu taşıma mevzuatına göre evcil hayvanlar yalnız aracın bagaj bölümünde, kendi özel kafesinde (koli, çanta vb. içinde taşınamaz), veteriner tarafından uyutulmuş olarak taşınabilir.</p>
+        <p>Taşıma, otogar yetkililerinden imza karşılığında alınan ve hayvanın başına gelebilecek olumsuz durumlardan firmanın sorumlu olmadığını belirten bir yazıyla yapılır.</p>
+      </div>
+    </details>
+    <details>
+      <summary>06 · Yolcu sorumlulukları</summary>
+      <div>
+        <p>Yolcu taşımaları biletsiz yapılamaz. 6 yaş ve üzeri çocukların ayrı koltukta seyahat etmesi ve bilet düzenlenmesi zorunludur.</p>
+        <p>Yolcular seyahat boyunca biletlerini yanlarında bulundurmak zorundadır. Biletinizi alın, doğruluğunu kontrol edin ve yanınızda taşıyın.</p>
+        <p>Yolcular taşımacının güvenlik için aldığı önlemlere uymak zorundadır. Trafiğin seyrini ve güvenliğini tehlikeye atacak, diğer yolcuları rahatsız edecek, genel ahlaka ve adaba aykırı davranışlarda bulunulamaz; aracın teknik donanımını olumsuz etkileyecek elektronik cihaz kullanılamaz.</p>
+        <p>Terminaller, ara duraklar ve trafiğin izin verdiği yerler dışında yolcu indirilip bindirilemez. Lütfen kurallara aykırı indirme ve bindirme talebinde bulunmayın.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 04 · BELGELERİMİZ -->
+<section class="bolum" id="belgeler" data-tema="acik">
+  <div class="bolum-bas">
+    <p class="etiket">04 — Belgelerimiz</p>
+    <h2 class="baslik-2"><span class="soluk">Yetki, tarife</span><br>ve saatler.</h2>
+  </div>
+  <div class="belge-izgara">
+    <figure class="belge-kapak belir belir--olcek">
+      <a href="varliklar/ozkaymak-ek/page_32_attachment_ltd-d1-yetki-belgesi.jpg" target="_blank" rel="noopener">
+        <img src="varliklar/ozkaymak-ek/page_32_attachment_ltd-d1-yetki-belgesi.jpg" alt="Özkaymak D1 yetki belgesi" width="1600" height="1131" loading="lazy">
+      </a>
+      <figcaption><b>D1 Yetki Belgesi</b><span>Görseli büyütmek için dokunun</span></figcaption>
+    </figure>
+    <div>
+      <ul class="cizgi-liste belge-liste" data-sirali>
+        <li><a href="varliklar/ozkaymak-ek/page_32_attachment_ltd-d1-yetki-belgesi.jpg" target="_blank" rel="noopener"><span>Yetki Belgemiz</span><em>Görsel · 211 KB</em></a></li>
+        <li><div class="satir-ic"><span>Fiyat Tarifesi</span><em>PDF · 2 MB</em></div></li>
+        <li><div class="satir-ic"><span>Zaman Tarifesi · Karaman / Burdur</span><em>PDF · 361 KB</em></div></li>
+        <li><div class="satir-ic"><span>Zaman Tarifesi · Ankara / Karaman</span><em>PDF · 307 KB</em></div></li>
+        <li><div class="satir-ic"><span>Zaman Tarifesi · İstanbul / Mersin</span><em>PDF · 661 KB</em></div></li>
+        <li><div class="satir-ic"><span>Zaman Tarifesi · Ankara / Anamur</span><em>PDF · 424 KB</em></div></li>
+      </ul>
+      <p class="kucuk">PDF belgeler gerçek sitede indirilebilir; bu demoda dosya indirilmez. Boyutlar eski sitedeki gibidir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · HABERLER -->
+<section class="bolum bolum--beyaz" id="haberler" data-tema="acik">
+  <div class="bolum-bas">
+    <p class="etiket">05 — Haberler</p>
+    <h2 class="baslik-2"><span class="soluk">Özkaymak'tan</span><br>haberler.</h2>
+  </div>
+  <div class="haber-one" data-sirali>
+    <article class="kart">
+      <div class="kart__gorsel"><img src="varliklar/cekim/dis-yan-tam_1280.jpg" alt="Özkaymak otobüsü, yandan" width="1280" height="631" loading="lazy"></div>
+      <div class="kart__govde"><p class="etiket">Haber</p><h3>Konya'dan Türkiye'ye</h3><p>Konya'dan bu yola çıkan Özkaymak Turizm olarak ülkenin dört bir yanına yolcu taşımaktan gurur duyuyoruz. Yeni seferlerimizle daha çok yolcuyu sevdiklerine ulaştırmak için her gün daha çok çalışıyoruz.</p></div>
+    </article>
+    <article class="kart">
+      <div class="kart__gorsel"><img src="varliklar/cekim/ic-koltuk-sirtligi_1280.jpg" alt="2+1 otobüste koltuk sırtlığı ve ekran" width="1200" height="1280" loading="lazy"></div>
+      <div class="kart__govde"><p class="etiket">Filo</p><h3>Yeni 2+1 araçlarımız</h3><p>Yolculuğu daha konforlu kılmak için geliştirilen teknolojilerle donatılmış 2+1 otobüslerimiz siz değerli yolcularımızın hizmetinde.</p></div>
+    </article>
+    <article class="kart">
+      <div class="kart__gorsel"><img src="varliklar/ozkaymak/filo/ic-emniyet-kemeri.jpg" alt="Emniyet kemeri takılırken" width="720" height="351" loading="lazy"></div>
+      <div class="kart__govde"><p class="etiket">Güvenlik</p><h3>Emniyet kemeri hayat kurtarır</h3><p>Dünyada ölümlerin önemli bir kısmı trafik kazalarından kaynaklanıyor ve bu kazalarda ölümlerin en büyük nedeni emniyet kemeri kullanılmaması. Sevdiklerinizi üzmemek ve daha güvenli yaşamak için yolculukta emniyet kemerinizi takın.</p></div>
+    </article>
+  </div>
+  <ul class="cizgi-liste haber-liste" id="haberListe">
+    <li><button type="button" aria-expanded="false" aria-controls="h1"><span>Yeni web sitemiz yayında</span><em>Duyuru</em></button><p class="haber-metin" id="h1" hidden>Özkaymak Turizm'in yeni internet sitesi yayında: www.ozkaymak.com.tr</p></li>
+    <li><button type="button" aria-expanded="false" aria-controls="h2"><span>Yeni seferlerimiz için açıklama</span><em>10.06.2020</em></button><p class="haber-metin" id="h2" hidden>Yönetim kurulumuzun aldığı kararlar doğrultusunda hedeflenen yeni güzergâhlar için seferlerimiz 10.06.2020 tarihinden itibaren başlayacaktır. Saygılarımızla.</p></li>
+    <li><button type="button" aria-expanded="false" aria-controls="h3"><span>Rahim Özkaymak'ı kaybettik</span><em>Başsağlığı</em></button><p class="haber-metin" id="h3" hidden>Şirketimizin kurucusu ve yönetim kurulu başkanı Rahim Özkaymak'ı kaybetmenin derin üzüntüsünü yaşıyoruz. Rahim Özkaymak'a Allah'tan rahmet, sevenlerine başsağlığı diliyoruz.</p></li>
+    <li><button type="button" aria-expanded="false" aria-controls="h4"><span>Select Hotel'de yeni yıl eğlencesi</span><em>Otel</em></button><p class="haber-metin" id="h4" hidden>Grubumuza bağlı Özkaymak Select Hotel'de yılbaşı için hazırlanan eğlence programı dolu dolu geliyor. Rezervasyon ve güncel program için oteli arayın. <a class="baglanti-ok" href="oteller.html#select">Select Resort <span class="ok" aria-hidden="true">→</span></a></p></li>
+    <li><button type="button" aria-expanded="false" aria-controls="h5"><span>Daima bayrak aşkına</span><em>Duyuru</em></button><p class="haber-metin" id="h5" hidden>Ülkemizin geçirdiği zor dönemlerde daima devletimizin yanında olmaktan gurur duyuyor, bu vatan uğruna her şeyden vazgeçebileceğimizi bir kez daha belirtmek istiyoruz. Ne mutlu Türk'üm diyene!</p></li>
+  </ul>
+  <p class="kucuk">Haberler eski Özkaymak sitesinden aktarıldı; tarih yalnız metinde geçenler için yazıldı.</p>
+</section>
+
+<!-- 06 · MAKALELER — lacivert bölüm -->
+<section class="bolum bolum--koyu" id="makaleler" data-tema="koyu">
+  <div class="dev-yazi" aria-hidden="true">ROTALAR · ROTALAR · ROTALAR</div>
+  <div class="bolum-bas">
+    <p class="etiket">06 — Makaleler</p>
+    <h2 class="baslik-2">Yolun sonunda<br>görülecek yerler.</h2>
+  </div>
+  <div class="makale-izgara" data-sirali>
+    <article class="kart kart--koyu makale">
+      <div class="kart__gorsel"><img src="varliklar/ozkaymak/afis/kamp-ates.jpg" alt="Orman içinde şelale" width="720" height="351" loading="lazy"></div>
+      <div class="kart__govde"><p class="etiket">Giresun</p><h3>Kuzalan Şelalesi</h3><p>Dereli–Şebinkarahisar yolu üzerinde, 2013'te tabiat parkı ilan edilen alan. Orman içindeki travertenleri, Mavi Göl'ü ve irili ufaklı gölleriyle Karadeniz'in saklı köşelerinden.</p></div>
+    </article>
+    <article class="kart kart--koyu makale">
+      <div class="kart__gorsel"><img src="varliklar/ozkaymak/afis/selale.jpg" alt="Gece kamp ateşi ve çadır" width="720" height="351" loading="lazy"></div>
+      <div class="kart__govde"><p class="etiket">Bolu · Kocaeli</p><h3>Kamp kurulacak yerler</h3><p>Yeni başlayanlar için iki öneri: dağın çökmesiyle oluşmuş Sülüklügöl Tabiat Parkı ve Kartepe yakınındaki Kuzuyayla. Kalabalıktan kaçmak isteyenlere serin aylar.</p></div>
+    </article>
+    <article class="kart kart--koyu makale">
+      <div class="kart__gorsel makale-cizim"><svg viewBox="0 0 360 270" role="img" aria-labelledby="kozaBaslik"><title id="kozaBaslik">Çizim: iki katlı revaklı han avlusu ve ortada sekizgen mescit</title><g fill="none" stroke="#fff" stroke-width="2"><path d="M30 210h300M30 130h300M30 60h300"/><path d="M30 210V60M330 210V60"/><path d="M60 210v-40a20 20 0 0 1 40 0v40M120 210v-40a20 20 0 0 1 40 0v40M200 210v-40a20 20 0 0 1 40 0v40M260 210v-40a20 20 0 0 1 40 0v40"/><path d="M60 130v-36a20 20 0 0 1 40 0v36M120 130v-36a20 20 0 0 1 40 0v36M200 130v-36a20 20 0 0 1 40 0v36M260 130v-36a20 20 0 0 1 40 0v36"/></g><path d="M162 250h36v-34h-36zM160 216l20-22 20 22" fill="#21396a" stroke="#ff5a57" stroke-width="2"/><circle cx="180" cy="190" r="3" fill="#ff5a57"/></svg></div>
+      <div class="kart__govde"><p class="etiket">Bursa</p><h3>Eviniz gibi: Koza Han</h3><p>15. yüzyıl sonunda II. Bayezid'in yaptırdığı han, adını ipek kozası ticaretinden alır. Avlunun ortasında şadırvanlı küçük mescidiyle bugün de ticarete açık.</p></div>
+    </article>
+    <article class="kart kart--koyu makale">
+      <div class="kart__gorsel"><img src="varliklar/ozkaymak/destinasyon/selale2.jpg" alt="Mağara ağzından dökülen şelale" width="720" height="351" loading="lazy"></div>
+      <div class="kart__govde"><p class="etiket">Antalya</p><h3>Düden Şelalesi</h3><p>Kepez'de, Varsak Mahallesi'nde. Yerin altında kilometrelerce akan karstik sular Düdenbaşı'nda yüzeye çıkar, kentin doğusunda denize dökülür.</p></div>
+    </article>
+    <article class="kart kart--koyu makale">
+      <div class="kart__gorsel"><img src="varliklar/ozkaymak/destinasyon/sumela.jpg" alt="Kayalığa oyulmuş Sümela Manastırı" width="720" height="351" loading="lazy"></div>
+      <div class="kart__govde"><p class="etiket">Trabzon</p><h3>Devasa kayalarda tarih</h3><p>Maçka'da, Altındere vadisinde, sarp kayalığa kurulmuş Sümela Manastırı. Deniz seviyesinden yaklaşık 1.150 metre yükseklikte.</p></div>
+    </article>
+    <article class="kart kart--koyu makale">
+      <div class="kart__gorsel"><img src="varliklar/ozkaymak/destinasyon/ankara-kale.jpg" alt="Ankara Kalesi ve şehir" width="720" height="351" loading="lazy"></div>
+      <div class="kart__govde"><p class="etiket">Ankara</p><h3>Başkent'in kalesi</h3><p>Altındağ'daki Ankara Kalesi; Galatlardan Romalılara, Selçuklulardan Osmanlılara pek çok kez onarılmış. Her yıl festivallere de ev sahipliği yapıyor.</p></div>
+    </article>
+  </div>
+  <ul class="cizgi-liste makale-ek">
+    <li><div class="satir-ic"><span>7 Tepe İstanbul</span><em>Yazı eski sitede açılmıyor</em></div></li>
+    <li><div class="satir-ic"><span>Amasya'nın Sihri</span><em>Yazı eski sitede açılmıyor</em></div></li>
+  </ul>
+  <p class="kucuk">Yazılar eski Özkaymak sitesindeki makalelerin kısa özetidir; özgün metinler büyük ölçüde Vikipedi kaynaklıdır.</p>
+</section>
+
+<!-- 07 · ŞİKÂYET VE ÖNERİ -->
+<section class="bolum" id="sikayet-oneri" data-tema="acik">
+  <div class="bolum-bas">
+    <p class="etiket">07 — Şikâyet ve Öneri</p>
+    <h2 class="baslik-2"><span class="soluk">Bize</span><br>yazın.</h2>
+  </div>
+  <div class="so-izgara">
+    <aside class="so-yan">
+      <div class="oz">
+        <svg class="oz-ikon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h20v15H14l-6 5v-5H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 12h10M11 16h6" stroke="currentColor" stroke-width="2"/></svg>
+        <h3 class="oz-baslik">HER GÖRÜŞ<br>OKUNUR</h3>
+        <p class="oz-metin">Şikâyetinizi ya da önerinizi formdan iletin. Acil durumlarda çağrı merkezini arayın.</p>
+      </div>
+      <a class="so-tel" href="tel:4444206">444 42 06</a>
+      <p class="kim">Çağrı merkezi · 7/24<br>WhatsApp 0549 620 06 42 · 0549 741 66 25<br><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a></p>
+    </aside>
+    <div>
+      <div class="demo-serit"><span class="rozet rozet--demo">Demo</span> Bu form gönderilmez; yazdıklarınız hiçbir yere iletilmez ve kaydedilmez.</div>
+      <form class="form form--2" data-demo id="soForm" novalidate>
+        <div class="alan"><label for="soAd">Ad Soyad *</label><input class="girdi" id="soAd" name="ad" autocomplete="name" required><span class="alan__hata" aria-live="polite"></span></div>
+        <div class="alan"><label for="soTel">Telefon *</label><input class="girdi" id="soTel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required pattern="[0-9 +()\-]{10,}"><span class="alan__hata" aria-live="polite"></span></div>
+        <div class="alan"><label for="soKonu">Konu *</label>
+          <select class="secim" id="soKonu" name="konu" required>
+            <option value="">Seçin</option><option>Şikâyet</option><option>Öneri</option><option>Teşekkür</option><option>Bilet ve sefer</option><option>Bagaj</option><option>Diğer</option>
+          </select><span class="alan__hata" aria-live="polite"></span></div>
+        <div class="alan"><label for="soEposta">E-posta *</label><input class="girdi" id="soEposta" name="eposta" type="email" autocomplete="email" required><span class="alan__hata" aria-live="polite"></span></div>
+        <div class="alan alan--tam"><label for="soMetin">Şikâyetiniz / öneriniz *</label><textarea class="metin-alani" id="soMetin" name="metin" required minlength="10" maxlength="1500"></textarea><span class="alan__ipucu"><span id="soSayac">0</span> / 1500</span><span class="alan__hata" aria-live="polite"></span></div>
+        <label class="onay"><input type="checkbox" name="aydinlatma" required> <span><a href="yasal.html#kvkk">Aydınlatma Metni</a>'ni okudum, bilgi sahibiyim. *</span></label>
+        <div class="form__alt">
+          <button class="dugme" type="submit">Gönder <span class="ok" aria-hidden="true">→</span></button>
+          <span class="dipnot">(*) ile işaretli alanların doldurulması zorunludur.</span>
+        </div>
+        <p class="form-sonuc" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- İLETİŞİM / ALT BİLGİ -->
+<footer class="alt" data-tema="koyu">
+  <div class="alt-ust">
+    <div>
+      <p class="etiket">Çağrı merkezi · 7/24</p>
+      <a class="alt-tel" href="tel:4444206">444 42 06</a>
+    </div>
+    <div class="alt-bilgi">
+      <p>Konya Şehirlerarası Otobüs Terminali No: 23-24<br>Selçuklu / Konya</p>
+      <p><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a><br>WhatsApp <a href="https://wa.me/905496200642">0549 620 06 42</a> · <a href="https://wa.me/905497416625">0549 741 66 25</a></p>
+    </div>
+  </div>
+  <nav class="alt-harita" aria-label="Site haritası">
+    <div><h4><a href="online-islemler.html">Online İşlemler</a></h4><ul>
+      <li><a href="bilet.html">Bilet Al</a></li><li><a href="online-islemler.html#pnr">PNR ile Arama</a></li><li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li><li><a href="uyelik.html">Üyelik</a></li></ul></div>
+    <div><h4><a href="kurumsal.html">Kurumsal</a></h4><ul>
+      <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li><li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li><li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li><li><a href="kurumsal.html#haberler">Haberler</a></li><li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li></ul></div>
+    <div><h4><a href="seyahat-bilgileri.html">Seyahat Bilgileri</a></h4><ul>
+      <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li><li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li><li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li><li><a href="filo.html">Filomuz</a></li></ul></div>
+    <div><h4><a href="oteller.html">Oteller</a></h4><ul>
+      <li><a href="oteller.html#select">Select Resort</a></li><li><a href="oteller.html#incekum">İncekum</a></li><li><a href="oteller.html#falez">Falez</a></li><li><a href="oteller.html#otem">Otem</a></li><li><a href="oteller.html#marina">Marina</a></li><li><a href="oteller.html#park">Park</a></li><li><a href="oteller.html#konya">Konya Hotel</a></li></ul></div>
+    <div><h4><a href="kampanyalar.html">Kampanyalar</a></h4><ul>
+      <li><a href="kampanyalar.html#para-puan">+PARA puan</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+  </nav>
+  <div class="alt-son">
+    <img src="img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27">
+    <nav aria-label="Yasal metinler">
+      <a href="yasal.html#kvkk">KVKK</a><a href="yasal.html#gizlilik-cerez">Gizlilik ve çerez</a><a href="yasal.html#on-bilgilendirme">Ön bilgilendirme</a><a href="yasal.html#mesafeli-satis">Mesafeli satış</a><a href="yasal.html#kullanim-sartlari">Kullanım şartları</a>
+    </nav>
+    <span>Tasarım önerisi, demo site: satış yapılmaz.</span>
+  </div>
+</footer>
+
+<script src="js/ortak.js"></script>
+<script src="js/kurumsal.js" defer></script>
+</body>
+</html>

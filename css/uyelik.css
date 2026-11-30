@@ -1,0 +1,101 @@
+/* Özkaymak site v3 — ÜYELİK (P3). Dil: tasarim.css (v4 arama formu: alt çizgili alanlar, köşesiz, gölgesiz). */
+
+.uye-bas__eylem{display:flex;flex-wrap:wrap;gap:12px;margin-top:4vh}
+
+.uye-izgara{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6vw;align-items:start}
+.uye-izgara--genis{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}
+.uye-form-kap{max-width:760px}
+.uye-form{gap:30px 26px}
+.uye-form .alan>span:first-child{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);margin-bottom:8px}
+.uye-tur{align-self:flex-start}
+.alan:has(.uye-tur),.uye-cinsiyet{border-bottom:0;padding-bottom:0}
+.sifre-kap{display:flex;align-items:center;gap:10px}
+.sifre-goster{flex:none;background:none;border:0;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gri);padding:4px 0}
+.sifre-goster:hover,.sifre-goster[aria-pressed="true"]{color:var(--kir)}
+.sifre-guc{display:flex;gap:4px;margin-top:6px}
+.sifre-guc i{flex:1;height:2px;background:var(--cizgi)}
+.sifre-guc[data-puan="1"] i:nth-child(1){background:var(--kir)}
+.sifre-guc[data-puan="2"] i:nth-child(-n+2){background:var(--acik-mavi)}
+.sifre-guc[data-puan="3"] i{background:var(--lac)}
+.uye-not{font-size:13px}
+.uye-not a,.uye-alt-cizgi{text-decoration:underline;text-underline-offset:3px;color:var(--logo);font-weight:600}
+.uye-not a:hover,.uye-alt-cizgi:hover{color:var(--kir)}
+.onay--hatali{color:var(--kir)}
+.onay--hatali input{outline:1.5px solid var(--kir);outline-offset:1px}
+.form-sonuc:empty{display:none}
+
+/* parçalı seçim: radyo (cinsiyet) */
+.parcali-secim{position:relative;display:block;cursor:pointer}
+.parcali-secim input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.parcali-secim span{display:block;padding:11px 22px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--koyu)}
+.parcali-secim input:checked+span{background:var(--koyu);color:#fff}
+.parcali-secim input:focus-visible+span{outline:2px solid var(--kir);outline-offset:2px}
+
+/* hesabım: örnek görünüm (v4 sağ panel dili) */
+.uye-hesap{background:#fff;border:1px solid var(--cizgi);padding:5.4vh 2.8vw 4vh}
+.uye-hesap__ust{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:5vh}
+.uye-hesap__ust img{height:22px;width:auto}
+.uye-puan{display:grid;gap:4px;padding:16px 0 28px;border-bottom:1px solid var(--cizgi);margin-top:8px}
+.uye-puan span{font-size:12.5px}
+.uye-puan b{font-weight:800;font-size:clamp(34px,3.4vw,52px);line-height:1;color:var(--logo);letter-spacing:-.01em}
+.uye-puan small{font-size:11px;color:var(--gri)}
+.uye-hesap__liste{list-style:none}
+.uye-hesap__liste li{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--cizgi)}
+.uye-hesap__liste li:last-child{border-bottom:0}
+.uye-hesap__liste img{width:31px;height:auto}
+.uye-hesap__liste b{display:block;font-weight:800;font-size:14px;text-transform:uppercase;color:var(--logo);letter-spacing:.01em}
+.uye-hesap__liste span{display:block;font-size:12.5px;margin-top:3px;color:var(--gri)}
+
+.uye-fayda{margin-top:14vh}
+.uye-fayda__bas{margin-bottom:4vh}
+.uye-fayda .kaynak-not a.baglanti-ok{font-size:10px}
+
+/* üyelik adımları (sağ sütun) */
+.uye-adim{list-style:none;border-top:1px solid var(--cizgi);margin-top:62px}
+.uye-adim li{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:24px 0 26px;border-bottom:1px solid var(--cizgi)}
+.uye-adim b{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--kir);padding-top:5px}
+.uye-adim h3{font-size:19px;font-weight:800;text-transform:uppercase;color:var(--logo);letter-spacing:.01em}
+.uye-adim p{margin-top:6px;font-size:14px;line-height:1.55;opacity:.8}
+
+/* tasarim.css'teki «.alan>span» etiket biçimi ipucu/hata satırlarına da biniyor: burada geri al */
+.alan>.alan__ipucu{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--gri);margin-top:4px}
+.alan>.alan__hata{font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--kir);min-height:1.2em}
+.alan>.alan__hata:empty{min-height:0}
+.uye-cinsiyet .parcali{align-self:flex-start}
+.demo-serit>span:last-child b{font-weight:700}
+
+/* hesabım paneli: lacivert (v4 yükselen lacivert blok) */
+.uye-hesap--koyu{background:var(--koyu);border-color:var(--koyu);color:#fff}
+.uye-hesap--koyu .uye-hesap__ust img{filter:brightness(0) invert(1)}
+.uye-hesap--koyu .rozet--ornek{color:rgba(255,255,255,.7)}
+.uye-hesap--koyu .uye-puan,.uye-hesap--koyu .uye-hesap__liste li{border-color:var(--cizgi-koyu)}
+.uye-hesap--koyu .uye-puan b,.uye-hesap--koyu .uye-hesap__liste b{color:#fff}
+.uye-hesap--koyu .uye-puan small,.uye-hesap--koyu .uye-hesap__liste span{color:rgba(255,255,255,.6)}
+.uye-hesap--koyu .uye-hesap__liste img{filter:brightness(0) invert(1)}
+
+/* koyu bölüm (kullanılırsa) */
+.bolum--koyu .demo-serit{color:#fff;border-color:var(--cizgi-koyu)}
+.bolum--koyu .rozet--demo{color:var(--kir-acik)}
+.bolum--koyu .alan{border-color:rgba(255,255,255,.7)}
+.bolum--koyu .alan>label{color:rgba(255,255,255,.6)}
+.bolum--koyu .girdi{color:#fff}
+.bolum--koyu .girdi::placeholder{color:rgba(255,255,255,.4)}
+.bolum--koyu .alan:focus-within{border-color:var(--kir-acik)}
+.bolum--koyu .alan__hata,.bolum--koyu .form-sonuc b{color:var(--kir-acik)}
+.uye-cagri{border-left:1px solid var(--cizgi);padding-left:3vw;align-self:start;margin-top:62px}
+.uye-cagri__metin{margin:14px 0 24px;font-size:15px}
+.uye-cagri__metin a{font-weight:800;color:var(--logo)}
+.uye-cagri__metin a:hover{color:var(--kir)}
+
+@media (max-width:900px){
+  .uye-izgara,.uye-izgara--genis{grid-template-columns:1fr;gap:8vh}
+  .uye-adim{margin-top:0}
+  .uye-cagri{border-left:0;padding-left:0;margin-top:0}
+}
+@media (max-width:760px){
+  .uye-hesap{padding:30px 20px}
+  .uye-bas__eylem .dugme{flex:1;justify-content:center}
+}
+
+/* .dev-yazi kayarken sayfayı yatay taşırmasın (ortak dosyaya dokunmadan, yalnız bu sayfa) */
+.bolum{overflow-x:clip}

@@ -1,0 +1,707 @@
+{
+ "kaynak": "https://www.ozkaymak.com.tr/seyahat-bilgileri_servislerimiz.php",
+ "adana": {
+  "notlar": [
+   "Servisler otogara gelirken sadece belirtilen duraklardan yolcu alır.",
+   "Servisler otogardan giderken sadece belirtilen duraklarda yolcu bırakır.",
+   "Yolcuların servis hareket saatinden 10 dk önce duraklarda hazır olması tavsiye edilir."
+  ],
+  "seferler": [
+   {
+    "aracKalkis": "04:30",
+    "guzergah": "ADANA/K.MARAŞ",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "03:50",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "04:00",
+     "ESAS 01 AVM / METRO DURAĞI": "04:10",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "04:15",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "04:20"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "04:30",
+     "KADİRLİ ŞUBE KALKIŞ": "08:00",
+     "KOZAN ŞUBE KALKIŞ": "08:30",
+     "İMAMOĞLU ŞUBE KALKIŞ": "09:00"
+    }
+   },
+   {
+    "aracKalkis": "05:30",
+    "guzergah": "ADANA/İZMİR",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "04:50",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "05:00",
+     "ESAS 01 AVM / METRO DURAĞI": "05:10",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "05:15",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "05:20"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "07:30",
+     "KADİRLİ ŞUBE KALKIŞ": "10:00",
+     "KOZAN ŞUBE KALKIŞ": "10:30",
+     "İMAMOĞLU ŞUBE KALKIŞ": "11:00"
+    }
+   },
+   {
+    "aracKalkis": "07:30",
+    "guzergah": "ADANA/BURSA",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "06:40",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "07:00",
+     "ESAS 01 AVM / METRO DURAĞI": "07:10",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "07:15",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "07:20"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "09:00",
+     "KADİRLİ ŞUBE KALKIŞ": "14:00",
+     "KOZAN ŞUBE KALKIŞ": "14:30",
+     "İMAMOĞLU ŞUBE KALKIŞ": "15:00"
+    }
+   },
+   {
+    "aracKalkis": "08:30",
+    "guzergah": "ADANA/İZMİR",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "07:50",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "08:00",
+     "ESAS 01 AVM / METRO DURAĞI": "08:10",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "08:15",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "08:20"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "11:00",
+     "KADİRLİ ŞUBE KALKIŞ": "17:30",
+     "KOZAN ŞUBE KALKIŞ": "18:00",
+     "İMAMOĞLU ŞUBE KALKIŞ": "18:30"
+    }
+   },
+   {
+    "aracKalkis": "10:00",
+    "guzergah": "ADANA/İZMİR",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "09:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "09:30",
+     "ESAS 01 AVM / METRO DURAĞI": "09:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "09:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "09:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "16:00",
+     "KADİRLİ ŞUBE KALKIŞ": "19:30",
+     "KOZAN ŞUBE KALKIŞ": "20:00",
+     "İMAMOĞLU ŞUBE KALKIŞ": "21:00"
+    }
+   },
+   {
+    "aracKalkis": "11:30",
+    "guzergah": "ADANA/ANTALYA",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "10:50",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "11:00",
+     "ESAS 01 AVM / METRO DURAĞI": "11:10",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "11:15",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "11:20"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "18:30",
+     "KADİRLİ ŞUBE KALKIŞ": "21:45",
+     "KOZAN ŞUBE KALKIŞ": "22:15",
+     "İMAMOĞLU ŞUBE KALKIŞ": "22:45"
+    }
+   },
+   {
+    "aracKalkis": "12:30",
+    "guzergah": "ADANA/İSTANBUL",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "11:50",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "12:00",
+     "ESAS 01 AVM / METRO DURAĞI": "12:10",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "12:15",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "12:20"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "13:00",
+    "guzergah": "ADANA/KONYA",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "12:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "12:30",
+     "ESAS 01 AVM / METRO DURAĞI": "12:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "12:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "12:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "13:00",
+    "guzergah": "ADANA/GAZİANTEP",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "12:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "12:30",
+     "ESAS 01 AVM / METRO DURAĞI": "12:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "12:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "12:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "15:00",
+    "guzergah": "ADANA/İZMİR",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "14:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "14:30",
+     "ESAS 01 AVM / METRO DURAĞI": "14:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "14:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "14:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "16:00",
+    "guzergah": "ADANA/İSTANBUL",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "15:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "15:30",
+     "ESAS 01 AVM / METRO DURAĞI": "15:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "15:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "15:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "16:00",
+    "guzergah": "ADANA/GAZİANTEP",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "15:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "15:30",
+     "ESAS 01 AVM / METRO DURAĞI": "15:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "15:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "15:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "17:30",
+    "guzergah": "ADANA/HATAY",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "16:50",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "17:00",
+     "ESAS 01 AVM / METRO DURAĞI": "17:10",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "17:15",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "17:20"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "18:00",
+    "guzergah": "ADANA/K.MARAŞ",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "17:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "17:30",
+     "ESAS 01 AVM / METRO DURAĞI": "17:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "17:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "17:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "18:00",
+    "guzergah": "ADANA/İZMİR",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "17:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "17:30",
+     "ESAS 01 AVM / METRO DURAĞI": "17:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "17:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "17:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "22:30",
+    "guzergah": "ADANA/İZMİR",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "21:50",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "22:00",
+     "ESAS 01 AVM / METRO DURAĞI": "22:10",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "22:15",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "22:20"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "01:00",
+    "guzergah": "ADANA/HATAY",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "00:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "00:30",
+     "ESAS 01 AVM / METRO DURAĞI": "00:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "00:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "00:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "01:00",
+    "guzergah": "ADANA/KONYA",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "00:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "00:30",
+     "ESAS 01 AVM / METRO DURAĞI": "00:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "00:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "00:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   },
+   {
+    "aracKalkis": "02:00",
+    "guzergah": "ADANA/İZMİR",
+    "merkezServis": {
+     "DİVAN OTELİ ŞUBE/A.ALTIKAT KAVŞAĞI": "01:20",
+     "DÖRTYOL ŞUBE/A.B.B. KAVŞAĞI": "01:30",
+     "ESAS 01 AVM / METRO DURAĞI": "01:40",
+     "TRAFİK ŞUBE MÜD. / HAVALİMANI DURAĞI": "01:45",
+     "ŞAKİRPAŞA MÜZE EVİ / İSTASYON DURAĞI": "01:50"
+    },
+    "ilceServis": {
+     "ADANA MERKEZ OTOGAR KALKIŞ": "",
+     "KADİRLİ ŞUBE KALKIŞ": "",
+     "KOZAN ŞUBE KALKIŞ": "",
+     "İMAMOĞLU ŞUBE KALKIŞ": ""
+    }
+   }
+  ],
+  "iletisim": {
+   "Merkez Otogar Şube": "0322 428 96 42",
+   "Divan Oteli Şube / A.Altıkat Kavşağı": "0530 835 87 66",
+   "Dörtyol Şube / A.B.B. Kavşağı": "0530 835 87 63",
+   "Çavuşoğlu Oteli Şube": "0530 835 87 65 (sitede geçici kapalı yazıyor)",
+   "Kadirli Şube": "0553 718 93 93",
+   "Kozan Şube": "0322 515 11 22",
+   "İmamoğlu": "0530 916 94 13",
+   "Servis sabit VIP": "0530 835 87 62"
+  }
+ },
+ "izmir": {
+  "kaynak": "https://www.ozkaymak.com.tr/seyahat-bilgileri_servislerimiz.php?servis=izmir",
+  "guzergahlar": [
+   "NARLIDERE",
+   "DOKUZ EYLÜL",
+   "BALÇOVA",
+   "F.ALTAY",
+   "ÜÇYOL",
+   "GAZİEMİR",
+   "BUCA ÜÇKUYULAR",
+   "BUCA HEYKEL",
+   "ŞİRİNYER",
+   "BASMANE",
+   "KARŞIYAKA",
+   "BORNOVA STAD",
+   "BORNOVA PARK"
+  ],
+  "seferler": [
+   {
+    "aracKalkis": "07:00",
+    "duraklar": {
+     "NARLIDERE": "05:45",
+     "DOKUZ EYLÜL": "05:50",
+     "BALÇOVA": "05:55",
+     "F.ALTAY": "06:00",
+     "ÜÇYOL": "06:20",
+     "GAZİEMİR": "05:40",
+     "BUCA ÜÇKUYULAR": "06:05",
+     "BUCA HEYKEL": "06:10",
+     "ŞİRİNYER": "06:15",
+     "BASMANE": "06:30",
+     "KARŞIYAKA": "06:15",
+     "BORNOVA STAD": "06:20",
+     "BORNOVA PARK": "06:25"
+    }
+   },
+   {
+    "aracKalkis": "08:00",
+    "duraklar": {
+     "NARLIDERE": "06:30",
+     "DOKUZ EYLÜL": "06:35",
+     "BALÇOVA": "05:45",
+     "F.ALTAY": "06:55",
+     "ÜÇYOL": "07:15",
+     "GAZİEMİR": "06:40",
+     "BUCA ÜÇKUYULAR": "07:05",
+     "BUCA HEYKEL": "07:10",
+     "ŞİRİNYER": "07:15",
+     "BASMANE": "07:30",
+     "KARŞIYAKA": "07:15",
+     "BORNOVA STAD": "07:20",
+     "BORNOVA PARK": "07:25"
+    }
+   },
+   {
+    "aracKalkis": "09:00",
+    "duraklar": {
+     "NARLIDERE": "07:15",
+     "DOKUZ EYLÜL": "07:20",
+     "BALÇOVA": "07:30",
+     "F.ALTAY": "07:40",
+     "ÜÇYOL": "08:00",
+     "GAZİEMİR": "07:25",
+     "BUCA ÜÇKUYULAR": "07:45",
+     "BUCA HEYKEL": "07:55",
+     "ŞİRİNYER": "08:00",
+     "BASMANE": "08:30",
+     "KARŞIYAKA": "08:00",
+     "BORNOVA STAD": "08:05",
+     "BORNOVA PARK": "08:10"
+    }
+   },
+   {
+    "aracKalkis": "10:00",
+    "duraklar": {
+     "NARLIDERE": "08:30",
+     "DOKUZ EYLÜL": "08:35",
+     "BALÇOVA": "08:45",
+     "F.ALTAY": "08:55",
+     "ÜÇYOL": "09:15",
+     "GAZİEMİR": "08:40",
+     "BUCA ÜÇKUYULAR": "09:05",
+     "BUCA HEYKEL": "09:10",
+     "ŞİRİNYER": "09:15",
+     "BASMANE": "09:30",
+     "KARŞIYAKA": "09:15",
+     "BORNOVA STAD": "09:20",
+     "BORNOVA PARK": "09:25"
+    }
+   },
+   {
+    "aracKalkis": "11:00",
+    "duraklar": {
+     "NARLIDERE": "09:30",
+     "DOKUZ EYLÜL": "09:35",
+     "BALÇOVA": "09:45",
+     "F.ALTAY": "09:55",
+     "ÜÇYOL": "10:15",
+     "GAZİEMİR": "09:40",
+     "BUCA ÜÇKUYULAR": "10:05",
+     "BUCA HEYKEL": "10:10",
+     "ŞİRİNYER": "10:15",
+     "BASMANE": "10:30",
+     "KARŞIYAKA": "10:15",
+     "BORNOVA STAD": "10:20",
+     "BORNOVA PARK": "10:25"
+    }
+   },
+   {
+    "aracKalkis": "12:00",
+    "duraklar": {
+     "NARLIDERE": "10:30",
+     "DOKUZ EYLÜL": "10:35",
+     "BALÇOVA": "10:45",
+     "F.ALTAY": "10:55",
+     "ÜÇYOL": "11:15",
+     "GAZİEMİR": "10:40",
+     "BUCA ÜÇKUYULAR": "11:05",
+     "BUCA HEYKEL": "11:10",
+     "ŞİRİNYER": "11:15",
+     "BASMANE": "11:30",
+     "KARŞIYAKA": "11:15",
+     "BORNOVA STAD": "11:20",
+     "BORNOVA PARK": "11:25"
+    }
+   },
+   {
+    "aracKalkis": "13:00",
+    "duraklar": {
+     "NARLIDERE": "11:30",
+     "DOKUZ EYLÜL": "11:35",
+     "BALÇOVA": "11:45",
+     "F.ALTAY": "11:55",
+     "ÜÇYOL": "12:15",
+     "GAZİEMİR": "11:40",
+     "BUCA ÜÇKUYULAR": "12:05",
+     "BUCA HEYKEL": "12:10",
+     "ŞİRİNYER": "12:15",
+     "BASMANE": "12:30",
+     "KARŞIYAKA": "12:15",
+     "BORNOVA STAD": "12:20",
+     "BORNOVA PARK": "12:25"
+    }
+   },
+   {
+    "aracKalkis": "14:00",
+    "duraklar": {
+     "NARLIDERE": "12:30",
+     "DOKUZ EYLÜL": "12:35",
+     "BALÇOVA": "12:45",
+     "F.ALTAY": "12:55",
+     "ÜÇYOL": "13:15",
+     "GAZİEMİR": "12:40",
+     "BUCA ÜÇKUYULAR": "13:05",
+     "BUCA HEYKEL": "13:10",
+     "ŞİRİNYER": "13:15",
+     "BASMANE": "13:30",
+     "KARŞIYAKA": "13:15",
+     "BORNOVA STAD": "13:20",
+     "BORNOVA PARK": "13:25"
+    }
+   },
+   {
+    "aracKalkis": "15:00",
+    "duraklar": {
+     "NARLIDERE": "13:30",
+     "DOKUZ EYLÜL": "13:35",
+     "BALÇOVA": "13:45",
+     "F.ALTAY": "13:55",
+     "ÜÇYOL": "14:15",
+     "GAZİEMİR": "13:40",
+     "BUCA ÜÇKUYULAR": "14:05",
+     "BUCA HEYKEL": "14:10",
+     "ŞİRİNYER": "14:15",
+     "BASMANE": "14:30",
+     "KARŞIYAKA": "14:15",
+     "BORNOVA STAD": "14:20",
+     "BORNOVA PARK": "14:25"
+    }
+   },
+   {
+    "aracKalkis": "16:00",
+    "duraklar": {
+     "NARLIDERE": "14:30",
+     "DOKUZ EYLÜL": "14:35",
+     "BALÇOVA": "14:45",
+     "F.ALTAY": "14:55",
+     "ÜÇYOL": "15:15",
+     "GAZİEMİR": "14:40",
+     "BUCA ÜÇKUYULAR": "15:05",
+     "BUCA HEYKEL": "15:10",
+     "ŞİRİNYER": "15:15",
+     "BASMANE": "15:30",
+     "KARŞIYAKA": "15:15",
+     "BORNOVA STAD": "15:20",
+     "BORNOVA PARK": "15:25"
+    }
+   },
+   {
+    "aracKalkis": "17:00",
+    "duraklar": {
+     "NARLIDERE": "15:30",
+     "DOKUZ EYLÜL": "15:35",
+     "BALÇOVA": "15:45",
+     "F.ALTAY": "15:55",
+     "ÜÇYOL": "16:15",
+     "GAZİEMİR": "15:40",
+     "BUCA ÜÇKUYULAR": "16:05",
+     "BUCA HEYKEL": "16:10",
+     "ŞİRİNYER": "15:15",
+     "BASMANE": "16:30",
+     "KARŞIYAKA": "16:15",
+     "BORNOVA STAD": "16:20",
+     "BORNOVA PARK": "16:25"
+    }
+   },
+   {
+    "aracKalkis": "18:00",
+    "duraklar": {
+     "NARLIDERE": "16:15",
+     "DOKUZ EYLÜL": "16:20",
+     "BALÇOVA": "16:30",
+     "F.ALTAY": "16:40",
+     "ÜÇYOL": "17:00",
+     "GAZİEMİR": "16:30",
+     "BUCA ÜÇKUYULAR": "16:55",
+     "BUCA HEYKEL": "17:00",
+     "ŞİRİNYER": "17:05",
+     "BASMANE": "17:30",
+     "KARŞIYAKA": "17:15",
+     "BORNOVA STAD": "17:20",
+     "BORNOVA PARK": "17:25"
+    }
+   },
+   {
+    "aracKalkis": "19:00",
+    "duraklar": {
+     "NARLIDERE": "17:15",
+     "DOKUZ EYLÜL": "17:20",
+     "BALÇOVA": "17:30",
+     "F.ALTAY": "17:40",
+     "ÜÇYOL": "18:00",
+     "GAZİEMİR": "17:30",
+     "BUCA ÜÇKUYULAR": "17:55",
+     "BUCA HEYKEL": "18:00",
+     "ŞİRİNYER": "18:05",
+     "BASMANE": "18:30",
+     "KARŞIYAKA": "18:15",
+     "BORNOVA STAD": "18:20",
+     "BORNOVA PARK": "18:25"
+    }
+   },
+   {
+    "aracKalkis": "20:00",
+    "duraklar": {
+     "NARLIDERE": "18:15",
+     "DOKUZ EYLÜL": "18:20",
+     "BALÇOVA": "18:30",
+     "F.ALTAY": "18:40",
+     "ÜÇYOL": "19:00",
+     "GAZİEMİR": "18:30",
+     "BUCA ÜÇKUYULAR": "18:55",
+     "BUCA HEYKEL": "19:00",
+     "ŞİRİNYER": "19:05",
+     "BASMANE": "19:30",
+     "KARŞIYAKA": "19:15",
+     "BORNOVA STAD": "19:20",
+     "BORNOVA PARK": "19:25"
+    }
+   },
+   {
+    "aracKalkis": "21:00",
+    "duraklar": {
+     "NARLIDERE": "19:30",
+     "DOKUZ EYLÜL": "19:35",
+     "BALÇOVA": "19:45",
+     "F.ALTAY": "19:55",
+     "ÜÇYOL": "20:15",
+     "GAZİEMİR": "19:40",
+     "BUCA ÜÇKUYULAR": "20:05",
+     "BUCA HEYKEL": "20:10",
+     "ŞİRİNYER": "20:15",
+     "BASMANE": "20:30",
+     "KARŞIYAKA": "20:15",
+     "BORNOVA STAD": "20:20",
+     "BORNOVA PARK": "20:25"
+    }
+   },
+   {
+    "aracKalkis": "22:00",
+    "duraklar": {
+     "NARLIDERE": "20:45",
+     "DOKUZ EYLÜL": "20:50",
+     "BALÇOVA": "21:00",
+     "F.ALTAY": "21:10",
+     "ÜÇYOL": "21:20",
+     "GAZİEMİR": "20:40",
+     "BUCA ÜÇKUYULAR": "21:05",
+     "BUCA HEYKEL": "21:10",
+     "ŞİRİNYER": "21:15",
+     "BASMANE": "21:30",
+     "KARŞIYAKA": "21:15",
+     "BORNOVA STAD": "21:20",
+     "BORNOVA PARK": "21:25"
+    }
+   },
+   {
+    "aracKalkis": "23:00",
+    "duraklar": {
+     "NARLIDERE": "21:45",
+     "DOKUZ EYLÜL": "21:50",
+     "BALÇOVA": "22:00",
+     "F.ALTAY": "22:10",
+     "ÜÇYOL": "22:20",
+     "GAZİEMİR": "21:40",
+     "BUCA ÜÇKUYULAR": "22:05",
+     "BUCA HEYKEL": "22:10",
+     "ŞİRİNYER": "22:15",
+     "BASMANE": "22:30",
+     "KARŞIYAKA": "22:15",
+     "BORNOVA STAD": "22:20",
+     "BORNOVA PARK": "22:25"
+    }
+   },
+   {
+    "aracKalkis": "00:00",
+    "duraklar": {
+     "NARLIDERE": "22:45",
+     "DOKUZ EYLÜL": "22:50",
+     "BALÇOVA": "23:00",
+     "F.ALTAY": "23:10",
+     "ÜÇYOL": "23:20",
+     "GAZİEMİR": "22:40",
+     "BUCA ÜÇKUYULAR": "23:05",
+     "BUCA HEYKEL": "23:10",
+     "ŞİRİNYER": "23:15",
+     "BASMANE": "23:30",
+     "KARŞIYAKA": "23:15",
+     "BORNOVA STAD": "23:20",
+     "BORNOVA PARK": "23:25"
+    }
+   },
+   {
+    "aracKalkis": "01:00",
+    "duraklar": {
+     "NARLIDERE": "23:30",
+     "DOKUZ EYLÜL": "23:35",
+     "BALÇOVA": "23:45",
+     "F.ALTAY": "23:55",
+     "ÜÇYOL": "00:15",
+     "GAZİEMİR": "23:40",
+     "BUCA ÜÇKUYULAR": "00:05",
+     "BUCA HEYKEL": "00:10",
+     "ŞİRİNYER": "00:15",
+     "BASMANE": "00:30",
+     "KARŞIYAKA": "00:15",
+     "BORNOVA STAD": "00:20",
+     "BORNOVA PARK": "00:25"
+    }
+   }
+  ]
+ }
+}

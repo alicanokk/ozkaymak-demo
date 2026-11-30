@@ -1,0 +1,326 @@
+<!doctype html>
+<!-- ÜRETİLDİ: olustur.py — elle düzenleme; kaynak sayfalar/online-islemler.html -->
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online İşlemler: PNR ile Arama, E-bilet | Özkaymak</title>
+<meta name="description" content="PNR kodun ve cep telefonunla biletini bul; e-biletini iptal et, açık bilete çevir ya da yazdır. Demo site, veri gönderilmez.">
+<meta name="theme-color" content="#21396a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="css/online-islemler.css">
+<script>document.documentElement.classList.replace('js-yok', 'js');</script>
+
+</head>
+<body class="s-online-islemler" data-sayfa="online-islemler">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<!-- ÜST MENÜ (eski site menü yapısı) -->
+<header class="ust" id="ust">
+  <a class="ust-logo" href="index.html" aria-label="Özkaymak ana sayfa"><img src="img/ozkaymak_logo_alt.png" alt="Özkaymak" width="221" height="43"></a>
+  <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+    <div class="ust-oge" data-grup="online-islemler bilet uyelik">
+      <button type="button" aria-expanded="false" aria-controls="alt-online">Online İşlemler <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-online">
+        <li><a href="bilet.html">Bilet Al</a></li>
+        <li><a href="online-islemler.html#pnr">PNR ile Arama</a></li>
+        <li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li>
+        <li><a href="uyelik.html#giris">Üye Girişi</a></li>
+        <li><a href="uyelik.html#uye-ol">Üye Ol</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="kampanyalar"><a href="kampanyalar.html">Kampanyalar</a></div>
+    <div class="ust-oge" data-grup="kurumsal">
+      <button type="button" aria-expanded="false" aria-controls="alt-kurumsal">Kurumsal <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-kurumsal">
+        <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li>
+        <li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="kurumsal.html#belgeler">Belgelerimiz</a></li>
+        <li><a href="kurumsal.html#haberler">Haberler</a></li>
+        <li><a href="kurumsal.html#makaleler">Makaleler</a></li>
+        <li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="seyahat-bilgileri filo">
+      <button type="button" aria-expanded="false" aria-controls="alt-seyahat">Seyahat Bilgileri <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-seyahat">
+        <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li>
+        <li><a href="filo.html">Filomuz</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="oteller">
+      <button type="button" aria-expanded="false" aria-controls="alt-oteller">Oteller <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-oteller">
+        <li><a href="oteller.html">Tüm Oteller</a></li>
+        <li><a href="oteller.html#select">Select Resort · Alanya</a></li>
+        <li><a href="oteller.html#incekum">İncekum · Alanya</a></li>
+        <li><a href="oteller.html#falez">Falez · Antalya</a></li>
+        <li><a href="oteller.html#otem">Otem · Kemer</a></li>
+        <li><a href="oteller.html#marina">Marina · Kemer</a></li>
+        <li><a href="oteller.html#park">Park · Konya</a></li>
+        <li><a href="oteller.html#konya">Konya Hotel · Konya</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="iletisim"><a href="iletisim.html">İletişim</a></div>
+  </nav>
+  <a class="ust-bilet" href="bilet.html">Bilet Al</a>
+  <button class="ust-ac" id="menuAc" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ustMenu"><span></span><span></span></button>
+</header>
+
+<main id="icerik">
+<header class="sayfa-bas oi-bas" data-tema="acik">
+  <p class="sayfa-bas__iz"><a href="index.html">Ana sayfa</a> / Online İşlemler</p>
+  <div class="sayfa-bas__ust">
+    <div>
+      <h1><span class="soluk">BİLETİN</span><br>ELİNİN<br>ALTINDA.</h1>
+      <p class="sayfa-bas__giris">PNR kodun ve bilette kayıtlı cep telefonunla biletini bul. E-biletini iptal et, açık bilete çevir ya da yazdır. Biletin yoksa iki yol var:</p>
+      <div class="oi-yollar">
+        <a class="dugme" href="bilet.html">Bilet Al <span class="ok" aria-hidden="true">→</span></a>
+        <a class="dugme dugme--hayalet" href="bilet.html?mod=kus">Koltuğunu görerek seç <span class="ok" aria-hidden="true">→</span></a>
+      </div>
+      <p class="oi-uye">Üye misin? <a href="uyelik.html#giris">Üye girişi yap</a>, biletlerin tek yerde dursun.</p>
+    </div>
+    <div class="sayfa-bas__olcu"><b>PNR</b><span>kodun + cep telefonun yeter</span></div>
+  </div>
+  <div class="sayfa-bas__zemin"></div>
+  <div class="sayfa-bas__arac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+  <!-- sağ altta yer çizgisinde duran bilet (2D çizim, v4 dili: lacivert çizgi, kırmızı nokta) -->
+  <svg class="sayfa-bas__cizim oi-cizim" viewBox="0 0 520 250" role="img" aria-label="Örnek bilet çizimi">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <path pathLength="1" d="M10 249V30h330a14 14 0 0 0 28 0h142v219H368a14 14 0 0 0-28 0z"/>
+      <path pathLength="1" d="M354 52v176" stroke-dasharray="4 7" stroke-width="1.5"/>
+      <path pathLength="1" d="M40 74h112M40 96h70"/>
+      <path pathLength="1" d="M200 74h104M234 96h70"/>
+      <path pathLength="1" d="M160 85h30m-8-7l8 7-8 7"/>
+      <path pathLength="1" d="M40 150h264M40 196h264" stroke-width="1"/>
+    </g>
+    <g fill="currentColor" font-family="Montserrat,sans-serif" font-weight="700">
+      <text x="40" y="136" font-size="11" letter-spacing="2">PNR</text>
+      <text x="40" y="184" font-size="11" letter-spacing="2">KOLTUK</text>
+      <text x="140" y="184" font-size="11" letter-spacing="2">KALKIŞ</text>
+      <text x="236" y="184" font-size="11" letter-spacing="2">TARİH</text>
+      <text x="40" y="232" font-size="10" letter-spacing="2" fill="#db1f1c">ÖRNEK</text>
+    </g>
+    <g class="oi-cizim__kare" fill="currentColor">
+      <rect x="392" y="70" width="18" height="18"/><rect x="418" y="70" width="10" height="10"/><rect x="436" y="70" width="34" height="18"/>
+      <rect x="392" y="96" width="10" height="26"/><rect x="410" y="104" width="26" height="10"/><rect x="444" y="96" width="26" height="10"/>
+      <rect x="392" y="130" width="34" height="10"/><rect x="434" y="122" width="10" height="26"/><rect x="452" y="130" width="18" height="18"/>
+      <rect x="392" y="148" width="18" height="18"/><rect x="418" y="156" width="10" height="10"/><rect x="452" y="156" width="18" height="10"/>
+    </g>
+    <circle class="oi-cizim__nokta" cx="440" cy="206" r="9" fill="#db1f1c"/>
+  </svg>
+</header>
+
+<nav class="sekmeler" aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#pnr">PNR ile Arama</a></li>
+    <li><a href="#ebilet">E-bilet İşlemleri</a></li>
+  </ul>
+</nav>
+
+<!-- 01 PNR İLE ARAMA (kaynak: icerik/online-islemler_pnr-ile-arama.md) -->
+<section class="bolum bolum--beyaz" id="pnr">
+  <div class="bolum-bas">
+    <p class="etiket">01 — PNR ile Arama</p>
+    <h2 class="baslik-2 belir"><span class="soluk">PNR İLE</span><br>BİLETİNİ BUL.</h2>
+  </div>
+
+  <div class="oi-izgara">
+    <div class="oi-sol">
+      <p class="buyuk belir">Bilet alırken verilen PNR kodunu ve bilette kayıtlı cep telefonu numaranı yaz; seferin, koltuğun ve biletin tek kartta açılsın.</p>
+      <div class="oi-ozler" data-sirali>
+        <div class="oz">
+          <svg class="oz-ikon" viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="22" height="14"/><path d="M19 8v14" stroke-dasharray="2 2.5"/><path d="M8 13h7M8 17h4"/></g></svg>
+          <p class="oz-baslik">Seferini gör</p>
+          <p class="oz-metin">Kalkış, varış, tarih, saat ve koltuk numaran aynı kartta.</p>
+        </div>
+        <div class="oz">
+          <svg class="oz-ikon" viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="9" width="20" height="10"/><path d="M8 19v4M22 19v4M5 13h20"/><circle cx="20" cy="6" r="2" fill="#db1f1c" stroke="none"/></g></svg>
+          <p class="oz-baslik">Koltuğuna bak</p>
+          <p class="oz-metin">Koltuğunun otobüsteki yerini kuş bakışı planda gör.</p>
+        </div>
+        <div class="oz">
+          <svg class="oz-ikon" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 4h4l2 6-3 2a14 14 0 0 0 6 6l2-3 6 2v4a3 3 0 0 1-3 3C14 24 6 16 6 7a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <p class="oz-baslik">Değişiklik için 444 42 06</p>
+          <p class="oz-metin">Çağrı merkezi. WhatsApp: 0549 620 06 42 · 0549 741 66 25.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="oi-sag">
+      <div class="panel-beyaz oi-panel belir">
+        <div class="demo-serit"><span class="rozet rozet--demo">Demo</span> Bu form hiçbir yere veri göndermez; yalnız tasarım gösterimidir.</div>
+        <p class="oi-form-baslik">PNR ile Arama</p>
+        <form class="form form--2 oi-form" id="pnrForm" data-demo autocomplete="off" novalidate>
+          <div class="alan">
+            <label for="pnrNo">PNR No <span class="yildiz">*</span></label>
+            <input class="girdi oi-pnr" id="pnrNo" name="pnr" type="text" required maxlength="12" spellcheck="false" autocapitalize="characters" aria-describedby="pnrNoIpucu pnrNoHata">
+            <span class="alan__ipucu" id="pnrNoIpucu">Biletinde yazan kod (harf ve rakam).</span>
+            <span class="alan__hata" id="pnrNoHata" aria-live="polite"></span>
+          </div>
+          <div class="alan">
+            <label for="pnrTel">Cep Telefonu <span class="yildiz">*</span></label>
+            <input class="girdi oi-tel" id="pnrTel" name="telefon" type="tel" inputmode="numeric" required maxlength="15" placeholder="05xx xxx xx xx" aria-describedby="pnrTelIpucu pnrTelHata">
+            <span class="alan__ipucu" id="pnrTelIpucu">05 ile başlayan 11 haneli numara.</span>
+            <span class="alan__hata" id="pnrTelHata" aria-live="polite"></span>
+          </div>
+          <div class="form__alt">
+            <button class="dugme" type="submit">Ara <span class="ok" aria-hidden="true">→</span></button>
+            <p class="dipnot">(*) İle işaretli alanların doldurulması zorunludur.</p>
+          </div>
+          <p class="form-sonuc" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="oi-sonuc" id="pnrSonuc" aria-live="polite">
+        <div class="oi-bos"><span class="oi-bos__nokta" aria-hidden="true"></span>Sorgu sonucu burada bilet kartı olarak açılır.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 E-BİLET İŞLEMLERİ (kaynak: icerik/online-islemler_ebilet.md + kurumsal_hizmetlerimiz.md) -->
+<section class="bolum bolum--koyu" id="ebilet" data-tema="koyu">
+  <div class="dev-yazi" aria-hidden="true">E-BİLET · İPTAL · AÇIK BİLET · YAZDIR</div>
+  <div class="bolum-bas">
+    <p class="etiket">02 — E-bilet İşlemleri</p>
+    <h2 class="baslik-2 belir"><span class="oi-soluk">E-BİLETİNİ</span><br>SEN YÖNET.</h2>
+  </div>
+
+  <ol class="numarali oi-kurallar" data-sirali>
+    <li><b>01</b><h3>İptal</h3><p>E-biletlerde hareket saatinden 3 saat öncesine kadar bilet iptal işlemi yapılabilir.</p></li>
+    <li><b>02</b><h3>Açık bilet</h3><p>Biletin 6 ay geçerli açık bilete çevrilebilir; aynı güzergâhta uygun bir seferde kullanırsın.</p></li>
+    <li><b>03</b><h3>Yazdır</h3><p>E-biletini yazdır ya da telefonunda sakla. Yolculuk boyunca biletin yanında olsun.</p></li>
+  </ol>
+
+  <div class="oi-izgara oi-izgara--ebilet">
+    <div class="oi-sol">
+      <div class="oi-panel oi-panel--koyu belir">
+        <div class="demo-serit"><span class="rozet rozet--demo">Demo</span> Bu form hiçbir yere veri göndermez; yalnız tasarım gösterimidir.</div>
+        <p class="oi-form-baslik">E-bilet Sorgula</p>
+        <div class="oi-islem">
+          <span class="oi-islem__etiket" id="islemEtiket">Ne yapmak istiyorsun?</span>
+          <div class="parcali" role="group" aria-labelledby="islemEtiket">
+            <button type="button" data-islem="iptal" aria-pressed="true">İptal</button>
+            <button type="button" data-islem="acik" aria-pressed="false">Açık bilet</button>
+            <button type="button" data-islem="yazdir" aria-pressed="false">Yazdır</button>
+          </div>
+        </div>
+        <form class="form form--2 oi-form" id="ebiletForm" data-demo autocomplete="off" novalidate>
+          <input type="hidden" name="islem" value="iptal">
+          <div class="alan">
+            <label for="ebPnr">PNR No <span class="yildiz">*</span></label>
+            <input class="girdi oi-pnr" id="ebPnr" name="pnr" type="text" required maxlength="12" spellcheck="false" autocapitalize="characters" aria-describedby="ebPnrIpucu ebPnrHata">
+            <span class="alan__ipucu" id="ebPnrIpucu">Biletinde yazan kod (harf ve rakam).</span>
+            <span class="alan__hata" id="ebPnrHata" aria-live="polite"></span>
+          </div>
+          <div class="alan">
+            <label for="ebTel">Cep Telefonu <span class="yildiz">*</span></label>
+            <input class="girdi oi-tel" id="ebTel" name="telefon" type="tel" inputmode="numeric" required maxlength="15" placeholder="05xx xxx xx xx" aria-describedby="ebTelIpucu ebTelHata">
+            <span class="alan__ipucu" id="ebTelIpucu">05 ile başlayan 11 haneli numara.</span>
+            <span class="alan__hata" id="ebTelHata" aria-live="polite"></span>
+          </div>
+          <div class="form__alt">
+            <button class="dugme dugme--beyaz" type="submit">Ara <span class="ok" aria-hidden="true">→</span></button>
+            <p class="dipnot">(*) İle işaretli alanların doldurulması zorunludur.</p>
+          </div>
+          <p class="form-sonuc" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="oi-sag">
+      <div class="oi-sonuc oi-sonuc--koyu" id="ebiletSonuc" aria-live="polite">
+        <div class="oi-bos"><span class="oi-bos__nokta" aria-hidden="true"></span>İşlemini seç, PNR ve telefonunu yaz; e-biletin burada açılır.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="oi-sube belir">
+    <p class="etiket">Şubeden aldığın biletlerde</p>
+    <ul class="cizgi-liste">
+      <li><span class="satir-ic"><span>Bilet değişikliği</span><em>hareketten 6 saat öncesine kadar</em></span></li>
+      <li><span class="satir-ic"><span>Bilet iptali</span><em>hareketten 12 saat öncesine kadar</em></span></li>
+      <li><span class="satir-ic"><span>Nasıl yapılır?</span><em>bilet sureti şubeye teslim edilir</em></span></li>
+      <li><span class="satir-ic"><span>Ya da</span><em>6 ay geçerli açık bilet</em></span></li>
+    </ul>
+    <p class="kaynak-not">Kaynak: Özkaymak «Hizmetlerimiz · Bilet iptali ve değişikliği». Ayrıntı: <a href="yasal.html#mesafeli-satis">Mesafeli satış sözleşmesi</a> · <a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu hakları</a>.</p>
+  </div>
+</section>
+
+<!-- Dergi satırı (v4 son bölüm dili) -->
+<div class="dergi oi-dergi">
+  <article class="satir">
+    <div class="satir-sol">
+      <div class="kucuk-gorsel"><img src="varliklar/cekim/ic-bilet-koridor-a_1280.jpg" alt="Özkaymak otobüsünde koltuk sıraları ve koridor" loading="lazy" width="1280" height="1079"></div>
+      <h3>Yeni yolculuk</h3>
+      <p class="kim">Bilet al · koltuğunu görerek seç</p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">Biletin yoksa iki yoldan biri: seferini seçip hemen al ya da otobüse kuş bakışı bak, istersen içinde gez ve koltuğunu görerek seç.</p>
+      <div class="oi-baglantilar">
+        <a class="baglanti-ok" href="bilet.html">Bilet al <span class="ok" aria-hidden="true">→</span></a>
+        <a class="baglanti-ok" href="bilet.html?mod=kus">Koltuğunu görerek seç <span class="ok" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+  <article class="satir">
+    <div class="satir-sol">
+      <div class="kucuk-gorsel kucuk-gorsel--koyu" aria-hidden="true">
+        <svg viewBox="0 0 120 90" width="120" height="90"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M44 22h10l4 14-7 5a30 30 0 0 0 14 14l5-7 14 4v10a6 6 0 0 1-6 6C52 68 32 48 32 28a6 6 0 0 1 6-6z"/></g><circle cx="88" cy="24" r="5" fill="#ff5a57"/></svg>
+      </div>
+      <h3>Yardım</h3>
+      <p class="kim">Çağrı merkezi · WhatsApp · e-posta</p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">PNR kodunu bulamadın ya da işlemin tamamlanmadı mı? Çağrı merkezi <b>444 42 06</b>. WhatsApp 0549 620 06 42 ve 0549 741 66 25, e-posta seyahat@ozkaymak.com.tr.</p>
+      <div class="oi-baglantilar">
+        <a class="baglanti-ok" href="iletisim.html#kanallar">İletişim kanalları <span class="ok" aria-hidden="true">→</span></a>
+        <a class="baglanti-ok" href="uyelik.html#giris">Üye girişi <span class="ok" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+</div>
+</main>
+
+<!-- İLETİŞİM / ALT BİLGİ -->
+<footer class="alt" data-tema="koyu">
+  <div class="alt-ust">
+    <div>
+      <p class="etiket">Çağrı merkezi · 7/24</p>
+      <a class="alt-tel" href="tel:4444206">444 42 06</a>
+    </div>
+    <div class="alt-bilgi">
+      <p>Konya Şehirlerarası Otobüs Terminali No: 23-24<br>Selçuklu / Konya</p>
+      <p><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a><br>WhatsApp <a href="https://wa.me/905496200642">0549 620 06 42</a> · <a href="https://wa.me/905497416625">0549 741 66 25</a></p>
+    </div>
+  </div>
+  <nav class="alt-harita" aria-label="Site haritası">
+    <div><h4><a href="online-islemler.html">Online İşlemler</a></h4><ul>
+      <li><a href="bilet.html">Bilet Al</a></li><li><a href="online-islemler.html#pnr">PNR ile Arama</a></li><li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li><li><a href="uyelik.html">Üyelik</a></li></ul></div>
+    <div><h4><a href="kurumsal.html">Kurumsal</a></h4><ul>
+      <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li><li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li><li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li><li><a href="kurumsal.html#haberler">Haberler</a></li><li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li></ul></div>
+    <div><h4><a href="seyahat-bilgileri.html">Seyahat Bilgileri</a></h4><ul>
+      <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li><li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li><li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li><li><a href="filo.html">Filomuz</a></li></ul></div>
+    <div><h4><a href="oteller.html">Oteller</a></h4><ul>
+      <li><a href="oteller.html#select">Select Resort</a></li><li><a href="oteller.html#incekum">İncekum</a></li><li><a href="oteller.html#falez">Falez</a></li><li><a href="oteller.html#otem">Otem</a></li><li><a href="oteller.html#marina">Marina</a></li><li><a href="oteller.html#park">Park</a></li><li><a href="oteller.html#konya">Konya Hotel</a></li></ul></div>
+    <div><h4><a href="kampanyalar.html">Kampanyalar</a></h4><ul>
+      <li><a href="kampanyalar.html#para-puan">+PARA puan</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+  </nav>
+  <div class="alt-son">
+    <img src="img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27">
+    <nav aria-label="Yasal metinler">
+      <a href="yasal.html#kvkk">KVKK</a><a href="yasal.html#gizlilik-cerez">Gizlilik ve çerez</a><a href="yasal.html#on-bilgilendirme">Ön bilgilendirme</a><a href="yasal.html#mesafeli-satis">Mesafeli satış</a><a href="yasal.html#kullanim-sartlari">Kullanım şartları</a>
+    </nav>
+    <span>Tasarım önerisi, demo site: satış yapılmaz.</span>
+  </div>
+</footer>
+
+<script src="js/ortak.js"></script>
+<script src="js/online-islemler.js" defer></script>
+</body>
+</html>

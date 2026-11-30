@@ -1,0 +1,511 @@
+<!doctype html>
+<!-- ÜRETİLDİ: olustur.py — elle düzenleme; kaynak sayfalar/oteller.html -->
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Özkaymak Otelleri | Özkaymak</title>
+<meta name="description" content="Konya, Antalya, Kemer ve Alanya&#x27;da yedi Özkaymak oteli: oda tipleri, olanaklar, galeri ve otele giden seferler. Demo site.">
+<meta name="theme-color" content="#21396a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="css/oteller.css">
+<script>document.documentElement.classList.replace('js-yok', 'js');</script>
+
+</head>
+<body class="s-oteller" data-sayfa="oteller">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<!-- ÜST MENÜ (eski site menü yapısı) -->
+<header class="ust" id="ust">
+  <a class="ust-logo" href="index.html" aria-label="Özkaymak ana sayfa"><img src="img/ozkaymak_logo_alt.png" alt="Özkaymak" width="221" height="43"></a>
+  <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+    <div class="ust-oge" data-grup="online-islemler bilet uyelik">
+      <button type="button" aria-expanded="false" aria-controls="alt-online">Online İşlemler <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-online">
+        <li><a href="bilet.html">Bilet Al</a></li>
+        <li><a href="online-islemler.html#pnr">PNR ile Arama</a></li>
+        <li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li>
+        <li><a href="uyelik.html#giris">Üye Girişi</a></li>
+        <li><a href="uyelik.html#uye-ol">Üye Ol</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="kampanyalar"><a href="kampanyalar.html">Kampanyalar</a></div>
+    <div class="ust-oge" data-grup="kurumsal">
+      <button type="button" aria-expanded="false" aria-controls="alt-kurumsal">Kurumsal <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-kurumsal">
+        <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li>
+        <li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li>
+        <li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="kurumsal.html#belgeler">Belgelerimiz</a></li>
+        <li><a href="kurumsal.html#haberler">Haberler</a></li>
+        <li><a href="kurumsal.html#makaleler">Makaleler</a></li>
+        <li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="seyahat-bilgileri filo">
+      <button type="button" aria-expanded="false" aria-controls="alt-seyahat">Seyahat Bilgileri <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-seyahat">
+        <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li>
+        <li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li>
+        <li><a href="filo.html">Filomuz</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="oteller">
+      <button type="button" aria-expanded="false" aria-controls="alt-oteller">Oteller <svg class="ust-ok" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="ust-alt" id="alt-oteller">
+        <li><a href="oteller.html">Tüm Oteller</a></li>
+        <li><a href="oteller.html#select">Select Resort · Alanya</a></li>
+        <li><a href="oteller.html#incekum">İncekum · Alanya</a></li>
+        <li><a href="oteller.html#falez">Falez · Antalya</a></li>
+        <li><a href="oteller.html#otem">Otem · Kemer</a></li>
+        <li><a href="oteller.html#marina">Marina · Kemer</a></li>
+        <li><a href="oteller.html#park">Park · Konya</a></li>
+        <li><a href="oteller.html#konya">Konya Hotel · Konya</a></li>
+      </ul>
+    </div>
+    <div class="ust-oge" data-grup="iletisim"><a href="iletisim.html">İletişim</a></div>
+  </nav>
+  <a class="ust-bilet" href="bilet.html">Bilet Al</a>
+  <button class="ust-ac" id="menuAc" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ustMenu"><span></span><span></span></button>
+</header>
+
+<main id="icerik">
+<header class="sayfa-bas otel-bas" data-tema="acik">
+  <p class="sayfa-bas__iz"><a href="index.html">Ana sayfa</a> / OTELLER</p>
+  <div class="sayfa-bas__ust">
+    <div>
+      <h1>OTOBÜSLE GİT,<br>ÖZKAYMAK’TA KAL.</h1>
+      <p class="sayfa-bas__giris">Konya, Antalya, Kemer ve Alanya’da yedi otel. Grubun turizmdeki ilk adımı 1974’te Park Otel’le atıldı; bugün şehir otelleri ve sahil otelleri aynı yolun üstünde.</p>
+      <p class="otel-bas__slogan">«Konfor &amp; Lüksün Buluştuğu Yer»</p>
+    </div>
+    <div class="sayfa-bas__olcu"><b>7</b><span>otel · Konya, Antalya, Kemer, Alanya</span></div>
+  </div>
+  <div class="sayfa-bas__zemin"></div>
+  <div class="sayfa-bas__arac" aria-hidden="true"><img src="img/otobus-yan.webp" alt="" width="1800" height="607"></div>
+</header>
+
+<nav class="sekmeler" aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#oteller-liste">Tüm Oteller</a></li>
+    <li><a href="#select">Select Resort</a></li>
+    <li><a href="#incekum">İncekum</a></li>
+    <li><a href="#falez">Falez</a></li>
+    <li><a href="#otem">Otem</a></li>
+    <li><a href="#marina">Marina</a></li>
+    <li><a href="#park">Park</a></li>
+    <li><a href="#konya">Konya Hotel</a></li>
+  </ul>
+</nav>
+
+<section class="bolum" id="oteller-liste" aria-labelledby="oteller-liste-baslik">
+  <p class="dev-yazi" aria-hidden="true">OTELLER</p>
+  <div class="bolum-bas">
+    <p class="etiket">01 — Tüm oteller</p>
+    <h2 class="baslik-2" id="oteller-liste-baslik"><span class="soluk">YEDİ OTEL,</span><br>DÖRT BÖLGE.</h2>
+  </div>
+  <div class="otel-dizin">
+    <div class="otel-dizin__sol">
+      <p class="buyuk belir">Konya’da iki şehir oteli; Antalya merkezde, Kemer’de ve Alanya’da sahil otelleri. Bölge seç, o bölgenin otellerini gör.</p>
+      <div class="parcali otel-suzgec" role="group" aria-label="Bölgeye göre süz">
+        <button type="button" aria-pressed="true" data-bolge="hepsi">Tümü</button>
+        <button type="button" aria-pressed="false" data-bolge="konya">Konya</button>
+        <button type="button" aria-pressed="false" data-bolge="antalya">Antalya</button>
+        <button type="button" aria-pressed="false" data-bolge="kemer">Kemer</button>
+        <button type="button" aria-pressed="false" data-bolge="alanya">Alanya</button>
+      </div>
+      <ul class="cizgi-liste otel-liste" data-sirali>
+      <li data-bolge="alanya"><a href="#select" data-onizleme="varliklar/ozkaymak/oteller/select/dis-plaj-havuz.jpg" data-onizleme-alt="Özkaymak Select Resort Hotel: otel, havuzlar ve sahil" data-ad="Özkaymak Select Resort Hotel" data-yer="Avsallar · Alanya"><span>Select Resort Hotel</span><em>Avsallar · Alanya</em></a></li>
+      <li data-bolge="alanya"><a href="#incekum" data-onizleme="varliklar/ozkaymak/oteller/incekum/dis-hava-plaj.jpg" data-onizleme-alt="Özkaymak İncekum Hotel: otel ve plaj havadan" data-ad="Özkaymak İncekum Hotel" data-yer="Avsallar · Alanya"><span>İncekum Hotel</span><em>Avsallar · Alanya</em></a></li>
+      <li data-bolge="antalya"><a href="#falez" data-onizleme="varliklar/ozkaymak/oteller/falez/dis-havuz.webp" data-onizleme-alt="Özkaymak Falez Hotel: dış havuz ve otel binası" data-ad="Özkaymak Falez Hotel" data-yer="Muratpaşa · Antalya"><span>Falez Hotel</span><em>Muratpaşa · Antalya</em></a></li>
+      <li data-bolge="kemer"><a href="#otem" data-onizleme="varliklar/ozkaymak/oteller/otem/dis-hava.jpg" data-onizleme-alt="Özkaymak Otem Hotel: otel ve çevresi havadan" data-ad="Özkaymak Otem Hotel" data-yer="Kemer · Antalya"><span>Otem Hotel</span><em>Kemer · Antalya</em></a></li>
+      <li data-bolge="kemer"><a href="#marina" data-onizleme="varliklar/ozkaymak/oteller/marina/dis-havuz.jpg" data-onizleme-alt="Özkaymak Marina Hotel: dış havuz ve otel binası" data-ad="Özkaymak Marina Hotel" data-yer="Kemer · Antalya"><span>Marina Hotel</span><em>Kemer · Antalya</em></a></li>
+      <li data-bolge="konya"><a href="#park" data-onizleme="varliklar/ozkaymak/oteller/park/dis-bahce.jpg" data-onizleme-alt="Özkaymak Park Hotel: otel ve bahçesi" data-ad="Özkaymak Park Hotel" data-yer="Selçuklu · Konya"><span>Park Hotel</span><em>Selçuklu · Konya</em></a></li>
+      <li data-bolge="konya"><a href="#konya" data-onizleme="varliklar/ozkaymak/oteller/konya/dis-gunduz.jpg" data-onizleme-alt="Özkaymak Konya Hotel: otel binası" data-ad="Özkaymak Konya Hotel" data-yer="Selçuklu · Konya"><span>Konya Hotel</span><em>Selçuklu · Konya</em></a></li>
+      </ul>
+      <p class="otel-liste__bos" hidden>Bu bölgede otel yok.</p>
+    </div>
+    <div class="otel-dizin__sag">
+      <figure class="otel-onizleme" aria-hidden="true">
+        <div class="otel-onizleme__kap"><img src="varliklar/ozkaymak/oteller/select/dis-plaj-havuz.jpg" alt="" width="1365" height="768"></div>
+        <figcaption><b>Özkaymak Select Resort Hotel</b><span>Avsallar · Alanya</span></figcaption>
+      </figure>
+      <svg class="otel-harita" viewBox="0 0 540 400" role="group" aria-label="Özkaymak otellerinin bölgeleri, şematik harita">
+        <path class="hr-deniz" d="M0 300 C40 318 58 352 76 344 C90 300 96 280 112 276 C160 282 230 300 300 328 C360 352 440 372 540 380 L540 400 L0 400 Z"/>
+        <path class="hr-kiyi" d="M0 300 C40 318 58 352 76 344 C90 300 96 280 112 276 C160 282 230 300 300 328 C360 352 440 372 540 380"/>
+        <path class="hr-hat" d="M456 66 C380 120 200 170 102 262"/>
+        <path class="hr-hat" d="M456 66 C430 170 360 250 314 316"/>
+        <path class="hr-hat hr-hat--ince" d="M102 262 C92 286 80 304 72 320"/>
+        <g class="hr-nokta" data-bolge="konya" tabindex="0" role="button" aria-label="Konya: 2 otel"><circle class="hr-hale" cx="456" cy="66" r="15"/><circle cx="456" cy="66" r="6"/><text x="470" y="58" text-anchor="start">KONYA</text><text class="hr-sayi" x="470" y="75" text-anchor="start">2 otel</text></g><g class="hr-nokta" data-bolge="antalya" tabindex="0" role="button" aria-label="Antalya merkez: 1 otel"><circle class="hr-hale" cx="102" cy="262" r="15"/><circle cx="102" cy="262" r="6"/><text x="88" y="254" text-anchor="end">ANTALYA MERKEZ</text><text class="hr-sayi" x="88" y="271" text-anchor="end">1 otel</text></g><g class="hr-nokta" data-bolge="kemer" tabindex="0" role="button" aria-label="Kemer: 2 otel"><circle class="hr-hale" cx="72" cy="320" r="15"/><circle cx="72" cy="320" r="6"/><text x="58" y="346" text-anchor="end">KEMER</text><text class="hr-sayi" x="58" y="363" text-anchor="end">2 otel</text></g><g class="hr-nokta" data-bolge="alanya" tabindex="0" role="button" aria-label="Alanya · Avsallar: 2 otel"><circle class="hr-hale" cx="314" cy="316" r="15"/><circle cx="314" cy="316" r="6"/><text x="328" y="308" text-anchor="start">ALANYA · AVSALLAR</text><text class="hr-sayi" x="328" y="325" text-anchor="start">2 otel</text></g>
+        <text class="hr-deniz-ad" x="250" y="384">AKDENİZ</text>
+      </svg>
+      <p class="dipnot">Şematik, ölçeksiz · kesikli çizgi: Özkaymak hatları</p>
+    </div>
+  </div>
+  <p class="kaynak-not">Bilgiler otellerin resmi sitelerinden (ozkaymakhotels.com.tr) alındı, 30.11.2026. Fotoğraflar: Özkaymak Hotels. Oda sayısı resmi sitelerde yazmadığı için verilmedi. Otel rezervasyonu her otelin kendi sitesinde ya da telefonla yapılır; bu sayfada yalnız otobüs bileti satılır.</p>
+</section>
+
+<section class="bolum otel bolum--beyaz" id="select" data-bolge="alanya" aria-labelledby="select-baslik">
+  <p class="dev-yazi" aria-hidden="true">SELECT</p>
+  <div class="bolum-bas">
+    <p class="etiket">02 — Avsallar · Alanya</p>
+    <h2 class="baslik-2" id="select-baslik"><span class="soluk">ÖZKAYMAK</span><br>SELECT RESORT HOTEL</h2>
+  </div>
+  <article class="satir otel-satir">
+    <div class="satir-sol belir belir--sol">
+      <div class="kucuk-gorsel kucuk-gorsel--dik"><img src="varliklar/ozkaymak/oteller/select/balkon-deniz.jpg" alt="Özkaymak Select Resort Hotel: balkondan deniz manzarası" width="1365" height="768" loading="lazy" decoding="async"></div>
+      <h3>Özkaymak Select Resort Hotel</h3>
+      <p class="kim">İncekum Cad. No:12, Avsallar, Alanya / Antalya<br><a href="tel:+902427450454">+90 242 745 04 54</a></p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">Avsallar’da bir tatil oteli; iç ve dış havuzları, spa’sı ve altı oda tipiyle.</p>
+      <div class="otel-bilgi" data-sirali>
+        <div>
+          <p class="otel-bilgi__bas">Oda tipleri ve alanları</p>
+          <table class="tablo otel-oda"><thead><tr><th scope="col">Oda tipi</th><th scope="col">Alan</th></tr></thead><tbody><tr><td>Standart oda</td><td>30 m²</td></tr><tr><td>Deniz manzaralı standart</td><td>30 m²</td></tr><tr><td>Standart large</td><td>35 m²</td></tr><tr><td>Aile suite</td><td>45 m²</td></tr><tr><td>Quadruple aile</td><td>55 m²</td></tr><tr><td>Aile deluxe</td><td>55 m²</td></tr></tbody></table>
+        </div>
+        <div>
+          <p class="otel-bilgi__bas">Olanaklar</p>
+          <ul class="otel-olanak"><li>İç havuz</li><li>Dış havuz</li><li>Çocuk havuzu</li><li>Su kaydırağı</li><li>Spa: sauna, hamam, masaj</li><li>Spor salonu</li><li>Tenis</li><li>Restoran &amp; bar</li><li>Toplantı salonları</li></ul>
+          <dl class="otel-kunye"><div><dt>Adres</dt><dd>İncekum Cad. No:12, Avsallar, Alanya / Antalya</dd></div><div><dt>Telefon</dt><dd><a href="tel:+902427450454">+90 242 745 04 54</a></dd></div></dl>
+        </div>
+      </div>
+      <div class="otel-eylem">
+        <a class="dugme dugme--kirmizi" href="bilet.html?nereye=Alanya">Bu otele Özkaymak ile git <span class="ok" aria-hidden="true">→</span></a>
+        <span class="otel-eylem__baglanti"><a class="baglanti-ok" href="http://select.ozkaymakhotels.com.tr/rezervasyon" target="_blank" rel="noopener">Rezervasyon <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="http://select.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Resmi site <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="https://www.google.com/maps/search/?api=1&query=%C3%96zkaymak%20Select%20Resort%20Hotel%2C%20%C4%B0ncekum%20Cad.%20No%3A12%2C%20Avsallar%2C%20Alanya%20/%20Antalya" target="_blank" rel="noopener">Haritada aç <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <p class="kucuk">Oda rezervasyonu otelin resmi sitesinde yapılır.</p>
+    </div>
+  </article>
+  <div class="galeri" data-galeri="select">
+    <div class="galeri__ust">
+      <p class="etiket">Galeri · <span class="galeri__sayac" aria-live="polite"><b>01</b> / 10</span></p>
+      <div class="galeri__oklar">
+        <button type="button" class="galeri__ok" data-yon="-1" aria-label="Özkaymak Select Resort Hotel galerisi: önceki">←</button>
+        <button type="button" class="galeri__ok" data-yon="1" aria-label="Özkaymak Select Resort Hotel galerisi: sonraki">→</button>
+      </div>
+    </div>
+    <ul class="galeri__serit" tabindex="0" aria-label="Özkaymak Select Resort Hotel fotoğrafları"><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/dis-plaj-havuz.jpg" aria-label="Büyüt: otel, havuzlar ve sahil"><img src="varliklar/ozkaymak/oteller/select/dis-plaj-havuz.jpg" alt="Özkaymak Select Resort Hotel: otel, havuzlar ve sahil" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/dis-aksam.jpg" aria-label="Büyüt: otel akşam"><img src="varliklar/ozkaymak/oteller/select/dis-aksam.jpg" alt="Özkaymak Select Resort Hotel: otel akşam" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/havuz-hava.jpg" aria-label="Büyüt: havuz alanı havadan"><img src="varliklar/ozkaymak/oteller/select/havuz-hava.jpg" alt="Özkaymak Select Resort Hotel: havuz alanı havadan" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/oda-standart.jpg" aria-label="Büyüt: standart oda"><img src="varliklar/ozkaymak/oteller/select/oda-standart.jpg" alt="Özkaymak Select Resort Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/oda-deniz.jpg" aria-label="Büyüt: deniz manzaralı oda"><img src="varliklar/ozkaymak/oteller/select/oda-deniz.jpg" alt="Özkaymak Select Resort Hotel: deniz manzaralı oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/oda-aile.jpg" aria-label="Büyüt: aile odası"><img src="varliklar/ozkaymak/oteller/select/oda-aile.jpg" alt="Özkaymak Select Resort Hotel: aile odası" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/oda-deluxe.jpg" aria-label="Büyüt: aile deluxe oda"><img src="varliklar/ozkaymak/oteller/select/oda-deluxe.jpg" alt="Özkaymak Select Resort Hotel: aile deluxe oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/balkon-deniz.jpg" aria-label="Büyüt: balkondan deniz manzarası"><img src="varliklar/ozkaymak/oteller/select/balkon-deniz.jpg" alt="Özkaymak Select Resort Hotel: balkondan deniz manzarası" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/kapali-havuz.jpg" aria-label="Büyüt: kapalı havuz"><img src="varliklar/ozkaymak/oteller/select/kapali-havuz.jpg" alt="Özkaymak Select Resort Hotel: kapalı havuz" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/select/restoran.jpg" aria-label="Büyüt: restoran"><img src="varliklar/ozkaymak/oteller/select/restoran.jpg" alt="Özkaymak Select Resort Hotel: restoran" width="1365" height="768" loading="lazy" decoding="async"></button></li></ul>
+  </div>
+</section>
+<section class="bolum otel bolum--koyu" id="incekum" data-tema="koyu" data-bolge="alanya" aria-labelledby="incekum-baslik">
+  <p class="dev-yazi" aria-hidden="true">İNCEKUM</p>
+  <div class="bolum-bas">
+    <p class="etiket">03 — Avsallar · Alanya</p>
+    <h2 class="baslik-2" id="incekum-baslik"><span class="soluk">ÖZKAYMAK</span><br>İNCEKUM HOTEL</h2>
+  </div>
+  <article class="satir otel-satir">
+    <div class="satir-sol belir belir--sol">
+      <div class="kucuk-gorsel kucuk-gorsel--dik"><img src="varliklar/ozkaymak/oteller/incekum/oda-deniz.jpg" alt="Özkaymak İncekum Hotel: deniz manzaralı oda" width="1365" height="768" loading="lazy" decoding="async"></div>
+      <h3>Özkaymak İncekum Hotel</h3>
+      <p class="kim">İncekum Cad. No:10, Avsallar, Alanya / Antalya<br><a href="tel:+902427256003">+90 242 725 60 03</a></p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">Avsallar’da, İncekum’da; deniz manzaralı ve aile odalarıyla aileler için.</p>
+      <div class="otel-bilgi" data-sirali>
+        <div>
+          <p class="otel-bilgi__bas">Oda tipleri ve alanları</p>
+          <table class="tablo otel-oda"><thead><tr><th scope="col">Oda tipi</th><th scope="col">Alan</th></tr></thead><tbody><tr><td>Standart oda</td><td>32 m²</td></tr><tr><td>Deniz manzaralı standart</td><td>32 m²</td></tr><tr><td>Aile odası</td><td>52 m²</td></tr><tr><td>Aile suite</td><td>42 m²</td></tr></tbody></table>
+        </div>
+        <div>
+          <p class="otel-bilgi__bas">Olanaklar</p>
+          <ul class="otel-olanak"><li>Spa &amp; wellness</li><li>Restoran &amp; bar</li><li>Aile odaları</li></ul>
+          <dl class="otel-kunye"><div><dt>Adres</dt><dd>İncekum Cad. No:10, Avsallar, Alanya / Antalya</dd></div><div><dt>Telefon</dt><dd><a href="tel:+902427256003">+90 242 725 60 03</a></dd></div></dl>
+        </div>
+      </div>
+      <div class="otel-eylem">
+        <a class="dugme dugme--kirmizi" href="bilet.html?nereye=Alanya">Bu otele Özkaymak ile git <span class="ok" aria-hidden="true">→</span></a>
+        <span class="otel-eylem__baglanti"><a class="baglanti-ok" href="http://incekum.ozkaymakhotels.com.tr/rezervasyon" target="_blank" rel="noopener">Rezervasyon <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="http://incekum.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Resmi site <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="https://www.google.com/maps/search/?api=1&query=%C3%96zkaymak%20%C4%B0ncekum%20Hotel%2C%20%C4%B0ncekum%20Cad.%20No%3A10%2C%20Avsallar%2C%20Alanya%20/%20Antalya" target="_blank" rel="noopener">Haritada aç <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <p class="kucuk">Oda rezervasyonu otelin resmi sitesinde yapılır.</p>
+    </div>
+  </article>
+  <div class="galeri" data-galeri="incekum">
+    <div class="galeri__ust">
+      <p class="etiket">Galeri · <span class="galeri__sayac" aria-live="polite"><b>01</b> / 09</span></p>
+      <div class="galeri__oklar">
+        <button type="button" class="galeri__ok" data-yon="-1" aria-label="Özkaymak İncekum Hotel galerisi: önceki">←</button>
+        <button type="button" class="galeri__ok" data-yon="1" aria-label="Özkaymak İncekum Hotel galerisi: sonraki">→</button>
+      </div>
+    </div>
+    <ul class="galeri__serit" tabindex="0" aria-label="Özkaymak İncekum Hotel fotoğrafları"><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/dis-hava-plaj.jpg" aria-label="Büyüt: otel ve plaj havadan"><img src="varliklar/ozkaymak/oteller/incekum/dis-hava-plaj.jpg" alt="Özkaymak İncekum Hotel: otel ve plaj havadan" width="1800" height="750" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/havuz.jpg" aria-label="Büyüt: havuz"><img src="varliklar/ozkaymak/oteller/incekum/havuz.jpg" alt="Özkaymak İncekum Hotel: havuz" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/havuz2.jpg" aria-label="Büyüt: havuz"><img src="varliklar/ozkaymak/oteller/incekum/havuz2.jpg" alt="Özkaymak İncekum Hotel: havuz" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/oda-deniz.jpg" aria-label="Büyüt: deniz manzaralı oda"><img src="varliklar/ozkaymak/oteller/incekum/oda-deniz.jpg" alt="Özkaymak İncekum Hotel: deniz manzaralı oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/oda.jpg" aria-label="Büyüt: standart oda"><img src="varliklar/ozkaymak/oteller/incekum/oda.jpg" alt="Özkaymak İncekum Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/oda2.jpg" aria-label="Büyüt: oda"><img src="varliklar/ozkaymak/oteller/incekum/oda2.jpg" alt="Özkaymak İncekum Hotel: oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/oda3.jpg" aria-label="Büyüt: oda"><img src="varliklar/ozkaymak/oteller/incekum/oda3.jpg" alt="Özkaymak İncekum Hotel: oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/hamam.jpg" aria-label="Büyüt: hamam"><img src="varliklar/ozkaymak/oteller/incekum/hamam.jpg" alt="Özkaymak İncekum Hotel: hamam" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/incekum/restoran.jpg" aria-label="Büyüt: restoran"><img src="varliklar/ozkaymak/oteller/incekum/restoran.jpg" alt="Özkaymak İncekum Hotel: restoran" width="1365" height="768" loading="lazy" decoding="async"></button></li></ul>
+  </div>
+</section>
+<section class="bolum otel" id="falez" data-bolge="antalya" aria-labelledby="falez-baslik">
+  <p class="dev-yazi" aria-hidden="true">FALEZ</p>
+  <div class="bolum-bas">
+    <p class="etiket">04 — Muratpaşa · Antalya</p>
+    <h2 class="baslik-2" id="falez-baslik"><span class="soluk">ÖZKAYMAK</span><br>FALEZ HOTEL</h2>
+  </div>
+  <article class="satir otel-satir">
+    <div class="satir-sol belir belir--sol">
+      <div class="kucuk-gorsel kucuk-gorsel--dik"><img src="varliklar/ozkaymak/oteller/falez/oda-teras.webp" alt="Özkaymak Falez Hotel: teraslı oda" width="2560" height="1440" loading="lazy" decoding="async"></div>
+      <h3>Özkaymak Falez Hotel</h3>
+      <p class="kim">Tarık Akıltopu Cd., Muratpaşa / Antalya<br><a href="tel:+902423521993">+90 242 352 19 93</a></p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">Antalya şehir merkezinde, deniz kıyısında; havuzları, spa’sı ve 600 kişilik toplantı salonuyla.</p>
+      <div class="otel-bilgi" data-sirali>
+        <div>
+          <p class="otel-bilgi__bas">Oda tipleri ve alanları</p>
+          <table class="tablo otel-oda"><thead><tr><th scope="col">Oda tipi</th><th scope="col">Alan</th></tr></thead><tbody><tr><td>City oda</td><td>28 m²</td></tr><tr><td>Standart oda</td><td>28 m²</td></tr><tr><td>Suite</td><td>58 m²</td></tr></tbody></table>
+        </div>
+        <div>
+          <p class="otel-bilgi__bas">Olanaklar</p>
+          <ul class="otel-olanak"><li>Açık havuz</li><li>Kapalı havuz</li><li>Çocuk havuzu</li><li>Su kaydırağı</li><li>Spa</li><li>Tenis</li><li>Restoran &amp; bar</li><li>Toplantı salonu · 600 kişi, 555 m²</li></ul>
+          <dl class="otel-kunye"><div><dt>Adres</dt><dd>Tarık Akıltopu Cd., Muratpaşa / Antalya</dd></div><div><dt>Telefon</dt><dd><a href="tel:+902423521993">+90 242 352 19 93</a></dd></div></dl>
+        </div>
+      </div>
+      <div class="otel-eylem">
+        <a class="dugme dugme--kirmizi" href="bilet.html?nereye=Antalya">Bu otele Özkaymak ile git <span class="ok" aria-hidden="true">→</span></a>
+        <span class="otel-eylem__baglanti"><a class="baglanti-ok" href="http://falez.ozkaymakhotels.com.tr/rezervasyon" target="_blank" rel="noopener">Rezervasyon <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="http://falez.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Resmi site <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="https://www.google.com/maps/search/?api=1&query=%C3%96zkaymak%20Falez%20Hotel%2C%20Tar%C4%B1k%20Ak%C4%B1ltopu%20Cd.%2C%20Muratpa%C5%9Fa%20/%20Antalya" target="_blank" rel="noopener">Haritada aç <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <p class="kucuk">Oda rezervasyonu otelin resmi sitesinde yapılır.</p>
+    </div>
+  </article>
+  <div class="galeri" data-galeri="falez">
+    <div class="galeri__ust">
+      <p class="etiket">Galeri · <span class="galeri__sayac" aria-live="polite"><b>01</b> / 09</span></p>
+      <div class="galeri__oklar">
+        <button type="button" class="galeri__ok" data-yon="-1" aria-label="Özkaymak Falez Hotel galerisi: önceki">←</button>
+        <button type="button" class="galeri__ok" data-yon="1" aria-label="Özkaymak Falez Hotel galerisi: sonraki">→</button>
+      </div>
+    </div>
+    <ul class="galeri__serit" tabindex="0" aria-label="Özkaymak Falez Hotel fotoğrafları"><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/dis-havuz.webp" aria-label="Büyüt: dış havuz ve otel binası"><img src="varliklar/ozkaymak/oteller/falez/dis-havuz.webp" alt="Özkaymak Falez Hotel: dış havuz ve otel binası" width="2560" height="1440" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/dis-sahil-hava.webp" aria-label="Büyüt: otel ve sahil havadan"><img src="varliklar/ozkaymak/oteller/falez/dis-sahil-hava.webp" alt="Özkaymak Falez Hotel: otel ve sahil havadan" width="2560" height="1440" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/havuz-hava.webp" aria-label="Büyüt: havuz alanı havadan"><img src="varliklar/ozkaymak/oteller/falez/havuz-hava.webp" alt="Özkaymak Falez Hotel: havuz alanı havadan" width="2560" height="1440" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/oda-teras.webp" aria-label="Büyüt: teraslı oda"><img src="varliklar/ozkaymak/oteller/falez/oda-teras.webp" alt="Özkaymak Falez Hotel: teraslı oda" width="2560" height="1440" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/oda-yatak.webp" aria-label="Büyüt: oda"><img src="varliklar/ozkaymak/oteller/falez/oda-yatak.webp" alt="Özkaymak Falez Hotel: oda" width="2560" height="1440" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/kapali-havuz.jpg" aria-label="Büyüt: kapalı havuz"><img src="varliklar/ozkaymak/oteller/falez/kapali-havuz.jpg" alt="Özkaymak Falez Hotel: kapalı havuz" width="1152" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/hamam.webp" aria-label="Büyüt: hamam"><img src="varliklar/ozkaymak/oteller/falez/hamam.webp" alt="Özkaymak Falez Hotel: hamam" width="2560" height="1440" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/bufe.webp" aria-label="Büyüt: açık büfe"><img src="varliklar/ozkaymak/oteller/falez/bufe.webp" alt="Özkaymak Falez Hotel: açık büfe" width="2560" height="1440" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/falez/restoran.webp" aria-label="Büyüt: restoran"><img src="varliklar/ozkaymak/oteller/falez/restoran.webp" alt="Özkaymak Falez Hotel: restoran" width="2560" height="1440" loading="lazy" decoding="async"></button></li></ul>
+  </div>
+</section>
+<section class="bolum otel bolum--beyaz" id="otem" data-bolge="kemer" aria-labelledby="otem-baslik">
+  <p class="dev-yazi" aria-hidden="true">OTEM</p>
+  <div class="bolum-bas">
+    <p class="etiket">05 — Kemer · Antalya</p>
+    <h2 class="baslik-2" id="otem-baslik"><span class="soluk">ÖZKAYMAK</span><br>OTEM HOTEL</h2>
+  </div>
+  <article class="satir otel-satir">
+    <div class="satir-sol belir belir--sol">
+      <div class="kucuk-gorsel kucuk-gorsel--dik"><img src="varliklar/ozkaymak/oteller/otem/oda.jpg" alt="Özkaymak Otem Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></div>
+      <h3>Özkaymak Otem Hotel</h3>
+      <p class="kim">Merkez Mah. Barış Manço Cad. No:1, Kemer / Antalya<br><a href="tel:+902423402419">+90 242 340 24 19</a></p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">Kemer merkezde, denize sıfır; restoran ve barıyla sade bir sahil oteli.</p>
+      <div class="otel-bilgi" data-sirali>
+        <div>
+          <p class="otel-bilgi__bas">Oda tipleri ve alanları</p>
+          <table class="tablo otel-oda"><thead><tr><th scope="col">Oda tipi</th><th scope="col">Alan</th></tr></thead><tbody><tr><td>Standart oda</td><td>32 m²</td></tr></tbody></table>
+        </div>
+        <div>
+          <p class="otel-bilgi__bas">Olanaklar</p>
+          <ul class="otel-olanak"><li>Denize sıfır</li><li>Restoran &amp; bar</li></ul>
+          <dl class="otel-kunye"><div><dt>Adres</dt><dd>Merkez Mah. Barış Manço Cad. No:1, Kemer / Antalya</dd></div><div><dt>Telefon</dt><dd><a href="tel:+902423402419">+90 242 340 24 19</a></dd></div></dl>
+        </div>
+      </div>
+      <div class="otel-eylem">
+        <a class="dugme dugme--kirmizi" href="bilet.html?nereye=Antalya">Bu otele Özkaymak ile git <span class="ok" aria-hidden="true">→</span></a>
+        <span class="otel-eylem__baglanti"><a class="baglanti-ok" href="http://otem.ozkaymakhotels.com.tr/rezervasyon" target="_blank" rel="noopener">Rezervasyon <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="http://otem.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Resmi site <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="https://www.google.com/maps/search/?api=1&query=%C3%96zkaymak%20Otem%20Hotel%2C%20Merkez%20Mah.%20Bar%C4%B1%C5%9F%20Man%C3%A7o%20Cad.%20No%3A1%2C%20Kemer%20/%20Antalya" target="_blank" rel="noopener">Haritada aç <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <p class="kucuk">Oda rezervasyonu otelin resmi sitesinde yapılır.</p>
+    </div>
+  </article>
+  <div class="galeri" data-galeri="otem">
+    <div class="galeri__ust">
+      <p class="etiket">Galeri · <span class="galeri__sayac" aria-live="polite"><b>01</b> / 08</span></p>
+      <div class="galeri__oklar">
+        <button type="button" class="galeri__ok" data-yon="-1" aria-label="Özkaymak Otem Hotel galerisi: önceki">←</button>
+        <button type="button" class="galeri__ok" data-yon="1" aria-label="Özkaymak Otem Hotel galerisi: sonraki">→</button>
+      </div>
+    </div>
+    <ul class="galeri__serit" tabindex="0" aria-label="Özkaymak Otem Hotel fotoğrafları"><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/otem/dis-hava.jpg" aria-label="Büyüt: otel ve çevresi havadan"><img src="varliklar/ozkaymak/oteller/otem/dis-hava.jpg" alt="Özkaymak Otem Hotel: otel ve çevresi havadan" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/otem/dis-havuz.jpg" aria-label="Büyüt: dış havuz ve otel binası"><img src="varliklar/ozkaymak/oteller/otem/dis-havuz.jpg" alt="Özkaymak Otem Hotel: dış havuz ve otel binası" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/otem/plaj-hava.jpg" aria-label="Büyüt: plaj havadan"><img src="varliklar/ozkaymak/oteller/otem/plaj-hava.jpg" alt="Özkaymak Otem Hotel: plaj havadan" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/otem/plaj-hava2.jpg" aria-label="Büyüt: plaj ve sahil havadan"><img src="varliklar/ozkaymak/oteller/otem/plaj-hava2.jpg" alt="Özkaymak Otem Hotel: plaj ve sahil havadan" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/otem/liman-hava.jpg" aria-label="Büyüt: Kemer limanı havadan"><img src="varliklar/ozkaymak/oteller/otem/liman-hava.jpg" alt="Özkaymak Otem Hotel: Kemer limanı havadan" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/otem/oda.jpg" aria-label="Büyüt: standart oda"><img src="varliklar/ozkaymak/oteller/otem/oda.jpg" alt="Özkaymak Otem Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/otem/restoran.jpg" aria-label="Büyüt: restoran"><img src="varliklar/ozkaymak/oteller/otem/restoran.jpg" alt="Özkaymak Otem Hotel: restoran" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/otem/yemek.jpg" aria-label="Büyüt: yemek servisi"><img src="varliklar/ozkaymak/oteller/otem/yemek.jpg" alt="Özkaymak Otem Hotel: yemek servisi" width="1365" height="768" loading="lazy" decoding="async"></button></li></ul>
+  </div>
+</section>
+<section class="bolum otel bolum--koyu" id="marina" data-tema="koyu" data-bolge="kemer" aria-labelledby="marina-baslik">
+  <p class="dev-yazi" aria-hidden="true">MARINA</p>
+  <div class="bolum-bas">
+    <p class="etiket">06 — Kemer · Antalya</p>
+    <h2 class="baslik-2" id="marina-baslik"><span class="soluk">ÖZKAYMAK</span><br>MARINA HOTEL</h2>
+  </div>
+  <article class="satir otel-satir">
+    <div class="satir-sol belir belir--sol">
+      <div class="kucuk-gorsel kucuk-gorsel--dik"><img src="varliklar/ozkaymak/oteller/marina/oda.jpg" alt="Özkaymak Marina Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></div>
+      <h3>Özkaymak Marina Hotel</h3>
+      <p class="kim">Onno Tunç Cd. No:7, Kemer / Antalya<br><a href="tel:+902427450453">+90 242 745 04 53</a></p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">Kemer’de, Onno Tunç Caddesi’nde; havuzlu bahçesi ve deniz manzaralı aile odalarıyla.</p>
+      <div class="otel-bilgi" data-sirali>
+        <div>
+          <p class="otel-bilgi__bas">Oda tipleri ve alanları</p>
+          <table class="tablo otel-oda"><thead><tr><th scope="col">Oda tipi</th><th scope="col">Alan</th></tr></thead><tbody><tr><td>Standart oda</td><td>26 m²</td></tr><tr><td>Deniz manzaralı standart</td><td>26 m²</td></tr><tr><td>Aile odası</td><td>52 m²</td></tr><tr><td>Deniz manzaralı aile</td><td>52 m²</td></tr></tbody></table>
+        </div>
+        <div>
+          <p class="otel-bilgi__bas">Olanaklar</p>
+          <ul class="otel-olanak"><li>Restoran &amp; bar</li><li>Aile odaları</li></ul>
+          <dl class="otel-kunye"><div><dt>Adres</dt><dd>Onno Tunç Cd. No:7, Kemer / Antalya</dd></div><div><dt>Telefon</dt><dd><a href="tel:+902427450453">+90 242 745 04 53</a></dd></div></dl>
+        </div>
+      </div>
+      <div class="otel-eylem">
+        <a class="dugme dugme--kirmizi" href="bilet.html?nereye=Antalya">Bu otele Özkaymak ile git <span class="ok" aria-hidden="true">→</span></a>
+        <span class="otel-eylem__baglanti"><a class="baglanti-ok" href="http://marina.ozkaymakhotels.com.tr/rezervasyon" target="_blank" rel="noopener">Rezervasyon <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="http://marina.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Resmi site <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="https://www.google.com/maps/search/?api=1&query=%C3%96zkaymak%20Marina%20Hotel%2C%20Onno%20Tun%C3%A7%20Cd.%20No%3A7%2C%20Kemer%20/%20Antalya" target="_blank" rel="noopener">Haritada aç <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <p class="kucuk">Oda rezervasyonu otelin resmi sitesinde yapılır.</p>
+    </div>
+  </article>
+  <div class="galeri" data-galeri="marina">
+    <div class="galeri__ust">
+      <p class="etiket">Galeri · <span class="galeri__sayac" aria-live="polite"><b>01</b> / 07</span></p>
+      <div class="galeri__oklar">
+        <button type="button" class="galeri__ok" data-yon="-1" aria-label="Özkaymak Marina Hotel galerisi: önceki">←</button>
+        <button type="button" class="galeri__ok" data-yon="1" aria-label="Özkaymak Marina Hotel galerisi: sonraki">→</button>
+      </div>
+    </div>
+    <ul class="galeri__serit" tabindex="0" aria-label="Özkaymak Marina Hotel fotoğrafları"><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/marina/dis-havuz.jpg" aria-label="Büyüt: dış havuz ve otel binası"><img src="varliklar/ozkaymak/oteller/marina/dis-havuz.jpg" alt="Özkaymak Marina Hotel: dış havuz ve otel binası" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/marina/dis-havuz-gunbatimi.jpg" aria-label="Büyüt: havuz ve otel gün batımında"><img src="varliklar/ozkaymak/oteller/marina/dis-havuz-gunbatimi.jpg" alt="Özkaymak Marina Hotel: havuz ve otel gün batımında" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/marina/dis-hava.jpg" aria-label="Büyüt: otel ve çevresi havadan"><img src="varliklar/ozkaymak/oteller/marina/dis-hava.jpg" alt="Özkaymak Marina Hotel: otel ve çevresi havadan" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/marina/kemer-hava.jpg" aria-label="Büyüt: Kemer ve otel havadan"><img src="varliklar/ozkaymak/oteller/marina/kemer-hava.jpg" alt="Özkaymak Marina Hotel: Kemer ve otel havadan" width="1920" height="1080" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/marina/marina-hava.jpg" aria-label="Büyüt: Kemer marinası havadan"><img src="varliklar/ozkaymak/oteller/marina/marina-hava.jpg" alt="Özkaymak Marina Hotel: Kemer marinası havadan" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/marina/oda.jpg" aria-label="Büyüt: standart oda"><img src="varliklar/ozkaymak/oteller/marina/oda.jpg" alt="Özkaymak Marina Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/marina/lobi-restoran.jpg" aria-label="Büyüt: lobi ve restoran"><img src="varliklar/ozkaymak/oteller/marina/lobi-restoran.jpg" alt="Özkaymak Marina Hotel: lobi ve restoran" width="1365" height="768" loading="lazy" decoding="async"></button></li></ul>
+  </div>
+</section>
+<section class="bolum otel" id="park" data-bolge="konya" aria-labelledby="park-baslik">
+  <p class="dev-yazi" aria-hidden="true">PARK</p>
+  <div class="bolum-bas">
+    <p class="etiket">07 — Selçuklu · Konya</p>
+    <h2 class="baslik-2" id="park-baslik"><span class="soluk">ÖZKAYMAK</span><br>PARK HOTEL</h2>
+  </div>
+  <article class="satir otel-satir">
+    <div class="satir-sol belir belir--sol">
+      <div class="kucuk-gorsel kucuk-gorsel--dik"><img src="varliklar/ozkaymak/oteller/park/oda.jpg" alt="Özkaymak Park Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></div>
+      <h3>Özkaymak Park Hotel</h3>
+      <p class="kim">Feritpaşa Mah. Araklı Sk. No:1, Selçuklu / Konya<br><a href="tel:+903322333770">+90 332 233 37 70</a></p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">Grubun turizmdeki ilk adımı 1974’te Özkaymak Park Otel’le atıldı. Bugün Selçuklu’da, yeşillikler içinde.</p>
+      <div class="otel-bilgi" data-sirali>
+        <div>
+          <p class="otel-bilgi__bas">Oda tipleri ve alanları</p>
+          <table class="tablo otel-oda"><thead><tr><th scope="col">Oda tipi</th><th scope="col">Alan</th></tr></thead><tbody><tr><td>Standart oda</td><td>30 m²</td></tr></tbody></table>
+        </div>
+        <div>
+          <p class="otel-bilgi__bas">Olanaklar</p>
+          <ul class="otel-olanak"><li>Restoran &amp; bar</li></ul>
+          <dl class="otel-kunye"><div><dt>Adres</dt><dd>Feritpaşa Mah. Araklı Sk. No:1, Selçuklu / Konya</dd></div><div><dt>Telefon</dt><dd><a href="tel:+903322333770">+90 332 233 37 70</a></dd></div><div><dt>Ulaşım</dt><dd>Otogara 14 km, havalimanına 18 km</dd></div></dl>
+        </div>
+      </div>
+      <div class="otel-eylem">
+        <a class="dugme" href="bilet.html?nereye=Konya">Konya seferleri <span class="ok" aria-hidden="true">→</span></a>
+        <span class="otel-eylem__baglanti"><a class="baglanti-ok" href="tel:+903322333770">Rezervasyon için ara <span aria-hidden="true">→</span></a>
+        <a class="baglanti-ok" href="http://park.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Resmi site <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="https://www.google.com/maps/search/?api=1&query=%C3%96zkaymak%20Park%20Hotel%2C%20Feritpa%C5%9Fa%20Mah.%20Arakl%C4%B1%20Sk.%20No%3A1%2C%20Sel%C3%A7uklu%20/%20Konya" target="_blank" rel="noopener">Haritada aç <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <p class="kucuk">Otelin sitesinde çevrim içi rezervasyon sayfası yok; rezervasyon telefonla.</p>
+    </div>
+  </article>
+  <div class="galeri" data-galeri="park">
+    <div class="galeri__ust">
+      <p class="etiket">Galeri · <span class="galeri__sayac" aria-live="polite"><b>01</b> / 04</span></p>
+      <div class="galeri__oklar">
+        <button type="button" class="galeri__ok" data-yon="-1" aria-label="Özkaymak Park Hotel galerisi: önceki">←</button>
+        <button type="button" class="galeri__ok" data-yon="1" aria-label="Özkaymak Park Hotel galerisi: sonraki">→</button>
+      </div>
+    </div>
+    <ul class="galeri__serit" tabindex="0" aria-label="Özkaymak Park Hotel fotoğrafları"><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/park/dis-bahce.jpg" aria-label="Büyüt: otel ve bahçesi"><img src="varliklar/ozkaymak/oteller/park/dis-bahce.jpg" alt="Özkaymak Park Hotel: otel ve bahçesi" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/park/dis.jpg" aria-label="Büyüt: otel binası"><img src="varliklar/ozkaymak/oteller/park/dis.jpg" alt="Özkaymak Park Hotel: otel binası" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/park/oda.jpg" aria-label="Büyüt: standart oda"><img src="varliklar/ozkaymak/oteller/park/oda.jpg" alt="Özkaymak Park Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/park/restoran.jpg" aria-label="Büyüt: restoran"><img src="varliklar/ozkaymak/oteller/park/restoran.jpg" alt="Özkaymak Park Hotel: restoran" width="1365" height="768" loading="lazy" decoding="async"></button></li></ul>
+  </div>
+</section>
+<section class="bolum otel bolum--beyaz" id="konya" data-bolge="konya" aria-labelledby="konya-baslik">
+  <p class="dev-yazi" aria-hidden="true">KONYA</p>
+  <div class="bolum-bas">
+    <p class="etiket">08 — Selçuklu · Konya</p>
+    <h2 class="baslik-2" id="konya-baslik"><span class="soluk">ÖZKAYMAK</span><br>KONYA HOTEL</h2>
+  </div>
+  <article class="satir otel-satir">
+    <div class="satir-sol belir belir--sol">
+      <div class="kucuk-gorsel kucuk-gorsel--dik"><img src="varliklar/ozkaymak/oteller/konya/oda2.jpg" alt="Özkaymak Konya Hotel: oda" width="1365" height="768" loading="lazy" decoding="async"></div>
+      <h3>Özkaymak Konya Hotel</h3>
+      <p class="kim">Musalla Bağları Mah. Ahmet Hilmi Nalçacı Cd. No:92, Selçuklu / Konya<br><a href="tel:+903322378720">+90 332 237 87 20</a></p>
+    </div>
+    <div class="satir-sag">
+      <p class="buyuk belir">Selçuklu’da; fitness, hamam ve saunasıyla iş ve şehir seyahati için.</p>
+      <div class="otel-bilgi" data-sirali>
+        <div>
+          <p class="otel-bilgi__bas">Oda tipleri ve alanları</p>
+          <table class="tablo otel-oda"><thead><tr><th scope="col">Oda tipi</th><th scope="col">Alan</th></tr></thead><tbody><tr><td>Standart oda</td><td>30 m²</td></tr></tbody></table>
+        </div>
+        <div>
+          <p class="otel-bilgi__bas">Olanaklar</p>
+          <ul class="otel-olanak"><li>Fitness</li><li>Hamam</li><li>Sauna</li><li>Restoran &amp; bar</li></ul>
+          <dl class="otel-kunye"><div><dt>Adres</dt><dd>Musalla Bağları Mah. Ahmet Hilmi Nalçacı Cd. No:92, Selçuklu / Konya</dd></div><div><dt>Telefon</dt><dd><a href="tel:+903322378720">+90 332 237 87 20</a></dd></div></dl>
+        </div>
+      </div>
+      <div class="otel-eylem">
+        <a class="dugme" href="bilet.html?nereye=Konya">Konya seferleri <span class="ok" aria-hidden="true">→</span></a>
+        <span class="otel-eylem__baglanti"><a class="baglanti-ok" href="tel:+903322378720">Rezervasyon için ara <span aria-hidden="true">→</span></a>
+        <a class="baglanti-ok" href="http://konya.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Resmi site <span aria-hidden="true">↗</span></a>
+        <a class="baglanti-ok" href="https://www.google.com/maps/search/?api=1&query=%C3%96zkaymak%20Konya%20Hotel%2C%20Musalla%20Ba%C4%9Flar%C4%B1%20Mah.%20Ahmet%20Hilmi%20Nal%C3%A7ac%C4%B1%20Cd.%20No%3A92%2C%20Sel%C3%A7uklu%20/%20Konya" target="_blank" rel="noopener">Haritada aç <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <p class="kucuk">Otelin sitesinde çevrim içi rezervasyon sayfası yok; rezervasyon telefonla.</p>
+    </div>
+  </article>
+  <div class="galeri" data-galeri="konya">
+    <div class="galeri__ust">
+      <p class="etiket">Galeri · <span class="galeri__sayac" aria-live="polite"><b>01</b> / 09</span></p>
+      <div class="galeri__oklar">
+        <button type="button" class="galeri__ok" data-yon="-1" aria-label="Özkaymak Konya Hotel galerisi: önceki">←</button>
+        <button type="button" class="galeri__ok" data-yon="1" aria-label="Özkaymak Konya Hotel galerisi: sonraki">→</button>
+      </div>
+    </div>
+    <ul class="galeri__serit" tabindex="0" aria-label="Özkaymak Konya Hotel fotoğrafları"><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/dis-gunduz.jpg" aria-label="Büyüt: otel binası"><img src="varliklar/ozkaymak/oteller/konya/dis-gunduz.jpg" alt="Özkaymak Konya Hotel: otel binası" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/dis-giris.jpg" aria-label="Büyüt: otel girişi akşam"><img src="varliklar/ozkaymak/oteller/konya/dis-giris.jpg" alt="Özkaymak Konya Hotel: otel girişi akşam" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/oda.jpg" aria-label="Büyüt: standart oda"><img src="varliklar/ozkaymak/oteller/konya/oda.jpg" alt="Özkaymak Konya Hotel: standart oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/oda2.jpg" aria-label="Büyüt: oda"><img src="varliklar/ozkaymak/oteller/konya/oda2.jpg" alt="Özkaymak Konya Hotel: oda" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/kahvalti.jpg" aria-label="Büyüt: kahvaltı büfesi"><img src="varliklar/ozkaymak/oteller/konya/kahvalti.jpg" alt="Özkaymak Konya Hotel: kahvaltı büfesi" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/restoran-bufe.jpg" aria-label="Büyüt: restoran büfesi"><img src="varliklar/ozkaymak/oteller/konya/restoran-bufe.jpg" alt="Özkaymak Konya Hotel: restoran büfesi" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/restoran.jpg" aria-label="Büyüt: restoran"><img src="varliklar/ozkaymak/oteller/konya/restoran.jpg" alt="Özkaymak Konya Hotel: restoran" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/restoran2.jpg" aria-label="Büyüt: restoran"><img src="varliklar/ozkaymak/oteller/konya/restoran2.jpg" alt="Özkaymak Konya Hotel: restoran" width="1365" height="768" loading="lazy" decoding="async"></button></li><li><button type="button" class="galeri__oge" data-buyuk="varliklar/ozkaymak/oteller/konya/yemek.jpg" aria-label="Büyüt: yemek servisi"><img src="varliklar/ozkaymak/oteller/konya/yemek.jpg" alt="Özkaymak Konya Hotel: yemek servisi" width="1365" height="768" loading="lazy" decoding="async"></button></li></ul>
+  </div>
+</section>
+
+<dialog class="isik-kutusu" aria-label="Fotoğraf">
+  <button type="button" class="isik-kutusu__kapat" aria-label="Kapat">×</button>
+  <button type="button" class="isik-kutusu__ok isik-kutusu__ok--sol" data-yon="-1" aria-label="Önceki fotoğraf">←</button>
+  <figure><img src="" alt=""><figcaption></figcaption></figure>
+  <button type="button" class="isik-kutusu__ok isik-kutusu__ok--sag" data-yon="1" aria-label="Sonraki fotoğraf">→</button>
+</dialog>
+</main>
+
+<!-- İLETİŞİM / ALT BİLGİ -->
+<footer class="alt" data-tema="koyu">
+  <div class="alt-ust">
+    <div>
+      <p class="etiket">Çağrı merkezi · 7/24</p>
+      <a class="alt-tel" href="tel:4444206">444 42 06</a>
+    </div>
+    <div class="alt-bilgi">
+      <p>Konya Şehirlerarası Otobüs Terminali No: 23-24<br>Selçuklu / Konya</p>
+      <p><a href="mailto:seyahat@ozkaymak.com.tr">seyahat@ozkaymak.com.tr</a><br>WhatsApp <a href="https://wa.me/905496200642">0549 620 06 42</a> · <a href="https://wa.me/905497416625">0549 741 66 25</a></p>
+    </div>
+  </div>
+  <nav class="alt-harita" aria-label="Site haritası">
+    <div><h4><a href="online-islemler.html">Online İşlemler</a></h4><ul>
+      <li><a href="bilet.html">Bilet Al</a></li><li><a href="online-islemler.html#pnr">PNR ile Arama</a></li><li><a href="online-islemler.html#ebilet">E-bilet İşlemleri</a></li><li><a href="uyelik.html">Üyelik</a></li></ul></div>
+    <div><h4><a href="kurumsal.html">Kurumsal</a></h4><ul>
+      <li><a href="kurumsal.html#tarihce">Tarihçemiz</a></li><li><a href="kurumsal.html#misyon-vizyon">Misyon ve Vizyon</a></li><li><a href="kurumsal.html#hizmetler">Hizmetlerimiz</a></li><li><a href="kurumsal.html#haberler">Haberler</a></li><li><a href="kurumsal.html#sikayet-oneri">Şikâyet ve Öneri</a></li></ul></div>
+    <div><h4><a href="seyahat-bilgileri.html">Seyahat Bilgileri</a></h4><ul>
+      <li><a href="seyahat-bilgileri.html#servisler">Servislerimiz</a></li><li><a href="seyahat-bilgileri.html#subeler">Şubelerimiz</a></li><li><a href="seyahat-bilgileri.html#yolcu-haklari">Yolcu Hakları</a></li><li><a href="filo.html">Filomuz</a></li></ul></div>
+    <div><h4><a href="oteller.html">Oteller</a></h4><ul>
+      <li><a href="oteller.html#select">Select Resort</a></li><li><a href="oteller.html#incekum">İncekum</a></li><li><a href="oteller.html#falez">Falez</a></li><li><a href="oteller.html#otem">Otem</a></li><li><a href="oteller.html#marina">Marina</a></li><li><a href="oteller.html#park">Park</a></li><li><a href="oteller.html#konya">Konya Hotel</a></li></ul></div>
+    <div><h4><a href="kampanyalar.html">Kampanyalar</a></h4><ul>
+      <li><a href="kampanyalar.html#para-puan">+PARA puan</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+  </nav>
+  <div class="alt-son">
+    <img src="img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27">
+    <nav aria-label="Yasal metinler">
+      <a href="yasal.html#kvkk">KVKK</a><a href="yasal.html#gizlilik-cerez">Gizlilik ve çerez</a><a href="yasal.html#on-bilgilendirme">Ön bilgilendirme</a><a href="yasal.html#mesafeli-satis">Mesafeli satış</a><a href="yasal.html#kullanim-sartlari">Kullanım şartları</a>
+    </nav>
+    <span>Tasarım önerisi, demo site: satış yapılmaz.</span>
+  </div>
+</footer>
+
+<script src="js/ortak.js"></script>
+<script src="js/oteller.js" defer></script>
+</body>
+</html>

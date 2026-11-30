@@ -1,0 +1,142 @@
+/* Özkaymak site v3 — Online İşlemler (P4). Yalnız bu sayfa. Ortak dil css/tasarim.css'te. */
+
+/* ---------- SAYFA BAŞI ---------- */
+.oi-bas{min-height:92vh}
+.oi-yollar{display:flex;flex-wrap:wrap;gap:12px;margin-top:3.4vh}
+.oi-uye{margin-top:18px;font-size:12.5px;color:var(--gri)}
+.oi-uye a{color:var(--logo);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.oi-uye a:hover{color:var(--kir)}
+.oi-cizim{width:min(30vw,440px);bottom:10vh;transform:translateY(1px)}
+.oi-cizim path{stroke-dasharray:1 0}
+.js .oi-cizim path{animation:oiCiz 1.6s var(--egri) .25s both}
+.js .oi-cizim__kare rect{animation:oiBelir .5s var(--egri) both}
+.js .oi-cizim__kare rect:nth-child(3n+1){animation-delay:1.1s}
+.js .oi-cizim__kare rect:nth-child(3n+2){animation-delay:1.25s}
+.js .oi-cizim__kare rect:nth-child(3n){animation-delay:1.4s}
+.js .oi-cizim__nokta{animation:oiNokta .6s cubic-bezier(.3,1.6,.5,1) 1.7s both;transform-origin:440px 206px}
+@keyframes oiCiz{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+@keyframes oiBelir{from{opacity:0}to{opacity:1}}
+@keyframes oiNokta{from{transform:scale(0)}to{transform:scale(1)}}
+/* noktalı çizgi animasyon sonrası noktalı kalsın */
+.oi-cizim path[stroke-dasharray="4 7"]{animation:oiBelir .8s 1s both!important;stroke-dasharray:4 7}
+
+/* ---------- İKİ SÜTUN ---------- */
+.oi-izgara{display:grid;grid-template-columns:5fr 7fr;gap:4vw;align-items:start}
+.oi-izgara--ebilet{grid-template-columns:6fr 6fr;margin-top:12vh}
+.oi-sol .buyuk{max-width:30ch}
+.oi-ozler{display:grid;gap:5vh;margin-top:7vh}
+.oi-ozler .oz{max-width:300px}
+.oi-panel{position:relative}
+.oi-form-baslik{font-weight:800;font-size:19px;line-height:1.06;color:var(--logo);text-transform:uppercase;letter-spacing:.01em;margin-bottom:26px}
+.oi-pnr{text-transform:uppercase;letter-spacing:.14em}
+.oi-form .dipnot{flex:1 1 220px}
+
+/* ---------- SONUÇ / BİLET KARTI ---------- */
+.oi-sonuc{margin-top:22px}
+.oi-bos{display:flex;align-items:center;gap:14px;padding:26px 24px;border:1.5px dashed var(--cizgi);font-size:13px;color:var(--gri)}
+.oi-bos__nokta{width:9px;height:9px;border-radius:50%;background:var(--kir);flex:none;animation:oiNabiz 1.8s ease-in-out infinite}
+@keyframes oiNabiz{50%{opacity:.25}}
+.oi-sonuc--koyu .oi-bos{border-color:var(--cizgi-koyu);color:rgba(255,255,255,.65)}
+
+.oi-kart{--delik:13px;position:relative;display:grid;grid-template-columns:1fr 168px;background:#fff;color:var(--metin);border:1px solid var(--cizgi);
+  -webkit-mask:radial-gradient(circle var(--delik) at calc(100% - 168px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--delik) at calc(100% - 168px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle var(--delik) at calc(100% - 168px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--delik) at calc(100% - 168px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.oi-kart__ana{padding:24px 26px 22px}
+.oi-kart__kocan{padding:24px 22px 22px;border-left:1.5px dashed var(--cizgi);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.oi-kart__ust{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.oi-kart__ust img{height:18px;width:auto}
+.oi-kart__yon{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:22px;font-weight:800;font-size:clamp(26px,2.5vw,38px);line-height:.96;color:var(--logo);text-transform:uppercase}
+.oi-kart__yon i{font-style:normal;color:var(--kir);font-size:.6em}
+.oi-kart__bilgi{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:14px 30px;margin-top:22px;padding-top:16px;border-top:1px solid var(--cizgi)}
+.oi-kart__bilgi dt{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gri)}
+.oi-kart__bilgi dd{margin-top:5px;font-size:15px;font-weight:700;color:var(--logo);font-variant-numeric:tabular-nums}
+.oi-kart__kod dt{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gri)}
+.oi-kart__kod dd{margin-top:4px;font-size:17px;font-weight:800;letter-spacing:.12em;color:var(--logo)}
+.oi-kart__qr{width:96px;height:96px;color:var(--logo)}
+.oi-plan{margin-top:20px}
+.oi-plan svg{width:100%;max-width:440px;height:auto;color:var(--logo)}
+.oi-plan figcaption{margin-top:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gri)}
+.oi-kart__durum{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:16px 26px;border-top:1px solid var(--cizgi);background:var(--zemin)}
+.oi-kart__durum p{font-size:13px;line-height:1.5;flex:1 1 260px}
+.oi-kart__durum b{color:var(--logo)}
+.oi-kart__durum .vurgu{color:var(--kir)}
+.oi-kart__eylem{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.oi-kart.yeni{animation:oiKart .7s var(--egri) both}
+@keyframes oiKart{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.oi-kart.yeni .oi-plan .secili{animation:oiNabiz 1.4s ease-in-out 3}
+
+/* ---------- KOYU BÖLÜM (e-bilet) ---------- */
+#ebilet{overflow:hidden}
+.oi-soluk{color:rgba(255,255,255,.42)}
+.oi-kurallar{margin-top:0}
+.oi-panel--koyu{padding:0}
+.bolum--koyu .demo-serit{color:rgba(255,255,255,.82);border-color:var(--cizgi-koyu)}
+.bolum--koyu .rozet--demo{color:var(--kir-acik)}
+.bolum--koyu .oi-form-baslik{color:#fff}
+.bolum--koyu .alan{border-color:rgba(255,255,255,.7)}
+.bolum--koyu .alan:focus-within{border-color:var(--kir-acik)}
+.bolum--koyu .alan>label{color:rgba(255,255,255,.62)}
+.bolum--koyu .girdi{color:#fff}
+.bolum--koyu .girdi::placeholder{color:rgba(255,255,255,.35)}
+.bolum--koyu .alan__ipucu{color:rgba(255,255,255,.5)}
+.bolum--koyu .alan__hata,.bolum--koyu .yildiz{color:var(--kir-acik)}
+.bolum--koyu .form-sonuc b{color:var(--kir-acik)}
+.oi-islem{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
+.oi-islem__etiket{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.bolum--koyu .parcali{border-color:#fff;align-self:flex-start}
+.bolum--koyu .parcali button{color:#fff}
+.bolum--koyu .parcali button+button{border-left:1.5px solid rgba(255,255,255,.35)}
+.bolum--koyu .parcali button[aria-pressed="true"]{background:#fff;color:var(--koyu)}
+.bolum--koyu .parcali button:hover{background:rgba(255,255,255,.12)}
+.bolum--koyu .parcali button[aria-pressed="true"]:hover{background:#fff}
+.oi-sonuc--koyu{margin-top:0}
+.oi-sube{margin-top:14vh;display:grid;grid-template-columns:5fr 7fr;gap:2vh 4vw}
+.oi-sube .etiket{padding-top:16px}
+.oi-sube .kaynak-not{grid-column:2;color:rgba(255,255,255,.55)}
+.oi-sube .kaynak-not a{text-decoration:underline;text-underline-offset:2px}
+.oi-sube .kaynak-not a:hover{color:#fff}
+.bolum--koyu .cizgi-liste,.bolum--koyu .cizgi-liste li{border-color:var(--cizgi-koyu)}
+.bolum--koyu .cizgi-liste em{color:#fff;font-weight:600;font-size:.8em;text-align:right}
+
+/* ---------- DERGİ ---------- */
+.oi-dergi .buyuk b{color:var(--logo)}
+.oi-baglantilar{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+/* 761–1000 px: üçüncü sütun dar; e-posta adresi (tek uzun sözcük) sütunu 1 px taşırıyordu (768’de scrollWidth 769). Sütun içeriğe göre büyümesin, uzun sözcük kırılsın */
+.oi-dergi .satir-sag{min-width:0}
+.oi-dergi .buyuk{overflow-wrap:break-word}
+
+/* ---------- BASKI: yalnız e-bilet kartı ---------- */
+@media print{
+  body.oi-baski *{visibility:hidden}
+  body.oi-baski .oi-kart--baski,body.oi-baski .oi-kart--baski *{visibility:visible}
+  body.oi-baski .oi-kart--baski{position:absolute;left:0;top:0;width:100%;-webkit-mask:none;mask:none;border:1px solid #000}
+  body.oi-baski .oi-kart__durum{display:none}
+}
+
+/* ---------- MOBİL ---------- */
+@media (max-width:1000px){
+  .oi-izgara,.oi-izgara--ebilet,.oi-sube{grid-template-columns:1fr}
+  .oi-sube .kaynak-not{grid-column:1}
+  .oi-ozler{grid-template-columns:repeat(3,1fr);gap:24px}
+}
+@media (max-width:760px){
+  .oi-bas{min-height:0;padding-bottom:calc(10vh + 150px)}
+  .oi-cizim{display:none}
+  .oi-yollar .dugme{flex:1 1 100%;justify-content:center}
+  .oi-ozler{grid-template-columns:1fr;margin-top:5vh}
+  .oi-izgara--ebilet{margin-top:8vh}
+  .oi-kart{grid-template-columns:1fr;-webkit-mask:none;mask:none}
+  .oi-kart__kocan{border-left:0;border-top:1.5px dashed var(--cizgi);flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}
+  .oi-kart__qr{width:76px;height:76px}
+  .oi-kart__ana{padding:20px 18px}
+  .oi-kart__durum{padding:14px 18px}
+  .oi-kart__bilgi{grid-template-columns:repeat(2,auto)}
+  .oi-sube{margin-top:9vh}
+}
+
+/* ortak .alan>span kuralı ipucu/hatayı da büyük harf yapıyor; bu sayfada düzelt */
+.oi-form .alan>.alan__ipucu{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--gri)}
+.oi-form .alan>.alan__hata{font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--kir);min-height:1.2em}
+.bolum--koyu .oi-form .alan>.alan__ipucu{color:rgba(255,255,255,.5)}
+.bolum--koyu .oi-form .alan>.alan__hata{color:var(--kir-acik)}
+.oi-form .alan>.alan__hata:empty{min-height:0}
