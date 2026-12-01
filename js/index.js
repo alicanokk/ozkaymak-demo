@@ -1,4 +1,4 @@
-/* Ana sayfa — v4 kaydırma sahneleri. Kamera sabit, otobüs hareket eder. Menü, demo form, belirme: js/ortak.js. */
+/* Ana sayfa — v4 kaydırma sahneleri. Açılış: başlık + arama + Konya kalkış panosu (otobüs görseli yok). Yol sahnesinde kamera sabit, otobüs hareket eder. Menü, demo form, belirme: js/ortak.js. */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
@@ -39,7 +39,7 @@
   });
   notYaz();
 
-  /* ---------- SAYAÇ ---------- */
+  /* ---------- SAYAÇ (panonun altında küçük satır: 50+ yıl · 1960'lardan beri) ---------- */
   var sayacSayi = $("#sayacSayi"), hedef = 50;
   if (ekranModu || OZK.azHareket) sayacSayi.textContent = hedef;
   else {
@@ -51,52 +51,151 @@
     })(t0);
   }
 
-  /* ---------- 1-2 HERO: bagaj hikâyesi ---------- */
-  var sahne = $("#sahne"), arac = $("#arac"), kapak = $("#kapak"), valiz = $("#valiz"), bagajIc = $(".bagaj-ic");
-  var heroYazi = $("#heroYazi"), sayac = $("#sayac"), zemin = $("#zemin"), yukselen = $("#yukselen"), marki = $("#marki1"), hiz1 = $("#hiz1");
+  /* AG-VERI-BASI: icerik/guzergahlar.json'dan üretildi (scratchpad ag_uret.py). ozkaymak.com.tr api/seferler.php taraması, 02.12.2026; İstanbul/Konya/Antalya/Karaman/Mersin durakları şehir adıyla birleştirildi. t: [ad, enlem, boylam, şehir mi], h: [nereden, nereye, o günkü sefer, en düşük fiyat, güzergâh noktaları] */
+  var AG = {"t":[["Adana",37.0,35.321,1],["Afyon",38.751,30.557,1],["Aksaray",38.369,34.037,1],["Akşehir",38.357,31.417,1],["Alanya",36.544,31.995,1],["Anamur",36.075,32.837,1],["Ankara",39.933,32.86,1],["Antalya",36.89,30.71,1],["Avanos",38.716,34.846,1],["Aydın",37.844,27.846,1],["Aydıncık",36.145,33.322,1],["Beyşehir",37.678,31.726,1],["Bozyazı",36.101,32.974,1],["Bozüyük",39.908,30.04,1],["Bucak",37.459,30.596,1],["Burdur",37.72,30.291,1],["Bursa",40.188,29.061,1],["Ceyhan",37.025,35.812,1],["Denizli",37.776,29.086,1],["Devrek",41.22,31.95,1],["Erdemli",36.605,34.31,1],["Ereğli",37.513,34.047,1],["Eğirdir",37.874,30.851,1],["Gaziantep",37.066,37.383,1],["Gazipaşa",36.269,32.318,1],["Gebze",40.803,29.431,1],["Göreme",38.643,34.829,1],["Isparta",37.765,30.557,1],["Kahramanmaraş",37.586,36.937,1],["Karabekir",37.176,33.228,1],["Karaman",37.176,33.229,1],["Karapınar",37.714,33.55,1],["Kayseri",38.731,35.479,1],["Kemer",36.598,30.56,1],["Konya",37.87,32.48,1],["Kula",38.547,28.65,1],["Kulu",39.09,33.079,1],["Kütahya",39.417,29.983,1],["Kırşehir",39.142,34.171,1],["Kızkalesi",36.465,34.15,1],["Mahmutlar",36.495,32.09,1],["Manavgat",36.786,31.443,1],["Mengen",40.93,32.1,1],["Mersin",36.8,34.633,1],["Mut",36.643,33.433,1],["Nazilli",37.912,28.323,1],["Nevşehir",38.624,34.724,1],["Osmaniye",37.075,36.248,1],["Salihli",38.483,28.15,1],["Serik",36.917,31.1,1],["Seydişehir",37.419,31.846,1],["Silifke",36.378,33.934,1],["Sorgun",39.81,35.19,1],["Susanoğlu",36.44,34.09,1],["Tarsus",36.918,34.892,1],["Turgutlu",38.498,27.7,1],["Uşak",38.682,29.408,1],["Yerköy",39.636,34.469,1],["Yozgat",39.818,34.815,1],["Zonguldak",41.456,31.799,1],["Çay",38.589,31.027,1],["İ.Karaağaç",38.28,31.917,1],["İnegöl",40.078,29.513,1],["İstanbul",41.04,28.9,1],["İzmir",38.424,27.143,1],["İstanbul (Dudullu)",41.016,29.184,0],["İstanbul (Alibeyköy)",41.078,28.944,0],["İstanbul (Esenler)",41.043,28.894,0],["Konya Tren İstasyonu",37.889,32.512,0],["Antalya (Çalkaya)",36.886,30.706,0]],"h":[[0,1,6,1150,[0,54,43,20,39,53,51,44,30,29,34,3,60,1]],[0,3,6,1000,[0,54,43,20,39,53,51,44,30,29,34,3]],[0,7,1,1400,[0,43,20,39,53,51,44,30,29,34,11,22,27,15,14,7]],[0,11,1,1000,[0,43,20,39,53,51,44,30,29,34,11]],[0,13,1,1500,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,37,13]],[0,14,1,1450,[0,43,20,39,53,51,44,30,29,34,11,22,27,15,14]],[0,15,1,1450,[0,43,20,39,53,51,44,30,29,34,11,22,27,15]],[0,16,1,1600,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,37,13,62,16]],[0,20,6,420,[0,54,43,20]],[0,21,2,650,[0,21]],[0,22,1,1300,[0,43,20,39,53,51,44,30,29,34,11,22]],[0,23,2,650,[0,47,23]],[0,25,1,2000,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,37,13,62,16,25]],[0,27,1,1300,[0,43,20,39,53,51,44,30,29,34,11,22,27]],[0,28,1,700,[0,17,47,28]],[0,29,6,1100,[0,54,43,20,39,53,51,44,30,29]],[0,30,6,1100,[0,54,43,20,39,53,51,44,30]],[0,31,2,850,[0,21,31]],[0,34,8,1100,[0,54,43,20,39,53,51,44,30,29,34]],[0,35,5,1200,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,56,35]],[0,37,1,1450,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,37]],[0,39,6,450,[0,54,43,20,39]],[0,43,7,350,[0,54,43]],[0,44,6,850,[0,54,43,20,39,53,51,44]],[0,47,3,400,[0,47]],[0,48,5,1400,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,56,35,48]],[0,51,6,490,[0,54,43,20,39,53,51]],[0,53,6,500,[0,54,43,20,39,53]],[0,55,5,1400,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,56,35,48,55]],[0,56,5,1200,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,56]],[0,60,6,1300,[0,54,43,20,39,53,51,44,30,29,34,3,60]],[0,61,1,1300,[0,61]],[0,62,1,1600,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,37,13,62]],[0,63,1,2000,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,37,13,62,16,25,65,66,63]],[0,64,5,1400,[0,54,43,20,39,53,51,44,30,29,34,3,60,1,56,35,48,55,64]],[1,0,6,1150,[1,3,34,29,30,44,51,53,39,20,43,54,0]],[1,3,7,550,[1,3]],[1,13,1,600,[1,37,13]],[1,16,1,750,[1,37,13,62,16]],[1,20,5,1300,[1,3,34,29,30,44,51,53,39,20]],[1,21,1,850,[1,60,3,34,31,21]],[1,23,2,1900,[1,60,3,34,29,30,44,51,53,39,20,43,54,0,47,23]],[1,25,1,1100,[1,37,13,62,16,25]],[1,29,6,1200,[1,3,34,29]],[1,30,6,1200,[1,3,34,29,30]],[1,31,1,700,[1,60,3,34,31]],[1,34,7,850,[1,3,34]],[1,35,6,500,[1,56,35]],[1,37,1,350,[1,37]],[1,39,5,1300,[1,3,34,29,30,44,51,53,39]],[1,43,5,1150,[1,3,34,29,30,44,51,53,39,20,43]],[1,44,5,1300,[1,3,34,29,30,44]],[1,47,2,1300,[1,60,3,34,29,30,44,51,53,39,20,43,54,0,47]],[1,48,6,600,[1,56,35,48]],[1,51,5,1500,[1,3,34,29,30,44,51]],[1,53,5,1300,[1,3,34,29,30,44,51,53]],[1,54,5,1150,[1,3,34,29,30,44,51,53,39,20,43,54]],[1,55,6,600,[1,56,35,48,55]],[1,56,6,400,[1,56]],[1,62,1,700,[1,37,13,62]],[1,63,1,1150,[1,37,13,62,16,25,65,66,63]],[1,64,6,700,[1,56,35,48,55,64]],[2,4,1,1200,[2,34,68,50,41,4]],[2,7,5,1200,[2,34,11,49,69,7]],[2,8,2,400,[2,46,26,8]],[2,11,5,900,[2,34,11]],[2,24,1,1200,[2,34,68,50,41,4,40,24]],[2,26,2,400,[2,46,26]],[2,32,2,600,[2,46,26,8,32]],[2,34,6,490,[2,34]],[2,38,4,700,[2,38]],[2,40,1,1200,[2,34,68,50,41,4,40]],[2,41,1,1200,[2,34,68,50,41]],[2,46,2,400,[2,46]],[2,49,5,1200,[2,34,11,49]],[2,50,1,910,[2,34,68,50]],[2,52,4,1000,[2,38,57,58,52]],[2,57,1,800,[2,38,57]],[2,58,4,1000,[2,38,57,58]],[4,2,1,1200,[4,41,50,68,34,2]],[4,6,7,1400,[4,41,50,68,34,36,6]],[4,34,8,1000,[4,41,50,68,34]],[4,36,7,1200,[4,41,50,68,34,36]],[4,38,1,1750,[4,41,50,68,34,2,38]],[4,50,8,850,[4,41,50]],[4,52,1,1850,[4,41,50,68,34,2,38,57,58,52]],[4,57,1,1750,[4,41,50,68,34,2,38,57]],[4,58,1,1750,[4,41,50,68,34,2,38,57,58]],[6,4,7,1400,[6,34,50,41,4]],[6,5,4,1700,[6,36,34,29,30,44,51,10,12,5]],[6,7,6,900,[6,36,34,11,49,69,7]],[6,10,4,1700,[6,36,34,29,30,44,51,10]],[6,11,6,1000,[6,36,34,11]],[6,12,4,1700,[6,36,34,29,30,44,51,10,12]],[6,19,1,750,[6,42,19]],[6,24,2,1500,[6,36,34,68,50,41,4,40,24]],[6,29,4,1100,[6,36,34,29]],[6,30,4,1100,[6,36,34,29,30]],[6,33,2,1100,[6,36,34,11,49,69,7,33]],[6,34,17,800,[6,36,34]],[6,36,14,500,[6,36]],[6,40,7,1400,[6,34,50,41,4,40]],[6,41,7,1400,[6,34,50,41]],[6,42,1,650,[6,42]],[6,44,4,1300,[6,36,34,29,30,44]],[6,49,6,900,[6,36,34,11,49]],[6,50,7,1000,[6,34,50]],[6,51,4,1500,[6,36,34,29,30,44,51]],[6,59,1,750,[6,42,19,59]],[7,2,5,1200,[7,69,49,11,34,2]],[7,6,6,900,[7,69,49,41,50,68,34,36,6]],[7,8,3,1200,[7,69,49,11,34,2,46,26,8]],[7,11,11,850,[7,69,49,11]],[7,15,1,350,[7,14,15]],[7,19,1,1900,[7,69,49,11,34,36,6,42,19]],[7,26,3,1200,[7,69,49,11,34,2,46,26]],[7,27,1,350,[7,14,15,27]],[7,29,2,1500,[7,69,49,41,50,68,34,29]],[7,30,2,1500,[7,69,49,41,50,68,34,29,30]],[7,32,3,1700,[7,69,49,11,34,2,46,26,8,32]],[7,34,14,950,[7,69,49,41,50,68,34]],[7,36,6,1200,[7,69,49,41,50,68,34,36]],[7,38,2,1750,[7,69,49,11,34,2,38]],[7,42,1,1800,[7,69,49,11,34,36,6,42]],[7,44,1,1700,[7,14,15,27,22,11,34,29,30,44]],[7,46,3,1200,[7,69,49,11,34,2,46]],[7,50,4,850,[7,69,49,41,50]],[7,52,2,1850,[7,69,49,11,34,2,38,57,58,52]],[7,57,2,1750,[7,69,49,11,34,2,38,57]],[7,58,2,1750,[7,69,49,11,34,2,38,57,58]],[7,59,1,1900,[7,69,49,11,34,36,6,42,19,59]],[16,0,1,1600,[16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43,54,0]],[16,1,1,750,[16,62,13,37,1]],[16,3,1,1100,[16,62,13,37,1,60,3]],[16,13,1,350,[16,62,13]],[16,20,1,1550,[16,62,13,37,1,60,3,34,29,30,44,51,53,39,20]],[16,23,1,2300,[16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43,54,0,47,23]],[16,25,1,500,[16,25]],[16,29,1,1500,[16,62,13,37,1,60,3,34,29]],[16,30,1,1500,[16,62,13,37,1,60,3,34,29,30]],[16,34,1,1500,[16,62,13,37,1,60,3,34]],[16,37,1,490,[16,62,13,37]],[16,39,1,1550,[16,62,13,37,1,60,3,34,29,30,44,51,53,39]],[16,43,1,1500,[16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43]],[16,44,1,1500,[16,62,13,37,1,60,3,34,29,30,44]],[16,47,1,1400,[16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43,54,0,47]],[16,51,1,1800,[16,62,13,37,1,60,3,34,29,30,44,51]],[16,53,1,1800,[16,62,13,37,1,60,3,34,29,30,44,51,53]],[16,54,1,1600,[16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43,54]],[16,60,1,900,[16,62,13,37,1,60]],[16,63,1,500,[16,25,65,66,63]],[27,0,1,1300,[27,22,11,34,29,30,44,51,53,39,20,43,54,0]],[27,7,1,350,[27,15,14,7]],[27,9,2,600,[27,18,45,9]],[27,11,2,500,[27,22,11]],[27,14,1,350,[27,15,14]],[27,18,2,450,[27,18]],[27,20,1,1100,[27,22,11,34,29,30,44,51,53,39,20]],[27,29,1,1100,[27,22,11,34,29]],[27,30,1,1100,[27,22,11,34,29,30]],[27,34,2,850,[27,22,11,34]],[27,39,1,1100,[27,22,11,34,29,30,44,51,53,39]],[27,43,1,1300,[27,22,11,34,29,30,44,51,53,39,20,43]],[27,44,1,1200,[27,22,11,34,29,30,44]],[27,45,2,500,[27,18,45]],[27,50,1,750,[27,22,11,50]],[27,51,1,1100,[27,22,11,34,29,30,44,51]],[27,53,1,1100,[27,22,11,34,29,30,44,51,53]],[27,54,1,1200,[27,22,11,34,29,30,44,51,53,39,20,43,54]],[27,61,2,455,[27,61]],[27,64,2,840,[27,18,45,9,64]],[30,0,6,1100,[30,44,51,53,39,20,43,54,0]],[30,1,4,1200,[30,29,34,3,60,1]],[30,3,4,800,[30,29,34,3]],[30,5,5,1000,[30,44,51,10,12,5]],[30,6,4,1100,[30,29,34,36,6]],[30,7,2,1500,[30,29,34,68,50,41,49,69,7]],[30,10,5,1000,[30,44,51,10]],[30,11,1,850,[30,29,34,11]],[30,12,5,1000,[30,44,51,10,12]],[30,13,1,1500,[30,29,34,3,60,1,37,13]],[30,14,1,1500,[30,29,34,11,22,27,15,14]],[30,15,1,1500,[30,29,34,11,22,27,15]],[30,16,1,1500,[30,29,34,3,60,1,37,13,62,16]],[30,20,6,1000,[30,44,51,53,39,20]],[30,22,1,1100,[30,29,34,11,22]],[30,23,1,1500,[30,44,51,53,39,20,43,54,0,47,23]],[30,25,1,2200,[30,29,34,3,60,1,37,13,62,16,25]],[30,27,1,1100,[30,29,34,11,22,27]],[30,34,11,500,[30,29,34]],[30,35,3,1400,[30,29,34,3,60,1,56,35]],[30,36,4,900,[30,29,34,36]],[30,37,1,1400,[30,29,34,3,60,1,37]],[30,39,6,900,[30,44,51,53,39]],[30,41,2,1500,[30,29,34,68,50,41]],[30,43,6,1000,[30,44,51,53,39,20,43]],[30,44,11,350,[30,44]],[30,47,1,1300,[30,44,51,53,39,20,43,54,0,47]],[30,48,3,1700,[30,29,34,3,60,1,56,35,48]],[30,49,2,1500,[30,29,34,68,50,41,49]],[30,50,2,850,[30,29,34,68,50]],[30,51,11,900,[30,44,51]],[30,53,6,900,[30,44,51,53]],[30,54,6,1100,[30,44,51,53,39,20,43,54]],[30,55,3,1700,[30,29,34,3,60,1,56,35,48,55]],[30,56,3,1400,[30,29,34,3,60,1,56]],[30,60,4,950,[30,29,34,3,60]],[30,61,1,1000,[30,61]],[30,62,1,1700,[30,29,34,3,60,1,37,13,62]],[30,63,1,2200,[30,29,34,3,60,1,37,13,62,16,25,65,66,63]],[30,64,3,1700,[30,29,34,3,60,1,56,35,48,55,64]],[32,2,2,600,[32,8,26,46,2]],[32,7,2,1700,[32,8,26,46,2,34,11,49,69,7]],[32,8,2,350,[32,8]],[32,11,2,1250,[32,8,26,46,2,34,11]],[32,26,2,350,[32,8,26]],[32,34,2,1050,[32,8,26,46,2,34]],[32,46,2,350,[32,8,26,46]],[32,49,2,1700,[32,8,26,46,2,34,11,49]],[34,0,8,1100,[34,29,30,44,51,53,39,20,43,54,0]],[34,1,6,850,[34,3,60,1]],[34,2,6,490,[34,2]],[34,3,6,450,[34,3]],[34,4,9,1000,[34,50,41,4]],[34,5,5,1100,[34,29,30,44,51,10,12,5]],[34,6,18,800,[34,36,6]],[34,7,14,950,[34,50,41,49,69,7]],[34,8,2,800,[34,2,46,26,8]],[34,9,1,1400,[34,50,11,22,27,18,45,9]],[34,10,5,1100,[34,29,30,44,51,10]],[34,12,5,1100,[34,29,30,44,51,10,12]],[34,13,1,1200,[34,3,60,1,37,13]],[34,14,1,950,[34,11,22,27,15,14]],[34,15,1,950,[34,11,22,27,15]],[34,16,1,1500,[34,3,60,1,37,13,62,16]],[34,17,1,1200,[34,31,21,43,0,17]],[34,18,1,1200,[34,50,11,22,27,18]],[34,19,1,1500,[34,36,6,42,19]],[34,20,6,1100,[34,29,30,44,51,53,39,20]],[34,21,2,500,[34,31,21]],[34,22,2,750,[34,11,22]],[34,23,2,1600,[34,31,21,0,47,23]],[34,24,4,1100,[34,50,41,4,40,24]],[34,25,1,2000,[34,3,60,1,37,13,62,16,25]],[34,26,2,800,[34,2,46,26]],[34,27,2,850,[34,11,22,27]],[34,28,1,1600,[34,31,21,43,0,17,47,28]],[34,29,13,500,[34,29]],[34,30,13,500,[34,29,30]],[34,31,2,350,[34,31]],[34,32,2,1050,[34,2,46,26,8,32]],[34,33,1,1100,[34,11,49,69,7,33]],[34,35,5,1200,[34,3,60,1,56,35]],[34,36,18,500,[34,36]],[34,37,1,1050,[34,3,60,1,37]],[34,38,4,1050,[34,2,38]],[34,39,6,1100,[34,29,30,44,51,53,39]],[34,40,9,1000,[34,50,41,4,40]],[34,41,12,1000,[34,50,41]],[34,42,1,1400,[34,36,6,42]],[34,43,7,1100,[34,29,30,44,51,53,39,20,43]],[34,44,11,850,[34,29,30,44]],[34,45,1,1300,[34,50,11,22,27,18,45]],[34,46,2,800,[34,2,46]],[34,47,3,1300,[34,31,21,0,47]],[34,48,5,1400,[34,3,60,1,56,35,48]],[34,49,14,1000,[34,50,41,49]],[34,50,13,500,[34,50]],[34,51,11,1000,[34,29,30,44,51]],[34,52,4,1250,[34,2,38,57,58,52]],[34,53,6,1000,[34,29,30,44,51,53]],[34,54,6,1100,[34,29,30,44,51,53,39,20,43,54]],[34,55,5,1400,[34,3,60,1,56,35,48,55]],[34,56,5,1200,[34,3,60,1,56]],[34,57,4,1050,[34,2,38,57]],[34,58,4,1150,[34,2,38,57,58]],[34,59,1,1500,[34,36,6,42,19,59]],[34,60,6,650,[34,3,60]],[34,61,2,700,[34,61]],[34,62,1,1500,[34,3,60,1,37,13,62]],[34,63,1,2000,[34,3,60,1,37,13,62,16,25,65,66,63]],[34,64,6,1400,[34,3,60,1,56,35,48,55,64]],[37,0,2,1450,[37,1,60,3,34,29,30,44,51,53,39,20,43,54,0]],[37,1,2,350,[37,1]],[37,3,2,750,[37,1,60,3]],[37,13,1,300,[37,13]],[37,16,1,490,[37,13,62,16]],[37,20,2,1600,[37,1,60,3,34,29,30,44,51,53,39,20]],[37,23,2,2200,[37,1,60,3,34,29,30,44,51,53,39,20,43,54,0,47,23]],[37,25,1,800,[37,13,62,16,25]],[37,29,2,1400,[37,1,60,3,34,29]],[37,30,2,1400,[37,1,60,3,34,29,30]],[37,34,2,1050,[37,1,60,3,34]],[37,39,2,1500,[37,1,60,3,34,29,30,44,51,53,39]],[37,43,2,1400,[37,1,60,3,34,29,30,44,51,53,39,20,43]],[37,44,2,1300,[37,1,60,3,34,29,30,44]],[37,47,2,1400,[37,1,60,3,34,29,30,44,51,53,39,20,43,54,0,47]],[37,51,2,1500,[37,1,60,3,34,29,30,44,51]],[37,53,2,1600,[37,1,60,3,34,29,30,44,51,53]],[37,54,2,1450,[37,1,60,3,34,29,30,44,51,53,39,20,43,54]],[37,60,2,700,[37,1,60]],[37,62,1,490,[37,13,62]],[37,63,1,800,[37,13,62,16,25,65,66,63]],[43,0,8,350,[43,54,0]],[43,1,5,1150,[43,20,39,53,51,44,30,29,34,3,60,1]],[43,3,5,1000,[43,20,39,53,51,44,30,29,34,3]],[43,7,1,1400,[43,20,39,53,51,44,30,29,34,11,22,27,15,14,7]],[43,11,1,1000,[43,20,39,53,51,44,30,29,34,11]],[43,13,1,1700,[43,20,39,53,51,44,30,29,34,3,60,1,37,13]],[43,14,1,1450,[43,20,39,53,51,44,30,29,34,11,22,27,15,14]],[43,15,1,1450,[43,20,39,53,51,44,30,29,34,11,22,27,15]],[43,16,1,1500,[43,20,39,53,51,44,30,29,34,3,60,1,37,13,62,16]],[43,17,1,460,[43,0,17]],[43,21,1,650,[43,21]],[43,22,1,1300,[43,20,39,53,51,44,30,29,34,11,22]],[43,23,1,750,[43,54,0,47,23]],[43,25,1,2000,[43,20,39,53,51,44,30,29,34,3,60,1,37,13,62,16,25]],[43,27,1,1300,[43,20,39,53,51,44,30,29,34,11,22,27]],[43,28,1,800,[43,0,17,47,28]],[43,29,6,1000,[43,20,39,53,51,44,30,29]],[43,30,6,1000,[43,20,39,53,51,44,30]],[43,31,1,800,[43,21,31]],[43,34,7,1100,[43,20,39,53,51,44,30,29,34]],[43,35,4,1200,[43,20,39,53,51,44,30,29,34,3,60,1,56,35]],[43,37,1,1400,[43,20,39,53,51,44,30,29,34,3,60,1,37]],[43,47,2,500,[43,54,0,47]],[43,48,4,1600,[43,20,39,53,51,44,30,29,34,3,60,1,56,35,48]],[43,55,4,1600,[43,20,39,53,51,44,30,29,34,3,60,1,56,35,48,55]],[43,56,4,1400,[43,20,39,53,51,44,30,29,34,3,60,1,56]],[43,60,5,1100,[43,20,39,53,51,44,30,29,34,3,60]],[43,61,1,1300,[43,61]],[43,62,1,1800,[43,20,39,53,51,44,30,29,34,3,60,1,37,13,62]],[43,63,1,2000,[43,20,39,53,51,44,30,29,34,3,60,1,37,13,62,16,25,65,66,63]],[43,64,4,1600,[43,20,39,53,51,44,30,29,34,3,60,1,56,35,48,55,64]],[63,0,1,2000,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43,54,0]],[63,1,1,980,[63,66,65,25,16,62,13,37,1]],[63,3,1,1700,[63,66,65,25,16,62,13,37,1,60,3]],[63,13,1,700,[63,66,65,25,16,62,13]],[63,16,1,499,[63,66,65,25,16]],[63,20,1,2000,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51,53,39,20]],[63,23,1,2400,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43,54,0,47,23]],[63,29,1,2200,[63,66,65,25,16,62,13,37,1,60,3,34,29]],[63,30,1,2200,[63,66,65,25,16,62,13,37,1,60,3,34,29,30]],[63,34,1,2000,[63,66,65,25,16,62,13,37,1,60,3,34]],[63,37,1,770,[63,66,65,25,16,62,13,37]],[63,39,1,2000,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51,53,39]],[63,43,1,2000,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43]],[63,44,1,2200,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44]],[63,47,1,2000,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43,54,0,47]],[63,51,1,2200,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51]],[63,53,1,2200,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51,53]],[63,54,1,2000,[63,66,65,25,16,62,13,37,1,60,3,34,29,30,44,51,53,39,20,43,54]],[63,60,1,1500,[63,66,65,25,16,62,13,37,1,60]],[64,0,4,1400,[64,55,48,35,56,1,60,3,34,29,30,44,51,53,39,20,43,54,0]],[64,1,6,700,[64,55,48,35,56,1]],[64,3,6,1100,[64,55,48,35,56,1,60,3]],[64,9,1,250,[64,9]],[64,11,1,1300,[64,9,45,18,27,22,11]],[64,18,1,500,[64,9,45,18]],[64,20,3,1500,[64,55,48,35,56,1,60,3,34,29,30,44,51,53,39,20]],[64,21,1,1200,[64,55,48,35,56,1,60,3,34,31,21]],[64,22,1,900,[64,9,45,18,27,22]],[64,23,1,2300,[64,55,48,35,56,1,60,3,34,31,21,0,47,23]],[64,27,1,840,[64,9,45,18,27]],[64,29,5,1700,[64,55,48,35,56,1,60,3,34,29]],[64,30,5,1700,[64,55,48,35,56,1,60,3,34,29,30]],[64,31,1,1200,[64,55,48,35,56,1,60,3,34,31]],[64,34,7,1400,[64,55,48,35,56,1,60,3,34]],[64,39,3,1500,[64,55,48,35,56,1,60,3,34,29,30,44,51,53,39]],[64,43,3,1600,[64,55,48,35,56,1,60,3,34,29,30,44,51,53,39,20,43]],[64,44,3,1600,[64,55,48,35,56,1,60,3,34,29,30,44]],[64,45,1,400,[64,9,45]],[64,47,1,1470,[64,55,48,35,56,1,60,3,34,31,21,0,47]],[64,50,1,1400,[64,9,45,18,27,22,11,50]],[64,51,3,1500,[64,55,48,35,56,1,60,3,34,29,30,44,51]],[64,53,3,1500,[64,55,48,35,56,1,60,3,34,29,30,44,51,53]],[64,54,3,1400,[64,55,48,35,56,1,60,3,34,29,30,44,51,53,39,20,43,54]],[64,56,6,500,[64,55,48,35,56]],[64,60,5,900,[64,55,48,35,56,1,60]],[64,61,1,1150,[64,61]]]};
+  /* AG-VERI-SONU */
+  var trBuyuk = function (s) { return s.toLocaleUpperCase("tr-TR"); };
+  // önce bilinen şehirler (hat listesi, pano), sonra sefer sayısı
+  var ONCELIK = ["Ankara", "İstanbul", "İzmir", "Antalya", "Alanya", "Adana", "Mersin", "Kayseri", "Bursa", "Konya", "Gaziantep", "Afyon",
+    "Kütahya", "Isparta", "Karaman", "Aksaray", "Nevşehir", "Manavgat", "Denizli", "Samsun", "Göreme", "Hatay", "Uşak", "Burdur"];
+  function oncelik(ad) { var i = ONCELIK.indexOf(ad); return i < 0 ? 99 : i; }
+  var konyaNo = AG.t.findIndex(function (t) { return t[0] === "Konya"; });
+
+  /* ---------- KALKIŞ PANOSU (Konya Terminali; saat, peron ve boş koltuk ÖRNEK) ----------
+     Varışlar guzergahlar.json'daki gerçek Konya hatlarından. Satırlar havalimanı panosu gibi harf harf döner. */
+  var pano = $("#pano"), panoSatirlar = $("#panoSatirlar"), panoSaat = $("#panoSaat"), panoKap = $("#panoKap");
+  var poKutu = $("#panoOnizleme"), poBaslik = $("#poBaslik"), poPlan = $("#poPlan"), poGit = $("#poGit"), poGitYazi = $("#poGitYazi"), poKapat = $("#poKapat");
+  var HARF = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789";
+  var GEN = [5, 11, 2, 2]; // saat, varış, peron, boş koltuk: hücre sayısı
+  var panoVaris = AG.h.filter(function (h) { return h[0] === konyaNo; }).map(function (h) { return AG.t[h[1]][0]; })
+    .filter(function (ad) { return oncelik(ad) < 99 && trBuyuk(ad).length <= GEN[1]; })
+    .sort(function (a, b) { return oncelik(a) - oncelik(b); });
+  if (!panoVaris.length) panoVaris = ["Ankara"];
+  var panoSira = 0, panoDakika = 0;
+  function sozde(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function iki(n) { return (n < 10 ? "0" : "") + n; }
+  function saatYaz(dk) { dk = ((dk % 1440) + 1440) % 1440; return iki(Math.floor(dk / 60)) + ":" + iki(dk % 60); }
+  (function () { var s = new Date(); panoDakika = Math.ceil((s.getHours() * 60 + s.getMinutes() + 10) / 5) * 5; })();
+  function yeniSefer() {
+    var n = panoSira++;
+    if (n) panoDakika += [15, 20, 25, 15, 30, 20][n % 6];
+    return { no: n, saat: saatYaz(panoDakika), varis: panoVaris[n % panoVaris.length], peron: n % 3 === 1 ? "24" : "23", bos: 2 + Math.floor(sozde(n) * 15) };
+  }
+  var SATIR_SAYI = innerWidth <= 760 ? 5 : 7;
+  var panoVeri = [], panoSatir = [];
+  function hucreler(kap, n) { var a = []; for (var i = 0; i < n; i++) { var c = document.createElement("i"); c.textContent = " "; kap.appendChild(c); a.push(c); } return a; }
+  for (var pi = 0; pi < SATIR_SAYI; pi++) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "pano-satir";
+    var alanlar = ["saat", "varis", "peron", "bos"].map(function (ad, j) {
+      var sp = document.createElement("span"); sp.className = "pa pa-" + ad; b.appendChild(sp); return hucreler(sp, GEN[j]);
+    });
+    (function (k) { b.addEventListener("click", function () { onizlemeAc(k); }); })(pi);
+    li.appendChild(b); panoSatirlar.appendChild(li);
+    panoSatir.push({ b: b, h: alanlar });
+    panoVeri.push(yeniSefer());
+  }
+  var donZaman = [];
+  function hucreYaz(c, hedefHarf, gecikme, anlik) {
+    if (c.textContent === hedefHarf && !c._don) return;
+    if (anlik) { c.textContent = hedefHarf; return; }
+    var adim = 2 + Math.floor(Math.random() * 4), k = 0;
+    c._don = true;
+    var tick = function () {
+      c.classList.remove("don"); void c.offsetWidth; c.classList.add("don");
+      if (k++ < adim) { c.textContent = HARF.charAt(Math.floor(Math.random() * HARF.length)); donZaman.push(setTimeout(tick, 70)); }
+      else { c.textContent = hedefHarf; c._don = false; }
+    };
+    donZaman.push(setTimeout(tick, gecikme));
+  }
+  function satirYaz(i, anlik) {
+    var v = panoVeri[i], s = panoSatir[i];
+    var metin = [v.saat, trBuyuk(v.varis), v.peron, String(v.bos)];
+    metin.forEach(function (m, j) {
+      var n = GEN[j], dolgu = j === 3 ? (new Array(n - m.length + 1).join(" ") + m) : (m + new Array(n - m.length + 1).join(" "));
+      s.h[j].forEach(function (c, x) { hucreYaz(c, dolgu.charAt(x) === " " ? " " : dolgu.charAt(x), i * 90 + (j * 3 + x) * 28, anlik); });
+    });
+    s.b.setAttribute("aria-label", v.saat + ", " + v.varis + ", peron " + v.peron + ", " + v.bos + " boş koltuk (örnek sefer). Koltuk planını aç");
+  }
+  function panoyuYaz(anlik) { for (var i = 0; i < panoVeri.length; i++) satirYaz(i, anlik); }
+  function saatGuncelle() { var s = new Date(); panoSaat.textContent = iki(s.getHours()) + ":" + iki(s.getMinutes()); }
+  saatGuncelle(); setInterval(saatGuncelle, 15000);
+  var heroGorunur = true, panoUzerinde = false, acikSefer = null, acikSatir = -1;
+  pano.addEventListener("pointerenter", function () { panoUzerinde = true; });
+  pano.addEventListener("pointerleave", function () { panoUzerinde = false; });
+  var donerPano = !(OZK.azHareket || ekranModu);
+  panoyuYaz(!donerPano);
+  if (donerPano) setInterval(function () {
+    if (!heroGorunur || panoUzerinde || acikSefer || document.hidden || pano.contains(document.activeElement)) return;
+    panoVeri.shift(); panoVeri.push(yeniSefer()); panoyuYaz(false);
+  }, 5200);
+
+  // koltuk planı önizlemesi: 2+1, 12 sıra, 36 koltuk (bilet akışıyla aynı numaralama: sıra r → tekli 3r-2, ikili koridor 3r-1, ikili cam 3r)
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function sv(ad, o, eb) { var e = document.createElementNS(SVGNS, ad); for (var k in o) e.setAttribute(k, o[k]); if (eb) eb.appendChild(e); return e; }
+  function doluluk(v) { // örnek: boş koltuk sayısı panodaki sayı kadar, her seferde sabit
+    var no = []; for (var i = 1; i <= 36; i++) no.push(i);
+    no.sort(function (a, b) { return sozde(v.no * 41 + a) - sozde(v.no * 41 + b); });
+    var bos = no.slice(0, v.bos), bayan = no.slice(v.bos).filter(function (n) { return sozde(v.no * 7 + n * 3) < 0.34; });
+    var oneri = bos.filter(function (n) { return n % 3 === 0; }).sort(function (a, b) { return a - b; })[0] || bos.slice().sort(function (a, b) { return a - b; })[0];
+    return { bos: bos, bayan: bayan, oneri: oneri };
+  }
+  function biletKus(n) { return "bilet/index.html?mod=kus&koltuk=" + n; }
+  function onizlemeAc(i) {
+    var v = panoVeri[i], d = doluluk(v);
+    acikSefer = v; acikSatir = i;
+    poBaslik.innerHTML = v.saat + " · " + trBuyuk(v.varis) + " · Peron " + v.peron + "<small>" + v.bos + " boş koltuk · örnek sefer · Mercedes-Benz Tourismo 2+1</small>";
+    poPlan.textContent = "";
+    var s = sv("svg", { viewBox: "0 0 400 124", role: "group", "aria-label": "Kuş bakışı koltuk planı, örnek doluluk" });
+    sv("rect", { "class": "govde", x: 3, y: 3, width: 394, height: 118, rx: 16 }, s);
+    sv("line", { "class": "on", x1: 5, y1: 26, x2: 5, y2: 98 }, s);
+    sv("line", { "class": "koridor", x1: 52, y1: 76, x2: 390, y2: 76 }, s);
+    sv("circle", { "class": "sofor", cx: 26, cy: 98, r: 9 }, s);
+    for (var r = 1; r <= 12; r++) {
+      var x = 64 + (r - 1) * 27.4;
+      [[3 * r - 2, 101], [3 * r - 1, 49], [3 * r, 23]].forEach(function (k) {
+        var n = k[0], bosMu = d.bos.indexOf(n) > -1;
+        var sinif = "k " + (bosMu ? "bos" : "dolu") + (d.bayan.indexOf(n) > -1 ? " bayan" : "") + (n === d.oneri ? " oneri" : "");
+        var g = bosMu ? sv("a", { href: biletKus(n), "class": sinif, "aria-label": "Koltuk " + n + ", boş. Kuş bakışı seç" }, s)
+                      : sv("g", { "class": sinif, "aria-label": "Koltuk " + n + ", dolu" + (d.bayan.indexOf(n) > -1 ? ", bayan yolcu" : "") + " (örnek)" }, s);
+        sv("rect", { x: x - 10, y: k[1] - 10, width: 20, height: 20, rx: 4 }, g);
+        var t = sv("text", { x: x, y: k[1] + 0.5 }, g); t.textContent = n;
+      });
+    }
+    poPlan.appendChild(s);
+    poGit.href = biletKus(d.oneri);
+    poGitYazi.textContent = "Koltuk " + d.oneri + " · kuş bakışı seç";
+    pano.classList.add("onizlemede"); poKutu.hidden = false;
+    poGit.focus({ preventScroll: true });
+  }
+  function onizlemeKapat() {
+    if (!acikSefer) return;
+    acikSefer = null; poKutu.hidden = true; pano.classList.remove("onizlemede");
+    var b = panoSatir[acikSatir] && panoSatir[acikSatir].b; if (b) b.focus({ preventScroll: true });
+  }
+  poKapat.addEventListener("click", onizlemeKapat);
+  pano.addEventListener("keydown", function (e) { if (e.key === "Escape") onizlemeKapat(); });
+
+  /* ---------- 1-2 HERO: başlık + pano yukarı kayar, lacivert yükselir (yalnız geniş ekranda; dar ekranda düz akış) ---------- */
+  var sahne = $("#sahne"), heroYazi = $("#heroYazi"), yukselen = $("#yukselen"), marki = $("#marki1");
   function hero() {
+    if (vw <= 1000) {
+      [heroYazi, panoKap].forEach(function (k) { k.style.transform = ""; k.style.opacity = ""; k.style.pointerEvents = ""; });
+      var rr = sahne.getBoundingClientRect(); heroGorunur = rr.bottom > 0 && rr.top < vh;
+      return;
+    }
     var p = ilerleme(sahne);
-    var W = mobil ? vw * 0.98 : Math.min(vw * 0.58, vh * 1.07);
-    var H = W * 607 / 1800;
-    var zem0 = vh * (mobil ? 0.86 : 0.9), zem1 = vh * (mobil ? 0.5 : 0.42);
-    var r = ease(seg(p, 0.56, 0.9));
-    var lacUst = lerp(vh, zem1, r);
-    var zem = Math.min(zem0, lacUst);
-    var olcek = lerp(1, mobil ? 0.8 : 0.74, r);
-    var x0 = mobil ? vw * 0.01 : vw * 0.1, x1 = mobil ? vw * 0.16 : vw * 0.3;
-    var sur = ease(seg(p, 0.5, 0.95));
-    var x = lerp(x0, x1, sur);
-    var titre = (sur > 0 && sur < 1) ? Math.sin(p * 900) * 0.6 : 0;
-    arac.style.width = W + "px";
-    arac.style.left = "0px"; arac.style.top = "0px";
-    arac.style.transform = "translate(" + x + "px," + (zem - H + titre) + "px) scale(" + olcek + ")";
-    arac.style.transformOrigin = "0 100%";
-
-    var yk = seg(p, 0.03, 0.3);
-    heroYazi.style.transform = "translateY(" + (-yk * vh * 0.5) + "px)";
-    heroYazi.style.opacity = 1 - seg(p, 0.12, 0.28);
-    sayac.style.transform = heroYazi.style.transform;
-    sayac.style.opacity = heroYazi.style.opacity;
-    heroYazi.style.pointerEvents = p > 0.2 ? "none" : "";
-
-    var ac = ease(seg(p, 0.06, 0.17)) * (1 - ease(seg(p, 0.41, 0.5)));
-    kapak.style.transform = "perspective(" + (W * 1.2) + "px) rotateX(" + (-ac * 72) + "deg)";
-    bagajIc.style.opacity = ac > 0.01 ? 1 : 0;
-    var git = ease(seg(p, 0.15, 0.3)), kalk = ease(seg(p, 0.29, 0.34)), gir = ease(seg(p, 0.34, 0.41));
-    var vx = lerp(1.04, 0.646, git) * W - 1.04 * W;
-    var vy = -kalk * 0.095 * H;
-    valiz.style.transform = "translate(" + vx + "px," + vy + "px) scale(" + lerp(1, 0.78, gir) + ")";
-    valiz.style.opacity = 1 - gir;
-    valiz.style.filter = "brightness(" + lerp(1, 0.35, gir) + ")";
-    valiz.style.visibility = gir >= 1 ? "hidden" : "visible";
-
-    zemin.style.top = zem + "px";
-    zemin.style.opacity = lacUst < zem0 + 2 ? 0 : 0.55;
-    yukselen.style.transform = "translateY(" + (lacUst - vh) + "px)";
-    marki.style.opacity = 0.1 * seg(p, 0.55, 0.68);
-    marki.style.transform = "translateX(" + (vw * 0.06 - (p - 0.5) * vw * 1.5) + "px)";
-    hiz1.style.opacity = seg(p, 0.5, 0.58);
-    hiz1.firstChild.textContent = Math.round(seg(p, 0.5, 0.9) * 39);
+    var yk = seg(p, 0.04, 0.42), op = 1 - seg(p, 0.14, 0.38);
+    [heroYazi, panoKap].forEach(function (k, i) {
+      k.style.transform = "translateY(" + (-yk * vh * (i ? 0.42 : 0.5)) + "px)";
+      k.style.opacity = op;
+      k.style.pointerEvents = p > 0.3 ? "none" : "";
+    });
+    heroGorunur = p < 0.3;
+    var r = ease(seg(p, 0.34, 0.86));
+    yukselen.style.transform = "translateY(" + (lerp(vh, vh * 0.42, r) - vh) + "px)";
+    marki.style.opacity = 0.1 * seg(p, 0.42, 0.6);
+    marki.style.transform = "translateX(" + (vw * 0.06 - (p - 0.4) * vw * 1.3) + "px)";
   }
 
   /* ---------- KUŞ BAKIŞI KOLTUK PLANI (bilet girişi) ----------
@@ -169,28 +268,19 @@
      zemin kararır ve koltuk panelleri gelir. Harita: eşdikdörtgen izdüşüm, cos(39°) boylam düzeltmesi, 100 birim = 1° enlem.
      Kıyı, sınır ve göller Natural Earth 1:10m verisinden aynı izdüşümle üretilip index.html'e gömülü (harKomsu/harKara/harGol); il merkezleri gerçek koordinat. */
   function P(la, lo) { return [(lo - 25.5) * 77.7, (42.3 - la) * 100]; }
-  // Hatlar: Konya terminalinden ana karayolu koridoru boyunca (temsili). Enlem, boylam çiftleri.
-  var HATLAR = [
-    { k: "ankara", ad: "Konya › Ankara", nereye: "Ankara", bolge: "İç Anadolu",
-      y: [37.87,32.48, 38.25,32.55, 38.65,32.83, 39.09,33.08, 39.45,32.98, 39.79,32.81, 39.93,32.86] },
-    { k: "istanbul", ad: "Konya › İstanbul", nereye: "İstanbul", bolge: "Marmara",
-      y: [37.87,32.48, 38.28,31.91, 38.36,31.42, 38.76,30.54, 39.30,30.45, 39.78,30.52, 39.91,30.04, 40.14,29.98, 40.50,30.25, 40.78,30.40, 40.77,29.92, 40.80,29.43, 40.99,29.05, 41.04,28.90] },
-    { k: "alanya", ad: "Konya › Alanya", nereye: "Alanya", bolge: "Akdeniz",
-      y: [37.87,32.48, 37.62,32.10, 37.42,31.85, 37.05,31.79, 36.79,31.44, 36.62,31.75, 36.54,32.00] },
-    { k: "antalya", ad: "Konya › Antalya", nereye: "Antalya", bolge: "Akdeniz",
-      y: [37.87,32.48, 37.62,32.10, 37.42,31.85, 37.05,31.79, 36.79,31.44, 36.92,31.10, 36.89,30.71] },
-    { k: "izmir", ad: "Konya › İzmir", nereye: "İzmir", bolge: "Ege",
-      y: [37.87,32.48, 38.28,31.91, 38.36,31.42, 38.76,30.54, 38.75,30.00, 38.68,29.41, 38.50,28.70, 38.48,28.14, 38.50,27.70, 38.42,27.14] }
-  ];
-  // il merkezleri (gerçek koordinat); 4. alan: 1 hat ucu, 2 ikincil; 5. alan: etiket tarafı (r/l/t/b/bl); 6. alan "dar": küçük haritada gizli
-  var SEHIRLER = [
-    ["Konya", 37.87, 32.48, 1, "r"], ["Ankara", 39.93, 32.86, 1, "r"], ["İstanbul", 41.04, 28.90, 1, "t"], ["Alanya", 36.54, 32.00, 1, "r"],
-    ["Antalya", 36.89, 30.71, 1, "l"], ["İzmir", 38.42, 27.14, 1, "l"],
-    ["Bursa", 40.19, 29.06, 2, "l"], ["Eskişehir", 39.78, 30.52, 2, "l"], ["Afyon", 38.76, 30.54, 2, "l"], ["Kütahya", 39.42, 29.98, 2, "l"],
-    ["Seydişehir", 37.42, 31.85, 2, "l"], ["Manavgat", 36.79, 31.44, 2, "bl", "dar"], ["Aksaray", 38.37, 34.03, 2, "r"], ["Kayseri", 38.72, 35.49, 2, "r"],
-    ["Adana", 37.00, 35.32, 2, "r"], ["Mersin", 36.80, 34.64, 2, "b", "dar"], ["Samsun", 41.29, 36.33, 2, "b"], ["Sivas", 39.75, 37.02, 2, "r"],
-    ["Trabzon", 41.00, 39.73, 2, "b"], ["Erzurum", 39.90, 41.27, 2, "r"], ["Van", 38.50, 43.38, 2, "b"], ["Diyarbakır", 37.91, 40.24, 2, "r"], ["Gaziantep", 37.07, 37.38, 2, "r"]
-  ];
+  // Hat ağı: guzergahlar.json (ozkaymak.com.tr sefer araması, 02.12.2026) → AG. Tüm kalkış şehirleri, tüm varışlar.
+  // Konya'dan bilinen 5 hatta yol, ana karayolu koridoru boyunca elle çizilmiş temsilî çizgi (yakın planda asfalt olarak görünür);
+  // diğer hatlarda çizgi, sitenin verdiği ara duraklardan geçer. Enlem, boylam çiftleri.
+  var KORIDOR = {
+    "Konya>Ankara": [37.87,32.48, 38.25,32.55, 38.65,32.83, 39.09,33.08, 39.45,32.98, 39.79,32.81, 39.93,32.86],
+    "Konya>İstanbul": [37.87,32.48, 38.28,31.91, 38.36,31.42, 38.76,30.54, 39.30,30.45, 39.78,30.52, 39.91,30.04, 40.14,29.98, 40.50,30.25, 40.78,30.40, 40.77,29.92, 40.80,29.43, 40.99,29.05, 41.04,28.90],
+    "Konya>Alanya": [37.87,32.48, 37.62,32.10, 37.42,31.85, 37.05,31.79, 36.79,31.44, 36.62,31.75, 36.54,32.00],
+    "Konya>Antalya": [37.87,32.48, 37.62,32.10, 37.42,31.85, 37.05,31.79, 36.79,31.44, 36.92,31.10, 36.89,30.71],
+    "Konya>İzmir": [37.87,32.48, 38.28,31.91, 38.36,31.42, 38.76,30.54, 38.75,30.00, 38.68,29.41, 38.50,28.70, 38.48,28.14, 38.50,27.70, 38.42,27.14]
+  };
+  // etiket için ilk denenecek yön (r/l/t/b/bl); verilmeyen şehirde "r"
+  var YON = { "İstanbul": "t", "Antalya": "l", "İzmir": "l", "Bursa": "l", "Afyon": "l", "Kütahya": "l", "Seydişehir": "l", "Manavgat": "b",
+    "Mersin": "b", "Samsun": "b", "Isparta": "l", "Denizli": "l", "Uşak": "l", "Burdur": "l", "Alanya": "r", "Gazipaşa": "b", "Silifke": "b" };
   function egri(d) { // Catmull-Rom → kübik Bezier
     var p = []; for (var i = 0; i < d.length; i += 2) p.push(P(d[i], d[i + 1]));
     var s = "M" + p[0][0].toFixed(2) + " " + p[0][1].toFixed(2);
@@ -201,28 +291,60 @@
     }
     return s;
   }
+  var NOKTA = AG.t.map(function (t, i) { return { i: i, ad: t[0], la: t[1], lo: t[2], sehir: t[3] === 1, w: P(t[1], t[2]) }; });
+  var KALKIS = {};
+  var HATLAR = AG.h.map(function (h) {
+    var o = NOKTA[h[0]], v = NOKTA[h[1]], k = o.ad + ">" + v.ad;
+    var y = KORIDOR[k] || [].concat.apply([], h[4].map(function (n) { return [NOKTA[n].la, NOKTA[n].lo]; }));
+    var hat = { k: k, o: h[0], v: h[1], nereden: o.ad, nereye: v.ad, ad: o.ad + " › " + v.ad, sefer: h[2], y: y, d: egri(y) };
+    (KALKIS[h[0]] = KALKIS[h[0]] || []).push(hat);
+    return hat;
+  });
+  function varisSirasi(a, b) { return oncelik(a.nereye) - oncelik(b.nereye) || b.sefer - a.sefer || a.nereye.localeCompare(b.nereye, "tr"); }
+  Object.keys(KALKIS).forEach(function (o) { KALKIS[o].sort(varisSirasi); });
+  var kalkislar = Object.keys(KALKIS).map(Number).sort(function (a, b) { return (a === konyaNo ? -1 : 0) - (b === konyaNo ? -1 : 0) || oncelik(NOKTA[a].ad) - oncelik(NOKTA[b].ad) || KALKIS[b].length - KALKIS[a].length; });
+
   var yol = $("#yol"), yolSvg = $("#yolSvg"), dunya = $("#dunya"), yolAna = $("#yolAna"), yolSerit = $("#yolSerit"), hatIz = $("#hatIz"), yolOto = $("#yolOtobus");
   var harAg = $("#harAg"), harKara = $("#harKara"), harGol = $("#harGol"), harHatlar = $("#harHatlar"), harSehir = $("#harSehir");
   var yolKaranlik = $("#yolKaranlik"), yolBaslik = $("#yolBaslik"), panelSol = $("#panelSol"), panelSag = $("#panelSag"), hiz2 = $("#hiz2"), hiz3 = $("#hiz3");
-  var hatUst = $("#hatUst"), hatAlt = $("#hatAlt"), hatListe = $("#hatListe"), hatBag = $("#hatBag");
+  var hatUst = $("#hatUst"), hatAlt = $("#hatAlt"), hatListe = $("#hatListe"), hatBag = $("#hatBag"), hatNereden = $("#hatNereden"), hatNereye = $("#hatNereye");
+  $("#hatEtiket").textContent = "Özkaymak hat ağı · " + kalkislar.length + " şehirden " + HATLAR.length + " hat";
   for (var lo = 10; lo <= 60; lo += 2) { var a1 = P(56, lo), a2 = P(24, lo); el("line", { x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1] }, harAg); }
   for (var la = 24; la <= 56; la += 1) { var b1 = P(la, 8), b2 = P(la, 62); el("line", { x1: b1[0], y1: b1[1], x2: b2[0], y2: b2[1] }, harAg); }
-  HATLAR.forEach(function (h) { h.d = egri(h.y); el("path", { d: h.d }, harHatlar); });
-  var sehirEl = SEHIRLER.map(function (s) {
-    var g = el("g", { "class": s[3] === 1 ? "birincil" : "ikincil" }, harSehir);
-    el("circle", { r: s[3] === 1 ? 4.5 : 2.2 }, g);
-    var t = el("text", {}, g); t.textContent = s[0];
-    var ara = s[3] === 1 ? 16 : 8; // birincil şehirde etiket seçili halkanın (r 11) dışında başlar
-    if (s[4] === "r") { t.setAttribute("x", ara); t.setAttribute("y", 4); }
-    else if (s[4] === "l") { t.setAttribute("x", -ara); t.setAttribute("y", 4); t.setAttribute("text-anchor", "end"); }
-    else if (s[4] === "t") { t.setAttribute("y", -ara); t.setAttribute("text-anchor", "middle"); }
-    else if (s[4] === "bl") { t.setAttribute("x", 4); t.setAttribute("y", ara + 8); t.setAttribute("text-anchor", "end"); } // altta, sola doğru (Alanya halkasından uzak)
-    else { t.setAttribute("y", ara + 8); t.setAttribute("text-anchor", "middle"); }
-    var h = HATLAR.filter(function (x) { return x.nereye === s[0]; })[0];
-    if (h) { g.classList.add("secilebilir"); g.addEventListener("click", function () { hatSec(h.k, true); }); }
-    return { g: g, t: t, yon: s[4], ters: false, w: P(s[1], s[2]), ad: s[0], s: s[3], ara: ara, dar: s[5] === "dar" };
+  // tüm ağ: her şehir çifti bir kez, çok ince; seçili kalkışın hatları biraz daha belirgin
+  var agG = el("g", { "class": "ag-tum" }, harHatlar), kalkisG = el("g", { "class": "ag-kalkis" }, harHatlar), cift = {};
+  HATLAR.forEach(function (h) {
+    var a = Math.min(h.o, h.v) + "-" + Math.max(h.o, h.v); if (cift[a]) return; cift[a] = 1;
+    el("path", { d: h.d }, agG);
   });
   var halka = el("circle", { "class": "halka", r: 11 }, harSehir);
+  var sehirEl = [];
+  function sehirleriKur() { // seçili kalkış/varışa göre: kalkış ve varış birincil, kalkışın diğer varışları ikincil, ağın geri kalanı yalnız nokta
+    sehirEl.forEach(function (s) { harSehir.removeChild(s.g); });
+    var varislar = {}; KALKIS[hat.o].forEach(function (h, i) { varislar[h.v] = i; });
+    sehirEl = NOKTA.filter(function (n) { return n.sehir; }).map(function (n) {
+      var rol = n.i === hat.o ? "bas" : n.i === hat.v ? "hedef" : varislar[n.i] !== undefined ? "varis" : "ag";
+      var s = rol === "bas" || rol === "hedef" ? 1 : rol === "varis" ? 2 : 3;
+      var g = el("g", { "class": (s === 1 ? "birincil " : s === 2 ? "ikincil " : "ucuncul ") + rol }, null);
+      harSehir.insertBefore(g, halka);
+      el("circle", { r: s === 1 ? 4.5 : s === 2 ? 2.2 : 1.6 }, g);
+      var t = el("text", {}, g); t.textContent = trBuyuk(n.ad); // büyük harf JS'te: getComputedTextLength CSS text-transform'u saymayabiliyor
+      if (s === 3) t.style.display = "none";
+      var secim = rol === "varis" ? function () { hatSec(hat.o + ">" + n.i, true); }
+        : (rol === "ag" && KALKIS[n.i]) ? function () { kalkisSec(n.i, true); } : null;
+      if (secim) { g.classList.add("secilebilir"); g.addEventListener("click", secim); }
+      return { g: g, t: t, yon: YON[n.ad] || "r", w: n.w, ad: n.ad, s: s, rol: rol, ara: s === 1 ? 16 : 8, sira: rol === "varis" ? varislar[n.i] : -1 };
+    });
+  }
+  function kalkisSec(o, kullanici) {
+    var ilk = KALKIS[o][0];
+    hatNereden.value = o;
+    hatSec(ilk.o + ">" + ilk.v, kullanici);
+  }
+  KALKIS[konyaNo] || (konyaNo = kalkislar[0]);
+  kalkislar.forEach(function (o) { hatNereden.add(new Option(NOKTA[o].ad + " · " + KALKIS[o].length + " varış", o)); });
+  hatNereden.addEventListener("change", function () { kalkisSec(+hatNereden.value, true); });
+  hatNereye.addEventListener("change", function () { hatSec(hat.o + ">" + hatNereye.value, true); });
   // Konya'dan önceki kısa yol parçası: yakın planda yol ekranın solundan gelsin (haritada görünmez)
   // Saydamlıkla söndürülünce koyu asfalt açık zeminde düz gri dikdörtgen gibi kalıyordu (tur 2 H7): artık saydamlık yok,
   // kamera yükseldikçe parça Konya'ya doğru kısalır ve ucu degrade ile erir.
@@ -240,23 +362,37 @@
     yolSerit.setAttribute("d", d + " " + hat.d);
   }
 
-  var hat = HATLAR[0], LA = 1, gecisT0 = -1;
-  HATLAR.forEach(function (h) {
-    var li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.dataset.hat = h.k; b.setAttribute("aria-pressed", "false");
-    b.innerHTML = "<span>" + h.ad + "</span><em>" + h.bolge + "</em>";
-    b.addEventListener("click", function () { hatSec(h.k, true); });
-    li.appendChild(b); hatListe.appendChild(li);
-  });
+  var hat = KALKIS[konyaNo][0], LA = 1, gecisT0 = -1, sonKalkis = -1, hatNokta = [];
+  function listeKur() { // kalkış değişince: ilk 5 bilinen varış düğme, hepsi «Tüm varışlar» seçicisinde
+    sonKalkis = hat.o;
+    hatListe.textContent = "";
+    KALKIS[hat.o].slice(0, 5).forEach(function (h) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.dataset.hat = h.k; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = "<span>" + h.ad + "</span><em>" + h.sefer + " sefer/gün</em>";
+      b.addEventListener("click", function () { hatSec(h.o + ">" + h.v, true); });
+      li.appendChild(b); hatListe.appendChild(li);
+    });
+    hatNereye.textContent = "";
+    KALKIS[hat.o].slice().sort(function (a, b) { return a.nereye.localeCompare(b.nereye, "tr"); })
+      .forEach(function (h) { hatNereye.add(new Option(h.nereye, h.v)); });
+    kalkisG.textContent = "";
+    KALKIS[hat.o].forEach(function (h) { el("path", { d: h.d }, kalkisG); });
+  }
   function hatSec(k, kullanici) {
-    hat = HATLAR.filter(function (h) { return h.k === k; })[0] || HATLAR[0];
-    [yolAna, yolSerit, hatIz].forEach(function (p) { p.setAttribute("d", hat.d); });
+    var p = String(k).split(">"), o = +p[0], v = +p[1];
+    hat = (KALKIS[o] || []).filter(function (h) { return h.v === v; })[0] || KALKIS[konyaNo][0];
+    [yolAna, yolSerit, hatIz].forEach(function (q) { q.setAttribute("d", hat.d); });
     LA = yolAna.getTotalLength();
     var o0 = yolAna.getPointAtLength(0), o1 = yolAna.getPointAtLength(3), ou = Math.hypot(o1.x - o0.x, o1.y - o0.y) || 1;
     onceB = [o0.x, o0.y]; onceU = [(o1.x - o0.x) / ou, (o1.y - o0.y) / ou];
+    hatNokta = []; for (var i = 0; i <= 160; i++) { var q = yolAna.getPointAtLength(LA * i / 160); hatNokta.push(q.x, q.y); }
+    if (sonKalkis !== hat.o) listeKur();
+    hatNereden.value = hat.o; hatNereye.value = hat.v;
     Array.prototype.forEach.call(hatListe.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.dataset.hat === hat.k); });
-    sehirEl.forEach(function (s) { s.g.classList.toggle("hedef", s.ad === hat.nereye); s.g.classList.toggle("bas", s.ad === "Konya"); });
-    hatBag.href = OZK.biletAdresi({ nereden: "Konya", nereye: hat.nereye });
+    sehirleriKur();
+    if (D.Zf) etiketYerlestir();
+    hatBag.href = OZK.biletAdresi({ nereden: hat.nereden, nereye: hat.nereye });
     hatBag.firstChild.textContent = hat.ad + " sefer ara ";
     if (kullanici && !OZK.azHareket) { gecisT0 = performance.now(); requestAnimationFrame(gecisDongu); }
     yolSahne();
@@ -291,6 +427,8 @@
       if (za >= zb) { x0 = ax0; x1 = vw - 16; y0 = 80; y1 = vh - 24; }
       else { x0 = 16; x1 = vw - 16; y0 = uAlt + 12; y1 = aUst - 12; }
     }
+    // yazı blokları (başlık, hat listesi): etiket bunların üstüne binmesin
+    D.kutu = [[hatUst.offsetLeft, hatUst.offsetTop, uSag, uAlt], [hatAlt.offsetLeft, aUst, aSag, aUst + hatAlt.offsetHeight]];
     D.Zf = Math.max(1e-3, sigdir(x0, x1, y0, y1));
     D.C = [(k0[0] + k1[0]) / 2, (k0[1] + k1[1]) / 2];
     D.S = [(x0 + x1) / 2, (y0 + y1) / 2];
@@ -299,8 +437,9 @@
   }
 
   /* Etiket yerleşimi: harita son kadrajındayken (açı 0, ölçek Zf) her şehir etiketi için sırayla aday konumlar denenir;
-     kıyı/sınır çizgisine, hat çizgilerine, şehir noktalarına (seçili halka dahil), ekran kenarına ve önceki etiketlere
-     değmeyen ilk konum seçilir. Böylece İSTANBUL, ANKARA vb. çizgiyle çakışmaz (tur 2 H7). */
+     kıyı/sınır çizgisine, seçili hat çizgisine, şehir noktalarına (seçili halka dahil), ekran kenarına ve önceki etiketlere
+     değmeyen ilk konum seçilir. Kalkış ve seçili varış her zaman yazılır; diğer varışlardan yer bulamayanın etiketi gizlenir
+     (nokta kalır, dokununca seçilir). Çizgi noktaları ızgaraya bölünür (çok etikette hızlı kalsın). */
   var cizgiNokta = null;
   function cizgiNoktalari() {
     var n = [];
@@ -315,36 +454,41 @@
       });
     });
     function ekle(a, b) { var L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(1, Math.ceil(L / 0.6)); for (var i = 0; i < k; i++) n.push(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k); }
-    HATLAR.forEach(function (h) {
-      var p = el("path", { d: h.d }), g = el("g", { visibility: "hidden" }, yolSvg); g.appendChild(p);
-      var L = p.getTotalLength(); for (var i = 0; i <= 160; i++) { var q = p.getPointAtLength(L * i / 160); n.push(q.x, q.y); }
-      yolSvg.removeChild(g);
-    });
     return n;
   }
   var ADAY = { r: [1, 0.25, "start"], l: [-1, 0.25, "end"], t: [0, -1, "middle"], b: [0, 1.5, "middle"],
     tr: [0.55, -0.75, "start"], tl: [-0.55, -0.75, "end"], br: [0.55, 1.3, "start"], bl: [-0.55, 1.3, "end"] };
+  var IZ = 24;
   function etiketYerlestir() {
     if (!cizgiNokta) cizgiNokta = cizgiNoktalari();
     var Z = D.Zf;
     function ek(w) { return [D.S[0] + (w[0] - D.C[0]) * Z, D.S[1] + (w[1] - D.C[1]) * Z]; }
-    var ekranN = new Float32Array(cizgiNokta.length);
-    for (var i = 0; i < cizgiNokta.length; i += 2) { var e = ek([cizgiNokta[i], cizgiNokta[i + 1]]); ekranN[i] = e[0]; ekranN[i + 1] = e[1]; }
-    var engel = sehirEl.map(function (s) { var e = ek(s.w), r = s.s === 1 ? 13 : 4; return [e[0] - r, e[1] - r, e[0] + r, e[1] + r, s]; });
-    function cakisir(k, sahip, gevsek) {
+    var izgara = {};
+    function koy(x, y) { if (x < -40 || y < -40 || x > vw + 40 || y > vh + 40) return; var a = Math.floor(x / IZ) + ":" + Math.floor(y / IZ); (izgara[a] = izgara[a] || []).push(x, y); }
+    for (var i = 0; i < cizgiNokta.length; i += 2) { var e0 = ek([cizgiNokta[i], cizgiNokta[i + 1]]); koy(e0[0], e0[1]); }
+    for (var j = 0; j < hatNokta.length; j += 2) { var e1 = ek([hatNokta[j], hatNokta[j + 1]]); koy(e1[0], e1[1]); }
+    var engel = sehirEl.filter(function (s) { return !(mobil && s.s === 3); }) // telefonda ağın geri kalanı gizli: engel değil
+      .map(function (s) { var e = ek(s.w), r = s.s === 1 ? 13 : s.s === 2 ? 4 : 3; return [e[0] - r, e[1] - r, e[0] + r, e[1] + r, s]; });
+    function cakisir(k, sahip, gevsek, ezilen) {
       if (k[0] < 4 || k[2] > vw - 4 || k[1] < 4 || k[3] > vh - 4) return true;
-      for (var j = 0; j < engel.length; j++) { var o = engel[j]; if (o[4] === sahip) { if (sahip.s === 1) { var cx = (o[0] + o[2]) / 2, cy = (o[1] + o[3]) / 2, dx = Math.max(k[0] - cx, 0, cx - k[2]), dy = Math.max(k[1] - cy, 0, cy - k[3]); if (dx * dx + dy * dy < 144) return true; } continue; } if (!(k[2] <= o[0] || o[2] <= k[0] || k[3] <= o[1] || o[3] <= k[1])) return true; }
+      for (var u = 0; u < D.kutu.length; u++) { var q = D.kutu[u]; if (k[0] < q[2] + 4 && k[2] > q[0] - 4 && k[1] < q[3] + 4 && k[3] > q[1] - 4) return true; }
+      for (var j = 0; j < engel.length; j++) { var o = engel[j]; if (o[4] === sahip) { if (sahip.s === 1) { var cx = (o[0] + o[2]) / 2, cy = (o[1] + o[3]) / 2, dx = Math.max(k[0] - cx, 0, cx - k[2]), dy = Math.max(k[1] - cy, 0, cy - k[3]); if (dx * dx + dy * dy < 121) return true; } continue; } if (k[0] < o[2] && k[2] > o[0] && k[1] < o[3] && k[3] > o[1]) { if (ezilen && o[4] && o[4].s > 1 && !o[4].yerlesti) { ezilen.push(o[4]); continue; } return true; } }
       if (gevsek) return false;
-      for (var i = 0; i < ekranN.length; i += 2) { var x = ekranN[i], y = ekranN[i + 1]; if (x > k[0] && x < k[2] && y > k[1] && y < k[3]) return true; }
+      for (var gx = Math.floor(k[0] / IZ); gx <= Math.floor(k[2] / IZ); gx++) for (var gy = Math.floor(k[1] / IZ); gy <= Math.floor(k[3] / IZ); gy++) {
+        var h = izgara[gx + ":" + gy]; if (!h) continue;
+        for (var i = 0; i < h.length; i += 2) { var x = h[i], y = h[i + 1]; if (x > k[0] && x < k[2] && y > k[1] && y < k[3]) return true; }
+      }
       return false;
     }
-    // birincil şehirler önce
-    sehirEl.slice().sort(function (a, b) { return a.s - b.s; }).forEach(function (s) {
+    sehirEl.forEach(function (s) { s.ortulu = false; s.yerlesti = false; });
+    // birincil şehirler önce, sonra varışlar bilinirlik sırasıyla
+    sehirEl.filter(function (s) { return s.s < 3; }).sort(function (a, b) { return a.s - b.s || a.sira - b.sira; }).forEach(function (s) {
+      if (s.ortulu) { s.gizli = true; s.t.style.visibility = "hidden"; return; }
       var e = ek(s.w), w = s.t.getComputedTextLength(), h = s.s === 1 ? 8 : 7, sira = [s.yon].concat(Object.keys(ADAY).filter(function (k) { return k !== s.yon; }));
-      sira = sira.concat(sira.map(function (k) { return k + "+"; })); // sığmazsa aynı yönler 1,8 kat uzakta
+      sira = sira.concat(sira.map(function (k) { return k + "+"; }), s.s === 1 ? sira.map(function (k) { return k + "++"; }) : []); // sığmazsa aynı yönler 1,8 (kalkış/varışta 2,6) kat uzakta
       var sec = null, ilk = null, gevsek = false;
       function dene(ad) {
-        var uz = /\+$/.test(ad) ? 1.8 : 1; ad = ad.replace("+", "");
+        var uz = /\+\+$/.test(ad) ? 2.6 : /\+$/.test(ad) ? 1.8 : 1; ad = ad.replace(/\+/g, "");
         if (sec || !ADAY[ad]) return;
         // y: metnin taban çizgisi. Yanlarda ortalı, üstte noktanın üstünde, altta noktanın altında
         var a = ADAY[ad], ar = s.ara * uz, x = a[0] * ar, y = (ad === "r" || ad === "l") ? h / 2 : a[1] < 0 ? a[1] * ar : ar + h;
@@ -355,14 +499,27 @@
         if (!cakisir(k, s, gevsek)) sec = aday;
       }
       sira.forEach(dene);
-      // telefonda küçük haritada kıyı çizgisine değmeyen yer kalmayabilir: çizgiye değmesine izin ver, etiket/noktaya asla
-      if (!sec && mobil) { gevsek = true; sira.forEach(dene); }
-      // telefonda ikincil şehir için hiç yer yoksa etiketi gizlenir (nokta kalır); hat uçları ve Konya her zaman yazılır
-      s.gizli = mobil && !sec && s.s === 2;
+      // kalkış ve seçili varış: kıyı çizgisine değmeyen yer yoksa çizgiye değmesine izin ver, etiket/noktaya asla
+      if (!sec && s.s === 1) { gevsek = true; sira.forEach(dene); }
+      // hâlâ yer yoksa (sık durak kümesi): kalkış/varış etiketi en az küçük durağı örten yere konur, örtülen durak bu kadrajda gizlenir
+      if (!sec && s.s === 1) {
+        var enIyi = null;
+        sira.forEach(function (ad) {
+          var uz = /\+\+$/.test(ad) ? 2.6 : /\+$/.test(ad) ? 1.8 : 1, a = ADAY[ad.replace(/\+/g, "")]; if (!a) return;
+          var ar = s.ara * uz, x = a[0] * ar, yy = (a === ADAY.r || a === ADAY.l) ? h / 2 : a[1] < 0 ? a[1] * ar : ar + h;
+          var x0 = a[2] === "start" ? x : a[2] === "end" ? x - w : x - w / 2;
+          var k = [e[0] + x0 - 3, e[1] + yy - h - 4, e[0] + x0 + w + 3, e[1] + yy + 4], ez = [];
+          if (!cakisir(k, s, true, ez) && (!enIyi || ez.length < enIyi.ez.length)) enIyi = { x: x, y: yy, an: a[2], k: k, ez: ez };
+        });
+        if (enIyi) { sec = enIyi; enIyi.ez.forEach(function (o) { o.ortulu = true; }); }
+      }
+      s.yerlesti = true;
+      // diğer varışta yer yoksa etiket gizlenir (nokta kalır)
+      s.gizli = (!sec && s.s === 2) || !!s.ortulu;
       s.t.style.visibility = s.gizli ? "hidden" : "";
       sec = sec || ilk;
       s.t.setAttribute("x", sec.x.toFixed(1)); s.t.setAttribute("y", sec.y.toFixed(1)); s.t.setAttribute("text-anchor", sec.an);
-      if (!s.gizli && !(s.dar && (mobil || D.Zf < 0.5))) engel.push(sec.k);
+      if (!s.gizli) engel.push(sec.k);
     });
   }
   function aciFark(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
@@ -424,10 +581,9 @@
     function ekran(w) { var x = (w[0] - C[0]) * Z, y = (w[1] - C[1]) * Z; return [S[0] + x * ct - y * st, S[1] + x * st + y * ct]; }
     sehirEl.forEach(function (s) {
       var e = ekran(s.w);
-      var gor = s.ad === "Konya" ? 1 - seg(kz, 0.55, 0.85) : s.s === 1 ? haritaG : haritaG * (mobil ? 0.55 : 0.85);
-      if (s.dar && (mobil || D.Zf < 0.5)) gor = 0; // küçük haritada Manavgat/Mersin etiketi Alanya etiketine biniyor
+      var gor = s.rol === "bas" ? 1 - seg(kz, 0.55, 0.85) : s.s === 1 ? haritaG : haritaG * (s.s === 2 ? (mobil ? 0.7 : 0.85) : mobil ? 0 : 0.55);
       s.g.setAttribute("transform", "translate(" + e[0].toFixed(1) + " " + e[1].toFixed(1) + ")");
-      s.g.style.opacity = gor;
+      s.g.style.opacity = s.ortulu ? 0 : gor;
       if (s.ad === hat.nereye) halka.setAttribute("transform", "translate(" + e[0].toFixed(1) + " " + e[1].toFixed(1) + ")");
     });
     halka.style.opacity = cikis ? 0 : haritaG;
@@ -465,8 +621,8 @@
     if (p > 0.7 && ki !== sonKaydirmaK) { sonKaydirmaK = ki; koltukSec(koltuklar[ki].n, koltuklar[ki]); }
   }
   yolOlcu();
-  hatSec("ankara", false);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { yolOlcu(); yolSahne(); }); // etiket genişliği yazı tipiyle
+  hatSec(konyaNo + ">" + KALKIS[konyaNo][0].v, false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { yolOlcu(); yolSahne(); if (!donerPano) panoyuYaz(true); }); // etiket genişliği yazı tipiyle
 
   /* ---------- 7 GECE OTOBAN ---------- */
   var gece = $("#gece"), tuval = $("#geceTuval"), ctx = tuval.getContext("2d"), sis = $("#sis"), geceYazi = $("#geceYazi");
