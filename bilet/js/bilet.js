@@ -423,7 +423,7 @@ const KAR = { value: 0.8 };
 function boyaliMalzeme(m0) {
   const m = m0.clone();
   m.userData.renk = { value: new THREE.Color(1, 1, 1) };
-  m.userData.kar = KAR;
+  m.userData.kar = { value: 0 };   // koltuk başına boya oranı: 0 = modelin kendi kumaş rengi (koltukRenkleri ayarlar)
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uRenk = m.userData.renk; sh.uniforms.uKar = m.userData.kar;
     sh.fragmentShader = 'uniform vec3 uRenk;' + String.fromCharCode(10) + 'uniform float uKar;' + String.fromCharCode(10) + sh.fragmentShader.replace('#include <map_fragment>',
@@ -450,8 +450,11 @@ function koltukRenkleri() {
       const ic = b && k.sira >= b.s[0] && k.sira <= b.s[1] && ((b.tur === 'tekli') === (k.taraf === 'tekli'));
       if (!ic && !BOS.has(n)) r = RENK.soluk;
     }
-    if (n === D.hoverKoltuk || n === D.koltuk) r = RENK.vurgu;
-    for (const m of koltukMat[no]) m.userData.renk.value.copy(r);
+    const vurgu = n === D.hoverKoltuk || n === D.koltuk;
+    if (vurgu) r = RENK.vurgu;
+    // 2026-12-01 Alican: boş koltuklar orijinal kumaş renginde (sarı boya yok); yalnız vurgulu/dolu/soluk boyanır
+    const oran = vurgu ? 0.55 : r === RENK.bos ? 0 : KAR.value;
+    for (const m of koltukMat[no]) { m.userData.renk.value.copy(r); m.userData.kar.value = oran; }
   }
 }
 
