@@ -744,13 +744,18 @@
     requestAnimationFrame(geceDongu);
   }
 
-  /* ---------- 8 DERGİ: içeride gez (koltuk sırtlığı, dokunulmamış gerçek kare) ---------- */
-  var binis = $("#binis"), binisA = $("#binisA"), binisCubuk = $("#binisCubuk");
-  function binisSahne() { // tek, keskin gerçek kare (montaj/bulanıklık yok): kaydırdıkça koltuğa yaklaşır
+  /* ---------- 8 DERGİ: içeride gez (koridor → cam kenarı geçişi) ---------- */
+  var binis = $("#binis"), binisA = $("#binisA"), binisB = $("#binisB"), binisCubuk = $("#binisCubuk"), binisYer = $("#binisYer");
+  function binisSahne() { // kaydırdıkça: koridordan ilerle (A yaklaşır), sonra cam kenarına otur (B belirir)
     var r = binis.getBoundingClientRect();
     var f = clamp((vh * 0.85 - r.top) / (vh * 0.85 + r.height * 0.2), 0, 1);
-    binisA.style.transform = "scale(" + lerp(1, 1.22, ease(f)) + ")";
+    var g = clamp((f - 0.45) / 0.3, 0, 1); g = g * g * (3 - 2 * g);
+    binisA.style.transform = "scale(" + lerp(1, 1.18, ease(f)) + ")";
+    binisB.style.opacity = g.toFixed(3);
+    binisB.style.transform = "scale(" + lerp(1.1, 1, g) + ")";
     binisCubuk.style.width = (f * 100) + "%";
+    var yer = g > 0.5 ? "Cam kenarı" : "Koridor";
+    if (binisYer.textContent !== yer) binisYer.textContent = yer;
   }
 
   var seferler = [
