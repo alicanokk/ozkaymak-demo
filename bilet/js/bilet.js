@@ -14,6 +14,9 @@ const KOLTUK_FOTO = 'img/koltuk/';
 // koltuk → [ileri, cam] kare adı (bölge tahmini; koltuk plaketi yok, bkz. CEKIM-HARITASI.md). _koltuk_kare.py ile aynı.
 // 2026-12-01: Alican'ın 30 Kasım garaj çekiminden (IMG_1217/1219/1221 videoları + ön koltuk fotoğrafları) bölge kareleri;
 // iç mekân gerçek, yalnız cam dışı Syntx Nano Banana ile yol manzarasına çevrildi (ai-koltuk/, DENETIM.md). Bölge = sıra aralığı.
+// 2026-12-01 Alican: koltuk başına gerçek foto yok; sunum için koltuktan görünüm 3D modelden (her koltuk kendi gözünden).
+// Gerçek koltuk fotoğrafları gelince true yap.
+const FOTO = false;
 function koltukKare(no) {
   const k = koltukBilgi[no], sira = k ? k.sira : Math.ceil(no / 3), tekli = k ? k.taraf === 'tekli' : no % 3 === 1;
   const on = sira <= 2 ? 'AI-b1-on' : sira <= 5 ? 'AI-b2-on' : sira <= 9 ? 'AI-b3-on' : 'AI-b4-on';
@@ -33,7 +36,8 @@ const AX = -0.24;                                   // koridor ortası (tekli -1
 const SIRA_Z = (s) => 2.3 + (s - 1) * 0.84;
 const SIRA_SAYISI = 12;
 // Örnek doluluk (gerçek sefer verisi yok). Boş = altın. Dolu koltukta cinsiyet: bay/bayan yanı kuralı için.
-const BOS = new Set([3, 7, 11, 14, 16, 21, 22, 26, 29, 31, 33, 35]);
+// 2026-12-01 Alican: sunumda dolu koltuk olmasın, hepsi seçilebilsin
+const BOS = new Set(Array.from({ length: 36 }, (_, i) => i + 1));
 const BAYAN = new Set([8, 13, 15, 20, 25, 27, 30, 36]);
 const BOLUMLER = [
   { id: 'on-tekli', ad: 'Ön bölüm tekli', bolge: 'Ön bölüm', tur: 'tekli', s: [1, 4] },
@@ -210,7 +214,8 @@ function bolumDalisKeys(b, sure) {
 }
 function koltukGoz(no) {
   const k = koltukBilgi[no];
-  return { pos: V(k.x, 1.2, k.z + 0.12), hedef: V(k.x, 1.08, k.z - 3) };
+  // FOTO kapalı: göz biraz geride ve yukarıda, önündeki koltuk ekranı kaplamasın
+  return FOTO ? { pos: V(k.x, 1.2, k.z + 0.12), hedef: V(k.x, 1.08, k.z - 3) } : { pos: V(k.x, 1.32, k.z + 0.32), hedef: V(k.x, 1.1, k.z - 3) };
 }
 function koltukDalisKeys(no, sure) {
   // Df7 14,0–15,5: koltuğa dalış, karşıdan-üstten yakın, yanına süzülme, yerinde 180° savrulma, oturan göz.
@@ -221,8 +226,14 @@ function koltukDalisKeys(no, sure) {
     K(0.50 * f, V(k.x, 2.02, k.z - 0.42), V(k.x, 0.42, k.z + 0.12), V(0, 1, 0), 50),
     K(1.00 * f, V(k.x + yan * 0.2, 1.92, k.z - 0.34), V(k.x, 0.5, k.z + 0.1), V(0, 1, 0), 52),
     K(1.25 * f, V(k.x + yan * 0.08, 1.42, k.z - 0.02), V(k.x + yan * 3, 1.2, k.z - 0.6), V(0, 1, 0), 56),
-    K(sure, g.pos, g.hedef, V(0, 1, 0), 58),
+    K(sure, g.pos, g.hedef, V(0, 1, 0), FOTO ? 58 : 66),
   ];
+}
+// FOTO kapalıyken koltukta serbest bakış: D.bak.x → sağa/sola dönüş, D.bak.y → yukarı/aşağı (3D modelde, koltuğun gözünden)
+function koltukBakKam() {
+  const g = koltukGoz(D.koltuk), b = D.bak, yaw = b.x * 1.4, pitch = Math.atan2(g.hedef.y - g.pos.y, g.pos.z - g.hedef.z) - b.y * 0.6;
+  const dir = V(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
+  return K(0, g.pos, g.pos.clone().add(dir), V(0, 1, 0), 66);
 }
 function gezKam() {
   const g = D.gez, dir = V(Math.sin(g.yaw) * Math.cos(g.pitch), Math.sin(g.pitch), Math.cos(g.yaw) * Math.cos(g.pitch));
@@ -459,6 +470,8 @@ function adim(dt, ciz) {
     if (u >= 1) { const b = ucus.bitis; ucus = null; b && b(); }
   } else if (D.mod === 'gez') {
     kopya(gezKam(), kam);
+  } else if (D.mod === 'koltuk' && !FOTO && D.koltuk) {
+    kopya(koltukBakKam(), kam);
   }
   sahneDurumu();
   kamUygula();
@@ -482,7 +495,7 @@ function sahneDurumu() {
   // plan / bölüm / koltuk. Tavanın üstündeyken tavansız ve dış ortam kapalı (Df7: zemin siyah).
   const yuk = kam.pos.y, koltuga = D.mod === 'koltuk' || D.hedefMod === 'koltuk';
   const icte = yuk < 1.62 && !planda;
-  gorunurluk({ ust: icte && !koltuga, dis: icte, sag: m || yuk < 3.6, sol: true, onBolum: icte,
+  gorunurluk({ ust: icte && (!koltuga || !FOTO), dis: icte, sag: m || yuk < 3.6, sol: true, onBolum: icte,
     cephe: !planda, zemin: clamp((yuk - 2.6) / 2.5, 0, 1) });
   if (D.bolum && !planda && icte) goster(D.bolum.tur === 'tekli' ? grup.bantSag : grup.bantSol, false);
   KAR.value = 0.5 + 0.35 * clamp((yuk - 1.8) / 3, 0, 1);
@@ -706,7 +719,7 @@ function arayuzGuncelle() {
 
   // foto bakışı
   gecisleriUygula();
-  if (D.mod === 'koltuk' || +UI.foto.style.opacity > 0) fotoKonum();
+  if (FOTO && (D.mod === 'koltuk' || +UI.foto.style.opacity > 0)) fotoKonum();
 }
 
 // ---------------------------------------------------------------- geçişler
@@ -752,9 +765,10 @@ function koltukSec(no, sure = 1.5) {
   if (D.kaynak === 'gez') D.gezDonus = simdiKey();
   D.mod = 'ucus'; D.hedefMod = 'koltuk';
   koltukRenkleri();
-  fotoYukle(no);
+  D.bak = { aktif: 'ileri', x: 0, y: 0, hx: 0, hy: 0 };
+  if (FOTO) fotoYukle(no);
   ucusBaslat(koltukDalisKeys(no, sure), { sure, ease: (t) => t, bitis: () => { D.mod = 'koltuk'; kartGoster(); } });
-  zamanla(saat + sure - 0.22, () => fotoAc(0.22));
+  if (FOTO) zamanla(saat + sure - 0.22, () => fotoAc(0.22));
 }
 function kartGoster() {
   const no = D.koltuk, a = koltukAdi(no);
@@ -872,6 +886,7 @@ function bakSurukle(bas, dx, dy) {
   const b = D.bak;
   const yeniX = bas.hx - dx / innerWidth * 1.6, yeniY = clamp(bas.hy - dy / innerHeight * 1.6, -1, 1);
   b.y = yeniY;
+  if (!FOTO) { b.x = clamp(yeniX, -1.7, 1.7); b.hx = b.x; b.hy = b.y; return; }
   const yon = camYonu(D.koltuk);
   if (b.aktif === 'ileri' && yeniX * yon > 1.12) { bakGec('cam', -yon * 0.85); bas.x += dx; bas.hx = b.x; return; }
   if (b.aktif === 'cam' && yeniX * yon < -1.12) { bakGec('ileri', yon * 0.85); bas.x += dx; bas.hx = b.x; return; }
