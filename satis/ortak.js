@@ -545,6 +545,7 @@
     });
     if (ek.sigorta) ekSatir.push('Seyahat sigortası');
     if (ekSatir.length) h += '<section class="ozet-bolum"><div class="ozet-et">Ekstralar</div><ul class="ozet-liste ozet-liste-sade">' + ekSatir.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('') + '</ul></section>';
+    if (window.OzkEk) h += window.OzkEk.ozetHtml(d);
     h += '<section class="ozet-bolum ozet-fiyat">';
     t.satirlar.forEach(function (s) { h += '<div class="ozet-satir"><span>' + esc(s.ad) + '</span><span>' + tutarYaz(s.tutar) + '</span></div>'; });
     h += '<div class="ozet-toplam"><span>Toplam</span><strong>' + tl(t.toplam) + '</strong></div></section>';

@@ -1,0 +1,100 @@
+/* =====================================================================
+   Koltuk kartı ekleri: özellik rozetleri, koltuğu yatır, diz mesafesi, güneş tarafı
+   (uçak kopyasının üstüne; kartın mevcut diliyle aynı renk ve yazı)
+   ===================================================================== */
+.kart { --gunes: #ffb547; --gunes-zemin: rgba(255, 181, 71, .16); --golge: #9fb6e8; --golge-zemin: rgba(87, 116, 175, .24); }
+
+/* sekmeler */
+.ek { margin-top: 9px; border-top: 1px solid var(--k-cizgi); padding-top: 9px; }
+.ek-sek { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border-radius: 12px; background: rgba(255, 255, 255, .05); }
+.ek-sek button { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 6px; border: 0; border-radius: 9px; background: transparent; color: var(--k-soluk); font: 600 12.5px var(--font-govde); cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+.ek-sek button svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ek-sek button:hover { color: var(--k-yazi); background: rgba(255, 255, 255, .06); }
+.ek-sek button[aria-selected="true"] { background: rgba(219, 31, 28, .22); color: #fff; box-shadow: inset 0 0 0 1px rgba(219, 31, 28, .65); }
+.ek-sek .nokta { position: absolute; top: 5px; right: 6px; width: 7px; height: 7px; border-radius: 50%; }
+.ek-sek .nokta.sicak { background: var(--gunes); box-shadow: 0 0 8px var(--gunes); }
+.ek-sek .nokta.serin { background: var(--golge); }
+.ek-pan { padding-top: 9px; max-height: 38vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ek-pan:empty { display: none; }
+.ek-not { margin: 7px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--k-soluk); }
+.ek-not b { color: var(--k-yazi); font-weight: 600; }
+.fa { display: inline-block; padding: 1px 6px; border-radius: 6px; border: 1px dashed rgba(255, 181, 71, .55); color: #ffd08a; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; vertical-align: 1px; }
+.ek-dug { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-top: 8px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--k-cizgi); background: rgba(255, 255, 255, .07); color: var(--k-yazi); font: 600 12.5px var(--font-govde); cursor: pointer; white-space: nowrap; }
+.ek-dug:hover { background: rgba(255, 255, 255, .13); }
+.ek-dug[aria-pressed="true"] { border-color: var(--k-kir); background: rgba(219, 31, 28, .2); }
+.ek-dug svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 1. özellik rozetleri */
+.oz-liste { display: flex; flex-wrap: wrap; gap: 6px; }
+.oz { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 11px 0 8px; border-radius: 10px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .06); font-size: 12.5px; font-weight: 600; color: var(--k-yazi); white-space: nowrap; }
+.oz svg { width: 17px; height: 17px; flex: none; stroke: #c3d0ee; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.oz.vurgu { background: rgba(87, 116, 175, .26); border-color: rgba(142, 163, 214, .35); }
+.oz.sicak { background: var(--gunes-zemin); border-color: rgba(255, 181, 71, .4); color: #ffe2b3; }
+.oz.sicak svg { stroke: var(--gunes); }
+.oz.serin { background: var(--golge-zemin); border-color: rgba(159, 182, 232, .35); }
+.oz.belirsiz { background: transparent; border: 1px dashed rgba(242, 244, 248, .22); color: var(--k-soluk); font-weight: 500; }
+.oz.belirsiz svg { stroke: var(--k-soluk); }
+
+/* 2. koltuğu yatır */
+.yt { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; }
+.yt-ikon { width: 74px; height: 64px; display: block; }
+.yt-ust { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.yt-ust b { font-family: var(--font-baslik); font-size: 15px; font-weight: 700; }
+.yt-ust output { font-family: var(--font-baslik); font-size: 18px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.yt-surgu { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; margin: 4px 0 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.yt-surgu:focus-visible { outline: 2px solid rgba(219, 31, 28, .7); outline-offset: 2px; border-radius: 8px; }
+.yt-surgu::-webkit-slider-runnable-track { height: 8px; border-radius: 6px; background: linear-gradient(90deg, var(--k-kir) var(--yt, 0%), rgba(255, 255, 255, .14) var(--yt, 0%)); }
+.yt-surgu::-moz-range-track { height: 8px; border-radius: 6px; background: rgba(255, 255, 255, .14); }
+.yt-surgu::-moz-range-progress { height: 8px; border-radius: 6px; background: var(--k-kir); }
+.yt-surgu::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid var(--k-kir); box-shadow: 0 3px 10px rgba(0, 0, 0, .45); }
+.yt-surgu::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--k-kir); box-shadow: 0 3px 10px rgba(0, 0, 0, .45); }
+.yt-uc { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--k-soluk); }
+
+/* 3. diz mesafesi */
+.dz { display: grid; grid-template-columns: 168px 1fr; gap: 12px; align-items: center; }
+.dz > div { min-width: 0; }
+.dz-svg { width: 100%; height: auto; display: block; }
+.dz-satir { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 8px; padding: 5px 0; border-bottom: 1px solid rgba(242, 244, 248, .08); }
+.dz-satir:last-of-type { border-bottom: 0; }
+.dz-satir span { font-size: 12px; font-weight: 600; color: var(--k-yazi); }
+.dz-satir strong { font-family: var(--font-baslik); font-size: 16px; font-weight: 800; white-space: nowrap; }
+.dz-satir strong.kir { color: #ff8f8c; }
+.dz-satir .fa { justify-self: end; }
+.dz-satir small { grid-column: 1 / -1; font-size: 10.5px; color: var(--k-soluk); line-height: 1.3; }
+
+/* 4. güneş tarafı */
+.gn { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; }
+.gn-svg { width: 64px; height: 92px; display: block; }
+.gn-rozet { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border-radius: 999px; font-size: 13.5px; font-weight: 700; }
+.gn-rozet svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; }
+.gn-rozet.sicak { background: var(--gunes-zemin); color: #ffd08a; border: 1px solid rgba(255, 181, 71, .5); }
+.gn-rozet.serin { background: var(--golge-zemin); color: #cfdbf6; border: 1px solid rgba(159, 182, 232, .45); }
+.gn-rozet.notr { background: rgba(255, 255, 255, .08); color: var(--k-yazi); border: 1px solid var(--k-cizgi); }
+.gn p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.42; color: var(--k-soluk); }
+.gn p b { color: var(--k-yazi); font-weight: 600; }
+.gn p.oneri { color: var(--k-yazi); font-weight: 600; }
+
+/* plan kartında güneş satırı */
+.k-gunes { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 12.5px; color: var(--k-soluk); line-height: 1.35; }
+.k-gunes i { flex: none; width: 18px; height: 3px; border-radius: 2px; background: var(--gunes); box-shadow: 0 0 8px rgba(255, 181, 71, .8); }
+.k-gunes b { color: #ffd08a; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .ek { margin-top: 7px; padding-top: 7px; }
+  .ek-sek button { min-height: 38px; gap: 4px; font-size: 12px; padding: 0 4px; }
+  .ek-sek button svg { width: 15px; height: 15px; }
+  .ek-sek .uzun { display: none; }
+  .ek-pan { padding-top: 8px; max-height: 31vh; }
+  .oz { min-height: 30px; font-size: 12px; padding: 0 9px 0 7px; gap: 6px; }
+  .oz svg { width: 15px; height: 15px; }
+  .dz { grid-template-columns: 112px 1fr; gap: 10px; }
+  .dz-satir { padding: 4px 0; }
+  .dz-satir span { font-size: 11.5px; }
+  .dz-satir strong { font-size: 14px; }
+  .dz-satir .fa { grid-column: 1 / -1; justify-self: start; }
+  .gn p { font-size: 12px; }
+  .yt { grid-template-columns: 62px 1fr; gap: 10px; }
+  .yt-ikon { width: 62px; height: 54px; }
+}
+@media (min-width: 761px) { .ek-sek .kisa { display: none; } }
+@media (max-width: 760px) { .ek-sek .kisa { display: inline; } }

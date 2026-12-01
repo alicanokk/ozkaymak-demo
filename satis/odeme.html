@@ -7,6 +7,7 @@
 <link rel="icon" href="../img/ozkaymak_favicon.png">
 <link rel="preload" href="../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="ortak.css">
+<link rel="stylesheet" href="ozet-ek.css">
 <style>
   .yigin { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .odeme-izgara { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
@@ -50,6 +51,7 @@
   <div class="odeme-izgara" style="margin-top:20px">
     <div class="yigin">
       <section class="kart" id="ucus"></section>
+      <div id="plan"></div>
       <section class="kart" id="yolcular"></section>
       <section class="kart" id="fiyat"></section>
     </div>
@@ -65,6 +67,8 @@
   </div>
 </div></main>
 <div class="yukleniyor" id="yukleniyor" role="status" aria-live="polite"><div><div class="donen"></div><p>Rezervasyonun hazırlanıyor</p><small>Demo: gerçek ödeme yapılmıyor</small></div></div>
+<script src="veri-ozellik.js"></script>
+<script src="ozet-ek.js"></script>
 <script src="ortak.js"></script>
 <script>
 (function () {
@@ -77,6 +81,8 @@
     '<div class="kart-baslik"><h2 style="font-size:22px">Sefer</h2><span class="rozet">Tek yön</span></div>' +
     '<div class="ucus-rota"><div><span class="kod' + (u.nereden.length > 8 ? ' uzun' : '') + '">' + e(u.nereden) + '</span><span class="sehir">' + e(A.ad || '') + '</span></div><div class="cizgi"></div><div style="text-align:right"><span class="kod' + (u.nereye.length > 8 ? ' uzun' : '') + '">' + e(u.nereye) + '</span><span class="sehir">' + e(B.ad || '') + '</span></div></div>' +
     '<div class="ucus-meta"><span><b>' + e(u.no) + '</b></span><span>' + e(u.otobus) + '</span><span>' + e(T.tarihYaz(u.tarih)) + '</span><span>' + e(u.kalkis) + ' &ndash; ' + e(u.varis) + (u.ertesiGun > 0 ? ' (+1)' : '') + '</span><span>' + e(T.sureYaz(u.sure)) + '</span></div>';
+
+  if (window.OzkEk) document.getElementById('plan').innerHTML = window.OzkEk.planHtml(d).replace('class="ek-plan-kart"', 'class="ek-plan-kart ek-tam"');
 
   var yh = '<div class="kart-baslik"><h2 style="font-size:22px">Yolcular</h2></div>';
   d.yolcular.forEach(function (y, i) {

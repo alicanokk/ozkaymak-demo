@@ -7,6 +7,7 @@
 <link rel="icon" href="../img/ozkaymak_favicon.png">
 <link rel="preload" href="../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="ortak.css">
+<link rel="stylesheet" href="ozet-ek.css">
 <style>
   .onay { text-align: center; padding: 8px 0 28px; }
   .onay .tik { width: 64px; height: 64px; border-radius: 50%; background: #dff0e7; color: var(--basari); display: grid; place-items: center; margin: 0 auto 14px; }
@@ -98,6 +99,7 @@
     <div class="pnr-kutu"><small>Rezervasyon kodu (PNR)</small><strong id="pnr"></strong></div>
   </div>
   <div class="kartlar" id="kartlar"></div>
+  <div id="plan"></div>
   <section class="odenen" id="odenen" aria-label="Ödenen tutar"></section>
   <div class="eylemler">
     <button class="btn btn-ikincil" id="cuzdan" type="button">Cüzdana ekle</button>
@@ -113,6 +115,8 @@
     </div>
   </section>
 </div></main>
+<script src="veri-ozellik.js"></script>
+<script src="ozet-ek.js"></script>
 <script src="ortak.js"></script>
 <script>
 (function () {
@@ -191,6 +195,8 @@
       x += w + bosluk;
     }
   });
+
+  if (window.OzkEk) document.getElementById('plan').innerHTML = window.OzkEk.planHtml(d);
 
   var tt = T.toplam(d), oh = '<h2>Ödenen tutar</h2>';
   tt.satirlar.forEach(function (s) { oh += '<div class="fs"><span>' + e(s.ad) + '</span><span>' + T.tutarYaz(s.tutar) + '</span></div>'; });
