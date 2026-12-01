@@ -17,7 +17,7 @@
     return clamp(-r.top / (r.height - vh), 0, 1);
   }
 
-  /* ---------- SEFER ARAMA → bilet.html ---------- */
+  /* ---------- SEFER ARAMA → satis/seferler.html ---------- */
   var nereden = $("#nereden"), nereye = $("#nereye"), tarih = $("#tarih"), not = $("#aramaNot");
   OZK.sehirler.forEach(function (s) { nereden.add(new Option(s, s)); nereye.add(new Option(s, s)); });
   nereden.value = "Ankara"; nereye.value = "Alanya";
@@ -140,7 +140,7 @@
     var oneri = bos.filter(function (n) { return n % 3 === 0; }).sort(function (a, b) { return a - b; })[0] || bos.slice().sort(function (a, b) { return a - b; })[0];
     return { bos: bos, bayan: bayan, oneri: oneri };
   }
-  function biletKus(n) { return "bilet/index.html?mod=kus&koltuk=" + n; }
+  function biletKus(n) { return "satis/koltuk.html?koltuk=" + n; }
   function onizlemeAc(i) {
     var v = panoVeri[i], d = doluluk(v);
     acikSefer = v; acikSatir = i;
