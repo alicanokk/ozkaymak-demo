@@ -96,7 +96,7 @@
 
   fetch("icerik/servisler.json").then(function (r) { return r.json(); }).then(function (v) {
     SV = v; telCiz(); saatlerCiz();
-  }).catch(function () { $("#svNot").textContent = "Servis saatleri yüklenemedi. 444 42 06'yı arayın."; });
+  }).catch(function () { $("#svNot").textContent = "Servis saatleri yüklenemedi. 444 XX XX'yı arayın."; });
 
   /* ---------- ŞUBELER ---------- */
   var SB = [], ilSec = "Konya", acik = null;
