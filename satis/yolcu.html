@@ -41,7 +41,7 @@
         <div id="ek-liste"></div>
         <label class="secenek sigorta" style="margin-top:16px">
           <input type="checkbox" id="sigorta">
-          <span><b>Seyahat sigortası</b><small>Seyahat iptali ve bagaj kaybına karşı örnek güvence.</small></span>
+          <span><b>Seyahat sigortası &mdash; kapsam <span class="firma-etiket">[FİRMADAN ALINACAK]</span></b><small>Kapsam ve fiyat firmadan alınacak.</small></span>
           <span class="fiyat" id="sigorta-fiyat"></span>
         </label>
       </section>
@@ -108,10 +108,10 @@
   yol.forEach(function (p, k) {
     var ad = e((p.ad + ' ' + p.soyad).trim() || (k + 1) + '. yolcu');
     eh += '<div class="ek-satir" data-k="' + k + '"><div class="kim">' + ad + '</div>' +
-      '<div class="alan"><label for="bag' + k + '">Ek bagaj <span class="firma-etiket">[FİRMADAN ALINACAK]</span></label><select id="bag' + k + '" data-e="bagaj">' +
-      bagajSec.map(function (kg) { return '<option value="' + kg + '"' + (bagaj[k] === kg ? ' selected' : '') + '>' + (kg ? '+' + kg + ' kg' : 'Ek bagaj istemiyorum') + '</option>'; }).join('') + '</select></div>' +
-      '<div class="alan"><label for="yem' + k + '">Yol menüsü <span class="firma-etiket">[FİRMADAN ALINACAK]</span></label><select id="yem' + k + '" data-e="yemek"><option value="">Menü istemiyorum</option>' +
-      T.YEMEKLER.map(function (m) { return '<option value="' + m.id + '"' + (yemek[k] === m.id ? ' selected' : '') + '>' + e(m.ad) + '</option>'; }).join('') + '</select></div></div>';
+      '<div class="alan"><label for="bag' + k + '">Ek bagaj &mdash; hak ve seçenekler <span class="firma-etiket">[FİRMADAN ALINACAK]</span></label><select id="bag' + k + '" data-e="bagaj">' +
+      bagajSec.map(function (kg) { return '<option value="' + kg + '"' + (bagaj[k] === kg ? ' selected' : '') + '>' + (kg ? 'Ek bagaj istiyorum' : 'Ek bagaj istemiyorum') + '</option>'; }).join('') + '</select></div>' +
+      '<div class="alan"><label for="yem' + k + '">Yol menüsü &mdash; içerik <span class="firma-etiket">[FİRMADAN ALINACAK]</span></label><select id="yem' + k + '" data-e="yemek"><option value="">Menü istemiyorum</option>' +
+      T.YEMEKLER.map(function (m) { return '<option value="' + m.id + '"' + (yemek[k] === m.id ? ' selected' : '') + '>' + 'Menü istiyorum</option>'; }).join('') + '</select></div></div>';
   });
   document.getElementById('ek-liste').innerHTML = eh;
   var sig = document.getElementById('sigorta');

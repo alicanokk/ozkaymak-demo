@@ -43,13 +43,9 @@
       ozellikler: ['Koltuğunu 3D otobüste seç', 'Tek fiyat'] }
   ];
 
-  var YEMEKLER = [
-    { id: 'tost', ad: 'Kaşarlı tost, ayran' },
-    { id: 'tavuk', ad: 'Tavuk dürüm, ayran' },
-    { id: 'makarna', ad: 'Sebzeli makarna' },
-    { id: 'cocuk', ad: 'Çocuk menüsü' }
-  ];
-  var BAGAJ_SECENEKLERI = [0, 10, 20];
+  /* Menü içeriği ve bagaj hakları kaynaksız: kalem adı ya da kg uydurulmaz, yalnız «istiyorum/istemiyorum» seçimi */
+  var YEMEKLER = [{ id: 'menu', ad: 'Yol menüsü' }];
+  var BAGAJ_SECENEKLERI = [0, 1];
   /* Fiyat uydurulmaz: ekstra tutarları firmadan alınacak (null). Toplama 0 TL eklenir. */
   var YEMEK_FIYAT = null;
   var SIGORTA_FIYAT = null;
@@ -342,7 +338,7 @@
     d.sefer = ornekSefer(d.arama);
     d.yolcular = ornekYolcular(d.arama);
     d.koltuklar = ornekKoltuklar(d);
-    d.ekstralar = { bagaj: [0], yemek: ['tost'], sigorta: false };
+    d.ekstralar = { bagaj: [0], yemek: [null], sigorta: false };
     d.pnr = 'OZ7K2Q';
     d.toplam = toplam(d).toplam;
     return takmaAdEkle(d);
@@ -539,7 +535,7 @@
     } else h += '<div class="ozet-bos">Bilgiler sonraki adımda.</div>';
     h += '</section>';
     var ek = d.ekstralar || {}, ekSatir = [];
-    (ek.bagaj || []).forEach(function (kg, i) { if (kg) ekSatir.push('+' + kg + ' kg bagaj (' + esc(ad(i)) + ')'); });
+    (ek.bagaj || []).forEach(function (kg, i) { if (kg) ekSatir.push('Ek bagaj (' + esc(ad(i)) + ')'); });
     (ek.yemek || []).forEach(function (y, i) {
       if (y) { var ym = YEMEKLER.filter(function (m) { return m.id === y; })[0]; ekSatir.push(esc(ym ? ym.ad : y) + ' (' + esc(ad(i)) + ')'); }
     });

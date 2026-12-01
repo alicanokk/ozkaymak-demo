@@ -1249,7 +1249,7 @@ function koltukIc() {
 
   var vOff = 0, vOffSon = -1;
   function uygula() {
-    var hedef = (window.innerWidth <= 760 && mod !== 'bak') ? (kartYuk + 24 - 50) / 2 : (mod === 'bak' ? (window.innerWidth > 760 ? 0 : 36) : 0);
+    var hedef = (window.innerWidth <= 760 && mod !== 'bak') ? (kartYuk + 24 - 50) / 2 : (mod === 'bak' ? (window.innerWidth > 760 ? 0 : 36) + ekKayma() : 0);
     vOff += (hedef - vOff) * 0.2; if (Math.abs(hedef - vOff) < 0.5) vOff = hedef;
     if (vOff !== vOffSon) { vOffSon = vOff; if (vOff) cam.setViewOffset(SW, SH, 0, vOff, SW, SH); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }
     cam.position.set(rig.px, rig.py, rig.pz);
@@ -1683,8 +1683,8 @@ function koltukIc() {
       h += '<div class="k-ust"><div class="k-no">' + s.no + '<small>' + KONUM[s.taraf] + ' · ' + siraAdi(s) + '</small></div>' + fiyat + '</div>';
       h += '<div class="k-etiket">' + (secili ? rozet(nPax > 1 ? yolcuAdi(p) + ' için seçili' : 'Seçili', 'mercan') : '') + rozet(TIPAD[s.taraf], s.taraf === 'tekli' ? 'altin' : '') +
         (s.onSira ? rozet('Ön sıra') : '') + rozet('Koltuk arkası ekran') + rozet('220 V priz') + '</div>';
-      h += '<div class="k-yan">' + komsuHtml(s) + (secili ? '<button class="k-link" type="button" data-e="kaldir" style="margin-left:auto">Seçimi kaldır</button>' : '') + '</div>';
-      h += ekHtml(s);
+      h += '<div class="k-yan">' + komsuHtml(s) + (secili ? '<button class="k-link" type="button" data-e="kaldir" style="margin-left:auto">Seçimi kaldır</button>' : '') + ekDugme(s) + '</div>';
+      if (EK.sekme) h += ekHtml(s);
       h += '<div class="k-btn"><button class="kb ikinci" type="button" data-e="plana" aria-label="Plana dön" title="Plana dön">&larr; Plan</button>';
       if (doluMu2) h += '<button class="kb ana" type="button" data-e="bolume">Başka koltuk seç</button>';
       else if (!secili) h += '<button class="kb ana" type="button" data-e="bu-sec">Bu koltuğu seç</button>';
@@ -1711,6 +1711,7 @@ function koltukIc() {
     }
     el.classList.toggle('bakta', mod === 'bak' || (mod === 'gecis' && !!S.bakilan));
     el.innerHTML = h;
+    try { var ekEl = el.querySelector('.ek'); ekYuk = ekEl ? ekEl.offsetHeight + 8 : 0; } catch (x) { ekYuk = 0; }
     try { kartYuk = el.offsetHeight; document.documentElement.style.setProperty('--kart-h', kartYuk + 'px'); } catch (x) { }
   }
 
@@ -1998,7 +1999,7 @@ function koltukIc() {
     DIZ.u2.scale.set(0.006, 0.08, 0.006); DIZ.u2.position.set(o.x, o.y, o.z1);
     DIZ.mid.set(o.x, o.y + 0.05, (o.z0 + o.z1) / 2);
     DIZ.grp.visible = true; DIZ.acik = true; DIZ.s = s;
-    $('dizEt').innerHTML = '<b>≈ ' + o.cm + ' cm</b> diz boşluğu<small>' + o.alt + ' · firmadan teyit edilecek</small>';
+    $('dizEt').innerHTML = 'Diz mesafesi <b>' + FA + '</b><small>Çizgi yalnız ölçünün yerini gösterir</small>';
     ayarYaw(gorus('on', s).yaw); look.tpitch = -0.72; look.tfov = varsayilanFov(); look.vy = look.vp = 0; bakisIzi(null);
     aracGuncelle();
   }
@@ -2092,7 +2093,7 @@ function koltukIc() {
     $('abAc').setAttribute('aria-pressed', acikSay ? 'true' : 'false');
   }
   function aracBagla() {
-    function sonra(f) { return function () { f(); if (window.innerWidth <= 760) aracKapat(); }; }
+    function sonra(f) { return function () { f(); aracKapat(); }; }
     $('abAc').addEventListener('click', function () { var a = $('arac'), ac = !a.classList.contains('acik'); a.classList.toggle('acik', ac); $('abAc').setAttribute('aria-expanded', ac ? 'true' : 'false'); });
     $('abGece').addEventListener('click', sonra(function () { geceDegistir(); }));
     $('abDiz').addEventListener('click', sonra(function () { if (DIZ.acik) dizKapat(); else dizAc(); }));
@@ -2305,7 +2306,7 @@ function koltukIc() {
      ===================================================================== */
   var OZV = window.OzkOzellik || null;
   var FA = '[FİRMADAN ALINACAK]';
-  var EK = { sekme: 'oz' };
+  var EK = { sekme: null };
   var EKI = {
     oz: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
     yatir: '<svg viewBox="0 0 24 24"><path d="M6 3l2.5 11H17M8.5 14L7 20M17 14l2 6M13 20h8"/></svg>',
@@ -2376,39 +2377,34 @@ function koltukIc() {
       '<p class="ek-not">Sürgüyü çek, 3D koltuk yatsın. Gerçek yatma açısı: <span class="fa">' + FA + '</span>. 3D\'deki eğim temsilîdir.</p>' +
       '<button class="ek-dug" type="button" data-ek-e="yandan" aria-pressed="' + (DIS.hedef ? 'true' : 'false') + '">' + EKI.goz + '<span>' + (DIS.hedef ? 'Göz hizasına dön' : 'Koltuğa yandan bak') + '</span></button>';
   }
-  function dizSvg(s, cm) {
-    /* yan kesit, ölçekli (1 m = 140 birim); ön koltuk solda, yolcu sola bakar */
-    var k = 1.4, X0 = 40, Y = 180, minder = Y - 67, C = X0 + cm * k, B = C + 66, R = (REC_MAX * REC.v * 180 / Math.PI).toFixed(2);
+  function dizSvg(s) {
+    /* yan kesit, temsilî (ölçekli değil; diz mesafesi firmadan alınacak): ön koltuk solda, yolcu sola bakar */
+    var X0 = 40, Y = 180, minder = Y - 67, C = X0 + (s.onSira ? 46 : 34), B = C + 66, R = (REC_MAX * REC.v * 180 / Math.PI).toFixed(2), W = 200;
     var on = s.onSira
-      ? '<rect x="' + (X0 - 9) + '" y="40" width="9" height="140" fill="#5b6478"/><text x="' + (X0 - 13) + '" y="34" text-anchor="end" font-size="10" fill="rgba(242,244,248,.6)" font-weight="600">bölme</text>'
+      ? '<rect x="' + (X0 - 9) + '" y="40" width="9" height="140" fill="#5b6478"/>'
       : '<g fill="#4a5163"><path d="M' + (X0 - 16) + ' 36 Q' + (X0 - 14) + ' 22 ' + (X0 - 4) + ' 23 L' + X0 + ' 24 L' + (X0 + 2) + ' ' + (minder + 2) + ' L' + (X0 - 13) + ' ' + (minder + 2) + ' Z"/><rect x="0" y="' + (minder) + '" width="' + (X0 - 10) + '" height="11" rx="4"/><path d="M14 ' + (minder + 11) + 'l-3 ' + (Y - minder - 11) + 'M' + (X0 - 16) + ' ' + (minder + 11) + 'l3 ' + (Y - minder - 11) + '" stroke="#4a5163" stroke-width="3"/></g>' +
         '<rect x="' + (X0 - 13) + '" y="54" width="10" height="16" rx="1.5" fill="#1e2b44" stroke="#6b7a99" stroke-width=".8"/>';
     var ben = '<g><rect x="' + (C - 2) + '" y="' + minder + '" width="' + (B - C + 4) + '" height="12" rx="5" fill="#3a4152"/>' +
       '<path d="M' + (C + 8) + ' ' + (minder + 12) + 'l-2 ' + (Y - minder - 12) + 'M' + (B - 6) + ' ' + (minder + 12) + 'l2 ' + (Y - minder - 12) + '" stroke="#3a4152" stroke-width="3"/>' +
       '<g transform="rotate(' + R + ' ' + (B + 4) + ' ' + (minder + 4) + ')"><path d="M' + B + ' ' + (minder + 4) + ' L' + (B + 5) + ' 22 Q' + (B + 6) + ' 14 ' + (B + 13) + ' 15 L' + (B + 18) + ' 16 Q' + (B + 21) + ' 18 ' + (B + 20) + ' 24 L' + (B + 16) + ' ' + (minder + 4) + ' Z" fill="#db1f1c"/>' +
-      /* oturan yolcu silueti (sırtlıkla birlikte hafif yatar) */
       '<g fill="none" stroke="#c9d2e6" stroke-linecap="round" stroke-linejoin="round"><circle cx="' + (B - 8) + '" cy="27" r="9.5" fill="#c9d2e6" stroke="none"/>' +
       '<path d="M' + (B - 7) + ' 44 L' + (B - 9) + ' ' + (minder - 6) + '" stroke-width="15"/></g></g>' +
       '<path d="M' + (B - 10) + ' ' + (minder - 6) + ' L' + (C + 3) + ' ' + (minder - 9) + ' L' + (C - 4) + ' ' + (Y - 6) + ' L' + (C - 16) + ' ' + (Y - 3) + '" fill="none" stroke="#c9d2e6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>';
     var ky = minder - 9;
     var olcu = '<g stroke="#ff5a57" stroke-width="2"><path d="M' + X0 + ' ' + ky + 'H' + (C - 3) + '"/><path d="M' + X0 + ' ' + (ky - 6) + 'v12M' + (C - 3) + ' ' + (ky - 6) + 'v12"/></g>' +
-      '<g><rect x="' + ((X0 + C) / 2 - 24) + '" y="' + (ky - 30) + '" width="48" height="18" rx="9" fill="#db1f1c"/><text x="' + ((X0 + C) / 2) + '" y="' + (ky - 17) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">≈' + cm + ' cm</text></g>';
-    var H = '<g stroke="rgba(242,244,248,.45)" stroke-width="1" stroke-dasharray="3 3"><path d="M' + X0 + ' ' + (minder + 14) + 'V' + (Y + 8) + 'M' + B + ' ' + (minder + 14) + 'V' + (Y + 8) + '"/></g>' +
-      '<path d="M' + X0 + ' ' + (Y + 6) + 'H' + B + '" stroke="#8ea3d6" stroke-width="1.6"/><path d="M' + X0 + ' ' + (Y + 2) + 'v8M' + B + ' ' + (Y + 2) + 'v8" stroke="#8ea3d6" stroke-width="1.6"/>' +
-      '<text x="' + ((X0 + B) / 2) + '" y="' + (Y + 20) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#c3d0ee">H</text>';
-    return '<svg class="dz-svg" viewBox="0 0 ' + Math.max(200, B + 26) + ' 205" role="img" aria-label="Yandan görünüm: oturan yolcu, dizi ile ' + (s.onSira ? 'öndeki bölme' : 'öndeki koltuk') + ' arası ≈' + cm + ' cm (3D modelden, tahminî)">' +
-      '<path d="M0 ' + Y + 'H' + Math.max(200, B + 26) + '" stroke="rgba(242,244,248,.22)" stroke-width="2"/>' + on + ben + olcu + H + '</svg>';
+      '<path d="M' + ((X0 + C) / 2) + ' ' + (ky - 3) + 'V' + (ky - 15) + '" stroke="#ff5a57" stroke-width="1.4"/>';
+    /* ölçü etiketi HTML'de: telefonda da okunur boyda kalır */
+    var et = '<span class="dz-et" style="top:' + ((ky - 15) / 190 * 100).toFixed(1) + '%">' + FA + '</span>';
+    return '<div class="dz-cizim"><svg class="dz-svg" viewBox="0 0 ' + W + ' 190" role="img" aria-label="Yandan görünüm: oturan yolcunun dizi ile ' + (s.onSira ? 'öndeki bölme' : 'öndeki koltuk') + ' arası. Mesafe firmadan alınacak.">' +
+      '<path d="M0 ' + Y + 'H' + W + '" stroke="rgba(242,244,248,.22)" stroke-width="2"/>' + on + ben + olcu + '</svg>' + et + '</div>';
   }
   function dizHtml(s) {
-    if (!glbHazir) { setTimeout(function () { if (EK.sekme === 'diz' && mod === 'bak') kartCiz(); }, 600); return '<p class="ek-not">3D model yükleniyor, ölçü birazdan burada.</p>'; }
-    var o = dizOlc(s), sinir = OZV && OZV.koltuk ? OZV.koltuk.yonetmelikAltSinirCm : null;
-    return '<div class="dz">' + dizSvg(s, o.cm) + '<div>' +
-      '<div class="dz-satir"><span>Diz boşluğu</span><strong class="kir">≈' + o.cm + ' cm</strong><small>Koltuk ucundan ' + (s.onSira ? 'öndeki bölmeye' : 'ön koltuğa') + '. 3D modelden ölçüldü, tahminî; firmadan teyit edilecek.</small></div>' +
-      (sinir ? '<div class="dz-satir"><span>Yönetmelik alt sınırı</span><strong>' + sinir + ' cm</strong><small>UN R107, H ölçüsü: sırtlık önünden ön koltuğun arkasına.</small></div>' : '') +
-      '<div class="dz-satir"><span>Özkaymak H ölçüsü</span><span class="fa">' + FA + '</span></div>' +
+    var sinir = OZV && OZV.koltuk ? OZV.koltuk.yonetmelikAltSinirCm : null;
+    return '<div class="dz">' + dizSvg(s) + '<div>' +
+      '<div class="dz-satir"><span>Diz mesafesi</span><span class="fa">' + FA + '</span><small>Dizinden ' + (s.onSira ? 'öndeki bölmeye' : 'ön koltuğa') + ' kalan boşluk. Ölçü firmadan alınınca burada yazacak.</small></div>' +
       '</div></div>' +
-      '<p class="ek-not">Diz boşluğu ile H farklı ölçülerdir; birbiriyle kıyaslanmaz.</p>' +
-      '<button class="ek-dug" type="button" data-ek-e="diz3d" aria-pressed="' + (DIZ.acik ? 'true' : 'false') + '">' + EKI.diz + '<span>' + (DIZ.acik ? '3D ölçüyü gizle' : '3D\'de ölçüyü göster') + '</span></button>';
+      (sinir ? '<p class="ek-not dz-dip">Bilgi: UN R107 yönetmeliği, koltuk sırtlığının önü ile ön koltuğun arkası arasında en az ' + sinir + ' cm boşluk ister. Genel kuraldır, bu koltuğun ölçüsü değildir. Çizim temsilîdir.</p>' : '') +
+      '<button class="ek-dug" type="button" data-ek-e="diz3d" aria-pressed="' + (DIZ.acik ? 'true' : 'false') + '">' + EKI.diz + '<span>' + (DIZ.acik ? '3D işareti gizle' : '3D\'de yerini göster') + '</span></button>';
   }
   function gunesSvg(g) {
     var sicakSol = GUNES && GUNES.gunesteki === 'tekli', sicakSag = GUNES && GUNES.gunesteki === 'ikili';
@@ -2438,6 +2434,14 @@ function koltukIc() {
     }
     h += '</div></div><p class="ek-not">Hesap: güneşin konumu ve güzergâh yönü. Bulut ve yol kıvrımları hesaba katılmaz.</p>';
     return h;
+  }
+  /* ek panel açıkken kartın büyüdüğü kadar kadrajın yarısı yukarı: odak (sırt ekranı / koltuk) kartın üstündeki boş alanın ortasına gelir */
+  var ekYuk = 0;
+  function ekKayma() { return mod === 'bak' && EK.sekme ? Math.round(ekYuk / 2 + (DIS.v > 0.01 ? ekYuk * 0.25 * DIS.v : 0)) : 0; }
+  function ekDugme(s) {
+    var g = gunesDurum(s);
+    return '<button class="ek-ac" type="button" data-ek="' + (EK.sekme ? 'kapat' : 'oz') + '" aria-expanded="' + (EK.sekme ? 'true' : 'false') + '">' + EKI.oz + '<span>' + (EK.sekme ? 'Detayı kapat' : 'Yatır · diz · güneş') + '</span>' +
+      (!EK.sekme && g && g.tur !== 'notr' ? '<i class="nokta ' + g.tur + '"></i>' : '') + '</button>';
   }
   function ekHtml(s) {
     var g = gunesDurum(s), sek = [['oz', 'Özellikler', 'Özellik'], ['yatir', 'Koltuğu yatır', 'Yatır'], ['diz', 'Diz mesafesi', 'Diz'], ['gunes', 'Güneş', 'Güneş']];
@@ -2478,7 +2482,7 @@ function koltukIc() {
   $('kart').addEventListener('input', function (e) { if (e.target && e.target.id === 'ytSurgu') { ytSuruk = true; ytAyarla(+e.target.value / 100); ytSuruk = false; } });
   $('kart').addEventListener('click', function (e) {
     var t = e.target.closest('[data-ek]');
-    if (t) { var y = t.getAttribute('data-ek'); EK.sekme = (EK.sekme === y && window.innerWidth <= 760) ? null : y; kartCiz(); return; }
+    if (t) { var y = t.getAttribute('data-ek'); EK.sekme = (y === 'kapat' || EK.sekme === y) ? null : y; kartCiz(); return; }
     var b = e.target.closest('[data-ek-e]'); if (!b) return;
     var a = b.getAttribute('data-ek-e');
     if (a === 'yandan') { disDegistir(); kartCiz(); }
@@ -2488,10 +2492,17 @@ function koltukIc() {
   /* ---------- planda güneşli taraf: otobüs kenarının üstünde ince turuncu çizgi (etiket yok, çakışma yok) ---------- */
   var gunesSerit = null;
   if (GUNES && GUNES.gunesteki) {
-    gunesSerit = new T.Mesh(new T.BoxGeometry(0.06, 0.01, ZR - ZF - 1.2), new T.MeshBasicMaterial({ color: new T.Color(1.6, 0.85, 0.25), toneMapped: false }));
-    gunesSerit.position.set((GUNES.gunesteki === 'tekli' ? -1 : 1) * (BW - 0.045), YCUT + 0.02, gz((ZF + ZR) / 2));
+    /* eğik planda (yatay ekran) yakın yan duvar ekrana döner: çizgi duvarın dış yüzünde, etek hizasında; uzak taraf ve üstten plan (dikey ekran): gövdenin üst kenarı */
+    gunesSerit = new T.Mesh(new T.BoxGeometry(1, 1, ZR - ZF - 1.2), new T.MeshBasicMaterial({ color: new T.Color(1.6, 0.85, 0.25), toneMapped: false }));
     gunesSerit.visible = true; scene.add(gunesSerit);
-    (function izle() { requestAnimationFrame(izle); gunesSerit.visible = mod === 'plan'; })();
+    var gsKonum = function () {
+      var sg = GUNES.gunesteki === 'tekli' ? -1 : 1, yakin = landscape() && sg < 0;   /* yatay planda kamera tekli (sol) taraftan bakar */
+      if (yakin) { gunesSerit.scale.set(0.012, 0.05, 1); gunesSerit.position.set(sg * (BW + 0.012), YB + 0.16, gz((ZF + ZR) / 2)); }
+      else { gunesSerit.scale.set(0.06, 0.01, 1); gunesSerit.position.set(sg * (BW - 0.045), YCUT + 0.02, gz((ZF + ZR) / 2)); }
+    };
+    gsKonum();
+    (function izle() { requestAnimationFrame(izle); gunesSerit.visible = mod === 'plan'; if (gunesSerit.visible) gsKonum(); })();
+    window.__koltukEk = { gunesTest: function (t) { GUNES.gunesteki = t; GUNES.oneri = t === 'tekli' ? 'ikili' : 'tekli'; gsKonum(); kartCiz(); } };
   }
 
   /* ---------- Başlat: giriş klibi yok, plan görünümündeki otobüs hemen ekranda ---------- */

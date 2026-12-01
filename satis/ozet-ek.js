@@ -86,11 +86,21 @@
     return h;
   }
 
-  /* Özet panelinde (yolcu adımı) kullanılan kısa bloklar */
+  /* Özet panelinde (yolcu adımı): iki katlanır küçük satır; açık/kapalı durumu yeniden çizimde korunur */
+  var ACIK = {};
+  document.addEventListener('toggle', function (ev) {
+    var t = ev.target;
+    if (t && t.getAttribute && t.getAttribute('data-ek')) ACIK[t.getAttribute('data-ek')] = t.open;
+  }, true);
+  function katla(ad, ozet, ic) {
+    return '<section class="ozet-bolum ek-ozet"><details class="ek-ac" data-ek="' + ad + '"' + (ACIK[ad] ? ' open' : '') + '>' +
+      '<summary>' + ozet + '</summary>' + ic + '</details></section>';
+  }
   function ozetHtml(d) {
-    if (!d.sefer) return '';
-    return '<section class="ozet-bolum ek-ozet">' + ikramHtml(d, true) + '</section>' +
-      '<section class="ozet-bolum ek-ozet">' + cizelgeHtml(d, true) + '</section>';
+    var u = d.sefer;
+    if (!u) return '';
+    return katla('ikram', '<span class="ek-ac-ad">Bu seferde sunulanlar</span><span class="ek-ac-ipucu">4 çeşit</span>', ikramHtml(d, true)) +
+      katla('cizelge', '<span class="ek-ac-ad">Yolculuk çizelgesi</span><span class="ek-ac-ipucu">' + esc(u.kalkis) + ' &rarr; ' + esc(u.varis) + '</span>', cizelgeHtml(d, true));
   }
   /* Ödeme ve bilet sayfasında tam kart */
   function planHtml(d) {
