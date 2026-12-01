@@ -1,13 +1,13 @@
 /*
  * veri-ozellik.js - Özkaymak koltuk kartı özellik verisi (erişim tarihi: 2026-12-01)
  * KURAL: Kaynaksız değer uydurulmaz. Kaynaksız alan null + etiket '[FİRMADAN ALINACAK]'.
- * Her katalog değerinde teyit: 'firmadan teyit edilecek'. Ayrıntı tablo: OZELLIK-VERISI.md
+ * Her katalog değerinde teyit: 'firmadan teyit edilecek'.
  * KAYNAKLAR:
  *  [1] https://www.ozkaymak.com.tr/kurumsal_hizmetlerimiz.php  (2+1, 220 V, koltuk arkası TV, sınırsız internet)
  *  [2] Özkaymak Tourismo 2+1 aracında 30.11.2026 çekilen kareler (filo.html: ekran, masa, priz, ayak desteği)
- *  [3] Üçüncü taraf bilet sitesi donanım listesi (ayrıntı: iç not OZELLIK-VERISI.md)
- *  [4] Üçüncü taraf bilet sitesi firma sayfası (ayrıntı: iç not OZELLIK-VERISI.md)
- *  [5] Yolcu yorumu: ikram sefere göre değişiyor (ayrıntı: iç not OZELLIK-VERISI.md)
+ *  [3] Üçüncü taraf bilet sitesi donanım listesi
+ *  [4] Üçüncü taraf bilet sitesi firma sayfası
+ *  [5] Yolcu yorumu: ikram sefere göre değişiyor
  *  [6] https://digitallibrary.un.org/record/648016/files/E_ECE_324_Rev.2_Add.106_Rev.2_E_ECE_TRANS_505_Rev.2_Add.106_Rev.2-EN.pdf
  *      UN Regülasyon No. 107, Annex 3 md. 7.7.8.4: koltuk boşluğu H en az 680 mm (sınıf II-III)
  *  [7] https://mercedes-benz-bus.com/en_GB/models/tourismo-rhd/comfort-and-design/comfort.html (ayarlanabilir sırtlık/ayak desteği, USB seçenek)
@@ -32,8 +32,7 @@
   "yonetmelikAciklama": "Koltuk sırtlığı önü ile öndeki koltuğun sırtlığı arası yatay boşluk (H), sınıf II ve III için en az 680 mm; sınıf I için 650 mm. Bu pitch değil boşluk ölçüsüdür; diz mesafesi karşılaştırmasında alt sınır olarak kullanılabilir.",
   "yonetmelikKaynak": "https://digitallibrary.un.org/record/648016/files/E_ECE_324_Rev.2_Add.106_Rev.2_E_ECE_TRANS_505_Rev.2_Add.106_Rev.2-EN.pdf (UN Regulation No. 107, Annex 3 md. 7.7.8.4, Annex 4 Şekil 12)",
   "yonetmelikGuven": "yüksek (resmi metin); belirli bir araca özgü değil, yalnız asgari sınır",
-  "teyit": "firmadan teyit edilecek",
-  "yolcuYorumu": "Şikayetvar'da bir yolcu 2+1 otobüste koltuk aralığını \"son derece dar\" bulmuş (27.02.2026, İzmir-Adana, sayı yok). Sunumda kullanılmaz."
+  "teyit": "firmadan teyit edilecek"
  },
  "ikramlar": [
   {
