@@ -12,14 +12,17 @@ import qrcode from './bilet-qrcode.js';
 // kadraj kırpma + küçültme). Kaynak ve ölçümler img/koltuk/harita.json, üretim _koltuk_kare.py. Değişirse yalnız bu blok.
 const KOLTUK_FOTO = 'img/koltuk/';
 // koltuk → [ileri, cam] kare adı (bölge tahmini; koltuk plaketi yok, bkz. CEKIM-HARITASI.md). _koltuk_kare.py ile aynı.
+// 2026-12-01: Alican'ın 30 Kasım garaj çekiminden (IMG_1217/1219/1221 videoları + ön koltuk fotoğrafları) bölge kareleri;
+// iç mekân gerçek, yalnız cam dışı Syntx Nano Banana ile yol manzarasına çevrildi (ai-koltuk/, DENETIM.md). Bölge = sıra aralığı.
 function koltukKare(no) {
-  if (no <= 3) return [['IMG_1213', 'IMG_1204', 'IMG_1209'][no - 1], no === 1 ? 'IMG_1205' : 'IMG_1206'];
-  if (no <= 6) return [['IMG_1207', 'IMG_1202', 'IMG_1202'][no - 4], 'IMG_1206'];
-  if (no <= 12) return ['IMG_1203', no === 7 || no === 10 ? 'IMG_1205' : 'IMG_1206'];
-  return ['IMG_1233', no <= 18 ? 'IMG_1225' : 'IMG_1231'];
+  const k = koltukBilgi[no], sira = k ? k.sira : Math.ceil(no / 3), tekli = k ? k.taraf === 'tekli' : no % 3 === 1;
+  const on = sira <= 2 ? 'AI-b1-on' : sira <= 5 ? 'AI-b2-on' : sira <= 9 ? 'AI-b3-on' : 'AI-b4-on';
+  const cam = tekli ? (sira <= 2 ? 'AI-b1-sol' : 'AI-b3-sol') : (sira <= 2 ? 'AI-b1-sag' : 'AI-b2-sag');
+  return [on, cam];
 }
-// koltuktan çekilmemiş kare için dürüst etiket
-const KARE_ETIKET = { IMG_1233: 'Bu görüntü koridordan, ikram dolabı yanından' };
+// bölge etiketi (koltuk başına ayrı çekim değil; dürüst etiket)
+const KARE_ETIKET = { 'AI-b1-on': 'Ön bölümden görünüm', 'AI-b2-on': 'Orta-ön bölümden görünüm',
+  'AI-b3-on': 'İkram dolabı yanından görünüm', 'AI-b4-on': 'Arka bölümden görünüm' };
 // aynı görüntüyü ilk kullanan koltuk (dürüst etiket: «Bu görüntü X numaralı koltuktan»)
 function kareSahibi(no) { const a = koltukKare(no)[0]; for (let i = 1; i < no; i++) if (koltukKare(i)[0] === a) return i; return no; }
 const MODEL = 'model/kabin.glb';
