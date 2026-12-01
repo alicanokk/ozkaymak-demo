@@ -89,6 +89,6 @@
 .ek-ac:focus-within { outline: none; }
 .ek-ac > summary:focus-visible { outline: 2px solid var(--lacivert-3); outline-offset: 3px; border-radius: 6px; }
 @media (min-width: 961px) {
-  .ozet-govde { max-height: min(calc(100vh - var(--ust-yukseklik) - 48px), 520px); }
+  .ozet-govde { max-height: calc(100vh - 230px); }
   .ozet-govde .ozet-fiyat { position: sticky; bottom: -22px; z-index: 2; box-shadow: 0 -10px 14px -10px rgba(33, 57, 106, .25); }
 }
