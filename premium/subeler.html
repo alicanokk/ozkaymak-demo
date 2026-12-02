@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Şubeler, terminaller ve satış ofisleri | Özkaymak</title>
+<meta name="description" content="Özkaymak satış ofisleri ve terminal şubeleri: il il adres, telefon ve haritada konum. Tek dokunuşla ara, yol tarifi al.">
+<meta name="theme-color" content="#060912">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/stil.css">
+<link rel="stylesheet" href="css/sayfalar.css">
+</head>
+<body class="ek-sayfa" data-sayfa="subeler">
+<header class="ust"></header>
+
+<main>
+  <section class="sayfa-bas" aria-labelledby="h-sube" style="padding-bottom:clamp(36px,6vh,56px)">
+    <div class="izgara-cizgi" aria-hidden="true"></div>
+    <div class="kap">
+      <p class="etiket">Şubeler ve terminaller</p>
+      <h1 id="h-sube">Sana en yakın<br><em>Özkaymak.</em></h1>
+      <p class="aciklama" id="s-ozet">Terminal şubeleri ve satış ofisleri; adres, telefon ve haritada konum.</p>
+      <div class="hat-arama">
+        <label class="arama-kutu"><span class="gizli">Şube ara</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="s-ara" type="search" placeholder="İl, ilçe ya da şube adı: Alanya, Esenler, Otogar…" autocomplete="off"></label>
+        <div class="cipler" id="s-cipler" role="group" aria-label="İl seç"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ek-bolum" style="padding-top:clamp(24px,4vh,40px)" aria-label="Şube listesi ve harita">
+    <div class="kap sube-izgara">
+      <div class="harita-cerceve sube-harita">
+        <div class="izgara-cizgi" aria-hidden="true"></div>
+        <svg id="s-harita" role="img" aria-label="Şubelerin haritadaki yerleri"></svg>
+        <p class="harita-sayi" aria-live="polite"><b id="s-sayi">0</b>şube</p>
+        <p class="harita-lejant" aria-hidden="true"><span><i></i>Konum</span><span><i class="y"></i>Yaklaşık</span></p>
+      </div>
+      <div class="sube-liste" id="s-liste" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+<script type="module" src="js/subeler.js"></script>
+</body>
+</html>

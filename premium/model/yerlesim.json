@@ -1,0 +1,387 @@
+{
+ "uyari": "Olculer ve sira sayisi kismen TAHMIN; bkz YERLESIM.md",
+ "olcu": {
+  "uzunluk_m": 12.3,
+  "ic_genislik_m": 2.4,
+  "ic_yukseklik_m": 1.95,
+  "koridor_m": 0.55,
+  "pitch_m": 0.84,
+  "zemin_yukseklik_m": 1.2,
+  "goz_hizasi_m": 1.15,
+  "yon": "z=0 on cam, z artar arkaya; x=0 koridor ortasi, x<0 sol(surus yonune gore, tekli), x>0 sag (ikili, kapi tarafi)"
+ },
+ "koltuklar": [
+  {
+   "no": 1,
+   "sira": 1,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 2.3,
+   "ozel": "on-sira"
+  },
+  {
+   "no": 2,
+   "sira": 1,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 2.3,
+   "ozel": "on-sira"
+  },
+  {
+   "no": 3,
+   "sira": 1,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 2.3,
+   "ozel": "on-sira"
+  },
+  {
+   "no": 4,
+   "sira": 2,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 3.14,
+   "ozel": null
+  },
+  {
+   "no": 5,
+   "sira": 2,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 3.14,
+   "ozel": null
+  },
+  {
+   "no": 6,
+   "sira": 2,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 3.14,
+   "ozel": null
+  },
+  {
+   "no": 7,
+   "sira": 3,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 3.98,
+   "ozel": null
+  },
+  {
+   "no": 8,
+   "sira": 3,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 3.98,
+   "ozel": null
+  },
+  {
+   "no": 9,
+   "sira": 3,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 3.98,
+   "ozel": null
+  },
+  {
+   "no": 10,
+   "sira": 4,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 4.82,
+   "ozel": null
+  },
+  {
+   "no": 11,
+   "sira": 4,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 4.82,
+   "ozel": null
+  },
+  {
+   "no": 12,
+   "sira": 4,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 4.82,
+   "ozel": null
+  },
+  {
+   "no": 13,
+   "sira": 5,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 5.66,
+   "ozel": null
+  },
+  {
+   "no": 14,
+   "sira": 5,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 5.66,
+   "ozel": null
+  },
+  {
+   "no": 15,
+   "sira": 5,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 5.66,
+   "ozel": null
+  },
+  {
+   "no": 16,
+   "sira": 6,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 6.5,
+   "ozel": null
+  },
+  {
+   "no": 17,
+   "sira": 6,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 6.5,
+   "ozel": null
+  },
+  {
+   "no": 18,
+   "sira": 6,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 6.5,
+   "ozel": null
+  },
+  {
+   "no": 19,
+   "sira": 7,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 7.34,
+   "ozel": null
+  },
+  {
+   "no": 20,
+   "sira": 7,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 7.34,
+   "ozel": null
+  },
+  {
+   "no": 21,
+   "sira": 7,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 7.34,
+   "ozel": null
+  },
+  {
+   "no": 22,
+   "sira": 8,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 8.18,
+   "ozel": null
+  },
+  {
+   "no": 23,
+   "sira": 8,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 8.18,
+   "ozel": null
+  },
+  {
+   "no": 24,
+   "sira": 8,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 8.18,
+   "ozel": null
+  },
+  {
+   "no": 25,
+   "sira": 9,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 9.02,
+   "ozel": null
+  },
+  {
+   "no": 26,
+   "sira": 9,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 9.02,
+   "ozel": null
+  },
+  {
+   "no": 27,
+   "sira": 9,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 9.02,
+   "ozel": null
+  },
+  {
+   "no": 28,
+   "sira": 10,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 9.86,
+   "ozel": null
+  },
+  {
+   "no": 29,
+   "sira": 10,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 9.86,
+   "ozel": null
+  },
+  {
+   "no": 30,
+   "sira": 10,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 9.86,
+   "ozel": null
+  },
+  {
+   "no": 31,
+   "sira": 11,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 10.7,
+   "ozel": null
+  },
+  {
+   "no": 32,
+   "sira": 11,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 10.7,
+   "ozel": null
+  },
+  {
+   "no": 33,
+   "sira": 11,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 10.7,
+   "ozel": null
+  },
+  {
+   "no": 34,
+   "sira": 12,
+   "taraf": "tekli",
+   "x_m": -0.85,
+   "z_m": 11.54,
+   "ozel": null
+  },
+  {
+   "no": 35,
+   "sira": 12,
+   "taraf": "ikili-koridor",
+   "x_m": 0.37,
+   "z_m": 11.54,
+   "ozel": null
+  },
+  {
+   "no": 36,
+   "sira": 12,
+   "taraf": "ikili-cam",
+   "x_m": 0.92,
+   "z_m": 11.54,
+   "ozel": null
+  }
+ ],
+ "kapilar": [
+  {
+   "ad": "on-kapi",
+   "taraf": "sag",
+   "bas_z": 0.25,
+   "bit_z": 0.75,
+   "basamak": true,
+   "kaynak": "foto 6 (IMG_1155), 2 (IMG_1168)"
+  }
+ ],
+ "pencereler": [
+  {
+   "bas_z": 0.8,
+   "bit_z": 2.55,
+   "taraf": "sag"
+  },
+  {
+   "bas_z": 0.8,
+   "bit_z": 2.55,
+   "taraf": "sol"
+  },
+  {
+   "bas_z": 2.64,
+   "bit_z": 4.9,
+   "taraf": "sag"
+  },
+  {
+   "bas_z": 2.64,
+   "bit_z": 4.9,
+   "taraf": "sol"
+  },
+  {
+   "bas_z": 5.0,
+   "bit_z": 6.8,
+   "taraf": "sag"
+  },
+  {
+   "bas_z": 5.0,
+   "bit_z": 6.8,
+   "taraf": "sol"
+  },
+  {
+   "bas_z": 6.9,
+   "bit_z": 8.6,
+   "taraf": "sag"
+  },
+  {
+   "bas_z": 6.9,
+   "bit_z": 8.6,
+   "taraf": "sol"
+  },
+  {
+   "bas_z": 8.7,
+   "bit_z": 10.0,
+   "taraf": "sag"
+  },
+  {
+   "bas_z": 8.7,
+   "bit_z": 10.0,
+   "taraf": "sol"
+  },
+  {
+   "bas_z": 10.1,
+   "bit_z": 12.0,
+   "taraf": "sag"
+  },
+  {
+   "bas_z": 10.1,
+   "bit_z": 12.0,
+   "taraf": "sol"
+  }
+ ],
+ "ekipman": [
+  "sofor-kabini z=0 sol",
+  "on-masa/ikram dolabi sofor arkasi ve kapi yani (z 0.8-2.0)",
+  "Larward sirt ekranlari her koltukta",
+  "katlanir masa+bardak yuvasi",
+  "bagaj rafi kirmizi bant iki yan",
+  "tavan cami/cikis kapagi 2 adet (z~4 ve ~8, tahmin)",
+  "tavan menfezleri",
+  "kirmizi kadife perdeler (pencere basina)",
+  "arka kirmizi perde (son sira arkasi)",
+  "sicaklik gostergesi ve Mercedes-Benz yazisi on tavan"
+ ]
+}

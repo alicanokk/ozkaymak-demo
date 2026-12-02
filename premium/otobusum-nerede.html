@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Otobüsüm nerede? Sefer takibi | Özkaymak</title>
+<meta name="description" content="PNR numaranla otobüsünün güzergâhta nerede olduğunu haritada gör: geçilen duraklar, sıradaki durak ve tahmini varış.">
+<meta name="theme-color" content="#060912">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/stil.css">
+<link rel="stylesheet" href="css/sayfalar.css">
+</head>
+<body class="ek-sayfa" data-sayfa="otobusum-nerede">
+<header class="ust"></header>
+
+<main>
+  <section class="sayfa-bas" aria-labelledby="h-takip" style="padding-bottom:clamp(36px,6vh,60px)">
+    <div class="izgara-cizgi" aria-hidden="true"></div>
+    <div class="kap bolum-bas-ek" style="margin-bottom:0;align-items:end">
+      <div>
+        <p class="etiket">Otobüsüm nerede</p>
+        <h1 id="h-takip">Yolda mı?<br><em>Bak, gör.</em></h1>
+        <p class="aciklama">PNR numaranı yaz; otobüsünün güzergâhta nerede olduğunu, geçtiği ve sıradaki durakları haritada izle.</p>
+      </div>
+      <form class="cam sorgu-kart" id="takip-form" style="width:min(100%,460px)" novalidate autocomplete="off">
+        <div class="girdiler">
+          <label class="girdi"><span>PNR numarası</span><input id="t-pnr" maxlength="10" placeholder="Örn. OZK4T7" autocapitalize="characters" spellcheck="false"></label>
+        </div>
+        <p class="hata-yazi" id="t-hata" role="alert"></p>
+        <button type="submit" class="dugme" style="margin-top:6px">Otobüsümü göster</button>
+        <p class="ince-not">Bu sayfa bir canlı takip örneğidir. Konum ve saatler gerçek değildir.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="ek-bolum" style="padding-top:clamp(24px,4vh,40px)" aria-label="Takip haritası">
+    <div class="kap takip-izgara">
+      <div class="harita-cerceve takip-harita">
+        <div class="izgara-cizgi" aria-hidden="true"></div>
+        <div class="takip-ust">
+          <span class="rozet kirmizi"><i class="nabiz-nokta"></i>Canlı takip örneği</span>
+          <span class="rozet" id="t-hiz" hidden>Demo</span>
+        </div>
+        <svg id="t-harita" role="img" aria-label="Otobüsün güzergâhı haritada"></svg>
+      </div>
+      <aside class="cam takip-panel" aria-live="polite" id="t-panel">
+        <div class="takip-bos" id="t-bos"><b>PNR numaranı yaz.</b>Otobüsün haritada belirir; geçtiği duraklar maviye döner.</div>
+        <div id="t-dolu" hidden>
+          <p class="etiket" id="t-etiket">Sefer</p>
+          <h3 id="t-baslik"></h3>
+          <div class="takip-ilerleme"><b id="t-cubuk"></b></div>
+          <div class="takip-ozet"><span>Sıradaki: <b id="t-sonraki"></b></span><span>Varış: <b id="t-varis"></b> <span class="rozet" style="padding:2px 7px;font-size:9.5px">demo</span></span></div>
+          <ol class="durak-cizelge" id="t-duraklar"></ol>
+          <p class="ince-not">Canlı takip örneğidir: otobüs simgesi güzergâh üzerinde temsilî ilerler, saatler tahmini ve demo amaçlıdır.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="ek-bolum koyu" aria-labelledby="h-nasil">
+    <div class="kap">
+      <div class="bolum-bas-ek gorun"><div><p class="etiket">Nasıl çalışır</p><h2 id="h-nasil">Beklerken <em>içiniz rahat.</em></h2></div></div>
+      <ol class="uc-adim gorun">
+        <li><h3>PNR'ni yaz</h3><p>Biletindeki rezervasyon kodu yeterli; hesap açman gerekmez.</p></li>
+        <li><h3>Otobüsü haritada gör</h3><p>Geçilen duraklar, sıradaki durak ve yolculuğun ne kadarının geride kaldığı tek ekranda.</p></li>
+        <li><h3>Yakınlarınla paylaş</h3><p>Seni karşılayacak kişi de aynı ekrandan otobüsün nerede olduğunu görür.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+<script type="module" src="js/otobusum-nerede.js"></script>
+</body>
+</html>

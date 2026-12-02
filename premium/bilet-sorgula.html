@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilet sorgula, iptal et, açığa al | Özkaymak</title>
+<meta name="description" content="PNR numarası ve cep telefonuyla Özkaymak biletini bul; iptal et ya da açık bilete çevir. Bilet iptal ve değişiklik kuralları tek sayfada.">
+<meta name="theme-color" content="#060912">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/stil.css">
+<link rel="stylesheet" href="css/sayfalar.css">
+</head>
+<body class="ek-sayfa" data-sayfa="bilet-sorgula">
+<header class="ust"></header>
+
+<main>
+  <section class="sayfa-bas" aria-labelledby="h-sorgu">
+    <div class="izgara-cizgi" aria-hidden="true"></div>
+    <div class="kap sorgu-izgara">
+      <div>
+        <p class="etiket">Online işlemler</p>
+        <h1 id="h-sorgu">Biletin,<br><em>bir PNR uzağında.</em></h1>
+        <p class="aciklama">Biletini görüntüle, iptal et ya da açık bilete çevir. Şubeye gitmeden, sıra beklemeden.</p>
+        <ol class="adimlar">
+          <li><span><b>PNR numaranı yaz</b>Bilet e-postasında ve SMS'inde yazan rezervasyon kodu.</span></li>
+          <li><span><b>Cep telefonu ya da soyadı</b>Bileti alırken verdiğin bilgiyle eşleşir.</span></li>
+          <li><span><b>İşlemini seç</b>Görüntüle, iptal et ya da açığa al.</span></li>
+        </ol>
+      </div>
+
+      <form class="cam sorgu-kart" id="sorgu" novalidate autocomplete="off">
+        <div class="sekmeler" role="tablist" aria-label="İşlem">
+          <button type="button" role="tab" aria-selected="true" data-islem="sorgula">Sorgula</button>
+          <button type="button" role="tab" aria-selected="false" data-islem="iptal">İptal et</button>
+          <button type="button" role="tab" aria-selected="false" data-islem="acik">Açığa al</button>
+        </div>
+        <p class="sekme-aciklama" id="sekme-aciklama">Biletinin sefer, koltuk ve yolcu bilgilerini gör.</p>
+        <div class="girdiler">
+          <label class="girdi"><span>PNR numarası</span><input id="pnr" name="pnr" inputmode="text" maxlength="10" placeholder="Örn. OZK4T7" autocapitalize="characters" spellcheck="false" required></label>
+          <div class="secim-satir" role="radiogroup" aria-label="Doğrulama">
+            <label><input type="radio" name="dogrula" value="tel" checked> Cep telefonu</label>
+            <label><input type="radio" name="dogrula" value="soyad"> Soyadı</label>
+          </div>
+          <label class="girdi" id="g-tel"><span>Cep telefonu</span><input id="tel" name="tel" type="tel" inputmode="tel" maxlength="14" placeholder="05xx xxx xx xx"></label>
+          <label class="girdi" id="g-soyad" hidden><span>Soyadı</span><input id="soyad" name="soyad" maxlength="40" placeholder="Bilet sahibinin soyadı"></label>
+        </div>
+        <p class="hata-yazi" id="hata" role="alert"></p>
+        <button type="submit" class="dugme" id="gonder">Bileti bul</button>
+        <p class="ince-not">Bu bir tanıtım demosudur: gerçek bilet sorgulanmaz, girdiğin bilgi hiçbir yere gönderilmez.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="ek-bolum sonuc-bolum" aria-live="polite">
+    <div class="kap">
+      <div class="sonuc" id="sonuc" hidden></div>
+    </div>
+  </section>
+
+  <section class="ek-bolum" aria-labelledby="h-kural" style="padding-top:0">
+    <div class="kap">
+      <div class="bolum-bas-ek gorun">
+        <div>
+          <p class="etiket">Bilet kuralları</p>
+          <h2 id="h-kural">Süreler <em>net.</em></h2>
+          <p class="aciklama">İptal ve değişiklik, hareket saatinden geriye doğru sayılır.</p>
+        </div>
+        <a class="ok-bag" href="yardim.html#iptal">İptal, iade ve açığa alma ayrıntıları</a>
+      </div>
+      <div class="rakam-izgara gorun">
+        <div><b>3<small>saat</small></b><h3>E-bilet iptali</h3><p>E-biletler hareket saatinden 3 saat öncesine kadar iptal edilebilir.</p></div>
+        <div><b>6<small>saat</small></b><h3>Şube bileti değişikliği</h3><p>Şubeden alınan biletlerde değişiklik hareketten 6 saat öncesine kadar yapılır.</p></div>
+        <div><b>12<small>saat</small></b><h3>Şube bileti iptali</h3><p>Şube biletleri hareketten 12 saat öncesine kadar iptal edilir; bilet sureti şubeye teslim edilir.</p></div>
+        <div><b>6<small>ay</small></b><h3>Açık bilet</h3><p>İptal yerine 6 ay geçerli açık bilet düzenlenebilir.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+<script type="module" src="js/bilet-sorgula.js"></script>
+</body>
+</html>

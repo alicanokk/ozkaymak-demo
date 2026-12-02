@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Üyelik ve +PARA puanların | Özkaymak</title>
+<meta name="description" content="Özkaymak üyeliği: +PARA puan durumu, kayıtlı yolcular, geçmiş biletler ve tek dokunuşla aynı hatta yeniden bilet.">
+<meta name="theme-color" content="#060912">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/ozkaymak_favicon.png">
+<link rel="preload" href="fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/stil.css">
+<link rel="stylesheet" href="css/sayfalar.css">
+</head>
+<body class="ek-sayfa" data-sayfa="uyelik">
+<header class="ust"></header>
+
+<main>
+  <!-- GİRİŞ -->
+  <section class="sayfa-bas" id="giris-bolum" aria-labelledby="h-uye">
+    <div class="izgara-cizgi" aria-hidden="true"></div>
+    <div class="kap giris-izgara">
+      <div>
+        <p class="etiket">Üyelik</p>
+        <h1 id="h-uye">Bir kez kaydet,<br><em>hep hızlı al.</em></h1>
+        <ul class="avantaj-liste">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></i><span><b>+PARA puanların</b> tek yerde; biriken puanla sonraki yolculuk.</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.8 5"/></svg></i><span><b>Kayıtlı yolcular:</b> ailen ve arkadaşların için bilgileri bir kez yaz.</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></i><span><b>Tek dokunuşla tekrar:</b> aynı hatta yeniden bilet.</span></li>
+        </ul>
+      </div>
+      <div class="cam giris-kart">
+        <span class="rozet" style="margin-bottom:16px">Demo</span>
+        <h2>Hesabına göz at.</h2>
+        <p>Bu sayfa bir tanıtım demosudur; gerçek hesap açılmaz, şifre istenmez. Demo hesabıyla üyelik ekranını dene. Eklediğin yolcular yalnız bu tarayıcıda saklanır.</p>
+        <button type="button" class="dugme" id="demo-giris">Demo hesabıyla dene</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <section class="sayfa-bas" id="panel-bolum" aria-labelledby="h-panel" hidden style="padding-bottom:clamp(40px,6vh,70px)">
+    <div class="izgara-cizgi" aria-hidden="true"></div>
+    <div class="kap bolum-bas-ek" style="margin-bottom:0">
+      <div>
+        <p class="etiket">Hesabım <span class="rozet" style="margin-left:8px">Demo</span></p>
+        <h1 id="h-panel" style="font-size:clamp(40px,6vw,84px)">Merhaba,<br><em>Demo Yolcu.</em></h1>
+      </div>
+      <button type="button" class="dugme ikincil" id="cikis">Çıkış yap</button>
+    </div>
+  </section>
+
+  <section class="ek-bolum" id="panel-icerik" hidden style="padding-top:clamp(28px,4vh,48px)" aria-label="Hesap paneli">
+    <div class="kap panel-izgara">
+      <aside class="cam puan-kart">
+        <p class="etiket" style="position:relative">+PARA</p>
+        <div class="puan-halka">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><linearGradient id="puanRenk" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#7f9cff"/><stop offset="1" stop-color="#d92226"/></linearGradient></defs>
+            <circle class="iz" cx="60" cy="60" r="52"/><circle class="dolu-h" id="puan-yay" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          </svg>
+          <div><strong id="puan-sayi">0</strong><span>örnek puan</span></div>
+        </div>
+        <p class="ince-not">Puan tutarları örnektir. Gerçek sistemde her seyahatten sonra güncellenir.</p>
+        <a class="dugme tam" href="kampanyalar.html" style="margin-top:18px">+PARA nasıl çalışır</a>
+      </aside>
+
+      <div>
+        <div class="cam kutu">
+          <div class="kutu-bas"><h3>Kayıtlı yolcular</h3><span class="soluk" id="yolcu-say" style="font-size:13px"></span></div>
+          <ul class="yolcu-liste" id="yolcular"></ul>
+          <form class="yolcu-ekle" id="yolcu-form" autocomplete="off">
+            <label class="girdi"><span>Ad soyad</span><input id="y-ad" maxlength="40" placeholder="Örn. Ayşe Kaya"></label>
+            <label class="girdi"><span>Yolcu tipi</span><select id="y-tip"><option>Yetişkin</option><option>Çocuk (6-12 yaş)</option><option>Engelli (%40+)</option></select></label>
+            <button type="submit" class="dugme">Ekle</button>
+          </form>
+          <p class="ince-not">Çocuk ve engelli indirimli biletler şubelerden alınır.</p>
+        </div>
+
+        <div class="cam kutu">
+          <div class="kutu-bas"><h3>Geçmiş biletler</h3><span class="rozet">Örnek</span></div>
+          <ul class="gecmis-liste" id="gecmis"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+<script type="module" src="js/uyelik.js"></script>
+</body>
+</html>
