@@ -121,8 +121,8 @@
     $(".form-sonuc", pnrForm).innerHTML = "<b>Demo:</b> sorgu gönderilmedi; aşağıda örnek bir bilet gösteriliyor.";
     koy(pnrSonuc, kart(
       "Gerçek sitede bu kartta <b>kendi biletin</b> açılır. Koltuğunu kuş bakışı planda ya da otobüsün içinde görebilirsin.",
-      '<a class="baglanti-ok" href="bilet.html?mod=kus&amp;koltuk=' + ORNEK.koltuk + '">Kuş bakışı gör <span class="ok" aria-hidden="true">→</span></a>' +
-      '<a class="baglanti-ok" href="bilet.html?mod=ic&amp;koltuk=' + ORNEK.koltuk + '">İçeride gez <span class="ok" aria-hidden="true">→</span></a>' +
+      '<a class="baglanti-ok" href="satis/koltuk.html?koltuk=' + ORNEK.koltuk + '">Kuş bakışı gör <span class="ok" aria-hidden="true">→</span></a>' +
+      '<a class="baglanti-ok" href="satis/koltuk.html?koltuk=' + ORNEK.koltuk + '">İçeride gez <span class="ok" aria-hidden="true">→</span></a>' +
       '<a class="baglanti-ok" href="#ebilet">E-bilet işlemleri <span class="ok" aria-hidden="true">→</span></a>'
     ));
   });

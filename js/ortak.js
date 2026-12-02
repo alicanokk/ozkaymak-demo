@@ -153,12 +153,16 @@
     sehirler: ["Konya", "İstanbul", "Ankara", "İzmir", "Antalya", "Alanya", "Manavgat", "Seydişehir", "Adana", "Mersin", "Afyon", "Kütahya", "Bursa", "Samsun"],
     /* YHT + otobüs aktarmalı yön mü? (Ankara/İstanbul → Akdeniz) */
     yhtYonu: function (a, b) { return /^(Ankara|İstanbul)$/.test(a) && /^(Antalya|Alanya|Manavgat|Seydişehir)$/.test(b); },
-    /* bilet sayfası adresi: OZK.biletAdresi({nereden, nereye, tarih, koltuk, mod}) */
+    /* bilet akışı adresi: OZK.biletAdresi({nereden, nereye, tarih, koltuk, mod})
+       koltuk (ya da mod) varsa doğrudan koltuk sayfası; yoksa sefer listesi. */
     biletAdresi: function (o) {
+      o = o || {};
+      if (o.koltuk !== undefined && o.koltuk !== "") return "satis/koltuk.html?koltuk=" + encodeURIComponent(o.koltuk);
+      if (o.mod) return "satis/koltuk.html";
       var q = new URLSearchParams();
-      Object.keys(o || {}).forEach(function (k) { if (o[k] !== undefined && o[k] !== "") q.set(k, o[k]); });
-      var s = q.toString();
-      return "bilet.html" + (s ? "?" + s : "");
+      ["nereden", "nereye", "tarih"].forEach(function (k) { if (o[k] !== undefined && o[k] !== "") q.set(k, o[k]); });
+      var t = q.toString();
+      return "satis/seferler.html" + (t ? "?" + t : "");
     }
   };
 })();

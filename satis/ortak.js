@@ -1,0 +1,641 @@
+/* Özkaymak bilet akışı (tasarım demosu) - ortak durum, veri, çizim yardımcıları.
+   Global: window.Ozk. Hiçbir veri bir yere gönderilmez (yalnız sessionStorage).
+   Uçak demosundaki Turna nesnesiyle AYNI üye adları vardır; otobüse uygun yeni adlar da eklidir
+   (SEHIRLER, sehir, seferler, seferSec). Eski adlar takma addır. window.Turna da aynı nesneyi gösterir. */
+(function () {
+  'use strict';
+
+  var ANAHTAR = 'ozkaymak';
+  var bellek = null;            // sessionStorage yoksa yedek
+  var demoYuklendi = false;     // ?demo=1 sayfa yüklemesi başına bir kez uygulanır
+
+  var AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  var AYLAR_KISA = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  var GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var GUNLER_KISA = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+
+  /* ---------- Şehirler: icerik/guzergahlar.json özeti (ozkaymak.com.tr sefer taraması, 02.12.2026) ----------
+     s: [ad, enlem, boylam], h: [nereden, nereye, o günkü sefer sayısı] (s dizisindeki sıra numaraları).
+     Yalnız şehir durakları; terminal/otogar adı temsilîdir. */
+  var VERI = {"s":[["Adana",37.0,35.321],["Afyon",38.751,30.557],["Aksaray",38.369,34.037],["Akşehir",38.357,31.417],["Alanya",36.544,31.995],["Anamur",36.075,32.837],["Ankara",39.933,32.86],["Antalya",36.89,30.71],["Avanos",38.716,34.846],["Aydın",37.844,27.846],["Aydıncık",36.145,33.322],["Beyşehir",37.678,31.726],["Bozyazı",36.101,32.974],["Bozüyük",39.908,30.04],["Bucak",37.459,30.596],["Burdur",37.72,30.291],["Bursa",40.188,29.061],["Ceyhan",37.025,35.812],["Denizli",37.776,29.086],["Devrek",41.22,31.95],["Erdemli",36.605,34.31],["Ereğli",37.513,34.047],["Eğirdir",37.874,30.851],["Gaziantep",37.066,37.383],["Gazipaşa",36.269,32.318],["Gebze",40.803,29.431],["Göreme",38.643,34.829],["Isparta",37.765,30.557],["Kahramanmaraş",37.586,36.937],["Karabekir",37.176,33.228],["Karaman",37.176,33.229],["Karapınar",37.714,33.55],["Kayseri",38.731,35.479],["Kemer",36.598,30.56],["Konya",37.87,32.48],["Kula",38.547,28.65],["Kulu",39.09,33.079],["Kütahya",39.417,29.983],["Kırşehir",39.142,34.171],["Kızkalesi",36.465,34.15],["Mahmutlar",36.495,32.09],["Manavgat",36.786,31.443],["Mengen",40.93,32.1],["Mersin",36.8,34.633],["Mut",36.643,33.433],["Nazilli",37.912,28.323],["Nevşehir",38.624,34.724],["Osmaniye",37.075,36.248],["Salihli",38.483,28.15],["Serik",36.917,31.1],["Seydişehir",37.419,31.846],["Silifke",36.378,33.934],["Sorgun",39.81,35.19],["Susanoğlu",36.44,34.09],["Tarsus",36.918,34.892],["Turgutlu",38.498,27.7],["Uşak",38.682,29.408],["Yerköy",39.636,34.469],["Yozgat",39.818,34.815],["Zonguldak",41.456,31.799],["Çay",38.589,31.027],["İ.Karaağaç",38.28,31.917],["İnegöl",40.078,29.513],["İstanbul",41.04,28.9],["İzmir",38.424,27.143]],"h":[[0,1,6],[0,3,6],[0,7,1],[0,11,1],[0,13,1],[0,14,1],[0,15,1],[0,16,1],[0,20,6],[0,21,2],[0,22,1],[0,23,2],[0,25,1],[0,27,1],[0,28,1],[0,29,6],[0,30,6],[0,31,2],[0,34,8],[0,35,5],[0,37,1],[0,39,6],[0,43,7],[0,44,6],[0,47,3],[0,48,5],[0,51,6],[0,53,6],[0,55,5],[0,56,5],[0,60,6],[0,61,1],[0,62,1],[0,63,1],[0,64,5],[1,0,6],[1,3,7],[1,13,1],[1,16,1],[1,20,5],[1,21,1],[1,23,2],[1,25,1],[1,29,6],[1,30,6],[1,31,1],[1,34,7],[1,35,6],[1,37,1],[1,39,5],[1,43,5],[1,44,5],[1,47,2],[1,48,6],[1,51,5],[1,53,5],[1,54,5],[1,55,6],[1,56,6],[1,62,1],[1,63,1],[1,64,6],[2,4,1],[2,7,5],[2,8,2],[2,11,5],[2,24,1],[2,26,2],[2,32,2],[2,34,6],[2,38,4],[2,40,1],[2,41,1],[2,46,2],[2,49,5],[2,50,1],[2,52,4],[2,57,1],[2,58,4],[4,2,1],[4,6,7],[4,34,8],[4,36,7],[4,38,1],[4,50,8],[4,52,1],[4,57,1],[4,58,1],[6,4,7],[6,5,4],[6,7,6],[6,10,4],[6,11,6],[6,12,4],[6,19,1],[6,24,2],[6,29,4],[6,30,4],[6,33,2],[6,34,17],[6,36,14],[6,40,7],[6,41,7],[6,42,1],[6,44,4],[6,49,6],[6,50,7],[6,51,4],[6,59,1],[7,2,5],[7,6,6],[7,8,3],[7,11,11],[7,15,1],[7,19,1],[7,26,3],[7,27,1],[7,29,2],[7,30,2],[7,32,3],[7,34,14],[7,36,6],[7,38,2],[7,42,1],[7,44,1],[7,46,3],[7,50,4],[7,52,2],[7,57,2],[7,58,2],[7,59,1],[16,0,1],[16,1,1],[16,3,1],[16,13,1],[16,20,1],[16,23,1],[16,25,1],[16,29,1],[16,30,1],[16,34,1],[16,37,1],[16,39,1],[16,43,1],[16,44,1],[16,47,1],[16,51,1],[16,53,1],[16,54,1],[16,60,1],[16,63,1],[27,0,1],[27,7,1],[27,9,2],[27,11,2],[27,14,1],[27,18,2],[27,20,1],[27,29,1],[27,30,1],[27,34,2],[27,39,1],[27,43,1],[27,44,1],[27,45,2],[27,50,1],[27,51,1],[27,53,1],[27,54,1],[27,61,2],[27,64,2],[30,0,6],[30,1,4],[30,3,4],[30,5,5],[30,6,4],[30,7,2],[30,10,5],[30,11,1],[30,12,5],[30,13,1],[30,14,1],[30,15,1],[30,16,1],[30,20,6],[30,22,1],[30,23,1],[30,25,1],[30,27,1],[30,34,11],[30,35,3],[30,36,4],[30,37,1],[30,39,6],[30,41,2],[30,43,6],[30,44,11],[30,47,1],[30,48,3],[30,49,2],[30,50,2],[30,51,11],[30,53,6],[30,54,6],[30,55,3],[30,56,3],[30,60,4],[30,61,1],[30,62,1],[30,63,1],[30,64,3],[32,2,2],[32,7,2],[32,8,2],[32,11,2],[32,26,2],[32,34,2],[32,46,2],[32,49,2],[34,0,8],[34,1,6],[34,2,6],[34,3,6],[34,4,9],[34,5,5],[34,6,18],[34,7,14],[34,8,2],[34,9,1],[34,10,5],[34,12,5],[34,13,1],[34,14,1],[34,15,1],[34,16,1],[34,17,1],[34,18,1],[34,19,1],[34,20,6],[34,21,2],[34,22,2],[34,23,2],[34,24,4],[34,25,1],[34,26,2],[34,27,2],[34,28,1],[34,29,13],[34,30,13],[34,31,2],[34,32,2],[34,33,1],[34,35,5],[34,36,18],[34,37,1],[34,38,4],[34,39,6],[34,40,9],[34,41,12],[34,42,1],[34,43,7],[34,44,11],[34,45,1],[34,46,2],[34,47,3],[34,48,5],[34,49,14],[34,50,13],[34,51,11],[34,52,4],[34,53,6],[34,54,6],[34,55,5],[34,56,5],[34,57,4],[34,58,4],[34,59,1],[34,60,6],[34,61,2],[34,62,1],[34,63,1],[34,64,6],[37,0,2],[37,1,2],[37,3,2],[37,13,1],[37,16,1],[37,20,2],[37,23,2],[37,25,1],[37,29,2],[37,30,2],[37,34,2],[37,39,2],[37,43,2],[37,44,2],[37,47,2],[37,51,2],[37,53,2],[37,54,2],[37,60,2],[37,62,1],[37,63,1],[43,0,8],[43,1,5],[43,3,5],[43,7,1],[43,11,1],[43,13,1],[43,14,1],[43,15,1],[43,16,1],[43,17,1],[43,21,1],[43,22,1],[43,23,1],[43,25,1],[43,27,1],[43,28,1],[43,29,6],[43,30,6],[43,31,1],[43,34,7],[43,35,4],[43,37,1],[43,47,2],[43,48,4],[43,55,4],[43,56,4],[43,60,5],[43,61,1],[43,62,1],[43,63,1],[43,64,4],[63,0,1],[63,1,1],[63,3,1],[63,13,1],[63,16,1],[63,20,1],[63,23,1],[63,29,1],[63,30,1],[63,34,1],[63,37,1],[63,39,1],[63,43,1],[63,44,1],[63,47,1],[63,51,1],[63,53,1],[63,54,1],[63,60,1],[64,0,4],[64,1,6],[64,3,6],[64,9,1],[64,11,1],[64,18,1],[64,20,3],[64,21,1],[64,22,1],[64,23,1],[64,27,1],[64,29,5],[64,30,5],[64,31,1],[64,34,7],[64,39,3],[64,43,3],[64,44,3],[64,45,1],[64,47,1],[64,50,1],[64,51,3],[64,53,3],[64,54,3],[64,56,6],[64,60,5],[64,61,1]]};
+  var EK_SEHIRLER = [['Samsun', 41.287, 36.331]];   // ana sayfa arama listesinde var, hat taramasında yok
+
+  var SEHIRLER = [];
+  (function () {
+    var liste = VERI.s.concat(EK_SEHIRLER);
+    liste.sort(function (a, b) { return a[0].localeCompare(b[0], 'tr'); });
+    liste.forEach(function (x) {
+      SEHIRLER.push({ kod: x[0], sehir: x[0], ad: x[0] + ' Otogarı', ic: true, lat: x[1], lon: x[2], tz: 3 });
+    });
+  })();
+  var HAT_SAYI = {};
+  VERI.h.forEach(function (h) {
+    var a = VERI.s[h[0]][0], b = VERI.s[h[1]][0];
+    HAT_SAYI[a + '|' + b] = h[2];
+  });
+
+  var FIYAT = 650;               // tek fiyat (Alican 2026-12-01); paket ve koltuk ek ücreti yok
+  var OTOBUS = 'Mercedes-Benz Tourismo';
+
+  /* Uçaktaki paket listesinin yerine tek giriş (eski çağrılar bozulmasın diye) */
+  var PAKETLER = [
+    { id: 'standart', ad: 'Standart', sinif: 'ekonomi', kabinKg: 0, bagajKg: 0, koltuk: 'Koltuk seçimi ücretsiz', degisiklik: '', iade: '',
+      ozellikler: ['Koltuğunu 3D otobüste seç', 'Tek fiyat'] }
+  ];
+
+  /* Menü içeriği ve bagaj hakları kaynaksız: kalem adı ya da kg uydurulmaz, yalnız «istiyorum/istemiyorum» seçimi */
+  var YEMEKLER = [{ id: 'menu', ad: 'Yol menüsü' }];
+  var BAGAJ_SECENEKLERI = [0, 1];
+  /* Fiyat uydurulmaz: ekstra tutarları firmadan alınacak (null). Toplama 0 TL eklenir. */
+  var YEMEK_FIYAT = null;
+  var SIGORTA_FIYAT = null;
+  var KOLTUK_UCRET = { tekli: 0, 'ikili-koridor': 0, 'ikili-cam': 0 };
+
+  /* ---------- küçük yardımcılar ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function tl(n) {
+    n = Math.round(Number(n) || 0);
+    var neg = n < 0;
+    var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (neg ? '-' : '') + s + ' TL';
+  }
+  function iso3(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return null;
+    return { y: +m[1], m: +m[2], d: +m[3], t: new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) };
+  }
+  function tarihYaz(iso, kisa) {
+    var p = iso3(iso);
+    if (!p) return '';
+    var g = p.t.getUTCDay();
+    if (kisa) return GUNLER_KISA[g] + ', ' + p.d + ' ' + AYLAR_KISA[p.m - 1];
+    return p.d + ' ' + AYLAR[p.m - 1] + ' ' + p.y + ', ' + GUNLER[g];
+  }
+  function sureYaz(dk) {
+    dk = Math.round(Number(dk) || 0);
+    var h = Math.floor(dk / 60), m = dk % 60;
+    if (!h) return m + ' dk';
+    return m ? h + ' sa ' + m + ' dk' : h + ' sa';
+  }
+  function tarihEkle(iso, gun) {
+    var p = iso3(iso);
+    if (!p) return iso;
+    var t = new Date(p.t.getTime() + gun * 86400000);
+    return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0');
+  }
+  function bugunIso(ekle) {
+    var t = new Date(Date.now() + (ekle || 0) * 86400000);
+    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  }
+  function sorgu(ad) {
+    var m = new RegExp('[?&]' + ad + '=([^&]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
+  }
+  function hhmm(dk) {
+    dk = ((dk % 1440) + 1440) % 1440;
+    return String(Math.floor(dk / 60)).padStart(2, '0') + ':' + String(dk % 60).padStart(2, '0');
+  }
+  function dkOku(s) { var p = String(s || '00:00').split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function slug(s) {
+    var m = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U' };
+    return String(s).replace(/[çğıöşüÇĞİÖŞÜ]/g, function (c) { return m[c]; }).replace(/[^A-Za-z0-9]+/g, '').toUpperCase();
+  }
+
+  /* tohumlu rastgele */
+  function tohum(str) {
+    var h = 1779033703 ^ str.length;
+    for (var i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function rng(str) {
+    var a = tohum(str);
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function sehir(ad) {
+    for (var i = 0; i < SEHIRLER.length; i++) if (SEHIRLER[i].kod === ad) return SEHIRLER[i];
+    return null;
+  }
+  function mesafe(a, b) {
+    var A = typeof a === 'string' ? sehir(a) : a, B = typeof b === 'string' ? sehir(b) : b;
+    if (!A || !B) return 0;
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (B.lat - A.lat) * rad, dLon = (B.lon - A.lon) * rad;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(A.lat * rad) * Math.cos(B.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(2 * R * Math.asin(Math.sqrt(x)));
+  }
+  function paketBul() { return PAKETLER[0]; }
+
+  /* ---------- Kabin: Mercedes-Benz Tourismo, 2+1, 12 sıra, 36 koltuk (bilet/model/yerlesim.json ile aynı) ---------- */
+  var kabin = (function () {
+    var koltuklar = [], harita = {}, siraZ = {};
+    var TAHTA = { tekli: -0.85, 'ikili-koridor': 0.37, 'ikili-cam': 0.92 };
+    var HARF = { tekli: 'A', 'ikili-koridor': 'B', 'ikili-cam': 'C' };
+    var TARAFLAR = ['tekli', 'ikili-koridor', 'ikili-cam'];
+    var no = 0, r, i, taraf, konum, k;
+    for (r = 1; r <= 12; r++) {
+      siraZ[r] = Math.round((2.3 + (r - 1) * 0.84) * 100) / 100;
+      for (i = 0; i < 3; i++) {
+        taraf = TARAFLAR[i];
+        no++;
+        konum = taraf === 'ikili-koridor' ? 'koridor' : 'cam';
+        k = { no: no, sira: r, harf: HARF[taraf], sinif: 'ekonomi', taraf: taraf, tip: taraf, ucret: 0, konum: konum,
+          pencere: konum === 'cam', cam: konum === 'cam', koridor: taraf !== 'ikili-cam',
+          kanatGorunur: false, acil: false, x: TAHTA[taraf], z: siraZ[r],
+          aciklama: (taraf === 'tekli' ? 'Tekli, sol cam yanı' : taraf === 'ikili-cam' ? 'İkili, cam yanı' : 'İkili, koridor yanı') + (r === 1 ? ' (ön sıra)' : '') };
+        koltuklar.push(k); harita[no] = k;
+      }
+    }
+    return {
+      boy: 12.3, genislik: 2.4,
+      kanat: { ilk: 0, son: 0 }, acil: [],
+      ucretler: KOLTUK_UCRET,
+      siralar: { ekonomi: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      harfler: { ekonomi: ['A', 'B', 'C'] },
+      gruplar: { ekonomi: [['A'], ['B', 'C']] },
+      duzen: { ekonomi: '1+2' },
+      bolumler: { tekli: { ad: 'Tekli', adet: 12 }, ikili: { ad: 'İkili', adet: 24 } },
+      servis: [],
+      koltuklar: koltuklar,
+      z: function (sira) { return siraZ[sira]; },
+      bul: function (n) { return harita[parseInt(n, 10)] || null; },
+      liste: function () { return koltuklar.slice(); }
+    };
+  })();
+
+  /* koltuk ücreti: yok (koltuk nesnesi ya da numara) */
+  function koltukUcret() { return 0; }
+
+  /* doluluk: Alican kararı, hepsi boş. Kod yine de küme ile çalışır. */
+  var BOS_KUME = new Set();
+  function dolu() { return BOS_KUME; }
+
+  /* ---------- Sefer üretici ---------- */
+  function seferler(nereden, nereye, tarih) {
+    var A = sehir(nereden), B = sehir(nereye);
+    if (!A || !B || nereden === nereye || !iso3(tarih)) return [];
+    var km = Math.round(mesafe(A, B) * 1.25);               // karayolu için kabaca
+    var sureDk = Math.max(45, Math.round((km / 82 * 60 + 15 + km / 220 * 10) / 5) * 5);
+    var r = rng('ozk|' + nereden + '|' + nereye + '|' + tarih);
+    var hatSayi = HAT_SAYI[nereden + '|' + nereye] || HAT_SAYI[nereye + '|' + nereden] || (3 + Math.floor(r() * 3));
+    var sapma = [-1, 0, 0, 1][Math.floor(rng('gun|' + nereden + nereye + tarih)() * 4)];
+    var taban = hatSayi >= 12 ? 8 : hatSayi >= 6 ? 6 : hatSayi >= 3 ? 4 : 3;   // hat sıklığına göre gün başı sefer
+    var adet = Math.max(3, Math.min(9, taban + sapma));
+    var noTaban = 1000 + (tohum(nereden + nereye) % 1800);
+    noTaban -= noTaban % 2;
+    var liste = [];
+    for (var i = 0; i < adet; i++) {
+      var slot = 360 + (adet > 1 ? i * (1050 / (adet - 1)) : 0) + (r() - 0.5) * 50;
+      var kalkisDk = Math.max(330, Math.min(1410, Math.round(slot / 5) * 5));
+      var varisDk = kalkisDk + sureDk;
+      var id = 'OZ' + (noTaban + i * 6) + '-' + slug(nereden) + '-' + slug(nereye) + '-' + tarih;
+      liste.push({
+        id: id, no: 'OZK ' + (noTaban + i * 6), nereden: nereden, nereye: nereye, tarih: tarih, sinif: 'ekonomi',
+        kalkis: hhmm(kalkisDk), varis: hhmm(varisDk), ertesiGun: varisDk >= 1440 ? Math.floor(varisDk / 1440) : 0,
+        sure: sureDk, otobus: OTOBUS, ucak: OTOBUS, aktarmasiz: true, yurtDisi: false, km: km,
+        fiyat: FIYAT, paketler: { standart: FIYAT },
+        doluluk: 0, kalanKoltuk: kabin.koltuklar.length - dolu(id).size
+      });
+    }
+    liste.sort(function (a, b) { return dkOku(a.kalkis) - dkOku(b.kalkis); });
+    return liste;
+  }
+  function enUcuz(nereden, nereye, tarih) {
+    var l = seferler(nereden, nereye, tarih);
+    return l.length ? FIYAT : null;
+  }
+  /* tarih şeridi için: merkez tarih etrafında n gün; adet = o günkü sefer sayısı */
+  function gunler(merkez, adet, nereden, nereye) {
+    adet = adet || 7;
+    var yari = Math.floor(adet / 2), out = [];
+    for (var i = -yari; i < adet - yari; i++) {
+      var t = tarihEkle(merkez, i), l = seferler(nereden, nereye, t);
+      out.push({ tarih: t, secili: i === 0, fiyat: l.length ? FIYAT : null, adet: l.length });
+    }
+    return out;
+  }
+
+  /* sefer -> durum.sefer nesnesi (paket yok; ikinci parametre yok sayılır) */
+  function seferSec(u) {
+    return {
+      id: u.id, no: u.no, nereden: u.nereden, nereye: u.nereye, kalkis: u.kalkis, varis: u.varis, sure: u.sure,
+      otobus: OTOBUS, ucak: OTOBUS, tarih: u.tarih, sinif: 'ekonomi', paket: 'standart', fiyat: FIYAT, paketFiyat: FIYAT,
+      ertesiGun: u.ertesiGun || 0
+    };
+  }
+
+  /* ---------- Durum ---------- */
+  var ORNEK_AD = [
+    ['Ayşe', 'Yılmaz', 'K', '1991-04-17'], ['Mehmet', 'Yılmaz', 'E', '1988-09-03'],
+    ['Elif', 'Yılmaz', 'K', '2016-06-21'], ['Can', 'Yılmaz', 'E', '2024-02-10'],
+    ['Zeynep', 'Demir', 'K', '1994-11-30'], ['Kerem', 'Demir', 'E', '1992-01-12']
+  ];
+  function varsayilanArama() {
+    return { nereden: 'Konya', nereye: 'Ankara', gidis: bugunIso(1), donus: null, tip: 'tek', yolcu: { yetiskin: 1, cocuk: 0, bebek: 0 }, sinif: 'ekonomi' };
+  }
+  function bosDurum() {
+    return { arama: varsayilanArama(), sefer: null, koltuklar: [], yolcular: [], ekstralar: { bagaj: [], yemek: [], sigorta: false }, pnr: null, toplam: 0 };
+  }
+  /* d.ucus: d.sefer için gizli takma ad (JSON'a girmez) */
+  function takmaAdEkle(d) {
+    try {
+      Object.defineProperty(d, 'ucus', {
+        configurable: true, enumerable: false,
+        get: function () { return this.sefer; },
+        set: function (v) { this.sefer = v; }
+      });
+    } catch (e) { /* geç */ }
+    return d;
+  }
+  function normalizeEt(d) {
+    var b = bosDurum();
+    d = d && typeof d === 'object' ? d : {};
+    if (d.sefer === undefined && Object.prototype.hasOwnProperty.call(d, 'ucus')) d.sefer = d.ucus;
+    delete d.ucus;
+    d.arama = Object.assign(b.arama, d.arama || {});
+    d.arama.yolcu = Object.assign({ yetiskin: 1, cocuk: 0, bebek: 0 }, d.arama.yolcu || {});
+    d.ekstralar = Object.assign(b.ekstralar, d.ekstralar || {});
+    if (!Array.isArray(d.ekstralar.bagaj)) d.ekstralar.bagaj = [];
+    if (!Array.isArray(d.ekstralar.yemek)) d.ekstralar.yemek = [];
+    if (!Array.isArray(d.koltuklar)) d.koltuklar = [];
+    if (!Array.isArray(d.yolcular)) d.yolcular = [];
+    if (d.sefer === undefined) d.sefer = null;
+    if (d.pnr === undefined) d.pnr = null;
+    return takmaAdEkle(d);
+  }
+  function yolcuSayisi(arama, bebekDahil) {
+    var y = arama.yolcu || {};
+    return (+y.yetiskin || 0) + (+y.cocuk || 0) + (bebekDahil ? (+y.bebek || 0) : 0);
+  }
+
+  function ornekSefer(arama) {
+    var l = seferler(arama.nereden, arama.nereye, arama.gidis);
+    if (!l.length) { l = seferler('Konya', 'Ankara', '2026-12-12'); }
+    return seferSec(l[Math.min(1, l.length - 1)]);
+  }
+  function ornekYolcular(arama) {
+    var y = arama.yolcu, out = [], i, n = 0;
+    function ekle(tur, adet) {
+      for (i = 0; i < adet; i++) {
+        var o = ORNEK_AD[n % ORNEK_AD.length];
+        var dogum = o[3];
+        if (tur === 'cocuk' && +dogum.slice(0, 4) < 2010) dogum = '2016-06-21';
+        if (tur === 'bebek') dogum = '2025-03-14';
+        if (tur === 'yetiskin' && +dogum.slice(0, 4) > 2008) dogum = '1990-05-05';
+        out.push({ tur: tur, ad: o[0], soyad: o[1], cinsiyet: o[2], dogum: dogum, eposta: 'ornek' + (n + 1) + '@example.com', tel: '0555 000 00 0' + (n % 10) });
+        n++;
+      }
+    }
+    ekle('yetiskin', +y.yetiskin || 0);
+    ekle('cocuk', +y.cocuk || 0);
+    ekle('bebek', +y.bebek || 0);
+    return out;
+  }
+  function ornekKoltuklar(d) {
+    var n = yolcuSayisi(d.arama, false);
+    var dolular = d.sefer ? dolu(d.sefer.id) : BOS_KUME;
+    var tercih = [15, 14, 17, 16, 18, 13, 20, 19];
+    var out = [], i, k;
+    for (i = 0; i < n; i++) {
+      var sec = null;
+      for (k = 0; k < tercih.length; k++) {
+        var t = kabin.bul(tercih[k]);
+        if (t && !dolular.has(t.no) && !out.some(function (o) { return o.koltuk === t.no; })) { sec = t; break; }
+      }
+      if (!sec) {
+        for (k = 0; k < kabin.koltuklar.length; k++) {
+          var c = kabin.koltuklar[k];
+          if (!dolular.has(c.no) && !out.some(function (o) { return o.koltuk === c.no; })) { sec = c; break; }
+        }
+      }
+      if (sec) out.push({ yolcu: i, koltuk: sec.no, tip: sec.tip, ucret: 0 });
+    }
+    return out;
+  }
+  /* Gerçek akışta ekstra seçili gelmez: yolcu sayısı kadar bagaj 0, yemek null */
+  function bosEkstra(arama) {
+    var n = Math.max(1, yolcuSayisi(arama, true)), b = [], y = [], i;
+    for (i = 0; i < n; i++) { b.push(0); y.push(null); }
+    return { bagaj: b, yemek: y, sigorta: false };
+  }
+  function ornek() {
+    var d = bosDurum();
+    d.arama.gidis = '2026-12-12';
+    d.sefer = ornekSefer(d.arama);
+    d.yolcular = ornekYolcular(d.arama);
+    d.koltuklar = ornekKoltuklar(d);
+    d.ekstralar = { bagaj: [0], yemek: [null], sigorta: false };
+    d.pnr = 'OZ7K2Q';
+    d.toplam = toplam(d).toplam;
+    return takmaAdEkle(d);
+  }
+
+  function oku() {
+    try {
+      var s = sessionStorage.getItem(ANAHTAR);
+      if (s) return JSON.parse(s);
+    } catch (e) { /* sessionStorage yok ya da bozuk */ }
+    return bellek ? JSON.parse(JSON.stringify(bellek)) : null;
+  }
+  function kaydet(d) {
+    bellek = JSON.parse(JSON.stringify(d));
+    try { sessionStorage.setItem(ANAHTAR, JSON.stringify(d)); } catch (e) { /* sessizce geç */ }
+  }
+  function bildirDegisti(d) {
+    ['ozkaymak:degisti', 'turna:degisti'].forEach(function (ad) {
+      try { document.dispatchEvent(new CustomEvent(ad, { detail: d })); } catch (e) { /* eski tarayıcı */ }
+    });
+  }
+
+  /* al(gerek): gerek = ['sefer','koltuklar','yolcular'] gibi ('ucus' de olur); boş olanlar örnekle doldurulur ve kaydedilir.
+     Hiçbir şey kayıtlı değilse yalnız varsayılan arama döner. ?demo=1 örnek durumu zorlar. */
+  function al(gerek) {
+    if (!demoYuklendi && /[?&]demo=1(&|$)/.test(location.search)) {
+      demoYuklendi = true;
+      kaydet(ornek());
+    }
+    var d = normalizeEt(oku());
+    var degisti = false;
+    (gerek || []).forEach(function (a) {
+      if ((a === 'sefer' || a === 'ucus') && !d.sefer) { d.sefer = ornekSefer(d.arama); degisti = true; }
+      if (a === 'yolcular' && !d.yolcular.length) { d.yolcular = ornekYolcular(d.arama); degisti = true; }
+      if (a === 'koltuklar' && !d.koltuklar.length) {
+        if (!d.sefer) d.sefer = ornekSefer(d.arama);
+        d.koltuklar = ornekKoltuklar(d); degisti = true;
+      }
+      if (a === 'ekstralar' && !d.ekstralar.bagaj.length && !d.ekstralar.yemek.length) { d.ekstralar = bosEkstra(d.arama); degisti = true; }
+      if (a === 'pnr' && !d.pnr) { d.pnr = 'OZ7K2Q'; degisti = true; }
+    });
+    d.toplam = toplam(d).toplam;
+    if (degisti) kaydet(d);
+    return d;
+  }
+  /* yaz(obj): üst düzey anahtarları değiştirir (birleştirir), toplamı yeniler, kaydeder, olay yollar.
+     {ucus: ...} yazılırsa sefer olarak kaydedilir. */
+  function yaz(obj) {
+    var d = al();
+    Object.keys(obj || {}).forEach(function (k) { d[k === 'ucus' ? 'sefer' : k] = obj[k]; });
+    d = normalizeEt(d);
+    d.toplam = toplam(d).toplam;
+    kaydet(d);
+    bildirDegisti(d);
+    return d;
+  }
+  function sifirla() {
+    bellek = null;
+    try { sessionStorage.removeItem(ANAHTAR); } catch (e) { /* geç */ }
+    bildirDegisti(normalizeEt(null));
+  }
+
+  /* ---------- Fiyat ---------- */
+  function bagajFiyat() { return null; }
+  function tutarYaz(n) { return n == null ? 'firmadan alınacak' : tl(n); }
+  function toplam(d) {
+    var satirlar = [], t = 0;
+    if (!d || !d.sefer) return { satirlar: [], toplam: 0 };
+    var a = d.arama, u = d.sefer;
+    var pf = +u.fiyat || +u.paketFiyat || FIYAT;
+    var yetiskin = +a.yolcu.yetiskin || 0, cocuk = +a.yolcu.cocuk || 0;
+    function ekle(ad, tutar) { if (tutar) { satirlar.push({ ad: ad, tutar: tutar }); t += tutar; } }
+
+    ekle('Bilet (' + yetiskin + ' yetişkin)', pf * yetiskin);
+    if (cocuk) ekle('Bilet (' + cocuk + ' çocuk)', pf * cocuk);
+
+    var koltukTop = 0;
+    (d.koltuklar || []).forEach(function (k) { koltukTop += +k.ucret || 0; });
+    ekle('Koltuk seçimi', koltukTop);
+
+    var ek = d.ekstralar || {};
+    var bagajN = 0, yemekN = 0;
+    (ek.bagaj || []).forEach(function (kg) { if (+kg) bagajN++; });
+    (ek.yemek || []).forEach(function (y) { if (y) yemekN++; });
+    if (bagajN) satirlar.push({ ad: 'Ek bagaj (' + bagajN + ' yolcu)', tutar: null });
+    if (yemekN) satirlar.push({ ad: 'Yol menüsü (' + yemekN + ' porsiyon)', tutar: null });
+    if (ek.sigorta) satirlar.push({ ad: 'Seyahat sigortası', tutar: null });
+
+    return { satirlar: satirlar, toplam: t };
+  }
+
+  function pnrUret(tohumMetni) {
+    var r = rng('pnr|' + (tohumMetni || Date.now()));
+    var s = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = 'OZ';
+    for (var i = 0; i < 4; i++) out += s.charAt(Math.floor(r() * s.length));
+    return out;
+  }
+
+  /* ---------- Çizim: logo, üst bar, adım çubuğu, özet, alt not ---------- */
+  var LOGO = '<img class="logo-img" src="../img/ozkaymak_logo.png" alt="Özkaymak" width="270" height="53" decoding="async">';
+  var LOGO_SVG = LOGO;
+
+  var MENU = [
+    { ad: 'Sefer ara', href: 'seferler.html' },
+    { ad: 'Biletim', href: 'bilet.html' },
+    { ad: 'Seyahat bilgileri', href: '../seyahat-bilgileri.html' },
+    { ad: 'Yardım', href: '../iletisim.html' }
+  ];
+
+  function hedefBul(el, yedekSec, onEkle) {
+    if (typeof el === 'string') el = document.querySelector(el);
+    if (el) return el;
+    el = document.createElement('div');
+    if (onEkle && document.body.firstChild) document.body.insertBefore(el, document.body.firstChild);
+    else document.body.appendChild(el);
+    return el;
+  }
+
+  function ustBar(hedefEl) {
+    var el = hedefBul(hedefEl, null, true);
+    var sayfa = (location.pathname.split('/').pop() || 'seferler.html');
+    if (['koltuk.html', 'yolcu.html', 'odeme.html'].indexOf(sayfa) >= 0) sayfa = 'seferler.html';
+    el.classList.add('ust');
+    el.innerHTML =
+      '<div class="ust-ic">' +
+      '<a class="logo" href="../index.html" aria-label="Özkaymak ana sayfa">' + LOGO + '</a>' +
+      '<nav class="menu" id="ozk-menu" aria-label="Ana menü">' +
+      MENU.map(function (m) {
+        return '<a href="' + m.href + '"' + (m.href === sayfa ? ' aria-current="page"' : '') + '>' + esc(m.ad) + '</a>';
+      }).join('') + '</nav>' +
+      '<span class="ust-demo">Demo</span>' +
+      '<button class="menu-dugme" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ozk-menu"><span></span><span></span><span></span></button>' +
+      '</div>';
+    var dugme = el.querySelector('.menu-dugme');
+    dugme.addEventListener('click', function () {
+      var ac = !el.classList.contains('menu-acik');
+      el.classList.toggle('menu-acik', ac);
+      dugme.setAttribute('aria-expanded', ac ? 'true' : 'false');
+    });
+    return el;
+  }
+
+  var ADIMLAR = [
+    { ad: 'Sefer', href: 'seferler.html' },
+    { ad: 'Koltuk', href: 'koltuk.html' },
+    { ad: 'Yolcu', href: 'yolcu.html' },
+    { ad: 'Ödeme', href: 'odeme.html' },
+    { ad: 'Bilet', href: 'bilet.html' }
+  ];
+  function adimlar(hedefEl, aktif) {
+    var el = hedefBul(hedefEl, null, false);
+    aktif = Math.max(1, Math.min(5, +aktif || 1));
+    el.classList.add('adimlar');
+    el.setAttribute('aria-label', 'Rezervasyon adımları');
+    el.innerHTML = '<ol class="adimlar-liste">' + ADIMLAR.map(function (a, i) {
+      var n = i + 1;
+      var durum = n < aktif ? 'bitti' : n === aktif ? 'aktif' : 'bekler';
+      var icerik = '<span class="adim-no">' + (n < aktif ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : n) + '</span><span class="adim-ad">' + a.ad + '</span>';
+      var link = (n < aktif && aktif < 5) ? '<a href="' + a.href + '">' + icerik + '</a>' : '<span' + (n === aktif ? ' aria-current="step"' : '') + '>' + icerik + '</span>';
+      return '<li class="adim adim-' + durum + '">' + link + '</li>';
+    }).join('') + '</ol>';
+    return el;
+  }
+
+  var TUR_YAZI = { yetiskin: 'Yetişkin', cocuk: 'Çocuk', bebek: 'Bebek' };
+  var ozetler = [];
+  function ozetHtml(d) {
+    var h = '', t = toplam(d);
+    var u = d.sefer;
+    h += '<button class="ozet-bas" type="button" aria-expanded="false"><span class="ozet-bas-yazi"><small>Toplam</small><strong>' + tl(t.toplam) + '</strong></span>' +
+      '<span class="ozet-bas-detay">Özeti gör <i class="ozet-ok" aria-hidden="true"></i></span></button>';
+    h += '<div class="ozet-govde"><h3 class="ozet-baslik">Yolculuk özeti</h3>';
+    if (u) {
+      h += '<section class="ozet-bolum"><div class="ozet-et">Sefer</div>' +
+        '<div class="ozet-rota">' + esc(u.nereden) + ' <span class="ok">&rarr;</span> ' + esc(u.nereye) + '</div>' +
+        '<div class="ozet-alt">' + esc(u.no) + ' &middot; ' + esc(tarihYaz(u.tarih)) + '<br>' + esc(u.kalkis) + ' &ndash; ' + esc(u.varis) + (u.ertesiGun > 0 ? ' (+1)' : '') + ' &middot; ' + esc(sureYaz(u.sure)) + '</div>' +
+        '<span class="rozet">Tek yön</span></section>';
+    } else {
+      h += '<section class="ozet-bolum"><div class="ozet-et">Sefer</div><div class="ozet-bos">Henüz sefer seçilmedi.</div></section>';
+    }
+    var ad = function (i) { var y = d.yolcular[i]; return y && (y.ad || y.soyad) ? (y.ad + ' ' + y.soyad).trim() : 'Yolcu ' + (i + 1); };
+    h += '<section class="ozet-bolum"><div class="ozet-et">Koltuk</div>';
+    if (d.koltuklar.length) {
+      h += '<ul class="ozet-liste">' + d.koltuklar.map(function (k) {
+        return '<li><span>' + esc(ad(k.yolcu)) + '</span><b>' + esc(k.koltuk) + '</b></li>';
+      }).join('') + '</ul>';
+    } else h += '<div class="ozet-bos">Koltuk seçilmedi.</div>';
+    h += '</section>';
+    h += '<section class="ozet-bolum"><div class="ozet-et">Yolcular</div>';
+    if (d.yolcular.length) {
+      h += '<ul class="ozet-liste">' + d.yolcular.map(function (y, i) {
+        return '<li><span>' + esc(ad(i)) + '</span><small>' + esc(TUR_YAZI[y.tur] || y.tur || '') + '</small></li>';
+      }).join('') + '</ul>';
+    } else h += '<div class="ozet-bos">Bilgiler sonraki adımda.</div>';
+    h += '</section>';
+    var ek = d.ekstralar || {}, ekSatir = [];
+    (ek.bagaj || []).forEach(function (kg, i) { if (kg) ekSatir.push('Ek bagaj (' + esc(ad(i)) + ')'); });
+    (ek.yemek || []).forEach(function (y, i) {
+      if (y) { var ym = YEMEKLER.filter(function (m) { return m.id === y; })[0]; ekSatir.push(esc(ym ? ym.ad : y) + ' (' + esc(ad(i)) + ')'); }
+    });
+    if (ek.sigorta) ekSatir.push('Seyahat sigortası');
+    if (ekSatir.length) h += '<section class="ozet-bolum"><div class="ozet-et">Ekstralar</div><ul class="ozet-liste ozet-liste-sade">' + ekSatir.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('') + '</ul></section>';
+    if (window.OzkEk) h += window.OzkEk.ozetHtml(d);
+    h += '<section class="ozet-bolum ozet-fiyat">';
+    t.satirlar.forEach(function (s) { h += '<div class="ozet-satir"><span>' + esc(s.ad) + '</span><span>' + tutarYaz(s.tutar) + '</span></div>'; });
+    h += '<div class="ozet-toplam"><span>Toplam</span><strong>' + tl(t.toplam) + '</strong></div></section>';
+    h += '</div>';
+    return h;
+  }
+  function ozetCiz(el) {
+    el.innerHTML = ozetHtml(al());
+    var bas = el.querySelector('.ozet-bas');
+    bas.addEventListener('click', function () {
+      var ac = !el.classList.contains('acik');
+      el.classList.toggle('acik', ac);
+      bas.setAttribute('aria-expanded', ac ? 'true' : 'false');
+    });
+    if (el.classList.contains('acik')) bas.setAttribute('aria-expanded', 'true');
+  }
+  function ozet(hedefEl) {
+    var el = hedefBul(hedefEl, null, false);
+    el.classList.add('ozet');
+    document.body.classList.add('ozetli');
+    if (ozetler.indexOf(el) < 0) ozetler.push(el);
+    ozetCiz(el);
+    return el;
+  }
+  function ozetYenile() {
+    ozetler = ozetler.filter(function (e) { return document.body.contains(e); });
+    ozetler.forEach(ozetCiz);
+  }
+  document.addEventListener('ozkaymak:degisti', ozetYenile);
+
+  var ALT_NOT = 'Bu bir tasarım demosudur. Seferler, saatler, fiyatlar ve doluluk örnektir; satış yapılmaz.';
+  function altNot(hedefEl) {
+    var el = hedefBul(hedefEl, null, false);
+    el.classList.add('alt-not');
+    el.innerHTML = '<div class="alt-not-ic">' + LOGO + '<p>' + esc(ALT_NOT) + '</p></div>';
+    return el;
+  }
+
+  var toastZamanlayici = null;
+  function bildir(mesaj, tur) {
+    var t = document.querySelector('.toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.className = 'toast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.textContent = mesaj;
+    t.className = 'toast goster' + (tur ? ' toast-' + tur : '');
+    clearTimeout(toastZamanlayici);
+    toastZamanlayici = setTimeout(function () { t.classList.remove('goster'); }, 3200);
+  }
+
+  function favicon() {
+    try {
+      if (document.querySelector('link[rel~="icon"]')) return;
+      var l = document.createElement('link');
+      l.rel = 'icon'; l.type = 'image/png';
+      l.href = '../img/ozkaymak_favicon.png';
+      (document.head || document.documentElement).appendChild(l);
+    } catch (e) { /* ikon olmasa da olur */ }
+  }
+  favicon();
+
+  function baslat() {
+    var u = document.querySelector('[data-ozk-ust],[data-turna-ust]');
+    if (u) ustBar(u);
+    var a = document.querySelector('[data-ozk-adimlar],[data-turna-adimlar]');
+    if (a) adimlar(a, +(a.getAttribute('data-ozk-adimlar') || a.getAttribute('data-turna-adimlar')) || 1);
+    var o = document.querySelector('[data-ozk-ozet],[data-turna-ozet]');
+    if (o) ozet(o);
+    if (!document.querySelector('.alt-not')) {
+      var f = document.createElement('footer');
+      document.body.appendChild(f);
+      altNot(f);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baslat);
+  else baslat();
+
+  window.Ozk = {
+    al: al, yaz: yaz, sifirla: sifirla, ornek: ornek,
+    /* şehirler (HAVALIMANLARI / havalimani eski adlar) */
+    SEHIRLER: SEHIRLER, sehir: sehir, HAVALIMANLARI: SEHIRLER, havalimani: sehir, mesafe: mesafe,
+    /* paket yok: tek giriş */
+    PAKETLER: PAKETLER, paket: paketBul, YEMEKLER: YEMEKLER, BAGAJ_SECENEKLERI: BAGAJ_SECENEKLERI, bagajFiyat: bagajFiyat, tutarYaz: tutarYaz,
+    YEMEK_FIYAT: YEMEK_FIYAT, SIGORTA_FIYAT: SIGORTA_FIYAT, FIYAT: FIYAT, OTOBUS: OTOBUS,
+    /* seferler (ucuslar / ucusSec eski adlar) */
+    seferler: seferler, ucuslar: seferler, enUcuz: enUcuz, gunler: gunler, seferSec: seferSec, ucusSec: seferSec, dolu: dolu,
+    kabin: kabin, koltukUcret: koltukUcret,
+    toplam: toplam, tl: tl, tarihYaz: tarihYaz, sureYaz: sureYaz, tarihEkle: tarihEkle, bugunIso: bugunIso, sorgu: sorgu, esc: esc, pnrUret: pnrUret,
+    ustBar: ustBar, adimlar: adimlar, ozet: ozet, altNot: altNot, bildir: bildir,
+    ALT_NOT: ALT_NOT, LOGO: LOGO, LOGO_SVG: LOGO_SVG, rng: rng
+  };
+  window.Turna = window.Ozk;
+})();
