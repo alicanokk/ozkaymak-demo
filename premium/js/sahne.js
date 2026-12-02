@@ -154,7 +154,7 @@ export function sahneKur({ tuval, ilerleme }) {
   // far ve stop parıltıları
   for (const sx of [-1, 1]) {
     const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: halkaTex, color: 0xfff4e0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    f.scale.set(1.6, 1.0, 1); f.position.set(sx * 0.98, YER + 0.85, ON_UC - 0.08); otobus.add(f);
+    f.scale.set(1.6, 1.0, 1); f.position.set(sx * 1.12, YER + 0.85, ON_UC - 0.08); otobus.add(f);
   }
   const icIsik = new THREE.PointLight(0xffc48a, 0, 9, 1.5);   // kabin içi sıcak ışık (dıştan camda görünür)
   icIsik.position.set(0, 1.4, 6);
@@ -168,6 +168,7 @@ export function sahneKur({ tuval, ilerleme }) {
   kabinGrup.visible = false;
   sahne.add(kabinGrup);
   const koltukNesne = {};
+  const kabinUst = [];   // kabin tavanı ve rafları: dışarıdan bakınca gerçek gövdenin alçalan ön çatısından taşmasın diye gizlenir
 
   const yukleyici = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   function getir(url, ilerle) {
@@ -185,7 +186,7 @@ export function sahneKur({ tuval, ilerleme }) {
         o.renderOrder = 2;
       }
       if (m.name === 'cam_ic_isik') o.visible = false;
-      if (m.name === 'boya_sag' || m.name === 'boya_sol') {
+      if (m.name === 'boya_sag' || m.name === 'boya_sol' || m.name === 'boya_on' || m.name === 'boya_arka') {
         const map = m.map; map.anisotropy = renderer.capabilities.getMaxAnisotropy();
         o.material = new THREE.MeshPhysicalMaterial({ map, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08 });
       }
@@ -211,6 +212,7 @@ export function sahneKur({ tuval, ilerleme }) {
     kabin.traverse((o) => {
       const m = /^koltuk_(\d+)$/.exec(o.name);
       if (m) koltukNesne[Number(m[1])] = o;
+      if (['tavan', 'raf_sag', 'raf_sol', 'tabela', 'on', 'on_cam', 'arka'].includes(o.name)) kabinUst.push(o);
       if (o.isMesh) for (const mt of [].concat(o.material)) { mt.toneMapped = false; }   // pişmiş ışık olduğu gibi kalsın
     });
     kabinGrup.add(kabin);
@@ -366,11 +368,13 @@ export function sahneKur({ tuval, ilerleme }) {
       const icerde = Math.abs(c.x) < 1.22 && c.z > ON_UC + 0.15 && c.z < 11.8 && c.y > -0.6 && c.y < 2.3;
       if (dis) dis.visible = !icerde;
       kabinGrup.visible = !!kabin;
+      for (const o of kabinUst) o.visible = icerde;
       farIsik.visible = !icerde;
       icIsik.intensity = 0;
     } else {
       if (dis) dis.visible = false;
       kabinGrup.visible = !!kabin;
+      for (const o of kabinUst) o.visible = true;
       gezKamera(dt);
     }
     renderer.render(sahne, cam);
