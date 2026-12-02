@@ -6,6 +6,10 @@ import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
 
 const YER = -1.6;
+// Kabin modeli tahmini ölçülerle 12,25 m çizilmişti; gerçek dış gövde (fotoğraftan tersine mühendislik, üretici ölçüsü 12,295 m)
+// ön çıkıntıyla birlikte daha kısa. Kabin boyuna 0,935 ile ölçeklenir ve 0,30 m geri alınır: z' = O + K*z
+export const KABIN = { K: 0.935, O: 0.30 };
+const ON_UC = -0.45;   // dış gövdenin ön ucu (three z)
 const telefon = matchMedia('(max-width: 860px)').matches || matchMedia('(pointer: coarse)').matches;
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -150,7 +154,7 @@ export function sahneKur({ tuval, ilerleme }) {
   // far ve stop parıltıları
   for (const sx of [-1, 1]) {
     const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: halkaTex, color: 0xfff4e0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    f.scale.set(1.6, 1.0, 1); f.position.set(sx * 1.0, YER + 0.87, -0.55); otobus.add(f);
+    f.scale.set(1.6, 1.0, 1); f.position.set(sx * 0.98, YER + 0.85, ON_UC - 0.08); otobus.add(f);
   }
   const icIsik = new THREE.PointLight(0xffc48a, 0, 9, 1.5);   // kabin içi sıcak ışık (dıştan camda görünür)
   icIsik.position.set(0, 1.4, 6);
@@ -181,6 +185,11 @@ export function sahneKur({ tuval, ilerleme }) {
         o.renderOrder = 2;
       }
       if (m.name === 'cam_ic_isik') o.visible = false;
+      if (m.name === 'boya_sag' || m.name === 'boya_sol') {
+        const map = m.map; map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        o.material = new THREE.MeshPhysicalMaterial({ map, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08 });
+      }
+      if (m.name === 'teker_yuvasi') o.material = new THREE.MeshStandardMaterial({ color: 0x0b0c0e, roughness: 1 });
       if (m.name === 'govde_beyaz') o.material = new THREE.MeshPhysicalMaterial({ color: 0xf5f6f8, roughness: 0.28, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.06 });
       if (m.name === 'jant_krom') o.material = new THREE.MeshStandardMaterial({ color: 0xeef1f5, metalness: 0.75, roughness: 0.18, envMapIntensity: 2.2, emissive: 0x2a2d33 });
       if (m.name === 'lastik') o.material = new THREE.MeshStandardMaterial({ color: 0x151517, roughness: 0.9 });
@@ -205,6 +214,7 @@ export function sahneKur({ tuval, ilerleme }) {
       if (o.isMesh) for (const mt of [].concat(o.material)) { mt.toneMapped = false; }   // pişmiş ışık olduğu gibi kalsın
     });
     kabinGrup.add(kabin);
+    kabinGrup.scale.z = KABIN.K;
     kabinGrup.visible = true; dis.visible = true; renderer.compile(sahne, cam);
     kabin.traverse((o) => { if (o.isMesh) for (const mt of [].concat(o.material)) if (mt.map) renderer.initTexture(mt.map); });   // dokuları GPU'ya önceden yükle
     ilerleme('kabin', 1);
@@ -343,7 +353,7 @@ export function sahneKur({ tuval, ilerleme }) {
       if (t >= 1 || durum.p >= 0.05) durum.girisT0 = durum.p >= 0.05 ? null : durum.girisT0;
     }
     otobus.position.z = gz;
-    kabinGrup.position.y = otobus.position.y; kabinGrup.rotation.z = otobus.rotation.z; kabinGrup.position.z = gz;
+    kabinGrup.position.y = otobus.position.y; kabinGrup.rotation.z = otobus.rotation.z; kabinGrup.position.z = KABIN.O + gz;
   }
 
   function ciz() {
@@ -353,7 +363,7 @@ export function sahneKur({ tuval, ilerleme }) {
     if (durum.mod === 'acilis') {
       acilisKamera(durum.p);
       const c = cam.position;
-      const icerde = Math.abs(c.x) < 1.22 && c.z > -0.2 && c.z < 12.3 && c.y > -0.6 && c.y < 2.3;
+      const icerde = Math.abs(c.x) < 1.22 && c.z > ON_UC + 0.15 && c.z < 11.8 && c.y > -0.6 && c.y < 2.3;
       if (dis) dis.visible = !icerde;
       kabinGrup.visible = !!kabin;
       farIsik.visible = !icerde;
@@ -382,7 +392,7 @@ export function sahneKur({ tuval, ilerleme }) {
     calis(v) { if (v && !calisiyor) { calisiyor = true; saat.getDelta(); requestAnimationFrame(ciz); } else if (!v) calisiyor = false; },
     get calisiyor() { return calisiyor; },
     gez,
-    yuru(z) { gez.hedefZ = THREE.MathUtils.clamp(z, 1.6, 11.6); },
+    yuru(z) { gez.hedefZ = THREE.MathUtils.clamp(z, 1.75, 11.2); },
     bak(dYaw, dPitch) {
       gez.yaw = THREE.MathUtils.clamp(gez.yaw + dYaw, gez.oturan ? -1.4 : -Math.PI, gez.oturan ? 1.4 : Math.PI);
       gez.pitch = THREE.MathUtils.clamp(gez.pitch + dPitch, -0.6, 0.45);
@@ -398,7 +408,7 @@ export function sahneKur({ tuval, ilerleme }) {
     },
     bakisYon(yaw) { if (gez.oturan) { gez.yaw = yaw; gez.pitch = -0.05; } },
     kalk(bitti) {
-      const z = THREE.MathUtils.clamp(cam.position.z, 1.6, 11.6);
+      const z = THREE.MathUtils.clamp(cam.position.z, 1.75, 11.2);
       gez.z = gez.hedefZ = z; gez.oturan = null;
       const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.06, Math.PI, 0, 'YXZ'));
       gez.yaw = 0; gez.pitch = -0.06;

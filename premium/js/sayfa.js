@@ -1,6 +1,7 @@
 // Özkaymak premium: sayfa düzeni, kaydırma, kabin etkileşimi, harita, filo, zaman çizelgesi.
 import * as THREE from 'three';
-import { sahneKur } from './sahne.js';
+import { sahneKur, KABIN } from './sahne.js';
+const kz = (z) => KABIN.O + KABIN.K * z;   // kabin modelinin z'si -> sahne z'si (gerçek gövdeye hizalı)
 import { haritaKur } from './harita.js';
 import { filoKur } from './filo.js';
 import { ustAltKur } from './ortak.js';
@@ -119,8 +120,8 @@ kaydirma();
 const TARAF = { 'tekli': 'Tekli koltuk · cam kenarı', 'ikili-koridor': 'İkili koltuk · koridor', 'ikili-cam': 'İkili koltuk · cam kenarı' };
 
 sahne.hazir.kabin.then(({ yerlesim, kameralar: k }) => {
-  koltuklar = yerlesim.koltuklar;
-  for (const c of k.kameralar) kameralar[c.no] = { pos: new THREE.Vector3(...c.pos), hedef: new THREE.Vector3(...c.hedef) };
+  koltuklar = yerlesim.koltuklar.map((k) => ({ ...k, z_m: kz(k.z_m) }));
+  for (const c of k.kameralar) kameralar[c.no] = { pos: new THREE.Vector3(c.pos[0], c.pos[1], kz(c.pos[2])), hedef: new THREE.Vector3(c.hedef[0], c.hedef[1], kz(c.hedef[2])) };
   const enSon = Math.max(...koltuklar.map((x) => x.sira));
   $('#k-konum').max = enSon;
   for (const ko of koltuklar) {
@@ -141,7 +142,7 @@ function isaretleriKonumla() {
     _v.set(ko.x_m, 0.95, ko.z_m + 0.05);
     const uzak = Math.abs(ko.z_m - sahne.cam.position.z);
     _v.project(sahne.cam);
-    const ekranda = _v.z < 1 && Math.abs(_v.x) < 1.05 && Math.abs(_v.y) < 1.05;
+    const ekranda = _v.z < 1 && Math.abs(_v.x) < (innerWidth < 700 ? 0.86 : 0.95) && Math.abs(_v.y) < 0.95;   // kenarda yarım kesilen işaret gösterilmez
     const goster = !oturdu && ekranda && uzak < (innerWidth < 700 ? 3.6 : 4.6) && ko.z_m > sahne.cam.position.z + 0.3;
     b.hidden = !goster;
     if (goster) {
@@ -154,8 +155,8 @@ function isaretleriKonumla() {
 (function izle() { if (icerde.classList.contains('etkin')) isaretleriKonumla(); requestAnimationFrame(izle); })();
 
 // koridor konumu: sıra -> z
-const siraZ = (s) => 2.3 + (s - 1) * 0.84 - 0.55;
-const zSira = (z) => (z + 0.55 - 2.3) / 0.84 + 1;
+const siraZ = (s) => kz(2.3 + (s - 1) * 0.84) - 0.5;
+const zSira = (z) => ((z + 0.5 - KABIN.O) / KABIN.K - 2.3) / 0.84 + 1;
 const konum = $('#k-konum');
 function siraYaz() { $('#k-sira').textContent = `${Math.round(sinirla(zSira(sahne.gez.hedefZ), 1, +konum.max))}. sıra`; }
 konum.addEventListener('input', () => { sahne.yuru(siraZ(+konum.value)); siraYaz(); });
@@ -189,7 +190,7 @@ function otur(no) {
   sahne.otur({ pos: c.pos, hedef: c.hedef, camYonu: ko.taraf === 'tekli' ? 1 : -1, koridor: ko.taraf === 'ikili-koridor' });
   $('#kk-no').textContent = `Koltuk ${no}`;
   $('#kk-taraf').textContent = `${ko.sira}. sıra · ${TARAF[ko.taraf] || ko.taraf}`;
-  $$('.kk-bakis button').forEach((b) => b.classList.toggle('secili', b.dataset.bak === 'cam'));
+  $$('.kk-bakis button').forEach((b) => b.classList.toggle('secili', b.dataset.bak === 'on'));
   kart.hidden = false;
 }
 function kalk() {
