@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Özkaymak · Yolculuk haritası</title>
+<meta name="description" content="Özkaymak: 1960'tan beri Konya'dan yola. Hatları ışıklı haritada izle, Konya'dan İstanbul'a otobüsle birlikte ilerle, koltuğunu seç, biletini al.">
+<meta name="theme-color" content="#050816">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/ozkaymak_favicon.png">
+<link rel="preload" href="../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="modulepreload" href="../vendor/three.module.min.js">
+<link rel="stylesheet" href="../css/stil.css">
+<link rel="stylesheet" href="../css/sayfalar.css">
+<link rel="stylesheet" href="css/v3.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+</head>
+<body class="v3">
+
+<header class="ust" id="ust"></header>
+
+<!-- Tek tuval: harita yolculuğu ve kabin aynı WebGL tuvalini kullanır -->
+<div class="sahne-kap" id="sahne-kap" aria-hidden="true">
+  <canvas id="tuval"></canvas>
+  <div class="sahne-golge"></div>
+  <div class="etiketler" id="etiketler"></div>
+  <div class="gecis-perde" id="gecis-perde"></div>
+</div>
+
+<main>
+  <!-- 1. AÇILIŞ + YOLCULUK: 3D Türkiye haritası, Konya → İstanbul -->
+  <section class="yolculuk" id="yolculuk" aria-label="Açılış ve yolculuk haritası">
+    <div class="sabit">
+      <div class="giris" id="giris">
+        <p class="ust-yazi"><span class="nokta-isik"></span>1960'tan beri Konya'dan yola</p>
+        <h1>Her yolculuk<br>bir <em>çizgiyle</em> başlar.</h1>
+        <form class="arama v3-arama" data-arama autocomplete="off">
+          <label class="alan"><span>Nereden</span><select data-nereden aria-label="Nereden"></select></label>
+          <button type="button" class="degistir" data-degistir aria-label="Yönleri değiştir">⇄</button>
+          <label class="alan"><span>Nereye</span><select data-nereye aria-label="Nereye"></select></label>
+          <label class="alan"><span>Tarih</span><input type="date" data-tarih aria-label="Tarih"></label>
+          <button type="submit" class="dugme">Sefer bul</button>
+        </form>
+      </div>
+      <div class="kaydir-ipucu" id="kaydir-ipucu" aria-hidden="true"><span></span>Kaydır, Konya'dan yola çık</div>
+
+      <!-- yolculuk göstergesi -->
+      <aside class="rota-hud" id="rota-hud" aria-label="Örnek güzergâh: Konya'dan İstanbul'a">
+        <div class="rh-bas">
+          <p class="etiket">Örnek güzergâh</p>
+          <h2>Konya <i>→</i> İstanbul</h2>
+          <p class="rh-vakit" id="rh-vakit"><span class="ay-gunes"></span><b>Gece</b></p>
+        </div>
+        <ol class="rh-duraklar" id="rh-duraklar"></ol>
+        <div class="rh-mobil" aria-hidden="true">
+          <span class="rh-simdi" id="rh-simdi">Konya</span>
+          <span class="rh-sayac" id="rh-sayac">1 / 12</span>
+          <i class="rh-cubuk"><b id="rh-cubuk"></b></i>
+        </div>
+        <p class="rh-veri" id="rh-veri"></p>
+        <a class="dugme dugme-kucuk tam" id="rh-bilet" href="#">Bu hatta bilet ara</a>
+      </aside>
+
+      <p class="anlati" data-bas="0.08" data-son="0.25"><b>Kalkış · Konya</b>Yolculuk haritada bir ışıkla başlar.</p>
+      <p class="anlati" data-bas="0.34" data-son="0.52"><b>Gece yolu</b>Akşehir, Çay, Afyon… Duraklar bir bir yanar.</p>
+      <p class="anlati" data-bas="0.60" data-son="0.78"><b>Şafak</b>Marmara'ya gün doğarken.</p>
+      <p class="anlati son" data-bas="0.795" data-son="0.995"><b>Varış · İstanbul</b>Şimdi otobüsün içine bak.</p>
+      <div class="yukleniyor" id="yukleniyor"><span id="y-yazi">Harita hazırlanıyor</span><i><b id="y-cubuk"></b></i></div>
+    </div>
+  </section>
+
+  <!-- 2. KABİN -->
+  <section class="v3-kabin" id="icerde" aria-label="Kabin ve koltuk seçimi">
+    <div class="sabit">
+      <div class="kb-ust">
+        <p class="etiket">Kabinin içi · 2+1</p>
+        <h2>Yola çıkmadan<br><em>yerini</em> seç.</h2>
+        <p class="aciklama" id="kb-ipucu">Plandan bir koltuğa dokun; oturduğunda yolu nereden göreceğine bak.</p>
+      </div>
+      <div class="kb-surukle" id="kb-surukle" aria-hidden="true"></div>
+      <div class="kb-plan" id="kb-plan" aria-label="Koltuk planı">
+        <div class="kp-bas"><span>Ön</span><span class="kp-baslik">Koltuk planı</span><span>Arka</span></div>
+        <div class="kp-izgara" id="kp-izgara" role="group" aria-label="Koltuklar"></div>
+        <div class="kp-alt"><span><i class="kp-tek"></i>Tekli · cam kenarı</span><span><i class="kp-cift"></i>İkili</span></div>
+      </div>
+      <aside class="kb-kart" id="kb-kart" aria-live="polite" hidden>
+        <div class="kk-bas">
+          <div><p class="etiket" id="kb-taraf">Tekli koltuk</p><h3 id="kb-no">Koltuk 1</h3></div>
+          <button type="button" class="kapat" id="kb-kalk" aria-label="Ayağa kalk">✕</button>
+        </div>
+        <div class="kk-bakis" role="group" aria-label="Bakış yönü">
+          <button type="button" data-bak="cam">Cama bak</button>
+          <button type="button" data-bak="on" class="secili">Öne bak</button>
+          <button type="button" data-bak="koridor">Koridora bak</button>
+        </div>
+        <ul class="kb-ozellik">
+          <li>Koltuk arkası ekran</li><li>220 V priz</li><li>Sınırsız internet</li>
+        </ul>
+        <a class="dugme tam bilet-git" id="kb-bilet" href="#">Bu koltukla sefer ara</a>
+      </aside>
+      <div class="kb-yukleniyor" id="kb-yukleniyor"><span>Kabin hazırlanıyor</span><i><b id="kb-cubuk"></b></i></div>
+    </div>
+  </section>
+
+  <!-- 3. HATLAR -->
+  <section class="bolum v3-hatlar" id="hatlar" aria-labelledby="h-hatlar">
+    <div class="bolum-bas gorun">
+      <p class="etiket">Hat ağı</p>
+      <h2 id="h-hatlar">Bir şehre dokun,<br><em>seferleri</em> aksın.</h2>
+      <p class="aciklama">Kalkış şehrini seç; o şehirden çıkan hatlar, sefer sayısı ve listelenen fiyatla birlikte açılır.</p>
+    </div>
+    <div class="ag gorun">
+      <div class="ag-sekmeler" id="ag-sekmeler" role="tablist" aria-label="Kalkış şehri"></div>
+      <div class="ag-govde">
+        <div class="ag-harita"><svg id="ag-svg" role="img" aria-label="Özkaymak hat ağı haritası"></svg></div>
+        <div class="ag-panel" id="ag-panel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FİLO -->
+  <section class="bolum v3-filo" id="filo" aria-labelledby="h-filo">
+    <div class="bolum-bas gorun">
+      <p class="etiket">Filo</p>
+      <h2 id="h-filo">Yolu taşıyan<br><em>araçlar.</em></h2>
+    </div>
+    <div class="vitrin gorun" id="vitrin"></div>
+  </section>
+
+  <!-- 5. KURUMSAL -->
+  <section class="bolum v3-kurumsal" id="kurumsal" aria-labelledby="h-kurumsal">
+    <div class="bolum-bas gorun">
+      <p class="etiket">Kurumsal</p>
+      <h2 id="h-kurumsal">Konya'dan başlayan<br>bir <em>yol hikâyesi.</em></h2>
+    </div>
+    <ol class="tarih-hat gorun" id="tarih-hat">
+      <li><span class="th-yil">1952</span><h3>Karoserle başlayan iş</h3><p>Rahim Özkaymak iş hayatına karoser işiyle başladı.</p></li>
+      <li><span class="th-yil">1960</span><h3>Konya'dan dört büyük şehre</h3><p>Kendi tasarlayıp ürettiği otobüslerle Konya'dan İstanbul, Ankara, Adana ve İzmir'e yolcu taşımaya başladı.</p></li>
+      <li><span class="th-yil">1974</span><h3>Turizme ilk adım</h3><p>Konya'nın ilk belgeli konaklama tesisi Özkaymak Park Otel açıldı.</p></li>
+      <li><span class="th-yil">2020</span><h3>25 yeni güzergâh</h3><p>Yönetim kurulu kararıyla 25 yeni güzergâhta seferler başladı.</p></li>
+      <li class="bugun"><span class="th-yil">Bugün</span><h3>106 durak</h3><p>Özkaymak'ın bilet sistemi bugün 106 durağa hizmet veriyor.</p></li>
+    </ol>
+    <div class="ilke-sira">
+      <article class="v3-ilke gorun">
+        <p class="etiket">Kalite politikası</p>
+        <h3>Güvenli, konforlu, huzurlu yolculuk.</h3>
+        <p>Yeni teknolojiye uyum sağlamak ve hizmeti sürekli iyileştirmek.</p>
+      </article>
+      <article class="v3-ilke gorun">
+        <p class="etiket">Misyon</p>
+        <h3>Her önlem alınır.</h3>
+        <p>Güvenli ve konforlu yolculuk için gereken her önlemi almak; yolcunun zamanına ve hakkına saygı.</p>
+      </article>
+      <article class="v3-ilke gorun">
+        <p class="etiket">Kurumsal talepler</p>
+        <h3>Grup yolculukları.</h3>
+        <p>Grup ve kurumsal yolculuk talepleri için çağrı merkezi 444 42 06.</p>
+        <a class="ok-bag" href="tel:4444206">444 42 06'yı ara</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. BİLET -->
+  <section class="bolum v3-bilet" id="bilet" aria-labelledby="h-bilet">
+    <div class="bilet-isik" aria-hidden="true"></div>
+    <div class="bilet-ic gorun">
+      <p class="etiket">Bilet</p>
+      <h2 id="h-bilet">Rotanı çiz,<br><em>koltuğunu al.</em></h2>
+      <p class="aciklama">Sefer, koltuk, yolcu bilgisi ve ödeme; hepsi tek akışta, doğrudan Özkaymak'tan.</p>
+      <form class="arama v3-arama bilet-arama" data-arama autocomplete="off">
+        <label class="alan"><span>Nereden</span><select data-nereden aria-label="Nereden"></select></label>
+        <button type="button" class="degistir" data-degistir aria-label="Yönleri değiştir">⇄</button>
+        <label class="alan"><span>Nereye</span><select data-nereye aria-label="Nereye"></select></label>
+        <label class="alan"><span>Tarih</span><input type="date" data-tarih aria-label="Tarih"></label>
+        <button type="submit" class="dugme">Sefer bul</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+
+<script type="module" src="js/ana.js"></script>
+</body>
+</html>

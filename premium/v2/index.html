@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Özkaymak · Konya'dan Türkiye'ye, 1960'tan beri</title>
+<meta name="description" content="Özkaymak: 1960'tan beri Konya'dan yola. Otobüsü stüdyoda her açıdan gör, kabine gir, hatları haritada incele, biletini doğrudan al.">
+<meta name="theme-color" content="#f4f5f8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/ozkaymak_favicon.png">
+<link rel="preload" href="../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/v2.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+<link rel="modulepreload" href="../vendor/three.module.min.js">
+</head>
+<body>
+
+<header class="ust" id="ust">
+  <a class="logo" href="#yolculuk" aria-label="Özkaymak ana sayfa"><img src="../img/ozkaymak_logo.png" alt="Özkaymak" width="135" height="27"></a>
+  <a class="dugme dugme-kucuk bilet-baglanti" href="#bilet">Bilet al</a>
+</header>
+
+<!-- 3D stüdyo: açılış ve kabin aynı tuvali kullanır -->
+<div class="tuval-kap" id="tuval-kap" aria-hidden="true">
+  <div class="studyo-zemin"></div>
+  <canvas id="tuval"></canvas>
+  <div class="flas" id="flas"></div>
+</div>
+
+<main>
+  <!-- 1. AÇILIŞ: stüdyo, kaydırınca kamera otobüsün etrafında dolaşır ve kabine girer -->
+  <section class="yolculuk" id="yolculuk" aria-label="Açılış">
+    <div class="sabit">
+      <div class="giris" id="giris">
+        <p class="ust-yazi"><span class="cizik"></span>Özkaymak</p>
+        <h1>Konya'dan Türkiye'ye, <em>1960'tan beri.</em></h1>
+        <form class="arama" id="arama" autocomplete="off" aria-label="Sefer ara">
+          <div class="arama-yon">
+            <label class="alan"><span>Nereden</span><select id="a-nereden" aria-label="Nereden"><option>Konya</option></select></label>
+            <button type="button" class="degistir" id="a-degistir" aria-label="Yönleri değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12m0 0-3.5-3.5M19 7l-3.5 3.5M17 17H5m0 0 3.5 3.5M5 17l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <label class="alan"><span>Nereye</span><select id="a-nereye" aria-label="Nereye"><option>Ankara</option></select></label>
+          </div>
+          <div class="arama-alt">
+            <label class="alan tarih"><span>Tarih</span><input type="date" id="a-tarih" aria-label="Tarih"></label>
+            <button type="submit" class="dugme">Sefer bul</button>
+          </div>
+        </form>
+      </div>
+
+      <p class="sahne-yazi" data-bas="0.08" data-son="0.26"><b><i>01</i>Dışarıdan</b>Tanıdık beyaz,<br>tanıdık mavi.</p>
+      <p class="sahne-yazi" data-bas="0.32" data-son="0.48"><b><i>02</i>Yan profil</b>Konya'dan<br>yola çıkar.</p>
+      <p class="sahne-yazi" data-bas="0.50" data-son="0.605"><b><i>03</i>Sağ ön kapı</b>Buyur,<br>içeri gel.</p>
+      <div class="sahne-yazi son" data-bas="0.76" data-son="1.2"><b><i>04</i>2+1 kabin</b><p>Bir yanda tekli,<br>öbür yanda ikili.</p><a class="dugme bilet-baglanti" href="#bilet">Koltuğunu seç</a></div>
+
+      <ol class="bolumler" id="bolumler" aria-hidden="true">
+        <li data-bas="0" data-son="0.30"><i>01</i>Dış</li>
+        <li data-bas="0.30" data-son="0.50"><i>02</i>Profil</li>
+        <li data-bas="0.50" data-son="0.68"><i>03</i>Kapı</li>
+        <li data-bas="0.68" data-son="1.01"><i>04</i>Kabin</li>
+      </ol>
+      <div class="kaydir" id="kaydir" aria-hidden="true"><span></span>Kaydır, etrafında dolaş</div>
+      <p class="studyo-not" id="studyo-not" aria-hidden="true"><b>360°</b>Mercedes-Benz Tourismo · 2+1</p>
+      <div class="yukleniyor" id="yukleniyor" aria-hidden="true"><span id="y-yazi">Stüdyo hazırlanıyor</span><i><b id="y-cubuk"></b></i></div>
+    </div>
+  </section>
+
+  <!-- 2. KABİN (editoryal) -->
+  <section class="bolum kabin" id="icerde" aria-labelledby="h-kabin">
+    <div class="kabin-izgara">
+      <figure class="kabin-foto gorun">
+        <img src="../img/ic-koltuk-sirtligi.jpg" alt="Özkaymak 2+1 kabin: koltuk arkası ekranlar, koltuklar arasında priz" width="1200" height="1280" loading="lazy" decoding="async">
+      </figure>
+      <div class="kabin-metin">
+        <p class="etiket gorun"><span class="cizik"></span>Kabin</p>
+        <h2 id="h-kabin" class="gorun">Her sırada<br>bir tekli,<br><em>bir ikili.</em></h2>
+        <div class="dev-rakam gorun" aria-hidden="true">2+1</div>
+        <ol class="ozellikler">
+          <li class="gorun"><i>01</i><span>Koltuk arkası ekran</span></li>
+          <li class="gorun"><i>02</i><span>220 V priz</span></li>
+          <li class="gorun"><i>03</i><span>Sınırsız internet</span></li>
+          <li class="gorun"><i>04</i><span>Ayarlanabilir sırtlık</span></li>
+          <li class="gorun"><i>05</i><span>Ayak desteği</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EDİTORYAL: büyük cümle + tam genişlik fotoğraf -->
+  <section class="bolum soz" aria-label="Özkaymak'ın yolu">
+    <p class="buyuk-soz gorun">Konya'da karoser işiyle başlayan bir yol, bugün <em>106 durağa</em> uzanıyor.</p>
+    <figure class="genis-foto gorun" id="genis-foto">
+      <div class="genis-kap"><img src="../img/filo-stadyum.jpg" alt="Özkaymak Neoplan Tourliner, Konya'da stadyum önünde" width="1600" height="569" loading="lazy" decoding="async"></div>
+      <figcaption><span>Neoplan Tourliner</span><span>Konya</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- 4. FİLO: yatay kayan şerit -->
+  <section class="filo" id="filo" aria-labelledby="h-filo">
+    <div class="filo-pin" id="filo-pin">
+      <div class="filo-bas">
+        <div>
+          <p class="etiket"><span class="cizik"></span>Filo</p>
+          <h2 id="h-filo">Yolda<br><em>tanıdık</em> isimler.</h2>
+        </div>
+        <p class="aciklama">Seyahatler 2+1 koltuk düzeninde. Koltuk arkası ekran, 220 V priz ve sınırsız internet her yolculukta.</p>
+      </div>
+      <div class="filo-serit" id="filo-serit" tabindex="0" aria-label="Filo modelleri, yatay kaydırılır">
+        <div class="filo-ray" id="filo-ray">
+          <article class="arac">
+            <div class="arac-gorsel"><img src="../img/filo-tourliner.jpg" alt="Özkaymak Neoplan Tourliner" width="1600" height="594" loading="lazy" decoding="async"></div>
+            <p class="marka">Neoplan</p><h3>Tourliner</h3>
+          </article>
+          <article class="arac">
+            <div class="arac-gorsel"><img src="../img/filo-tourismo.jpg" alt="Özkaymak Mercedes-Benz Tourismo, yandan" width="1600" height="896" loading="lazy" decoding="async"></div>
+            <p class="marka">Mercedes-Benz</p><h3>Tourismo</h3>
+            <a class="ok-bag" href="#yolculuk">Stüdyoda 3D gör</a>
+          </article>
+          <article class="arac">
+            <div class="arac-gorsel"><img src="../img/filo-man.jpg" alt="Özkaymak afişindeki MAN Lion's Coach" width="1653" height="713" loading="lazy" decoding="async"></div>
+            <p class="marka">MAN</p><h3>Lion's Coach</h3>
+          </article>
+          <p class="arac-not">Filoda ayrıca <b>Mercedes-Benz Travego</b> ve <b>Neoplan Cityliner</b> araçlar yer alıyor.</p>
+        </div>
+      </div>
+      <div class="filo-ilerleme" aria-hidden="true"><i id="filo-cubuk"></i></div>
+    </div>
+  </section>
+
+  <!-- 5. HAT HARİTASI -->
+  <section class="bolum hatlar" id="hatlar" aria-labelledby="h-hatlar">
+    <div class="hat-bas">
+      <p class="etiket gorun"><span class="cizik"></span>Hat haritası</p>
+      <h2 id="h-hatlar" class="gorun">Bir şehir seç,<br><em>yolu gör.</em></h2>
+    </div>
+    <div class="kalkislar gorun" id="kalkislar" role="tablist" aria-label="Kalkış şehri"></div>
+    <div class="hat-izgara">
+      <div class="harita-kap gorun"><svg id="harita" role="img" aria-label="Özkaymak hat haritası"></svg></div>
+      <aside class="hat-panel gorun" id="hat-panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- 6. KURUMSAL -->
+  <section class="bolum kurumsal" id="kurumsal" aria-labelledby="h-kurumsal">
+    <div class="kurumsal-bas">
+      <p class="etiket gorun"><span class="cizik"></span>Kurumsal</p>
+      <h2 id="h-kurumsal" class="gorun">Altmış yılı aşkın<br><em>bir yol hikâyesi.</em></h2>
+    </div>
+    <ol class="zaman" id="zaman">
+      <li class="gorun"><span class="yil">1952</span><h3>Karoserle başlayan iş</h3><p>Rahim Özkaymak iş hayatına karoser işiyle başladı.</p></li>
+      <li class="gorun"><span class="yil">1960</span><h3>Konya'dan dört şehre</h3><p>Kendi tasarlayıp ürettiği otobüslerle İstanbul, Ankara, Adana ve İzmir'e yolcu taşımaya başladı.</p></li>
+      <li class="gorun"><span class="yil">1974</span><h3>Turizme ilk adım</h3><p>Konya'nın ilk belgeli konaklama tesisi Özkaymak Park Otel açıldı.</p></li>
+      <li class="gorun"><span class="yil">2020</span><h3>25 yeni güzergâh</h3><p>Yönetim kurulu kararıyla 25 yeni güzergâhta seferler başladı.</p></li>
+      <li class="gorun"><span class="yil">Bugün</span><h3>106 durak</h3><p>Bilet sistemi bugün 106 durağa hizmet veriyor.</p></li>
+    </ol>
+    <blockquote class="misyon gorun">
+      <p>Güvenli ve konforlu yolculuk için gereken her önlemi almak.</p>
+      <cite>Misyonumuz</cite>
+    </blockquote>
+  </section>
+
+  <!-- 7. BİLET -->
+  <section class="bolum bilet" id="bilet" aria-labelledby="h-bilet">
+    <div class="bilet-kart gorun">
+      <div class="bilet-ust">
+        <p class="etiket"><span class="cizik"></span>Bilet</p>
+        <h2 id="h-bilet">Biletini doğrudan<br><em>Özkaymak'tan</em> al.</h2>
+      </div>
+      <form class="arama arama-bilet" id="arama-b" autocomplete="off" aria-label="Bilet ara">
+        <div class="arama-yon">
+          <label class="alan"><span>Nereden</span><select id="b-nereden" aria-label="Nereden"><option>Konya</option></select></label>
+          <button type="button" class="degistir" id="b-degistir" aria-label="Yönleri değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12m0 0-3.5-3.5M19 7l-3.5 3.5M17 17H5m0 0 3.5 3.5M5 17l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <label class="alan"><span>Nereye</span><select id="b-nereye" aria-label="Nereye"><option>Ankara</option></select></label>
+        </div>
+        <div class="arama-alt">
+          <label class="alan tarih"><span>Tarih</span><input type="date" id="b-tarih" aria-label="Tarih"></label>
+          <button type="submit" class="dugme">Sefer bul</button>
+        </div>
+      </form>
+      <ul class="kurallar">
+        <li><b>+PARA</b><span>Özkaymak'ın puan sistemi</span></li>
+        <li><b>3 saat</b><span>E-bilette sefere 3 saat kalana kadar iptal</span></li>
+        <li><b>6 ay</b><span>Açık bilet geçerliliği</span></li>
+        <li><b>%30</b><span>6–12 yaş çocuk indirimi</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+
+<script type="module" src="js/sayfa.js"></script>
+</body>
+</html>
