@@ -120,12 +120,17 @@ export function studyoKur({ tuval, ilerleme }) {
   kabinGrup.position.z = KABIN.O; kabinGrup.scale.z = KABIN.K;
   govde.add(kabinGrup);
   const kabinUst = [], kabinDuvar = [];
+  let onDugum = null;
+  const _ileri = new THREE.Vector3();
   // kabin tavanı ile yan duvar arasındaki ince ekleri içeriden örten koyu kabuk (açık stüdyo fonu sızmasın)
   const ustOrtu = new THREE.Mesh(new THREE.BoxGeometry(2.66, 1.0, 12.8), new THREE.MeshBasicMaterial({ color: 0x8b8e93, side: THREE.BackSide, toneMapped: false }));
   ustOrtu.position.set(0, 2.36, 5.9); ustOrtu.visible = false; govde.add(ustOrtu);   // tavan ve raflar: dışarıdan bakınca alçalan ön çatıdan taşmasın diye gizlenir
   // dışarıdan camdan bakınca kabin içi: koltukların arkasında koyu iç kabuk (karşı camlar ve stüdyo görünüp yama gibi durmasın)
-  const icKabuk = new THREE.Mesh(new THREE.BoxGeometry(2.24, 1.9, 10.6), new THREE.MeshBasicMaterial({ color: 0x33363d, side: THREE.BackSide }));
-  icKabuk.position.set(0, 0.9, 6.15); govde.add(icKabuk);
+  // Gövde camları: dışarıdayken gerçek araç fotoğrafındaki gibi koyu ve yansımalı (opak); kabin ve iç kabuk o sırada hiç çizilmez
+  // dışarıdan cam: ışıktan etkilenmeyen tek düz ton; gerçek fotoğraftaki pencere koyuluğundan ölçüldü (doku_sag.jpg ön yan pencere medyanı rgb 37,44,54)
+  const camOpak = new THREE.MeshBasicMaterial({ color: new THREE.Color('rgb(37,44,54)'), side: THREE.DoubleSide, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const camSaydam = new THREE.MeshPhysicalMaterial({ color: 0x232a2f, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.82, depthWrite: false, envMapIntensity: 1.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const camlar = [], camArkalar = [];
   let dis = null, disYans = null, kabin = null, klima = null;
   const govdeOpak = [];   // içeriden bakınca kabin tavanındaki açıklıktan görünen gövde iç yüzleri gizlenir; camlar kalır
 
@@ -183,17 +188,19 @@ export function studyoKur({ tuval, ilerleme }) {
   const yukleyici = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const getir = (url, ilerle) => new Promise((ok, hata) => yukleyici.load(url, ok, (e) => e.total && ilerle && ilerle(e.loaded / e.total), hata));
 
-  const sabitAci = /[?&]aci=(-?[\d.]+)/.exec(location.search);   // geliştirici: döner tablayı sabit açıda durdur
-  const durum = { ic: 0, p: 0, beta: sabitAci ? +sabitAci[1] : azHareket ? 0.62 : -0.55, hizK: 1, isik: azHareket ? 1 : 0, t0: 0, bakis: new THREE.Vector2(), bakisH: new THREE.Vector2() };
+  const durum = { ic: 0, p: 0, beta: azHareket ? 0.62 : -0.55, hizK: 1, isik: azHareket ? 1 : 0, t0: 0, bakis: new THREE.Vector2(), bakisH: new THREE.Vector2() };
   const hazir = {};
   hazir.dis = getir('../model/dis.glb', (o) => ilerleme('dis', o)).then((g) => {
     dis = g.scene;
     const ani = renderer.capabilities.getMaxAnisotropy();
+    const dikmeler = [];
     dis.traverse((o) => {
       if (!o.isMesh) return;
       const m = o.material;
+      o.userData.malzemeAdi = m.name;
+      if (m.name === 'siyah_parlak' && /^dikme/.test(o.name)) dikmeler.push(o);
       if (m.name === 'cam_koyu') {
-        o.material = new THREE.MeshPhysicalMaterial({ color: 0x0b0f17, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.6, depthWrite: false, envMapIntensity: 1.5, side: THREE.DoubleSide });
+        o.material = camOpak; camlar.push(o);   // dışarıdan: koyu, yansımalı, opak cam; kabine girince saydam
         o.renderOrder = 3;
       }
       if (m.name === 'cam_ic_isik') o.visible = false;
@@ -206,10 +213,75 @@ export function studyoKur({ tuval, ilerleme }) {
       if (m.name === 'govde_beyaz') o.material = new THREE.MeshPhysicalMaterial({ color: 0xf2f3f5, roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.85 });
       if (m.name === 'jant_krom') o.material = new THREE.MeshStandardMaterial({ color: 0xd4d8de, metalness: 0.9, roughness: 0.22, envMapIntensity: 1.1 });
       if (m.name === 'lastik') o.material = new THREE.MeshStandardMaterial({ color: 0x18191c, roughness: 0.86 });
-      if (m.name === 'siyah_parlak') o.material = new THREE.MeshPhysicalMaterial({ color: 0x08090b, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.2 });
+      if (m.name === 'siyah_parlak') o.material = /^dikme/.test(o.name) ? camOpak : new THREE.MeshPhysicalMaterial({ color: 0x08090b, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.2 });   // cam dikmeleri camla aynı tonda: ayrı çizgi görünmesin
     });
-    // modelin düz disk tekerlekleri yerine ayrıntılı lastik + parlak alüminyum jant (yalnız bu sahnede; model dosyası değişmez)
+    // Dışarıdan cam: gövdeyle aynı gerçek yan fotoğrafı (doku_sag/doku_sol) cam yüzeyine de kaplanır; cam bandı fotoğraftaki
+    // gibi gövdeyle tek parça görünür (ayrı levha, kenar, ton farkı kalmaz). UV, gövdeyle aynı kuraldan hesaplanır:
+    // u (arka uçtan m) = 11.845 - z, yerden yükseklik = y + 1.6; doku 200 px/m, 2559x800, pay 0.25 m (bkz. _uretim/tersine/dis_v2.py UV()).
     dis.updateMatrixWorld(true);
+    {
+      let haritaSag = null, haritaSol = null;
+      dis.traverse((o) => {
+        if (!o.isMesh) return;
+        const ad = (o.userData.malzemeAdi || '');
+        if (ad === 'boya_sag') haritaSag = o.material.map; if (ad === 'boya_sol') haritaSol = o.material.map;
+      });
+      const ters = new THREE.Matrix4().copy(dis.matrixWorld).invert(), m = new THREE.Matrix4(), v = new THREE.Vector3();
+      const fotoCam = {};
+      camArkalar.length = 0;
+      for (const o of [...camlar, ...dikmeler]) {
+        m.multiplyMatrices(ters, o.matrixWorld);
+        // yalnız dışa bakan yüzler kalır: kutunun yan/iç yüzleri tek texel sütunu çekip ince koyu/açık çizgi yapıyordu
+        let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+        {
+          const p0 = g.attributes.position, A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
+          const tut = [];
+          for (let t = 0; t < p0.count; t += 3) {
+            A.fromBufferAttribute(p0, t).applyMatrix4(m); B.fromBufferAttribute(p0, t + 1).applyMatrix4(m); C.fromBufferAttribute(p0, t + 2).applyMatrix4(m);
+            const n = B.clone().sub(A).cross(C.clone().sub(A)).normalize();
+            if (Math.abs(n.x) > 0.5) tut.push(t, t + 1, t + 2);   // dış ve iç yüz kalır, yan yüzler gider
+          }
+          if (tut.length) {
+            const yeni = new THREE.BufferGeometry();
+            for (const ad of Object.keys(g.attributes)) {
+              const at = g.attributes[ad], dz = new at.array.constructor(tut.length * at.itemSize);
+              tut.forEach((k, j) => { for (let c = 0; c < at.itemSize; c++) dz[j * at.itemSize + c] = at.array[k * at.itemSize + c]; });
+              yeni.setAttribute(ad, new THREE.BufferAttribute(dz, at.itemSize, at.normalized));   // sıkıştırılmış (nicemlenmiş) veri: bayrak korunmalı
+            }
+            g = yeni;
+          }
+        }
+        const pos = g.attributes.position; const uv = new Float32Array(pos.count * 2);
+        let sx = 0;
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(m); sx += v.x;
+          uv[i * 2] = ((11.845 - v.z) + 0.25) * 200 / 2559; uv[i * 2 + 1] = (4 - (v.y + 1.6)) * 200 / 800;
+        }
+        g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); o.geometry = g;
+        const taraf = sx > 0 ? 'sag' : 'sol', map = taraf === 'sag' ? haritaSag : haritaSol;
+        if (map && !fotoCam[taraf]) fotoCam[taraf] = new THREE.MeshPhysicalMaterial({ map, roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.6, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+        if (fotoCam[taraf]) { o.userData.disMalzeme = fotoCam[taraf]; o.material = fotoCam[taraf]; }
+        // cam kenarı ile gövde kesiği arasındaki ince aralıktan arka plan sızmasın: camın biraz büyütülmüş, biraz içeri alınmış
+        // bir kopyası (aynı dokuyla, UV yine konumdan) arkaya konur; dışarıdan yalnız aralıklarda görünür
+        if (fotoCam[taraf]) {
+          g.computeBoundingBox(); const mrk = new THREE.Vector3(); const kutu = new THREE.Box3();
+          const P = new Float32Array(pos.count * 3), U = new Float32Array(pos.count * 2);
+          for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m); kutu.expandByPoint(v); }
+          kutu.getCenter(mrk);
+          for (let i = 0; i < pos.count; i++) {
+            v.fromBufferAttribute(pos, i).applyMatrix4(m);
+            v.y = mrk.y + (v.y - mrk.y) * 1.04 + 0; v.z = mrk.z + (v.z - mrk.z) * 1.015; v.x -= Math.sign(v.x) * 0.006;
+            P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z;
+            U[i * 2] = ((11.845 - v.z) + 0.25) * 200 / 2559; U[i * 2 + 1] = (4 - (v.y + 1.6)) * 200 / 800;
+          }
+          const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.BufferAttribute(P, 3)); g2.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+          if (g.index) g2.setIndex(g.index.clone()); g2.computeVertexNormals();
+          const arka = new THREE.Mesh(g2, fotoCam[taraf]);
+          arka.userData.camArka = true; dis.add(arka); camArkalar.push(arka);
+        }
+      }
+    }
+    // modelin düz disk tekerlekleri yerine ayrıntılı lastik + parlak alüminyum jant (yalnız bu sahnede; model dosyası değişmez)
     const eskiTeker = [];
     dis.traverse((o) => { if (o.isMesh && /^(lastik|jant)_/.test(o.name)) eskiTeker.push(o); });
     for (const l of eskiTeker.filter((o) => o.name.startsWith('lastik_'))) {
@@ -224,11 +296,6 @@ export function studyoKur({ tuval, ilerleme }) {
     golge.position.y = YER + 0.004;
     yansKap.position.set(0, 2 * YER, PIVOT_Z);
     govde.add(dis);
-    if (/[?&]hata=renk/.test(location.search)) {   // geliştirici: her düğüme ayırt edici düz renk (artefakt kaynağı bulmak için)
-      const harita = {}; let i = 0;
-      dis.traverse((o) => { if (o.isMesh) { const c = new THREE.Color().setHSL((i++ * 0.137) % 1, 0.9, 0.5); harita[o.name + ' / ' + o.material.name] = '#' + c.getHexString(); o.material = new THREE.MeshBasicMaterial({ color: c }); o.material.name = 'renk'; } });
-      window.__renk = harita;
-    }
     disYans = dis.clone(true);
     yansU.y.value = YER;
     const onbellek = new Map();
@@ -244,11 +311,12 @@ export function studyoKur({ tuval, ilerleme }) {
     kabin = g.scene;
     kabin.traverse((o) => {
       if (['tavan', 'raf_sag', 'raf_sol', 'tabela', 'on', 'on_cam', 'arka'].includes(o.name)) kabinUst.push(o);
+      if (o.name === 'on') onDugum = o;
       // yan duvar ve kabin camları dışarıdan gizlenir: üst kenarları gövdenin alçalan çatı köşelerinden siyah üçgen olarak taşıyordu
       if (/^(duvar_(sag|sol)|cam_(sag|sol)_\d+)$/.test(o.name)) kabinDuvar.push(o);
       if (o.isMesh) for (const mt of [].concat(o.material)) { mt.toneMapped = false; if (mt.color && mt.map) mt.color.multiplyScalar(1.12); }   // pişmiş ışık; gündüz stüdyosunda bir tık aydınlık
     });
-    kabinGrup.add(kabin);
+    kabinGrup.add(kabin); kabinGrup.visible = true;   // gölgelendiriciler önceden derlensin (döngü sonra dışarıda gizler)
     renderer.compile(sahne, cam);
     kabin.traverse((o) => { if (o.isMesh) for (const mt of [].concat(o.material)) if (mt.map) renderer.initTexture(mt.map); });
     ilerleme('kabin', 1);
@@ -260,11 +328,11 @@ export function studyoKur({ tuval, ilerleme }) {
     { p: 0.15, pos: [-15.5, 0.45, -8.2], hedef: [0.0, 0.2, 4.9], fov: 30 },     // sol ön çapraz, alçak
     { p: 0.29, pos: [-6.5, 5.6, -13.0], hedef: [0.0, -0.2, 5.0], fov: 31 },     // vinç: önden yukarıdan
     { p: 0.42, pos: [21.5, 1.4, 5.9], hedef: [0.0, 0.25, 5.7], fov: 31 },       // sağ yan profil
-    { p: 0.535, pos: [11.5, 0.75, -4.6], hedef: [1.2, 0.15, 1.2], fov: 36 },     // kapıya doğru
-    { p: 0.615, pos: [7.4, 0.55, -0.15], hedef: [0.8, 0.35, 0.7], fov: 40 },       // kapı önü
+    { p: 0.535, pos: [8.6, 0.7, -7.6], hedef: [0.9, 0.25, 0.2], fov: 36 },      // kapıya doğru: ön yüz ve kapı kadrajda, yan pencere bandı yandan kısalır
+    { p: 0.615, pos: [5.6, 0.5, -3.0], hedef: [0.9, 0.35, 0.45], fov: 40 },      // kapı önü (önden çapraz)
     { p: 0.655, pos: [1.7, 0.6, 0.5], hedef: [0.2, 0.9, 0.6], fov: 56 },        // eşik (beyaz parlama)
-    { p: 0.69, pos: [0.0, 1.55, 0.95], hedef: [-0.26, 1.4, 8.0], fov: 63 },     // içeride
-    { p: 0.86, pos: [-0.15, 1.6, 1.55], hedef: [-0.26, 1.38, 9.0], fov: 62 },
+    { p: 0.69, pos: [0.0, 1.55, 1.55], hedef: [-0.26, 1.4, 8.5], fov: 63 },     // içeride
+    { p: 0.86, pos: [-0.15, 1.6, 1.85], hedef: [-0.26, 1.38, 9.0], fov: 62 },
     { p: 1.00, pos: [-0.24, 1.6, 2.1], hedef: [-0.24, 1.35, 9.0], fov: 60 },
   ];
   const v3 = (a) => new THREE.Vector3(...a);
@@ -314,11 +382,12 @@ export function studyoKur({ tuval, ilerleme }) {
     const dar = cam.aspect < 0.7 ? THREE.MathUtils.lerp(1.02, 1.3, THREE.MathUtils.smoothstep(p, 0.3, 0.6)) : 1.4;
     cam.fov = fovAyar(f, p < 0.62 ? dar : 1.45);
     // dikey ekranda açılış: otobüs hangi açıda dönerse dönsün yatayda sığsın (gerekirse kamera geri çekilir)
-    if (cam.aspect < 1.15 && w < 1) {
+    const sigma = 1 - THREE.MathUtils.smoothstep(p, 0.45, 0.53);
+    if (cam.aspect < 1.15 && sigma > 0) {
       const yarimYatay = Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * cam.aspect);
-      const gerek = 6.9 / Math.tan(yarimYatay) + 4.2;
+      const gerek = 7.2 / Math.tan(yarimYatay) + 5.0;
       const dx = _p.x, dz = _p.z - PIVOT_Z, d = Math.hypot(dx, dz);
-      if (gerek > d) { const k = 1 + (gerek / d - 1) * (1 - w); _p.x = dx * k; _p.z = PIVOT_Z + dz * k; _p.y = _t.y + (_p.y - _t.y) * k; }
+      if (gerek > d) { const k = 1 + (gerek / d - 1) * sigma; _p.x = dx * k; _p.z = PIVOT_Z + dz * k; _p.y = _t.y + (_p.y - _t.y) * k; }
     }
     cam.position.copy(_p);
     cam.lookAt(_t);
@@ -350,7 +419,7 @@ export function studyoKur({ tuval, ilerleme }) {
     // döner tabla: sayfanın başındayken döner, kaydırınca yavaşlayıp durur
     const hedefHiz = durum.p > 0.0015 ? 0 : 1;
     durum.hizK += (hedefHiz - durum.hizK) * Math.min(1, dt * 2.5);
-    if (!azHareket && !sabitAci) {
+    if (!azHareket) {
       let hiz = (Math.PI * 2) / 46;
       if (durum.t0) { const g = Math.min(1, (simdi - durum.t0) / 2600); hiz *= 1 + 5 * Math.pow(1 - g, 2); }   // açılışta hızlı başlar, yavaşlar
       durum.beta += hiz * durum.hizK * dt;
@@ -368,7 +437,9 @@ export function studyoKur({ tuval, ilerleme }) {
     if (dis) dis.visible = true;
     if (disYans) disYans.visible = !icerde;
     for (const o of kabinDuvar) o.visible = icerde;
-    icKabuk.visible = !icerde;
+    kabinGrup.visible = icerde;
+    for (const o of camlar) o.material = icerde ? camSaydam : (o.userData.disMalzeme || camOpak);
+    for (const o of camArkalar) o.visible = !icerde;
     if (klima) klima.visible = !icerde;
     for (const o of govdeOpak) o.visible = !icerde;   // klima kutusunun alt yüzü kabin tavanındaki açıklıktan görünmesin
     durum.ic += ((icerde ? 1 : 0) - durum.ic) * Math.min(1, dt * 8);
@@ -378,6 +449,8 @@ export function studyoKur({ tuval, ilerleme }) {
     zemin.material.uniforms.uzak.value.lerpVectors(RENK.zeminUzak, IC_RENK.zeminUzak, durum.ic);
     golge.visible = !icerde;
     for (const o of kabinUst) o.visible = icerde;
+    // arkaya (koridora) bakarken ön bölümün tavandaki koyu kenarı kadraja şerit gibi girmesin
+    if (onDugum && icerde) { cam.getWorldDirection(_ileri).applyAxisAngle(Y, -durum.beta); onDugum.visible = _ileri.z < 0.35; }
     ustOrtu.visible = icerde && !!kabin;
     renderer.render(sahne, cam);
     if (dis && ilkKare) { ilkKare(); ilkKare = null; }
