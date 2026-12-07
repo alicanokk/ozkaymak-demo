@@ -103,3 +103,23 @@
 .h03-ara:focus { outline: 2px solid var(--v6-mavi-isik); outline-offset: 1px; }
 .h03-liste li[hidden] { display: none; }
 @media (max-width: 900px) { .h03-cip { margin-inline: 0; } .h03-panel { padding-top: 14px; } }
+
+/* nereden nereye: kalkış seçimi, varış sorusu, takip bağlantıları */
+.h03-cip[hidden] { display: none; }
+.h03-soru { font-size: clamp(28px, 2.7vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: 12px 0 0; }
+.h03-kalkis { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.h03-kalkis button { background: rgba(143,166,255,.08); border: 1px solid var(--v6-cizgi); color: #dfe6ff; border-radius: 999px; padding: 10px 15px; font: 600 13px 'Montserrat', sans-serif; cursor: pointer; white-space: nowrap; transition: background .25s, color .25s, border-color .25s, transform .25s var(--v6-yumusak); }
+.h03-kalkis button small { font-size: 11px; color: var(--v6-soluk); font-weight: 600; }
+.h03-kalkis button:hover { background: rgba(143,166,255,.18); color: #fff; transform: translateY(-1px); }
+.h03-kalkis button[aria-pressed="true"] { background: var(--v6-safak); border-color: var(--v6-safak); color: var(--v6-murekkep); }
+.h03-kalkis button:focus-visible, .h03-takip a:focus-visible, .h03-geri:focus-visible { outline: 2px solid var(--v6-mavi-isik); outline-offset: 2px; }
+.h03-takip { margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--v6-cizgi); }
+.h03-takip-dugme { display: grid; gap: 10px; margin-top: 12px; }
+.h03-takip a { display: flex; flex-direction: column; gap: 4px; padding: 13px 16px; border: 1px solid var(--v6-cizgi); border-radius: 14px; background: rgba(143,166,255,.06); color: #eef1f8; text-decoration: none; transition: background .25s, border-color .25s; }
+.h03-takip a:hover { background: rgba(143,166,255,.16); border-color: var(--v6-mavi-isik); }
+.h03-takip a b { font-size: 15px; font-weight: 700; }
+.h03-takip a span { font-size: 12.5px; font-weight: 500; color: var(--v6-soluk); }
+@media (max-width: 900px) { .h03-soru { font-size: 26px; } .h03-takip { margin-top: 20px; } }
+/* 2026-12-07 Alican: güzergâh detayında Özkaymak otelleri önerisi */
+.h03-otel-soru { margin: 8px 0 0; font-size: 15px; font-weight: 600; color: #eef1f8; }
+.h03-otel a b span { font-weight: 500; color: var(--v6-safak); }

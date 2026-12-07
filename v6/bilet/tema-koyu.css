@@ -1,0 +1,63 @@
+/* Bilet sayfaları: tema düğmesi (iki temada da) + KOYU tema (2026-12-07).
+   Varsayılan görünüm AÇIK kalır (ortak.css). Koyu tema yalnız <html data-tema="koyu"> iken ve yalnız ekranda geçerli; yazdırma her zaman açık.
+   Yöntem: renkler ortak.css'in değişkenlerinden geldiği için değişkenler ezilir; koyu kalması gereken bölgeler (üst bar, rota özeti, alt not,
+   bilet kâğıdı...) kendi içinde özgün değişkenleri geri alır. koltuk.html bu dosyayı yüklemez. */
+
+/* ---------- Üst bar düğmesi (iki temada da) ---------- */
+.tema-dugme { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(242, 242, 242, .5); background: none; color: #f2f2f2; display: grid; place-items: center; cursor: pointer; font: inherit; transition: background .15s; }
+.tema-dugme:hover { background: rgba(242, 242, 242, .1); }
+.tema-dugme:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tema-dugme svg { width: 20px; height: 20px; }
+.tema-gunes { display: none; }
+html[data-tema="koyu"] .tema-gunes { display: block; }
+html[data-tema="koyu"] .tema-ay { display: none; }
+@media (max-width: 760px) { .tema-dugme { margin-left: auto; } .menu-dugme { margin-left: 0; } }
+
+/* ---------- Geçiş yumuşaklığı (hareket azaltma açıksa sınıf hiç eklenmez) ---------- */
+html.tema-geciyor *, html.tema-geciyor *::before, html.tema-geciyor *::after { transition: background-color .3s, color .3s, border-color .3s, fill .3s !important; }
+
+@media screen {
+html[data-tema="koyu"] {
+  color-scheme: dark;
+  --krem: #0b1020; --krem-2: #18203a; --beyaz: #121a30; --cizgi: #2a3352;
+  --lacivert: #e6eaf5; --lacivert-2: #c5cde3; --lacivert-3: #8fa6ff;
+  --gri: #9aa6c4; --gri-koyu: #a9b2c8;
+  --mercan-acik: rgba(219, 31, 28, .18); --basari: #5fc79a; --hata: #ff8f7e;
+  --golge: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+  --golge-buyuk: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 48px rgba(0, 0, 0, .5);
+}
+
+/* Koyu zeminde kendi renklerini koruyan bölgeler: özgün (açık tema) değişkenler geri alınır */
+html[data-tema="koyu"] :is(.ust, .alt-not, .rota-ozet, .kart-koyu, .demo-kutu, .toast, .yukleniyor, .bk) {
+  --krem: #f2f2f2; --krem-2: #eceff5; --beyaz: #ffffff; --cizgi: #d6dae3;
+  --lacivert: #21396a; --lacivert-2: #1a2d57; --lacivert-3: #2d4191;
+  --gri: #8d9099; --gri-koyu: #5b6070;
+  --mercan-acik: #fbe4e3; --basari: #2E7D5B; --hata: #B3402E;
+  --golge: 0 1px 2px rgba(33, 57, 106, .06), 0 8px 24px rgba(33, 57, 106, .08);
+  --golge-buyuk: 0 2px 4px rgba(33, 57, 106, .08), 0 18px 48px rgba(33, 57, 106, .16);
+}
+html[data-tema="koyu"] .bk { color: #21396a; }
+html[data-tema="koyu"] .bk-yan::before, html[data-tema="koyu"] .bk-yan::after { background: #0b1020; }   /* bilet kenar delikleri sayfa zemini */
+
+/* Dolu lacivert düğme/çip/adım: koyu zeminde mavi dolgu + beyaz yazı */
+html[data-tema="koyu"] .btn-koyu { background: #2d4191; color: #fff; }
+html[data-tema="koyu"] .btn-koyu:hover { background: #3a52b8; }
+html[data-tema="koyu"] .cip[aria-pressed="true"], html[data-tema="koyu"] .cip.secili { background: #2d4191; border-color: #8fa6ff; color: #fff; }
+html[data-tema="koyu"] .adim-bitti .adim-no { background: #2d4191; border-color: #2d4191; color: #fff; }
+html[data-tema="koyu"] .adim-bitti:not(:last-child)::after { background: #5774af; }
+html[data-tema="koyu"] .gun.secili { background: #2d4191; border-color: #8fa6ff; }
+html[data-tema="koyu"] .yolcu-kart .no { background: #2d4191; }
+
+/* Sabit renkle yazılmış açık tonlar */
+html[data-tema="koyu"] .ucus-ust:hover { background: #18203a; }
+html[data-tema="koyu"] .gun span, html[data-tema="koyu"] .saat sup, html[data-tema="koyu"] .ucus-alt .ac, html[data-tema="koyu"] .ozet-rota b { color: #ff8f8c; }
+html[data-tema="koyu"] .gun.secili span { color: #fff; }
+html[data-tema="koyu"] .rozet-mercan { background: var(--mercan-acik); color: #ff9d9a; }
+html[data-tema="koyu"] .rozet-basari { background: rgba(46, 125, 91, .22); color: #7fd1a8; }
+html[data-tema="koyu"] .hata-kutu { background: rgba(179, 64, 46, .2); color: #ffb4a6; }
+html[data-tema="koyu"] .onay .tik { background: rgba(46, 125, 91, .22); }
+html[data-tema="koyu"] .ek-ikram-liste li { background: rgba(219, 31, 28, .10); border-color: rgba(219, 31, 28, .3); }
+html[data-tema="koyu"] .alan select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e6eaf5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+html[data-tema="koyu"] .alan input::placeholder, html[data-tema="koyu"] .alan textarea::placeholder { color: #7f8aa6; }
+html[data-tema="koyu"] .alan input:-webkit-autofill { -webkit-text-fill-color: #e6eaf5; -webkit-box-shadow: 0 0 0 1000px #121a30 inset; }
+}
