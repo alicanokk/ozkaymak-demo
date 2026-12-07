@@ -43,10 +43,18 @@
   var noktalar = kat.querySelector('.ref-noktalar');
   DIS.forEach(function (o, i) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', o.alt); b.dataset.i = i; noktalar.appendChild(b); });
 
-  var R = { acik: false, tip: null, i: 0, kab: null, tur: null, pan: { x: 50, y: 50 } };
+  var R = { acik: false, tip: null, i: 0, kab: null, tur: null, kestirme: false, pan: { x: 50, y: 50 } };
 
+  /* geçiş beyazdan geçer: eski kare söner, sonra yenisi belirir; iki otobüs hiçbir an üst üste görünmez */
+  var gecisTm = null;
   function goster(im) {
-    [].forEach.call(kat.querySelectorAll('img'), function (x) { x.classList.toggle('on', x === im); });
+    var hepsi = [].slice.call(kat.querySelectorAll('img')), acikOlan = hepsi.filter(function (x) { return x.classList.contains('on'); });
+    if (gecisTm) { clearTimeout(gecisTm); gecisTm = null; }
+    if (!im || !acikOlan.length || (acikOlan.length === 1 && acikOlan[0] === im)) {
+      hepsi.forEach(function (x) { x.classList.toggle('on', x === im); }); return;
+    }
+    hepsi.forEach(function (x) { x.classList.remove('on'); });
+    gecisTm = setTimeout(function () { gecisTm = null; im.classList.add('on'); }, 260);
   }
   function gorBas(g) {
     var bs = gor.querySelectorAll('button');
@@ -68,7 +76,7 @@
   }
   function kapat() {
     turDur();
-    R.acik = false; R.tip = null; R.kab = null;
+    R.acik = false; R.tip = null; R.kab = null; R.kestirme = false;
     kat.classList.remove('acik', 'dis-mod', 'kabin', 'kayar', 'suruk'); kat.setAttribute('aria-hidden', 'true');
     sahne.classList.remove('ref-acik', 'ref-dis', 'ref-kabin');
     goster(null);
@@ -98,8 +106,13 @@
     ac('kabin'); R.kab = ad; R.pan = { x: 50, y: 50 };
     var im = kabImg[ad]; yukle(im); panUygula(); goster(im);
     var t = tasma(); kat.classList.toggle('kayar', t.x || t.y);
+    if (t.x || t.y) ipucu();
     bakisBas(ad === 'sofor' ? 'on' : 'koridor');
   }
+
+  var ipTm = null, ipEl = document.createElement('div');
+  ipEl.className = 'ref-ipucu'; ipEl.textContent = 'Sürükle: kabinin geri kalanını gör'; kat.appendChild(ipEl);
+  function ipucu() { ipEl.classList.add('goster'); clearTimeout(ipTm); ipTm = setTimeout(function () { ipEl.classList.remove('goster'); }, 2600); }
 
   /* ---------- Otobüsü gez: 6 kare kendiliğinden ---------- */
   var TUR = [{ d: 0 }, { d: 1 }, { d: 2 }, { d: 3 }, { k: 'koridor' }, { k: 'sofor' }];
@@ -137,7 +150,7 @@
 
   /* koltuktan kalkınca kabin görüntüsü kapanır */
   new MutationObserver(function () {
-    if (R.acik && R.tip === 'kabin' && !R.tur && !sahne.classList.contains('koltukta')) kapat();
+    if (R.acik && R.tip === 'kabin' && !R.tur && !R.kestirme && !sahne.classList.contains('koltukta')) kapat();
   }).observe(sahne, { attributes: true, attributeFilter: ['class'] });
 
   /* ---------- sürükleme: dışta açı değiştirir, kabinde taşan kısmı kaydırır ---------- */
@@ -181,7 +194,7 @@
     if (q) {
       var m = /^dis([0-3])$/.exec(q);
       var basla = function () { if (m) disAc(+m[1]); else if (q === 'koridor' || q === 'sofor') { ac('kabin'); R.kab = q; R.pan = { x: 50, y: 50 }; yukle(kabImg[q]); panUygula(); goster(kabImg[q]); } else if (q === 'tur') turBaslat(); };
-      if (document.readyState === 'complete') basla(); else addEventListener('load', basla);
+      R.kestirme = true; basla();   /* betik gövdenin sonunda: DOM hazır, 3D yüklenmesini beklemez */
     }
   } catch (er) { }
   window.__ref = { disAc: disAc, kabinAc: kabinAc, kapat: kapat, turBaslat: turBaslat, durum: R };

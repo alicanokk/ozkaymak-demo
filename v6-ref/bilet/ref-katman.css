@@ -5,12 +5,12 @@
 .ref-katman { position: absolute; inset: 0; z-index: 4; display: none; overflow: hidden; background: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .ref-katman.acik { display: block; }
 .ref-katman.suruk { cursor: grabbing; }
-.ref-katman img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .7s ease; pointer-events: none; -webkit-user-drag: none; image-rendering: auto; }
+.ref-katman img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .25s ease; pointer-events: none; -webkit-user-drag: none; image-rendering: auto; }
 .ref-katman img.on { opacity: 1; }
 /* dış: beyaz stüdyo zemini, otobüs ekrana sığar (contain); görüntünün beyaz kenarı zeminle birleşir */
 .ref-katman img.dis { object-fit: contain; object-position: 50% 50%; }
 /* kabin: tam ekran (cover), ölçek sabit; ekran oranı farklıysa taşan kısım fareyle/parmakla kaydırılır */
-.ref-katman img.kab { object-fit: cover; object-position: 50% 50%; transition: opacity .7s ease, object-position .25s ease-out; }
+.ref-katman img.kab { object-fit: cover; object-position: 50% 50%; transition: opacity .25s ease, object-position .25s ease-out; }
 .ref-katman.kabin { background: #000; cursor: default; }
 .ref-katman.kabin.kayar { cursor: grab; }
 .ref-ok { position: absolute; top: 50%; z-index: 2; width: 46px; height: 46px; margin-top: -23px; border-radius: 999px; border: 1px solid rgba(7, 10, 18, .14); background: rgba(255, 255, 255, .86); color: #0b0f1a; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 16px rgba(7, 10, 18, .12); }
@@ -32,6 +32,12 @@
 .sahne.ref-acik .ust-bar { background: rgba(7, 10, 18, .94); }
 .sahne.ref-acik.ref-dis .alt-not.not-mini { color: rgba(7, 10, 18, .45); }
 .sahne.ref-acik.ref-kabin .arac { display: none !important; }
+/* kabin karesi tam ekran ve örtülmez: kart, üst bar ve alt not gizlenir; yalnız bakış düğmeleri ve «3D görünüme dön» kalır */
+.sahne.ref-acik.ref-kabin .kart, .sahne.ref-acik.ref-kabin .ust-bar, .sahne.ref-acik.ref-kabin .alt-not.not-mini, .sahne.ref-acik.ref-kabin .gor { display: none !important; }
+.sahne.ref-acik.ref-kabin .bakis { top: 12px; }
+.ref-katman.kabin .ref-kapat { top: 60px; }
+.ref-ipucu { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2; padding: 7px 14px; border-radius: 999px; background: rgba(8, 10, 18, .82); color: #f2f4f8; font: 600 12.5px var(--font-govde); white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.ref-ipucu.goster { opacity: 1; }
 /* dış açılarda kart gizlenir, otobüsün tamamı görünür; Plan'a dönünce kart geri gelir */
 .sahne.ref-acik.ref-dis .kart { display: none !important; }
 
@@ -41,5 +47,6 @@
   .ref-ok.sol { left: calc(50% - 104px); }
   .ref-ok.sag { right: calc(50% - 104px); }
   .ref-noktalar { bottom: 43px; }
+  .ref-katman.kabin .ref-kapat { top: 60px; }
   .ref-kapat { top: 96px; right: 8px; min-height: 36px; padding: 0 12px; font-size: 12.5px; }
 }
