@@ -326,7 +326,7 @@ function koltukIc() {
   var AKS = [1.55, 7.75], TEKER_R = 0.52;
   var AX = -0.24;                    // koridor ortası (x)
   var YOL_X = -1.9;                  // yol orta çizgisi (otobüs sağ şeritte)
-  var HIZ = 25;                      // m/sn (90 km/sa): yol, bozkır ve direkler bu hızla akar
+  var HIZ = 0;                       // 2026-12-07 Alican: bilet alırken otobüs yolda olmasın: duruyor (eski 25 m/sn)
   function gz(z) { return z + ZOFF; }
 
   function lin(h) { var c = new T.Color(h); c.convertSRGBToLinear(); return c; }
@@ -436,11 +436,8 @@ function koltukIc() {
       '  c *= 0.84 + 0.22 * n3 + (0.14 * n4 + 0.1 * n5 - 0.12) * (1.0 - smoothstep(30.0, 160.0, dist));',
       '  float lod = smoothstep(200.0, 1400.0, dist);',
       '  float asf = 1.0 - smoothstep(3.75, 3.9, abs(rx));',
-      '  c = mix(c, vec3(0.50,0.46,0.38) * (0.9 + 0.2 * n3), (1.0 - smoothstep(4.9, 5.6, abs(rx))) * 0.7);',
-      '  c = mix(c, vec3(0.15,0.155,0.16) * (0.9 + 0.18 * n3), asf);',
       '  float kenar = 1.0 - smoothstep(0.05, 0.09, abs(abs(rx) - 3.55));',
       '  float orta = (1.0 - smoothstep(0.05, 0.085, abs(rx))) * step(0.55, fract(w.y / 12.0));',
-      '  c = mix(c, vec3(0.86,0.85,0.80), max(kenar, orta) * asf * (1.0 - lod));',
       '  float fog = 1.0 - exp(-dist / 1100.0);',
       '  c = mix(c, vec3(0.86,0.85,0.83), fog * 0.9);',
       '  c *= mix(vec3(1.0), vec3(0.06,0.075,0.15), uNight);',
@@ -2172,7 +2169,7 @@ function koltukIc() {
     sky.position.copy(cam.position);
     /* yol ve bozkır: otobüs ilerler gibi akar (yalnız gündüz görünürken) */
     if (yer.visible) { yerMat.uniforms.uTime.value = tZ % 2400; yerMat.uniforms.uCam.value.copy(cam.position); tepe.position.x = cam.position.x; tepe.position.z = cam.position.z; direkGuncelle(tZ); }
-    direk.visible = yer.visible && Math.abs(cam.position.x) < 1.3 && cam.position.y < YT && cam.position.z > gz(ZF) && cam.position.z < gz(ZR);
+    direk.visible = false;   // 2026-12-07: yol yok, direk yok
     /* bölüm çizgileri */
     BOLUMLER.forEach(function (b) {
       b.o += (b.hedefO - b.o) * Math.min(1, dt * 12);
@@ -2428,8 +2425,8 @@ function koltukIc() {
     h += '<span class="gn-rozet ' + g.tur + '">' + EKI.gunes + Ozk.esc(g.baslik) + '</span>';
     h += '<p><b>' + Ozk.esc(U.nereden) + ' → ' + Ozk.esc(U.nereye) + '</b>, ' + Ozk.esc(Ozk.tarihYaz(GUNES.tarih)) + ' ' + Ozk.esc(U.kalkis) + '. ';
     if (GUNES.gunesteki) {
-      h += 'Güneş yolculuğun yaklaşık %' + pay + '\'inde ' + TARAF_AD[GUNES.gunesteki] + ' vurur.</p>';
-      h += '<p class="oneri">' + (g.tur === 'sicak' ? 'Gölge istersen ' + TARAF_AD[GUNES.oneri] + ' seç. Manzara ve güneş seviyorsan burası tam yeri.' : 'Bu koltuk güneşe karşı tarafta; yolculuk boyunca serin kalır.') + '</p>';
+      h += 'Güneş yolculuk boyunca yaklaşık %' + pay + ' oranında ' + TARAF_AD[GUNES.gunesteki].replace(' taraf ', ' tarafa ') + ' vurur.</p>';
+      h += '<p class="oneri">' + (g.tur === 'sicak' ? 'Gölge istersen ' + TARAF_AD[GUNES.oneri].replace(' taraf ', ' tarafı ') + ' seç. Manzara ve güneş seviyorsan burası tam yeri.' : 'Bu koltuk güneşe karşı tarafta; yolculuk boyunca serin kalır.') + '</p>';
     } else {
       h += (A.gunduzOrnekOrani === 0 ? 'Bu saatlerde güneş ufkun altında.' : 'Güneş çoğunlukla önden ya da arkadan gelir; iki taraf da benzer.') + '</p>';
     }
