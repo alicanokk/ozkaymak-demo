@@ -118,13 +118,19 @@
   function ipucu() { ipEl.classList.add('goster'); clearTimeout(ipTm); ipTm = setTimeout(function () { ipEl.classList.remove('goster'); }, 2600); }
 
   /* kabin karesinde düğmeler 2,5 sn hareketsizlikte söner: kare tamamen açık kalır; fare/dokunuşla geri gelir */
-  var sakinTm = null;
-  function uyan() {
-    sahne.classList.remove('ref-sakin');
+  /* dışta da aynı: hareketsizlikte üst bar, görünüm çubuğu, oklar ve noktalar söner (kare referansla aynı kalır) */
+  var sakinTm = null, uyandiAn = 0;
+  function uyan(e) {
+    if (sahne.classList.contains('ref-sakin')) {
+      sahne.classList.remove('ref-sakin');
+      if (e && (e.type === 'pointerdown' || e.type === 'touchstart')) uyandiAn = Date.now();   /* bu dokunuş yalnız uyandırır */
+    }
     clearTimeout(sakinTm);
-    if (R.acik && R.tip === 'kabin') sakinTm = setTimeout(function () { if (R.acik && R.tip === 'kabin') sahne.classList.add('ref-sakin'); }, 2500);
+    if (R.acik && !R.tur) sakinTm = setTimeout(function () { if (R.acik && !R.tur) sahne.classList.add('ref-sakin'); }, 2500);
   }
   ['pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ad) { addEventListener(ad, uyan, { passive: true, capture: true }); });
+  /* sönükken gelen dokunuşun tıklaması hiçbir düğmeye gitmez */
+  addEventListener('click', function (e) { if (uyandiAn && Date.now() - uyandiAn < 700) { uyandiAn = 0; e.stopPropagation(); e.preventDefault(); } }, true);
 
   /* ---------- Otobüsü gez: 6 kare kendiliğinden ---------- */
   var TUR = [{ d: 0 }, { d: 1 }, { d: 2 }, { d: 3 }, { k: 'koridor' }, { k: 'sofor' }];

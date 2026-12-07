@@ -54,3 +54,6 @@
 /* kabinde hareketsizlikte düğmeler söner (kare örtüsüz kalır) */
 .sahne.ref-acik.ref-kabin .bakis, .ref-katman.kabin .ref-kapat { transition: opacity .4s; }
 .sahne.ref-acik.ref-kabin.ref-sakin .bakis, .sahne.ref-acik.ref-kabin.ref-sakin .ref-kapat { opacity: 0; pointer-events: none; }
+/* dış görünümde hareketsizlikte arayüz söner */
+.sahne.ref-acik.ref-dis .ust-bar, .sahne.ref-acik.ref-dis .gor, .ref-katman.dis-mod .ref-ok, .ref-katman.dis-mod .ref-noktalar, .sahne.ref-acik.ref-dis .alt-not.not-mini { transition: opacity .4s; }
+.sahne.ref-acik.ref-dis.ref-sakin .ust-bar, .sahne.ref-acik.ref-dis.ref-sakin .gor, .sahne.ref-acik.ref-dis.ref-sakin .ref-ok, .sahne.ref-acik.ref-dis.ref-sakin .ref-noktalar, .sahne.ref-acik.ref-dis.ref-sakin .alt-not.not-mini { opacity: 0; pointer-events: none; }
