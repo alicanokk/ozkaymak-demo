@@ -120,3 +120,6 @@
 .h03-takip a b { font-size: 15px; font-weight: 700; }
 .h03-takip a span { font-size: 12.5px; font-weight: 500; color: var(--v6-soluk); }
 @media (max-width: 900px) { .h03-soru { font-size: 26px; } .h03-takip { margin-top: 20px; } }
+/* 2026-12-07 Alican: güzergâh detayında Özkaymak otelleri önerisi */
+.h03-otel-soru { margin: 8px 0 0; font-size: 15px; font-weight: 600; color: #eef1f8; }
+.h03-otel a b span { font-weight: 500; color: var(--v6-safak); }

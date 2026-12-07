@@ -157,6 +157,8 @@ function kur() {
   hizli.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     sonGirdiSes = false; clearTimeout(gitZaman);
+    if (b.dataset.s === '__otel') { mesaj('as-mesaj--sen', esc(b.textContent)); return otelGoster(durumu.otelDurak); }
+    if (b.dataset.s === '__git') { mesaj('as-mesaj--sen', esc(b.textContent)); return seferlereGit(); }
     if (b.dataset.s === '__tarih') { durumu.tarih = null; mesaj('as-mesaj--sen', 'Başka tarih'); return rotaIlerle(); }
     if (b.dataset.s === '__yeni') { sifirla(); mesaj('as-mesaj--sen', 'Yeni arama'); return bot('Nereden nereye yolculuk yapacaksınız?', ornekRotalar(), { sor: true, klip: 'nereden-nereye' }); }
     isle(b.textContent);
@@ -257,7 +259,7 @@ function dinle() {
 function dinlemeyiBitir() { if (tanima && dinliyor) { try { tanima.stop(); } catch (_) {} } }
 
 // ---------- konuşma akışı ----------
-function sifirla() { durumu.nereden = durumu.nereye = durumu.tarih = null; }
+function sifirla() { durumu.nereden = durumu.nereye = durumu.tarih = null; durumu.otelDurak = durumu.adres = null; }
 function isle(ham) {
   clearTimeout(gitZaman);
   mesaj('as-mesaj--sen', esc(ham));
@@ -265,6 +267,15 @@ function isle(ham) {
   const sehirler = sehirBul(t);
   const tarih = tarihBul(t);
   const niyet = niyetBul(t);
+  // Konaklama sorusuna («Konaklayacak yeriniz var mı?») sesli/yazılı yanıt. Sıra önemli:
+  // 1) açık ret (gerek yok, istemiyorum, seferlere geç) 2) açık istek (göster, otel, yerim yok) 3) tek kelime: hayır/yok = yer yok → oteller, evet/var = yer var → seferler
+  if (durumu.otelDurak && !sehirler.length && !tarih) {
+    const durak = durumu.otelDurak;
+    if (/\b(gerek yok|gerekmiyor|istemiyorum|istemiyoruz|istemem|lazim degil|ihtiyac\w* yok|gostermeyin|otelim var|otelde kal\w*|seferler\w*|devam|gec(elim|in|iyorum)?|yerim var|kalacak yer(im)? var)\b/.test(t)) { durumu.otelDurak = null; return seferlereGit(); }
+    if (/\b(goster\w*|otel\w*|isterim|olur|bak(ayim|alim)?|yerim yok|yer yok|kalacak yer(im)? yok)\b/.test(t)) return otelGoster(durak);
+    if (/\b(hayir|yok)\b/.test(t)) return otelGoster(durak);
+    if (/\b(evet|var)\b/.test(t)) { durumu.otelDurak = null; return seferlereGit(); }
+  }
 
   if (niyet === 'pnr') {
     bot('E-biletini PNR kodun ve telefon numaranla hemen bulabilirsin.', ['Bilet al', 'Canlı destek'],
@@ -289,7 +300,8 @@ function isle(ham) {
     case 'evcil': return bot('Evcil hayvanla yolculuk için en doğru bilgiyi çağrı merkezimiz verir.', ['Canlı destek', 'Bilet al'], { klip: 'evcil' });
     case 'yht': return bot('Ankara ve İstanbul\'dan hızlı trenle Konya\'ya gelip Özkaymak\'a aktarma yapabilirsin. Seydişehir, Manavgat, Alanya ve Antalya\'ya otobüsle devam edersin.', ['Bilet al', 'Canlı destek'],
       { html: 'Ankara ve İstanbul\'dan hızlı trenle Konya\'ya gelip Özkaymak\'a aktarma yapabilirsin. Seydişehir, Manavgat, Alanya ve Antalya\'ya otobüsle devam edersin. <a href="#04-yht">Bağlantıyı gör →</a>', klip: 'yht' });
-    case 'otel': return bot('Konya, Antalya, Kemer ve Alanya\'da yedi Özkaymak oteli var.', ['Bilet al', 'Canlı destek'],
+    case 'otel': if (sehirler.length && OTEL && OTEL.yakin(sehirler[sehirler.length - 1].ad).length) return otelGoster(sehirler[sehirler.length - 1].ad);
+      return bot('Konya, Antalya, Kemer ve Alanya\'da yedi Özkaymak oteli var.', ['Bilet al', 'Canlı destek'],
       { html: 'Konya, Antalya, Kemer ve Alanya\'da yedi Özkaymak oteli var. <a href="#s07-oteller">Otelleri gör →</a>', klip: 'otel' });
     case 'koltuk': return bot('Koltuğunu otobüsün içinde gezerek seçebilirsin. Önce nereden nereye gideceğini söyle.', ['Bilet al'], { sor: true, klip: 'koltuk' });
     case 'canli': return bot(`Çağrı merkezimiz: ${ILETISIM.cagri}. WhatsApp'tan da yazabilirsin.`, ['Bilet al', 'E-biletimi bul'],
@@ -335,15 +347,58 @@ function rotaIlerle() {
   if (!tarih) return bot('Hangi gün gideceksin?', ['Bugün', 'Yarın', GUN_AD[ekle(2).getDay()], 'Cuma', 'Cumartesi'], { sor: true, klip: 'hangi-gun' });
   const adres = biletAdresi({ nereden, nereye, tarih: isoGun(tarih) });
   const ozet = `${nereden} → ${nereye}`;
-  const metin = `${nereden}${ekAblatif(nereden)} ${nereye}${ekDatif(nereye)}, ${tarihSoyle(tarih)} için seferleri açıyorum.`;
+  const otelVar = !!(OTEL && OTEL.yakin(nereye).length);
+  const metin = `${nereden}${ekAblatif(nereden)} ${nereye}${ekDatif(nereye)}, ${tarihSoyle(tarih)} için ${otelVar ? 'seferler hazır' : 'seferleri açıyorum'}.`;
   mesaj('as-mesaj--bot', esc(metin));
   const kart = document.createElement('div'); kart.className = 'as-kart';
   kart.innerHTML = `<div class="as-kart-yazi"><b>${esc(ozet)}</b>${esc(tarihYaz(tarih))}</div><a href="${esc(adres)}">Seferleri gör</a>`;
   akis.appendChild(kart); akis.scrollTop = akis.scrollHeight;
   secenek(['Başka tarih', 'Yeni arama']);
   hizli.querySelectorAll('button').forEach((b, i) => { b.dataset.s = i === 0 ? '__tarih' : '__yeni'; });
+  durumu.adres = adres;
+  // Varışta Özkaymak oteli varsa önce konaklama sorulur; yönlendirme yolcunun cevabını bekler.
+  const yakindaki = OTEL ? OTEL.yakin(nereye) : [];
+  if (yakindaki.length) {
+    const durak = OTEL.durakAdi(nereye);
+    durumu.otelDurak = durak;
+    const soru = `${OTEL.datif(durak)} gidiyorsunuz. Konaklayacak yeriniz var mı? Yoksa size Özkaymak otellerini göstereyim.`;
+    mesaj('as-mesaj--bot', esc(soru));
+    secenek(['Otelleri göster', 'Yerim var, seferlere geç', 'Başka tarih']);
+    hizli.querySelectorAll('button').forEach((b, i) => { b.dataset.s = ['__otel', '__git', '__tarih'][i]; });
+    akis.scrollTop = akis.scrollHeight;
+    konus(metin + ' ' + soru, true, KONAKLAMA_KLIP[OTEL.durakAdi(nereye)] || null);
+    return;
+  }
+  durumu.otelDurak = null;
   konus(metin, false, 'aciyorum');
   gitZaman = setTimeout(() => { location.href = adres; }, sesAcik ? 4200 : 2200);
+}
+function seferlereGit() {
+  if (!durumu.adres) return rotaIlerle();
+  const adres = durumu.adres;
+  bot('Seferleri açıyorum. İyi yolculuklar!', [], { klip: 'aciyorum' });
+  gitZaman = setTimeout(() => { location.href = adres; }, sesAcik ? 2600 : 900);
+}
+// Varış yakınındaki Özkaymak otelleri (bilet/oteller.js): fotoğraf, yer, uzaklık, oda ayır / ara, WhatsApp
+function otelGoster(ad) {
+  const durak = OTEL.durakAdi(ad), l = OTEL.yakin(durak);
+  durumu.otelDurak = null;
+  const tarihYazi = durumu.tarih ? tarihYaz(durumu.tarih) : '';
+  const baslik = `${OTEL.yerIfade(durak, l)}ki Özkaymak otelleri:`;
+  mesaj('as-mesaj--bot', esc(baslik));
+  const kap = document.createElement('div'); kap.className = 'as-oteller';
+  kap.innerHTML = l.map((x) => `
+    <div class="as-otel">
+      <img src="${esc(OTEL.fotoAdres(x.o))}" alt="" width="96" height="96" loading="lazy" decoding="async">
+      <div class="as-otel-yazi"><b>${esc(x.o.tamAd)}</b><span>${esc(x.o.yer)} · ${esc(OTEL.uzaklikYaz(x, durak))}</span>
+        <div class="as-otel-eylem">${x.o.rezervasyon ? `<a href="${esc(x.o.rezervasyon)}" target="_blank" rel="noopener">Oda ayır ↗</a>` : `<a href="${esc(x.o.telBag)}">Ara: ${esc(x.o.tel)}</a>`}<a class="ikincil" href="${esc(OTEL.waAdres(x.o, durak, tarihYazi))}" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+    </div>`).join('');
+  akis.appendChild(kap); akis.scrollTop = akis.scrollHeight;
+  const sec = durumu.adres ? ['Seferlere geç', 'Yeni arama'] : ['Bilet al', 'Canlı destek'];
+  secenek(sec);
+  if (durumu.adres) hizli.querySelectorAll('button').forEach((b, i) => { b.dataset.s = i === 0 ? '__git' : '__yeni'; });
+  konus('İşte otellerimiz. Oda ayırmak için otelin sayfasını açabilir ya da WhatsApp\'tan sorabilirsiniz.', false, 'oteller');
 }
 // Türkçe ek uyumu (son ünlü ve sert ünsüz)
 function sonUnlu(s) { const m = katla(s).match(/[aeiou](?=[^aeiou]*$)/); return m ? m[0] : 'a'; }
@@ -351,6 +406,9 @@ const kalin = (s) => ['a', 'o', 'u'].includes(sonUnlu(s)) || /[aıou][^aeıioöu
 function ekAblatif(s) { const sert = /[çfhkpsştç]$/i.test(s.toLocaleLowerCase('tr')); return "'" + (sert ? 't' : 'd') + (kalin(s) ? 'an' : 'en'); }
 function ekDatif(s) { const l = s.toLocaleLowerCase('tr'); const unluSon = /[aeıioöuü]$/.test(l); return "'" + (unluSon ? 'y' : '') + (kalin(s) ? 'a' : 'e'); }
 
+const OTEL = window.OzkOtel || null;
+// Varış durağına özel kayıtlı konaklama sorusu (ses/asistan/konaklama-*.mp3)
+const KONAKLAMA_KLIP = {"Alanya": "konaklama-alanya", "Antalya": "konaklama-antalya", "Kemer": "konaklama-kemer", "Konya": "konaklama-konya", "Mahmutlar": "konaklama-mahmutlar", "Manavgat": "konaklama-manavgat", "Serik": "konaklama-serik"};
 haritaVerisi().then(sehirleriKur).catch((e) => console.warn('asistan: hat verisi', e));
 kur();
 sesSec();

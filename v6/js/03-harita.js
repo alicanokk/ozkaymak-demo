@@ -134,6 +134,20 @@ function basla() {
             <a href="${new URL('../bilet/takip.html?sekme=yolcum', import.meta.url).href}"><b>Yolcum nerede</b><span>Seni karşılayacağın kişinin otobüsünü izle</span></a>
           </div>
         </div>`;
+  // 2026-12-07 Alican: varışın yakınında Özkaymak oteli varsa güzergâh detayında konaklama önerisi (bilet/oteller.js)
+  const otelKutu = (ad) => {
+    const O = window.OzkOtel, l = O ? O.yakin(ad) : [];
+    if (!l.length) return '';
+    const d = O.durakAdi(ad);
+    return `
+        <div class="h03-takip h03-otel">
+          <p class="h03-ek">Konaklama · Özkaymak Otelleri</p>
+          <p class="h03-otel-soru">${esc(O.datif(d))} gidiyorsun. Konaklayacak yerin var mı?</p>
+          <div class="h03-takip-dugme">${l.map((x) => `
+            <a href="${esc(x.o.rezervasyon || x.o.web)}" target="_blank" rel="noopener"><b>${esc(x.o.tamAd)} <span aria-hidden="true">↗</span></b><span>${esc(x.o.yer)} · ${esc(O.uzaklikYaz(x, d))}</span></a>`).join('')}
+          </div>
+        </div>`;
+  };
   function panelYaz() {
     const oAd = origin ? sade(origin) : '';
     if (!origin) {
@@ -177,7 +191,7 @@ function basla() {
         </ul>${bilet}${geri}` : `
         <p class="h03-ek">${esc(oAd)} → ${esc(sade(dAd))}</p>
         <h3 class="h03-sehir">${esc(sade(dAd))}</h3>
-        <p class="h03-ozet">Bu hat için ${TARIH} tarihli sefer verisi yok. Güncel seferleri bilet sayfasında görebilirsin.</p>${bilet}${geri}`) + takipKutu();
+        <p class="h03-ozet">Bu hat için ${TARIH} tarihli sefer verisi yok. Güncel seferleri bilet sayfasında görebilirsin.</p>${bilet}${geri}`) + otelKutu(dAd) + takipKutu();
       icerik.querySelectorAll('.h03-geri').forEach((b) => b.addEventListener('click', () => { if (b.dataset.e === 'k') kalkisBirak(); else { dest = null; guncelle(false); } }));
     }
     panel.scrollTop = 0;
