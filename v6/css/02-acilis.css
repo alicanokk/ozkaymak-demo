@@ -67,3 +67,5 @@
 .a02-alan select, .a02-alan input { font-size: 19px; }
 .a02-ara { font-size: 19px; }
 .a02-ebilet a { font-size: clamp(18px, 1.35vw, 22px); font-weight: 700; color: #e6eaf5; text-underline-offset: 6px; }
+/* 2026-12-07 Alican: «buradaki sarılığı düzelt» — açılıştaki turuncu far parlaması kalktı (yol ve otobüs zaten yok) */
+.a02-isik { display: none; }
