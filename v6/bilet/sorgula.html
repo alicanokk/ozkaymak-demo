@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-bilet sorgula | Özkaymak</title>
+<link rel="icon" href="../../img/ozkaymak_favicon.png">
+<link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu')document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
+<link rel="stylesheet" href="ortak.css">
+<style>
+  .sorgu-kolon { max-width: 560px; margin: 0 auto; }
+  .sorgu-form { display: flex; flex-direction: column; gap: 20px; }
+  .sorgu-form .alan input { min-height: 52px; }
+  .sorgu-form #pnr-kod { text-transform: uppercase; letter-spacing: .18em; font-weight: 700; }
+  .sorgu-form .alan .hata:empty { display: none; }
+  .sorgu-form .alan input[aria-invalid="true"] { border-color: var(--hata); }
+  .sorgu-form .btn { min-height: 52px; }
+  .sorgu-sonuc { margin-top: 18px; }
+  .sorgu-sonuc p { margin: 0 0 12px; }
+  .sorgu-sonuc .btn { min-height: 44px; }
+  .sorgu-deneme { margin: 18px 0 0; text-align: center; font-size: 13.5px; color: var(--gri); }
+  @media (max-width: 760px) {
+    .sorgu-kolon .kart { padding: 18px; }
+  }
+</style>
+<link rel="stylesheet" href="tema-koyu.css?v=20261207tema">
+</head>
+<body>
+<div data-ozk-ust></div>
+<main class="sayfa"><div class="bolum">
+  <div class="sorgu-kolon">
+    <div class="sayfa-baslik" style="padding-top:0"><h1 style="margin:0 0 4px">E-biletini bul</h1><p>Rezervasyon kodunu (PNR) ve bilet alırken yazdığın telefon numarasını gir, e-biletin açılsın.</p></div>
+    <form class="kart sorgu-form" id="sorgu-form" novalidate>
+      <div class="alan" id="alan-pnr">
+        <label for="pnr-kod">PNR kodu</label>
+        <input id="pnr-kod" name="pnr" type="text" inputmode="text" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Örnek: OZ7K2Q" aria-describedby="pnr-hata" required>
+        <span class="hata" id="pnr-hata" aria-live="polite"></span>
+      </div>
+      <div class="alan" id="alan-tel">
+        <label for="tel-no">Telefon numarası</label>
+        <input id="tel-no" name="tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="05xx xxx xx xx" aria-describedby="tel-hata" required>
+        <span class="hata" id="tel-hata" aria-live="polite"></span>
+      </div>
+      <button class="btn btn-birincil btn-buyuk btn-tam" id="goster" type="submit">E-biletimi göster</button>
+    </form>
+    <div class="hata-kutu sorgu-sonuc" id="sonuc" role="alert" hidden>
+      <p>Bu PNR ve telefonla eşleşen bilet bulamadık. Bilgileri kontrol edip yeniden dene.</p>
+      <a class="btn btn-ikincil btn-kucuk" id="wa" href="https://wa.me/905496200642" target="_blank" rel="noopener">WhatsApp'tan yardım iste</a>
+    </div>
+    <p class="sorgu-deneme" id="deneme"></p>
+  </div>
+</div></main>
+<script src="veri-ozellik.js"></script>
+<script src="ozet-ek.js"></script>
+<script src="ortak.js?v=20261207tema"></script>
+<script>
+(function () {
+  var T = window.Ozk;
+  var form = document.getElementById('sorgu-form');
+  var pnrIn = document.getElementById('pnr-kod'), telIn = document.getElementById('tel-no');
+  var pnrHata = document.getElementById('pnr-hata'), telHata = document.getElementById('tel-hata');
+  var sonuc = document.getElementById('sonuc');
+
+  var dm = T.demoBilgi();
+  document.getElementById('deneme').textContent = 'Denemek için: PNR ' + dm.pnr + ' · Telefon ' + dm.telYazi;
+
+  function alanHata(inp, span, mesaj) {
+    span.textContent = mesaj || '';
+    inp.closest('.alan').classList.toggle('hatali', !!mesaj);
+    if (mesaj) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+  }
+  function sonucGizle() { sonuc.hidden = true; }
+
+  /* PNR: büyük harf, yalnız A-Z ve 0-9, en çok 6 karakter; boşluklar atılır */
+  pnrIn.addEventListener('input', function () {
+    var p = T.pnrTemizle(pnrIn.value).slice(0, 6);
+    if (p !== pnrIn.value) pnrIn.value = p;
+    if (pnrIn.getAttribute('aria-invalid')) alanHata(pnrIn, pnrHata, '');
+    sonucGizle();
+  });
+
+  /* Telefon: +90, 0 ya da 0'sız girilse de 05xx xxx xx xx biçimine gelir */
+  telIn.addEventListener('input', function () {
+    var ham = telIn.value, t = T.telTemizle(ham), yeni = T.telBicim(t);
+    /* önek yazılırken (+, 9, 90, 0090…) alana dokunma; rakamlar gelince biçimlenir */
+    if (!t && /^\s*\+?\s*[09]{0,5}\s*$/.test(ham)) yeni = ham;
+    else
+    if (!t && /\d/.test(ham)) yeni = '0';
+    if (yeni !== ham) {
+      var uc = telIn.selectionStart === ham.length;
+      var onceki = ham.slice(0, telIn.selectionStart || 0).replace(/\D/g, '').length;
+      telIn.value = yeni;
+      if (!uc) {
+        var say = 0, konum = yeni.length;
+        for (var i = 0; i < yeni.length; i++) { if (/\d/.test(yeni.charAt(i))) say++; if (say >= onceki) { konum = i + 1; break; } }
+        try { telIn.setSelectionRange(konum, konum); } catch (e) { /* geç */ }
+      }
+    }
+    if (telIn.getAttribute('aria-invalid')) alanHata(telIn, telHata, '');
+    sonucGizle();
+  });
+
+  function pnrMesaj() {
+    var p = T.pnrTemizle(pnrIn.value);
+    if (!p) return 'PNR kodunu yaz.';
+    if (!T.pnrGecerli(p)) return 'PNR kodu 6 karakter olmalı (harf ve rakam).';
+    return '';
+  }
+  function telMesaj() {
+    var t = T.telTemizle(telIn.value);
+    if (!/\d/.test(telIn.value)) return 'Telefon numaranı yaz.';
+    if (!T.telGecerli(t)) return 'Telefon numarası 05xx xxx xx xx biçiminde olmalı.';
+    return '';
+  }
+  pnrIn.addEventListener('blur', function () { if (pnrIn.value) alanHata(pnrIn, pnrHata, pnrMesaj()); });
+  telIn.addEventListener('blur', function () { if (telIn.value) alanHata(telIn, telHata, telMesaj()); });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    sonucGizle();
+    var m1 = pnrMesaj(), m2 = telMesaj();
+    alanHata(pnrIn, pnrHata, m1);
+    alanHata(telIn, telHata, m2);
+    if (m1 || m2) { (m1 ? pnrIn : telIn).focus(); return; }
+    var kayit = T.arsivBul(pnrIn.value, telIn.value);
+    if (!kayit) { sonuc.hidden = false; return; }
+    if (!T.sorguIsaretle(kayit)) {
+      alanHata(telIn, telHata, 'Tarayıcın depolamayı engelliyor; gizli sekmeden çıkıp tekrar dene.');
+      return;
+    }
+    location.href = 'bilet.html?pnr=' + encodeURIComponent(kayit.pnr);
+  });
+
+  /* adreste ?pnr=KOD varsa alanı doldur (PNR adreste olabilir, telefon asla) */
+  var oncekiPnr = T.pnrTemizle(T.sorgu('pnr')).slice(0, 6);
+  if (oncekiPnr) { pnrIn.value = oncekiPnr; telIn.focus(); }
+})();
+</script>
+</body>
+</html>

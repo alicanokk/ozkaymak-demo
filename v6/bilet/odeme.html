@@ -7,6 +7,7 @@
 <title>Ödeme | Özkaymak</title>
 <link rel="icon" href="../../img/ozkaymak_favicon.png">
 <link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu')document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
 <link rel="stylesheet" href="ortak.css">
 <link rel="stylesheet" href="ozet-ek.css">
 <style>
@@ -43,6 +44,7 @@
   @media (max-width: 960px) { .odeme-izgara { grid-template-columns: minmax(0, 1fr); } .odeme-yan { position: static; } }
   @media (max-width: 560px) { .ucus-rota .kod { font-size: 24px; } .ucus-rota .kod.uzun { font-size: 18px; } }
 </style>
+<link rel="stylesheet" href="tema-koyu.css?v=20261207tema">
 </head>
 <body>
 <div data-ozk-ust></div>
@@ -70,7 +72,7 @@
 <div class="yukleniyor" id="yukleniyor" role="status" aria-live="polite"><div><div class="donen"></div><p>Rezervasyonun hazırlanıyor</p><small>Demo: gerçek ödeme yapılmıyor</small></div></div>
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js"></script>
-<script src="ortak.js"></script>
+<script src="ortak.js?v=20261207tema"></script>
 <script>
 (function () {
   var T = window.Ozk, e = T.esc;
@@ -108,7 +110,9 @@
     document.getElementById('yukleniyor').classList.add('goster');
     setTimeout(function () {
       var pnr = T.pnrUret(JSON.stringify(d.yolcular) + u.id + Date.now());
-      T.yaz({ pnr: pnr });
+      var son = T.yaz({ pnr: pnr });
+      T.arsivle(son);            /* E-bilet sorgula için bu cihaza anlık görüntü */
+      T.sorguIsaretiTemizle();   /* eski bir sorgu işareti yeni bileti gölgelemesin */
       location.href = 'bilet.html';
     }, 2000);
   });

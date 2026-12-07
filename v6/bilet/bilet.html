@@ -7,6 +7,7 @@
 <title>Biletin hazır | Özkaymak</title>
 <link rel="icon" href="../../img/ozkaymak_favicon.png">
 <link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu')document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
 <link rel="stylesheet" href="ortak.css">
 <link rel="stylesheet" href="ozet-ek.css">
 <style>
@@ -15,6 +16,8 @@
   .onay .tik svg { width: 32px; height: 32px; }
   .onay h1 { margin: 0 0 6px; }
   .onay p { margin: 0; color: var(--gri-koyu); }
+  .onay .bilet-not { margin: 16px auto 0; max-width: 560px; font-size: 14.5px; }
+  .onay .bilet-not a { color: var(--lacivert); font-weight: 600; text-underline-offset: 3px; }
   .pnr-kutu { display: inline-flex; flex-direction: column; align-items: center; margin-top: 18px; padding: 12px 28px; border: 2px dashed var(--mercan); border-radius: 14px; background: var(--beyaz); }
   .pnr-kutu small { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gri-koyu); font-weight: 700; }
   .pnr-kutu strong { font-family: var(--font-baslik); font-size: 36px; letter-spacing: .14em; line-height: 1.1; }
@@ -83,11 +86,12 @@
     .pnr-kutu strong { font-size: 30px; }
   }
   @media print {
-    .ust, .adimlar, .eylemler, .manzara, .alt-not, .toast { display: none !important; }
+    .ust, .adimlar, .eylemler, .manzara, .alt-not, .toast, .bilet-not { display: none !important; }
     body { background: #fff; }
     .bk { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
   }
 </style>
+<link rel="stylesheet" href="tema-koyu.css?v=20261207tema">
 </head>
 <body>
 <div data-ozk-ust></div>
@@ -95,9 +99,10 @@
 <main class="sayfa"><div class="bolum">
   <div class="onay">
     <div class="tik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <h1>Rezervasyonun tamam</h1>
+    <h1 id="onay-baslik">Rezervasyonun tamam</h1>
     <p id="onay-metin"></p>
     <div class="pnr-kutu"><small>Rezervasyon kodu (PNR)</small><strong id="pnr"></strong></div>
+    <p class="bilet-not">Bu bileti daha sonra PNR ve telefonunla <a href="sorgula.html">E-bilet sorgula</a> sayfasından yeniden açabilirsin.</p>
   </div>
   <div class="kartlar" id="kartlar"></div>
   <div id="plan"></div>
@@ -118,16 +123,19 @@
 </div></main>
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js"></script>
-<script src="ortak.js"></script>
+<script src="ortak.js?v=20261207tema"></script>
 <script>
 (function () {
   var T = window.Ozk, e = T.esc;
-  var d = T.al(['sefer', 'koltuklar', 'yolcular', 'ekstralar', 'pnr']);
+  /* E-bilet sorgula'dan geldiyse (sessionStorage işareti + ?pnr=) arşivdeki bilet çizilir; akış durumu okunmaz, yazılmaz. */
+  var sorgudan = T.sorguBileti();
+  var d = sorgudan || T.al(['sefer', 'koltuklar', 'yolcular', 'ekstralar', 'pnr']);
   var u = d.sefer, A = T.sehir(u.nereden) || { sehir: u.nereden, ad: u.nereden }, B = T.sehir(u.nereye) || { sehir: u.nereye, ad: u.nereye };
   var BOLUM = { 'tekli': 'Tekli', 'ikili-koridor': 'İkili, koridor', 'ikili-cam': 'İkili, cam' };
   var TUR = { yetiskin: 'Yetişkin', cocuk: 'Çocuk', bebek: 'Bebek' };
 
   document.getElementById('pnr').textContent = d.pnr;
+  if (sorgudan) document.getElementById('onay-baslik').textContent = 'E-biletin burada';
   document.getElementById('onay-metin').textContent = d.yolcular.length + ' yolcu için e-biletin aşağıda. Demo olduğu için e-posta gönderilmez.';
 
   function sat(dk) { dk = ((dk % 1440) + 1440) % 1440; return String(Math.floor(dk / 60)).padStart(2, '0') + ':' + String(dk % 60).padStart(2, '0'); }
@@ -209,7 +217,7 @@
     T.bildir('Demo: gerçek PDF üretilmez. Yazdırma penceresi açılıyor.');
     setTimeout(function () { window.print(); }, 900);
   });
-  document.getElementById('yeni').addEventListener('click', function () { T.sifirla(); location.href = '../#02-acilis'; });
+  document.getElementById('yeni').addEventListener('click', function () { if (!sorgudan) T.sifirla(); location.href = '../#02-acilis'; });
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 /* Özkaymak bilet akışı (tasarım demosu) - ortak durum, veri, çizim yardımcıları.
-   Global: window.Ozk. Hiçbir veri bir yere gönderilmez (yalnız sessionStorage).
+   Global: window.Ozk. Hiçbir veri bir yere gönderilmez (akış durumu sessionStorage'da; tamamlanan biletlerin arşivi bu cihazın localStorage'ında).
    Uçak demosundaki Turna nesnesiyle AYNI üye adları vardır; otobüse uygun yeni adlar da eklidir
    (SEHIRLER, sehir, seferler, seferSec). Eski adlar takma addır. window.Turna da aynı nesneyi gösterir. */
 (function () {
@@ -401,6 +401,113 @@
     bildirDegisti(normalizeEt(null));
   }
 
+  /* ---------- E-bilet arşivi ve sorgu (demo) ----------
+     Satın alma bitince biletin anlık görüntüsü bu tarayıcının localStorage'ına ('ozk-biletler') yazılır.
+     E-bilet sorgula sayfası PNR + telefonla bu arşive bakar. Eşleşirse sessionStorage'a bir işaret ('ozk-sorgu')
+     konur ve bilet.html?pnr=KOD açılır: telefon adreste görünmez, yarım kalmış satın alma durumu ezilmez.
+     Gerçek sistemde sorgu Özkaymak'ın bilet altyapısına gider; burada yalnız bu cihazdaki kayıtlara ve bir demo kaydına bakılır. */
+  var ARSIV = 'ozk-biletler', ISARET = 'ozk-sorgu', ARSIV_EN_FAZLA = 50;
+  var DEMO_TEL = '5320000000';
+  var arsivBellek = [];
+
+  function pnrTemizle(s) { return String(s == null ? '' : s).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function pnrGecerli(p) { return /^[A-Z0-9]{6}$/.test(p); }
+  /* Telefon: +90 / 0090 / 90 / 0 önekleri atılır, en çok 10 hane döner (5xxxxxxxxx). */
+  function telTemizle(s) {
+    s = String(s == null ? '' : s);
+    var d = s.replace(/\D/g, '');
+    if (/^\s*\+/.test(s) && d === '9') return '';
+    d = d.replace(/^00/, '');
+    if (d.indexOf('90') === 0) d = d.slice(2);
+    if (d.charAt(0) === '0') d = d.slice(1);
+    return d.slice(0, 10);
+  }
+  function telGecerli(t) { return /^5\d{9}$/.test(t); }
+  /* telBicim: yalnız öneksiz ham rakam alır (telTemizle çıktısı); tekrar temizlemez */
+  function telBicim(t) {
+    t = String(t == null ? '' : t).replace(/\D/g, '').slice(0, 10);
+    if (!t) return '';
+    return '0' + [t.slice(0, 3), t.slice(3, 6), t.slice(6, 8), t.slice(8, 10)].filter(Boolean).join(' ');
+  }
+
+  function arsivOku() {
+    var s = null;
+    try { s = localStorage.getItem(ARSIV); } catch (e) { /* localStorage yok */ }
+    if (s == null) return arsivBellek.slice();
+    try {
+      var l = JSON.parse(s);
+      return Array.isArray(l) ? l.filter(function (k) { return k && typeof k === 'object' && k.pnr && k.durum; }) : [];
+    } catch (e) { return []; }
+  }
+  function arsivYaz(l) {
+    arsivBellek = l;
+    try { localStorage.setItem(ARSIV, JSON.stringify(l)); } catch (e) { /* sessizce geç */ }
+  }
+  /* arsivle(d, tel): d.pnr olan bilet durumunu arşive yazar (aynı PNR varsa günceller). tel verilmezse ilk geçerli yolcu telefonu alınır. */
+  function arsivle(d, tel) {
+    try {
+      if (!d || !d.pnr) return false;
+      var pnr = pnrTemizle(d.pnr), t = telTemizle(tel);
+      if (!telGecerli(t)) {
+        t = '';
+        (d.yolcular || []).some(function (y) {
+          var x = telTemizle(y && y.tel);
+          if (telGecerli(x)) { t = x; return true; }
+          return false;
+        });
+      }
+      var l = arsivOku().filter(function (k) { return k.pnr !== pnr; });
+      l.push({ pnr: pnr, tel: t, zaman: new Date().toISOString(), durum: JSON.parse(JSON.stringify(d)) });
+      if (l.length > ARSIV_EN_FAZLA) l = l.slice(-ARSIV_EN_FAZLA);
+      arsivYaz(l);
+      return true;
+    } catch (e) { return false; }
+  }
+  /* Demo kaydı: ornek() verisinden üretilir, arşive yazılmaz. */
+  function demoKayit() {
+    var d = ornek();
+    return { pnr: d.pnr, tel: DEMO_TEL, zaman: null, demo: true, durum: d };
+  }
+  function demoBilgi() { var k = demoKayit(); return { pnr: k.pnr, tel: k.tel, telYazi: telBicim(k.tel) }; }
+  function kayitPnr(pnr) {
+    var l = arsivOku().filter(function (k) { return k.pnr === pnr; });
+    if (l.length) return l[l.length - 1];
+    var dm = demoKayit();
+    return dm.pnr === pnr ? dm : null;
+  }
+  /* arsivBul(pnr, tel): PNR ve telefon birlikte eşleşirse kayıt, yoksa null (hangisinin yanlış olduğu belli olmaz). */
+  function arsivBul(pnr, tel) {
+    var p = pnrTemizle(pnr), t = telTemizle(tel);
+    if (!pnrGecerli(p) || !telGecerli(t)) return null;
+    var l = arsivOku(), i;
+    for (i = l.length - 1; i >= 0; i--) if (l[i].pnr === p && l[i].tel === t) return l[i];
+    var dm = demoKayit();
+    return dm.pnr === p && dm.tel === t ? dm : null;
+  }
+  function sorguIsaretle(kayit) {
+    try { sessionStorage.setItem(ISARET, JSON.stringify({ pnr: kayit.pnr, t: Date.now() })); return true; } catch (e) { return false; }
+  }
+  function sorguIsaretiTemizle() {
+    try { sessionStorage.removeItem(ISARET); } catch (e) { /* geç */ }
+  }
+  /* sorguBileti(): adreste ?pnr=KOD varsa ve sessionStorage'daki işaret aynı PNR'yi gösteriyorsa arşivdeki bileti
+     (kaydedilmeden, sessionStorage'daki akış durumuna dokunmadan) döndürür; yoksa null. */
+  function sorguBileti() {
+    try {
+      var p = pnrTemizle(sorgu('pnr'));
+      if (!p) return null;
+      var m = JSON.parse(sessionStorage.getItem(ISARET) || 'null');
+      if (!m || m.pnr !== p) return null;
+      var k = kayitPnr(p);
+      if (!k) return null;
+      var d = normalizeEt(JSON.parse(JSON.stringify(k.durum)));
+      if (!d.sefer) return null;
+      d.pnr = d.pnr || k.pnr;
+      d.toplam = toplam(d).toplam;
+      return d;
+    } catch (e) { return null; }
+  }
+
   /* ---------- Fiyat ---------- */
   function bagajFiyat() { return null; }
   function tutarYaz(n) { return n == null ? 'firmadan alınacak' : tl(n); }
@@ -443,7 +550,7 @@
 
   var MENU = [
     { ad: 'Sefer ara', href: 'seferler.html' },
-    { ad: 'Biletim', href: 'bilet.html' },
+    { ad: 'Biletim', href: 'sorgula.html' },
     { ad: 'Hatlar', href: '../#03-harita' },
     { ad: 'İletişim', href: '../#09-alt' }
   ];
@@ -457,10 +564,37 @@
     return el;
   }
 
+  /* ---------- Tema (açık/koyu): bu sayfalarda varsayılan AÇIK; tercih localStorage 'ozk-tema' ('acik'|'koyu'), ana sayfayla ortak ---------- */
+  var TEMA_ANAHTAR = 'ozk-tema';
+  var TEMA_GUNES = '<svg class="tema-gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var TEMA_AY = '<svg class="tema-ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  function temaOku() { try { return localStorage.getItem(TEMA_ANAHTAR); } catch (e) { return null; } }
+  function temaKur(btn) {
+    if (!btn) return;
+    function uygula(t) {
+      var koyu = t === 'koyu', r = document.documentElement;
+      if (t === 'acik' || t === 'koyu') r.setAttribute('data-tema', t); else r.removeAttribute('data-tema');
+      var y = koyu ? 'Açık temaya geç' : 'Koyu temaya geç';
+      btn.setAttribute('aria-label', y); btn.title = y; btn.setAttribute('aria-pressed', String(!koyu));
+    }
+    uygula(temaOku());
+    btn.addEventListener('click', function () {
+      var r = document.documentElement, yeni = r.getAttribute('data-tema') === 'koyu' ? 'acik' : 'koyu';
+      try { localStorage.setItem(TEMA_ANAHTAR, yeni); } catch (e) { /* kaydedilemese de bu sayfada değişir */ }
+      if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        r.classList.add('tema-geciyor'); setTimeout(function () { r.classList.remove('tema-geciyor'); }, 400);
+      }
+      uygula(yeni);
+    });
+    window.addEventListener('storage', function (e) { if (e.key === TEMA_ANAHTAR) uygula(e.newValue); });   // başka sekme
+    window.addEventListener('pageshow', function (e) { if (e.persisted) uygula(temaOku()); });              // geri tuşu (bfcache)
+  }
+
   function ustBar(hedefEl) {
     var el = hedefBul(hedefEl, null, true);
     var sayfa = (location.pathname.split('/').pop() || 'seferler.html');
     if (['koltuk.html', 'yolcu.html', 'odeme.html'].indexOf(sayfa) >= 0) sayfa = 'seferler.html';
+    if (sayfa === 'bilet.html') sayfa = 'sorgula.html';
     el.classList.add('ust');
     el.innerHTML =
       '<div class="ust-ic">' +
@@ -470,9 +604,11 @@
         return '<a href="' + m.href + '"' + (m.href === sayfa ? ' aria-current="page"' : '') + '>' + esc(m.ad) + '</a>';
       }).join('') + '</nav>' +
       '<span class="ust-demo">Demo</span>' +
+      '<button class="tema-dugme" type="button" data-tema-dugme aria-label="Koyu temaya geç" aria-pressed="true" title="Koyu temaya geç">' + TEMA_GUNES + TEMA_AY + '</button>' +
       '<button class="menu-dugme" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ozk-menu"><span></span><span></span><span></span></button>' +
       '</div>';
     var dugme = el.querySelector('.menu-dugme');
+    temaKur(el.querySelector('.tema-dugme'));
     dugme.addEventListener('click', function () {
       var ac = !el.classList.contains('menu-acik');
       el.classList.toggle('menu-acik', ac);
@@ -625,6 +761,9 @@
 
   window.Ozk = {
     al: al, yaz: yaz, sifirla: sifirla, ornek: ornek,
+    /* e-bilet arşivi ve sorgu */
+    arsivle: arsivle, arsivBul: arsivBul, sorguIsaretle: sorguIsaretle, sorguIsaretiTemizle: sorguIsaretiTemizle, sorguBileti: sorguBileti,
+    pnrTemizle: pnrTemizle, pnrGecerli: pnrGecerli, telTemizle: telTemizle, telGecerli: telGecerli, telBicim: telBicim, demoBilgi: demoBilgi,
     /* şehirler (HAVALIMANLARI / havalimani eski adlar) */
     SEHIRLER: SEHIRLER, sehir: sehir, HAVALIMANLARI: SEHIRLER, havalimani: sehir, mesafe: mesafe,
     /* paket yok: tek giriş */
