@@ -182,7 +182,7 @@
 
   /* paket seçimi yok: tek fiyat, tek kart */
   function detayKart(u) {
-    var li = [[1, 'Koltuğunu 3D otobüste, görerek seç'], [1, T.OTOBUS + ', 2+1 düzen, 36 koltuk'], [1, 'Tekli ya da ikili koltuk, hepsi seçilebilir']]
+    var li = [[1, 'Koltuğunu 3D otobüste, görerek seç'], [1, T.OTOBUS + ', 2+1 düzen, 35 koltuk'], [1, 'Tekli ya da ikili koltuk, hepsi seçilebilir']]
       .map(function (r) { return '<li class="var">' + TIK + '<span>' + r[1] + '</span></li>'; }).join('');
     return '<div class="paket onerilen"><h4>Tek yön bilet</h4><div class="pf">' + T.tl(u.fiyat) + '</div><div class="pf-alt">kişi başı</div><ul>' + li + '</ul>' +
       '<button type="button" class="btn btn-birincil btn-tam" data-sec="' + u.id + '">Koltuk seç</button></div>';

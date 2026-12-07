@@ -53,8 +53,8 @@
  "kapi_on_y1": -1.08,
  "kapi_orta_y0": -6.43,
  "kapi_orta_y1": -7.3,
- "koltuk_sira": 13,
+ "koltuk_sira": 12,
  "koltuk_aralik": 0.775,
  "ilk_sira_y": -1.95,
- "_paket_notu": "teslim/paket.py: koltuk_sira modeldeki gercek sira sayisidir (13); diger alanlar ortak/olcu.json ile ayni"
+ "_paket_notu": "teslim/paket.py: koltuk_sira modeldeki gercek sira sayisidir (12); diger alanlar ortak/olcu.json ile ayni"
 }

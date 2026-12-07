@@ -208,7 +208,7 @@
         kalkis: hhmm(kalkisDk), varis: hhmm(varisDk), ertesiGun: varisDk >= 1440 ? Math.floor(varisDk / 1440) : 0,
         sure: sureDk, otobus: OTOBUS, ucak: OTOBUS, aktarmasiz: true, yurtDisi: false, km: km,
         fiyat: FIYAT, paketler: { standart: FIYAT },
-        doluluk: 0, kalanKoltuk: kabin.koltuklar.length - dolu(id).size
+        doluluk: 0, kalanKoltuk: 35 - dolu(id).size
       });
     }
     liste.sort(function (a, b) { return dkOku(a.kalkis) - dkOku(b.kalkis); });

@@ -182,9 +182,16 @@ export async function tourismoYukle(s) {
     const X = [-0.85, 0.37, 0.92]; let no = 0;
     for (let r = 0; r < olcu.koltuk_sira; r++) for (let i = 0; i < 3; i++) { no++; ham.push({ no, x: X[i], y: tabanY, z: zOn + -olcu.ilk_sira_y + r * olcu.koltuk_aralik, dugum: null }); }
   }
-  const siraAnahtar = [...new Set(ham.map((k) => Math.round(k.z / 0.05)))].sort((a, b) => a - b);
+  // Sıralar fiziksel sıraya göre gruplanır (2026-12-07): sıra aralığı = ardışık koltuk z farklarının (>5 cm) ortancası; sıranın ilk
+  // koltuğundan yarım aralıktan az gerideki koltuk aynı sıradadır. Eski Math.round(z/0.05) gruplaması ön sıra cam koltuğunu (0,23 m geride) ayrı sıra sayıyordu.
+  const zSirali = ham.map((k) => k.z).sort((a, b) => a - b);
+  const zFark = []; for (let i = 1; i < zSirali.length; i++) if (zSirali[i] - zSirali[i - 1] > 0.05) zFark.push(zSirali[i] - zSirali[i - 1]);
+  zFark.sort((a, b) => a - b);
+  const siraAralik = zFark.length ? zFark[Math.floor(zFark.length / 2)] : (olcu.koltuk_aralik || 0.75);
+  const siraAnahtar = [];   // her sıranın en öndeki koltuğunun z'si
+  for (const z of zSirali) if (!siraAnahtar.length || z - siraAnahtar[siraAnahtar.length - 1] >= siraAralik / 2) siraAnahtar.push(z);
   const satirlar = {};
-  for (const k of ham) { k.sira = siraAnahtar.indexOf(Math.round(k.z / 0.05)) + 1; (satirlar[k.sira] ||= []).push(k); }
+  for (const k of ham) { let r = 0; while (r + 1 < siraAnahtar.length && k.z >= siraAnahtar[r + 1]) r++; k.sira = r + 1; (satirlar[k.sira] ||= []).push(k); }
   // Düzen otomatik: sırada 3 koltuk varsa eski 1+2 (tekli/ikili); yoksa 2+2 (gerçek Tourismo modeli). 2+2'de koridor ortası
   // dört koltuklu sıraların iç koltuk çiftinin orta noktasıdır (modelde x=0); kapı boşluğu sırasında koltuk eksik olabilir.
   const koridor = (() => {

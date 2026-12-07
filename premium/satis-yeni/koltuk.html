@@ -762,6 +762,9 @@ function koltukIc() {
      birimi metre değil (düğüm ölçeği) ve orijin kutunun ortasında: eşikler koltuğun ön-alt köşesine göre yerel birime çevrilir. */
   var SEATK = { sc: 1, ymin: 0, zmin: 0, hazir: false };
   function SK(m, eks) { return (SEATK[eks === 'y' ? 'ymin' : 'zmin'] + m / SEATK.sc).toFixed(5); }
+  /* model=yeni: plastik kabuk, tavan ve paneller doğrusal 0,002-0,03 (neredeyse siyah); referans karelerde (05/06) koyu gri. Dokusuz koyu renge gri taban eklenir. */
+  var KOYU_TABAN = 0.05;
+  function koyuKaldir(c) { if (!TO || !c) return c; var l = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; if (l < KOYU_TABAN) { var d = KOYU_TABAN - l; c.r += d; c.g += d; c.b += d; } return c; }
   function koltukMat(src) {
     var kum = !!src.map, met = Math.min(src.metalness || 0, 0.85);
     var ucuz = LOW && (kum || (met < 0.25 && (src.roughness == null || src.roughness > 0.55)));   /* telefonda mat parçalar Lambert: piksel başına çok daha ucuz */
@@ -769,7 +772,8 @@ function koltukIc() {
       roughness: kum ? Math.max(src.roughness == null ? 1 : src.roughness, 0.9) : Math.min(Math.max(src.roughness == null ? 0.5 : src.roughness, 0.3), 0.85),
       metalness: kum ? 0 : met, envMap: (kum || (LOW && met < 0.25)) ? null : envTex, envMapIntensity: 0.7 });
     dokuAyar(src.map);
-    m.userData.c0 = new T.Color().copy(src.color || new T.Color(1, 1, 1));   // çok malzemeli koltuk: dokusuz parçaların kendi rengi korunur
+    if (!src.map) { koyuKaldir(m.color); }
+    m.userData.c0 = src.map ? new T.Color().copy(src.color || new T.Color(1, 1, 1)) : m.color.clone();   // çok malzemeli koltuk: dokusuz parçaların kendi rengi korunur
     m.userData.pal = { value: new T.Color(1, 1, 1) }; m.userData.pk = { value: 1 }; m.userData.rec = { value: 0 };
     m.customProgramCacheKey = function () { return 'koltuk'; };
     m.onBeforeCompile = function (sh) {
@@ -824,11 +828,14 @@ function koltukIc() {
       }
       var key = m.uuid;
       if (!ayni[key]) {
+        /* model=yeni: duvar, raf, arka pano gibi pişmiş parçaların dokusu emissiveTexture'da, temel renk siyah. Doku renk haritası olarak kullanılır (yoksa kabin kapkara) */
+        if (TO && m.emissiveMap && !m.map) { m.map = m.emissiveMap; m.color = new T.Color(1, 1, 1); }
         var lamb = /^ic_(lamba|monitor_tavan|asili_ekran)/.test(tn), met = Math.min(m.metalness || 0, 0.8);
         var rg = m.roughness == null ? 0.7 : m.roughness; if (m.map && !met) rg = Math.max(rg, 0.8); rg = Math.min(Math.max(rg, 0.3), 1);
         var b = (LOW && !lamb && met < 0.25 && rg >= 0.6) ? new T.MeshLambertMaterial({ map: m.map || null, color: m.map ? 0xffffff : (m.color ? m.color.clone() : 0x222222), side: T.DoubleSide }) :
           new T.MeshStandardMaterial({ map: m.map || null, color: m.map ? 0xffffff : (m.color ? m.color.clone() : 0x222222), side: T.DoubleSide,
           roughness: rg, metalness: met, envMap: (!LOW || met > 0.25) ? envTex : null, envMapIntensity: 0.55 });
+        if (!b.map) koyuKaldir(b.color);
         if (lamb) { b.emissive = new T.Color(0.28, 0.27, 0.25); b.emissiveMap = m.map || null; b.emissiveIntensity = 1; }
         dokuAyar(b.map); dokuAyar(b.emissiveMap);
         kesitYama(b, (b.map ? 'icDoku' : 'icDuz') + (lamb ? 'Lamba' : '')); litEk(b, lamb);
