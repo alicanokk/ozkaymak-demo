@@ -10,6 +10,7 @@
 <script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu')document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
 <link rel="stylesheet" href="ortak.css">
 <link rel="stylesheet" href="ozet-ek.css">
+<link rel="stylesheet" href="oteller.css?v=20261207otel3">
 <style>
   .onay { text-align: center; padding: 8px 0 28px; }
   .onay .tik { width: 64px; height: 64px; border-radius: 50%; background: #dff0e7; color: var(--basari); display: grid; place-items: center; margin: 0 auto 14px; }
@@ -105,6 +106,7 @@
     <p class="bilet-not">Bu bileti daha sonra PNR ve telefonunla <a href="sorgula.html">E-bilet sorgula</a> sayfasından yeniden açabilirsin.</p>
   </div>
   <div class="kartlar" id="kartlar"></div>
+  <div id="ot-bolum" style="max-width:920px;margin:0 auto"></div>
   <div id="plan"></div>
   <section class="odenen" id="odenen" aria-label="Ödenen tutar"></section>
   <div class="eylemler">
@@ -124,6 +126,7 @@
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js"></script>
 <script src="ortak.js?v=20261207ht"></script>
+<script src="oteller.js?v=20261207otel3"></script>
 <script>
 (function () {
   var T = window.Ozk, e = T.esc;
@@ -174,6 +177,8 @@
       '</div></article>';
   });
   document.getElementById('kartlar').innerHTML = h;
+  /* 2026-12-07 Alican: bilet alındı, varışta Özkaymak oteli varsa konaklama önerisi */
+  if (window.OzkOtel) document.getElementById('ot-bolum').innerHTML = window.OzkOtel.bolumHtml(u.nereye, { tarihYazi: T.tarihYaz(u.tarih).split(',')[0] });
 
   /* QR benzeri desen: 25x25, üç köşe konum işareti + tohumlu hücreler (gerçek kod değil) */
   document.querySelectorAll('canvas.qr').forEach(function (c) {

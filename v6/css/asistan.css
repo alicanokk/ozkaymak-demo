@@ -89,3 +89,19 @@ html[data-tema="acik"] .as-form input::placeholder { color: #5a6378; }
 html[data-tema="acik"] .as-form input:focus { border-color: #2d4191; }
 /* menü açılınca açık asistan paneli de gizlenir */
 .menu-acik .as-panel { opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; }
+/* 2026-12-07 Alican: varışta Özkaymak otelleri (konaklama önerisi) */
+.as-oteller { align-self: stretch; display: flex; flex-direction: column; gap: 8px; }
+.as-otel { display: flex; gap: 12px; padding: 10px; border-radius: 16px; background: rgba(255,179,107,.1); border: 1px solid rgba(255,179,107,.35); }
+.as-otel img { width: 72px; height: 72px; flex: none; border-radius: 12px; object-fit: cover; }
+.as-otel-yazi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.as-otel-yazi b { font-size: 14.5px; line-height: 1.3; }
+.as-otel-yazi > span { color: #b8c0d6; }
+.as-otel-eylem { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.as-otel-eylem a { padding: 7px 12px; border-radius: 999px; background: #ffb36b; color: #0d1226; font-weight: 700; font-size: 13px; text-decoration: none; }
+.as-otel-eylem a:hover { background: #ffc58c; }
+.as-otel-eylem a.ikincil { background: transparent; color: #eef1f8; border: 1px solid rgba(255,255,255,.28); }
+.as-otel-eylem a.ikincil:hover { background: rgba(255,255,255,.08); }
+.as-otel-eylem a:focus-visible { outline: 2px solid #ffb36b; outline-offset: 2px; }
+html[data-tema="acik"] .as-otel { background: #fff6ec; border-color: #f0b77d; }
+html[data-tema="acik"] .as-otel-yazi > span { color: #5a6378; }
+html[data-tema="acik"] .as-otel-eylem a.ikincil { color: #0d1226; border-color: rgba(13,18,38,.25); }
