@@ -1,7 +1,7 @@
 // v6 · 03 Türkiye haritası. Kaydırınca düz harita 3D yükselir; bir kalkış şehrine dokununca oradan çıkan hatlar ışık çizgisi olarak yayılır, ikinci dokunuş varışı seçer.
 // Veri: ../../veri/harita.json (Özkaymak sefer arama servisi, 02.12.2026 tek gün). Sefer sayısı ve süre yalnız veriden; süre verisi yoksa yazılmaz.
 // WebGL bölüm görünür olunca başlar; WebGL yoksa (ya da ?harita=2d) 2D SVG yedek.
-import { haritaVerisi, sehirBul, egriYol, svgEl, esc, sade, biletAdresi } from './ortak.js?v=20261202162035';
+import { haritaVerisi, sehirBul, egriYol, svgEl, esc, sade, biletAdresi } from './ortak.js?v=20261207tema';
 
 const kok = document.getElementById('03-harita');
 if (kok) basla();
@@ -246,7 +246,7 @@ function basla() {
   async function webglMotor() {
     { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('webgl yok'); }   // yoksa three hiç yüklenmez
     const THREE = await import('three');
-    const { mergeGeometries } = await import('../../premium/vendor/BufferGeometryUtils.js?v=20261202162035');
+    const { mergeGeometries } = await import('../../premium/vendor/BufferGeometryUtils.js?v=20261207tema');
     const telefon = dar() || matchMedia('(pointer: coarse)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: !telefon, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, telefon ? 1.5 : 2));

@@ -53,3 +53,9 @@
 
 /* 2026-12-07 Alican: «arkadaki yolu kaldır» — yol zemini gizli, ışık kalıyor */
 .a02-sahne { display: none; }
+
+/* 2026-12-07 e-bilet: arama formunun altında PNR ile sorgu bağlantısı */
+.a02-ebilet { margin: 14px 0 0; }
+.a02-ebilet a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #b4bdd3; text-decoration: underline; text-decoration-color: rgba(180,189,211,.4); text-underline-offset: 4px; transition: color .25s var(--v6-yumusak), text-decoration-color .25s var(--v6-yumusak); }
+.a02-ebilet a:hover { color: #fff; text-decoration-color: currentColor; }
+.a02-ebilet a:focus-visible { outline: 3px solid var(--v6-safak); outline-offset: 2px; border-radius: 6px; }

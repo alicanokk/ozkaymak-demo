@@ -69,6 +69,34 @@ export const IKON = {
   yol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>',
 };
 
+// ---------- Tema (açık/koyu). Varsayılan koyu; tercih localStorage 'ozk-tema' ('acik'|'koyu'), düz metin (JSON değil: bilet sayfalarındaki betikle ortak). ----------
+const TEMA_ANAHTAR = 'ozk-tema';
+const IKON_GUNES = '<svg class="tema-gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const IKON_AY = '<svg class="tema-ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+const temaOku = () => { try { return localStorage.getItem(TEMA_ANAHTAR); } catch { return null; } };
+function temaUygula(t) {
+  const acik = t === 'acik', r = document.documentElement;
+  if (t === 'acik' || t === 'koyu') r.setAttribute('data-tema', t); else r.removeAttribute('data-tema');
+  const m = $('meta[name="theme-color"]'); if (m) m.content = acik ? '#ffffff' : '#0b1430';
+  $$('[data-tema-dugme]').forEach((b) => {
+    const y = acik ? 'Koyu temaya geç' : 'Açık temaya geç';
+    b.setAttribute('aria-label', y); b.title = y; b.setAttribute('aria-pressed', String(acik));
+  });
+}
+function temaKur() {
+  temaUygula(temaOku());
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-tema-dugme]')) return;
+    const yeni = document.documentElement.getAttribute('data-tema') === 'acik' ? 'koyu' : 'acik';
+    try { localStorage.setItem(TEMA_ANAHTAR, yeni); } catch {}
+    const r = document.documentElement;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { r.classList.add('tema-geciyor'); setTimeout(() => r.classList.remove('tema-geciyor'), 400); }
+    temaUygula(yeni);
+  });
+  addEventListener('storage', (e) => { if (e.key === TEMA_ANAHTAR) temaUygula(e.newValue); });   // başka sekme
+  addEventListener('pageshow', (e) => { if (e.persisted) temaUygula(temaOku()); });              // geri tuşu (bfcache)
+}
+
 // ---------- Üst menü ----------
 const BIL = (y) => new URL(y, SATIS).href;
 const MENU = [
@@ -77,7 +105,7 @@ const MENU = [
   { ad: 'Filo', ana: '#filo' },
   { ad: 'Kurumsal', ana: '#kurumsal' },
   null,
-  { ad: 'Biletim', url: BIL('bilet.html') },
+  { ad: 'Biletim', url: BIL('sorgula.html') },
   { ad: 'Oteller', ana: '#s07-oteller' },
   { ad: 'İletişim', ana: '#09-alt' },
 ];
@@ -95,7 +123,7 @@ function ustHtml(anaSayfa, aktif) {
   <a class="logo" href="${anaSayfa ? '#yolculuk' : '#02-acilis'}" aria-label="Özkaymak ana sayfa"><img src="${adres('img/ozkaymak_logo.png')}" alt="Özkaymak" width="135" height="27"></a>
   <nav class="menu" aria-label="Ana menü">${menu}</nav>
   <div class="ust-sag">
-    <span class="uye-bag" aria-hidden="true" style="visibility:hidden">${IKON.uye}</span>
+    <button type="button" class="tema-dugme" data-tema-dugme aria-label="Açık temaya geç" aria-pressed="false" title="Açık temaya geç">${IKON_GUNES}${IKON_AY}</button>
     <a class="dugme dugme-kucuk bilet-baglanti" href="${anaSayfa ? '#bilet' : biletAdresi()}">Bilet al</a>
     <button type="button" class="menu-dugme" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu"><span></span></button>
   </div>
@@ -115,7 +143,7 @@ function altHtml(anaSayfa) {
     <h2>Yolculuğun burada<br><em>başlıyor.</em></h2>
     <div class="dugmeler">
       <a class="dugme bilet-baglanti" href="${anaSayfa ? '#bilet' : biletAdresi()}">Bilet al</a>
-      <a class="dugme ikincil" href="${BIL('bilet.html')}">Biletimi bul</a>
+      <a class="dugme ikincil" href="${BIL('sorgula.html')}">Biletimi bul</a>
     </div>
   </div>
   <div class="alt-izgara">
@@ -131,7 +159,7 @@ function altHtml(anaSayfa) {
         <li><a href="#04-yht">YHT aktarmalı yolculuk</a></li>
         <li><a href="#08-deneyim">Kabin ve koltuk</a></li>
         <li><a href="#s07-oteller">Oteller</a></li>
-        <li><a href="${BIL('bilet.html')}">Biletim</a></li>
+        <li><a href="${BIL('sorgula.html')}">Biletim</a></li>
       </ul>
     </div>
     <div>
@@ -260,6 +288,7 @@ export function ustAltKur({ anaSayfa = false } = {}) {
     const logo = $('.logo', ust);
     if (logo) logo.after(d); else ust.prepend(d);
   }
+  temaKur();
   cerezKur();
   biletBaglantilari();
   gozle();

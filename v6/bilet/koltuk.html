@@ -2425,8 +2425,8 @@ function koltukIc() {
     h += '<span class="gn-rozet ' + g.tur + '">' + EKI.gunes + Ozk.esc(g.baslik) + '</span>';
     h += '<p><b>' + Ozk.esc(U.nereden) + ' → ' + Ozk.esc(U.nereye) + '</b>, ' + Ozk.esc(Ozk.tarihYaz(GUNES.tarih)) + ' ' + Ozk.esc(U.kalkis) + '. ';
     if (GUNES.gunesteki) {
-      h += 'Güneş yolculuğun yaklaşık %' + pay + '\'inde ' + TARAF_AD[GUNES.gunesteki] + ' vurur.</p>';
-      h += '<p class="oneri">' + (g.tur === 'sicak' ? 'Gölge istersen ' + TARAF_AD[GUNES.oneri] + ' seç. Manzara ve güneş seviyorsan burası tam yeri.' : 'Bu koltuk güneşe karşı tarafta; yolculuk boyunca serin kalır.') + '</p>';
+      h += 'Güneş yolculuk boyunca yaklaşık %' + pay + ' oranında ' + TARAF_AD[GUNES.gunesteki].replace(' taraf ', ' tarafa ') + ' vurur.</p>';
+      h += '<p class="oneri">' + (g.tur === 'sicak' ? 'Gölge istersen ' + TARAF_AD[GUNES.oneri].replace(' taraf ', ' tarafı ') + ' seç. Manzara ve güneş seviyorsan burası tam yeri.' : 'Bu koltuk güneşe karşı tarafta; yolculuk boyunca serin kalır.') + '</p>';
     } else {
       h += (A.gunduzOrnekOrani === 0 ? 'Bu saatlerde güneş ufkun altında.' : 'Güneş çoğunlukla önden ya da arkadan gelir; iki taraf da benzer.') + '</p>';
     }

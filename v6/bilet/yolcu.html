@@ -7,6 +7,7 @@
 <title>Yolcu bilgileri | Özkaymak</title>
 <link rel="icon" href="../../img/ozkaymak_favicon.png">
 <link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu')document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
 <link rel="stylesheet" href="ortak.css">
 <link rel="stylesheet" href="ozet-ek.css">
 <style>
@@ -28,6 +29,7 @@
   @media (max-width: 560px) { .ek-satir { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) { .eylem-cubugu #ileri { white-space: nowrap; padding: 0 18px; flex: 1 1 auto; } }
 </style>
+<link rel="stylesheet" href="tema-koyu.css?v=20261207tema">
 </head>
 <body>
 <div data-ozk-ust></div>
@@ -58,7 +60,7 @@
 </div></main>
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js"></script>
-<script src="ortak.js"></script>
+<script src="ortak.js?v=20261207tema"></script>
 <script>
 (function () {
   var T = window.Ozk;
@@ -135,7 +137,7 @@
     if (f === 'soyad') return v ? '' : 'Soyadı boş bırakma.';
     if (f === 'dogum') return v ? '' : 'Doğum tarihini seç.';
     if (f === 'eposta') return !v ? 'E-posta gerekli.' : EPOSTA.test(v) ? '' : 'E-posta biçimi geçersiz (ornek@adres.com).';
-    if (f === 'tel') return v.replace(/\D/g, '').length >= 10 ? '' : 'Telefon numarası eksik görünüyor.';
+    if (f === 'tel') return T.telGecerli(T.telTemizle(v)) ? '' : 'Telefon numarası 05xx xxx xx xx biçiminde olmalı.';
     return '';
   }
   yer.addEventListener('input', function (ev) {
