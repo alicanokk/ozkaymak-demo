@@ -1,0 +1,50 @@
+.y04-bolum{background:linear-gradient(180deg,var(--v6-gece),var(--v6-lacivert) 60%,var(--v6-gece));overflow:hidden;isolation:isolate}
+.y04-fon{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.13;z-index:-1;mask-image:linear-gradient(180deg,transparent,#000 40%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,transparent)}
+.y04-bas{margin-bottom:clamp(40px,6vw,80px)}
+.y04-bas .v6-h2 em{font-style:normal;color:var(--v6-safak)}
+.y04-bas .v6-govde{margin-top:24px}
+.y04-izgara{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.y04-harita{margin:0}
+.y04-svg{width:100%;height:auto;max-height:80vh;display:block;overflow:visible}
+.y04-kara path{fill:#16224a;stroke:#2b3b7a;stroke-width:1}
+.y04-deniz{font-size:9px;letter-spacing:.4em;fill:#3a4a86;font-weight:700}
+.y04-iz{stroke-width:3.2}
+.y04-iz--tren{stroke:var(--v6-mavi-isik);filter:drop-shadow(0 0 4px #8fa6ff) drop-shadow(0 0 10px rgba(143,166,255,.7))}
+.y04-iz--ozk{stroke:var(--v6-safak);filter:drop-shadow(0 0 4px #ffb36b) drop-shadow(0 0 10px rgba(255,179,107,.6))}
+.y04-sehir circle{fill:#0b1430;stroke:#c6d0f5;stroke-width:1.6}
+.y04-sehir text{fill:#dfe5fa;font-size:10.5px;font-weight:700;font-family:Montserrat,system-ui,sans-serif;paint-order:stroke;stroke:#070b1a;stroke-width:3px}
+.y04-sehir--kucuk text{font-size:8.5px;font-weight:600;fill:#9aa6cf}
+.y04-sehir--o{transition:opacity .5s}
+.y04-sehir--o circle{stroke:var(--v6-safak)}
+.y04-sehir--varis circle{fill:var(--v6-safak)}
+.y04-sehir--konya .y04-ic{fill:#fff;stroke:none}
+.y04-sehir--konya .y04-nokta{stroke:#fff}
+.y04-sehir--konya text{font-size:13px;fill:#fff}
+.y04-sehir text.y04-not{font-size:8px;fill:var(--v6-safak);letter-spacing:.14em;text-transform:uppercase}
+.y04-sehir .y04-hale{fill:rgba(255,255,255,.35);stroke:none;opacity:0;transform-box:fill-box;transform-origin:center}
+.y04-parla .y04-hale{animation:y04-nabiz 2.4s ease-out infinite}
+.y04-parla .y04-hale--2{animation-delay:1.2s}
+@keyframes y04-nabiz{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
+.y04-parla .y04-nokta{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #8fa6ff)}
+.y04-tren-nokta{fill:#fff;filter:drop-shadow(0 0 6px #8fa6ff) drop-shadow(0 0 12px #8fa6ff);opacity:0}
+.y04-otobus-nokta{fill:#fff3e2;filter:drop-shadow(0 0 6px #ffb36b) drop-shadow(0 0 12px #ffb36b);opacity:0}
+.y04-not-alt{margin-top:12px;font-size:12px;color:var(--v6-soluk)}
+.y04-adim{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.y04-adim li{display:flex;gap:18px;align-items:center;padding:20px 22px;border:1px solid var(--v6-cizgi);border-radius:16px;background:rgba(255,255,255,.03);transition:border-color .5s,background .5s,opacity .9s var(--v6-yumusak),transform .9s var(--v6-yumusak)}
+.y04-adim b{display:block;font-size:clamp(17px,1.5vw,21px);font-weight:700;letter-spacing:-.01em}
+.y04-adim span:not(.y04-no){display:block;margin-top:4px;font-size:14px;color:var(--v6-soluk)}
+.y04-no{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid currentColor}
+.y04-adim__tren .y04-no{color:var(--v6-mavi-isik)}
+.y04-adim__konya .y04-no{color:#fff}
+.y04-adim__ozk .y04-no{color:var(--v6-safak)}
+.y04-adim li.y04-aktif{background:rgba(255,255,255,.07)}
+.y04-adim__tren.y04-aktif{border-color:var(--v6-mavi-isik)}
+.y04-adim__konya.y04-aktif{border-color:#fff}
+.y04-adim__ozk.y04-aktif{border-color:var(--v6-safak)}
+.y04-konya{display:block;width:100%;height:auto;border-radius:16px;margin-top:20px;opacity:.9}
+.y04-eylem{margin-top:28px}
+.y04-eylem p{margin:14px 0 0;font-size:13px;color:var(--v6-soluk)}
+.y04-dugme{display:inline-flex;gap:10px;align-items:center;padding:16px 28px;border-radius:999px;background:var(--v6-safak);color:#1a1209;font-weight:800;text-decoration:none;transition:transform .3s,box-shadow .3s;box-shadow:0 8px 30px rgba(255,179,107,.25)}
+.y04-dugme:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(255,179,107,.4)}
+@media(max-width:900px){.y04-izgara{grid-template-columns:1fr}.y04-konya{display:none}}
+@media(prefers-reduced-motion:reduce){.y04-sehir .y04-hale{animation:none}}
