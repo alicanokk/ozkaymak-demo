@@ -106,6 +106,7 @@ const MENU = [
   { ad: 'Kurumsal', ana: '#kurumsal' },
   null,
   { ad: 'Biletim', url: BIL('sorgula.html') },
+  { ad: 'Otobüsüm nerede', url: BIL('takip.html') },
   { ad: 'Oteller', ana: '#s07-oteller' },
   { ad: 'İletişim', ana: '#09-alt' },
 ];
