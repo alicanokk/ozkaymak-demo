@@ -50,3 +50,6 @@
   .a02-kay { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .a02-plan::after, .a02-kay span { animation: none; } }
+
+/* 2026-12-07 Alican: «arkadaki yolu kaldır» — yol zemini gizli, ışık kalıyor */
+.a02-sahne { display: none; }
