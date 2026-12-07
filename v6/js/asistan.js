@@ -67,10 +67,10 @@ function tarihBul(t) {
   let m = t.match(/\b(\d{1,2}) ?(?:i|si|u|su|ü|nci|inci|unda|inde|sinde|ında)? ?(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)/);
   if (m) {
     const g = +m[1], ay = AYLAR.indexOf(m[2]);
-    if (g >= 1 && g <= 31) { const b = bugun(); let d = new Date(b.getFullYear(), ay, g); if (d < b) d = new Date(b.getFullYear() + 1, ay, g); return d; }
+    if (g >= 1 && g <= 31) { const b = bugun(); let d = new Date(b.getFullYear(), ay, g); if (d < b) d = new Date(b.getFullYear() + 1, ay, g); if (d.getDate() !== g) return null; return d; }
   }
   m = t.match(/\bayin (\d{1,2})/);
-  if (m) { const g = +m[1], b = bugun(); if (g >= 1 && g <= 31) { let d = new Date(b.getFullYear(), b.getMonth(), g); if (d < b) d = new Date(b.getFullYear(), b.getMonth() + 1, g); return d; } }
+  if (m) { const g = +m[1], b = bugun(); if (g >= 1 && g <= 31) { let d = new Date(b.getFullYear(), b.getMonth(), g); if (d < b) d = new Date(b.getFullYear(), b.getMonth() + 1, g); if (d.getDate() !== g) return null; return d; } }
   const sira = [...GUNLER].map((g, i) => [g, i]).sort((a, b) => b[0].length - a[0].length);
   for (const [g, i] of sira) {
     if (new RegExp('\\b' + g + '(ya|ye|a|e|si|ki|gunu)?\\b').test(t)) {
@@ -88,8 +88,8 @@ const tarihSoyle = (d) => { const f = gunFarki(d); return (f === 0 ? 'bugün, ' 
 
 // ---------- niyet ----------
 const NIYET = [
-  ['pnr', /\b(pnr|e ?bilet|biletimi|bilet sorgula|biletim|rezervasyon|bilet kodu|bilet no)/],
   ['iptal', /\b(iptal|iade|ertele|degistir|acik bilet|vazgec)/],
+  ['pnr', /\b(pnr|e ?bilet|biletimi|bilet sorgula|biletim|rezervasyon|bilet kodu|bilet no)/],
   ['bagaj', /\b(bagaj|valiz|bavul|esya)/],
   ['evcil', /\b(kedi|kopek|evcil|hayvan)/],
   ['yht', /\b(tren|yht|aktarma)/],
@@ -99,7 +99,7 @@ const NIYET = [
   ['fiyat', /\b(fiyat|ucret|kac para|kac lira|ne kadar|indirim)/],
   ['sefer', /\b(sefer|saat|kacta|ne zaman|kalkis|bilet al|bilet|yolculuk|gitmek|gidecegim|donus)/],
   ['tesekkur', /\b(tesekkur|sagol|sag ol|eyvallah)/],
-  ['selam', /\b(merhaba|selam|iyi gunler|alo)\b/],
+  ['selam', /\b(merhaba|selam|gunaydin|iyi gunler|iyi aksamlar|alo\b)/],
 ];
 const niyetBul = (t) => (NIYET.find(([, re]) => re.test(t)) || [null])[0];
 
@@ -195,7 +195,7 @@ function sesSec() {
   if (!SENTEZ) return;
   const l = SENTEZ.getVoices().filter((v) => /^tr/i.test(v.lang)).sort((a, b) => sesPuani(b) - sesPuani(a));
   trSes = l[0] || null;
-  if (SES_TERCIH === null) { sesAcik = !!trSes && sesPuani(trSes) >= 1; sesDugmesi(); }
+  if (localStorage.getItem('ozk-asistan-ses') === null) { sesAcik = !!trSes && sesPuani(trSes) >= 1; sesDugmesi(); }
 }
 function sesDugmesi() { if (sesBtn) { sesBtn.setAttribute('aria-pressed', String(sesAcik)); sesBtn.innerHTML = sesAcik ? IK.ses : IK.sessiz; } }
 if (SENTEZ) { sesSec(); SENTEZ.addEventListener?.('voiceschanged', sesSec); }
@@ -210,6 +210,7 @@ function konus(metin, sonraDinle) {
 }
 function dinle() {
   if (!SR || dinliyor) return;
+  clearTimeout(gitZaman);
   if (SENTEZ) SENTEZ.cancel();
   tanima = new SR(); tanima.lang = 'tr-TR'; tanima.interimResults = true; tanima.maxAlternatives = 1; tanima.continuous = false;
   let son = '';
@@ -219,13 +220,14 @@ function dinle() {
     durum.textContent = (son + ara) ? '«' + (son + ara) + '»' : 'Dinliyorum…';
   };
   tanima.onerror = (e) => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') durum.textContent = 'Mikrofon izni yok. Yazarak da sorabilirsin.';
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') durum.textContent = 'Mikrofon izni yok. Adres çubuğundan izin ver ya da yazarak sor.';
     else if (e.error === 'no-speech') durum.textContent = 'Ses gelmedi. Tekrar dokun ya da yaz.';
     else durum.textContent = 'Ses alınamadı. Yazarak da sorabilirsin.';
   };
   tanima.onend = () => {
     dinliyor = false; kok.classList.remove('as-dinliyor'); mik.setAttribute('aria-label', 'Konuşmak için dokun');
     if (son.trim()) { durum.textContent = ''; sonGirdiSes = true; isle(son.trim()); }
+    else if (durum.textContent === 'Dinliyorum…') durum.textContent = '';
   };
   try { tanima.start(); } catch (_) { return; }
   dinliyor = true; kok.classList.add('as-dinliyor'); mik.setAttribute('aria-label', 'Dinlemeyi bitir'); durum.textContent = 'Dinliyorum…';
@@ -242,20 +244,21 @@ function isle(ham) {
   const tarih = tarihBul(t);
   const niyet = niyetBul(t);
 
-  if (niyet === 'pnr' && !sehirler.length) {
+  if (niyet === 'pnr') {
     bot('E-biletini PNR kodun ve telefon numaranla hemen bulabilirsin.', ['Bilet al', 'Canlı destek'],
       { html: `E-biletini PNR kodun ve telefon numaranla hemen bulabilirsin. <a href="${SAYFA}sorgula.html">E-biletimi bul →</a>` });
     return;
   }
-  if (!sehirler.length) {
+  {
     const bilinmeyen = ham.match(/([A-ZÇĞİÖŞÜ][a-zçğıöşü]+)['’](ya|ye|a|e|dan|den|tan|ten)\b/);
-    if (bilinmeyen) {
+    if (bilinmeyen && !SEHIR.some((s) => s.k === katla(bilinmeyen[1])) && !/ozkaymak/.test(katla(bilinmeyen[1]))) {
       const yon = /^(d|t)/.test(bilinmeyen[2]) ? 'nereden' : 'nereye';
+      rotaGuncelle(sehirler.filter((x) => x.rol !== yon), tarih);
       durumu[yon] = null;
       return bot(`${bilinmeyen[1]} hat listemizde görünmüyor. ${yon === 'nereden' ? 'Nereden yola çıkacaksın?' : 'Nereye gideceksin?'} Çağrı merkezimiz de yardımcı olur.`, yon === 'nereden' ? ['Konya', 'Ankara', 'İstanbul', 'İzmir'] : ['Ankara', 'İstanbul', 'Antalya', 'Canlı destek'], { sor: true });
     }
   }
-  if (sehirler.length || tarih) { rotaGuncelle(sehirler, tarih); return rotaIlerle(); }
+  if ((sehirler.length || tarih) && !['otel', 'iptal', 'pnr', 'bagaj', 'evcil', 'canli'].includes(niyet)) { rotaGuncelle(sehirler, tarih); return rotaIlerle(); }
   switch (niyet) {
     case 'iptal': return bot('E-bilet kalkıştan 3 saat öncesine kadar iptal edilebilir. Açık bilet 6 ay geçerlidir. İptal için çağrı merkezimiz yardımcı olur.', ['E-biletimi bul', 'Canlı destek', 'Bilet al']);
     case 'bagaj': return bot('Bilet alırken yolcu bilgilerinden sonra ek bagaj ekleyebilirsin. Ayrıntı için çağrı merkezimize sorabilirsin.', ['Bilet al', 'Canlı destek']);
@@ -272,7 +275,6 @@ function isle(ham) {
     case 'selam': return bot('Merhaba! Nereden nereye yolculuk yapacaksınız?', ornekRotalar(), { sor: true });
     case 'sefer': return rotaIlerle();
   }
-  if (/^(sefer saatleri|bilet al)$/.test(t)) return rotaIlerle();
   bot('Tam anlayamadım. Şöyle diyebilirsin: «Konya\'dan Ankara\'ya yarın».', HIZLI_ILK, { sor: true });
 }
 function ornekRotalar() { return ['Konya → Ankara', 'Konya → İstanbul', 'Ankara → Antalya', 'İzmir → Konya']; }

@@ -87,3 +87,5 @@ html[data-tema="acik"] .as-hizli button:hover { background: rgba(13,18,38,.05); 
 html[data-tema="acik"] .as-form input { background: #f6f7fb; color: #0d1226; border-color: rgba(13,18,38,.16); }
 html[data-tema="acik"] .as-form input::placeholder { color: #5a6378; }
 html[data-tema="acik"] .as-form input:focus { border-color: #2d4191; }
+/* menü açılınca açık asistan paneli de gizlenir */
+.menu-acik .as-panel { opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; }
