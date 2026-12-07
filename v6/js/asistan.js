@@ -107,7 +107,9 @@ const niyetBul = (t) => (NIYET.find(([, re]) => re.test(t)) || [null])[0];
 // ---------- arayüz ----------
 const HIZLI_ILK = ['Bilet al', 'Sefer saatleri', 'E-biletimi bul', 'Otobüsüm nerede', 'Bilet iptali', 'Bagaj', 'Canlı destek'];
 let kok, akis, hizli, durum, girdi, mik, sesBtn;
-const SES_TERCIH = localStorage.getItem('ozk-asistan-ses'); // '1' / '0' / null (seçilmedi)
+const depoOku = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+const depoYaz = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* depolama kapalı: tercih bu sayfada kalır */ } };
+const SES_TERCIH = depoOku('ozk-asistan-ses'); // '1' / '0' / null (seçilmedi)
 let sesAcik = SES_TERCIH !== '0'; // varsayılan açık; kullanıcı kapattıysa ('0') saygı görür
 let tanima = null, dinliyor = false, sonGirdiSes = false, gitZaman = null;
 const durumu = { nereden: null, nereye: null, tarih: null };
@@ -143,7 +145,7 @@ function kur() {
   p.querySelector('.as-kapat').addEventListener('click', () => kapat(d));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('as-acik')) kapat(d); });
   sesBtn.addEventListener('click', () => {
-    sesAcik = !sesAcik; localStorage.setItem('ozk-asistan-ses', sesAcik ? '1' : '0');
+    sesAcik = !sesAcik; depoYaz('ozk-asistan-ses', sesAcik ? '1' : '0');
     sesDugmesi();
     if (!sesAcik) { klipDur(); if (SENTEZ) SENTEZ.cancel(); }
   });
@@ -220,7 +222,7 @@ function konus(metin, sonraDinle, klip) {
   if (!sesAcik) { dinleSonra(); return; }
   if (!klip) { tarayiciKonus(metin, dinleSonra, true); return; }
   let a;
-  try { a = new Audio(new URL('../ses/asistan/' + klip + '.mp3', import.meta.url)); } catch (_) { tarayiciKonus(metin, dinleSonra, false); return; }
+  try { a = new Audio(new URL('../ses/asistan/' + klip + '.mp3?v=20261207ayca2', import.meta.url)); } catch (_) { tarayiciKonus(metin, dinleSonra, false); return; }
   calan = a;
   const dus = () => { if (calan !== a) return; calan = null; a.onended = null; a.onerror = null; tarayiciKonus(metin, dinleSonra, false); };
   a.onended = () => { if (calan === a) calan = null; dinleSonra(); };
@@ -280,8 +282,8 @@ function isle(ham) {
   }
   if ((sehirler.length || tarih) && !['otel', 'iptal', 'pnr', 'takip', 'bagaj', 'evcil', 'canli'].includes(niyet)) { rotaGuncelle(sehirler, tarih); return rotaIlerle(); }
   switch (niyet) {
-    case 'takip': return bot('Otobüsünün ya da yakınının otobüsünün nerede olduğunu PNR koduyla görebilirsin.', ['Otobüsüm nerede', 'Yolcum nerede', 'Canlı destek'],
-      { html: `Otobüsünün ya da yakınının otobüsünün nerede olduğunu PNR koduyla görebilirsin. <a href="${SAYFA}takip.html${/yolcum/.test(t) ? '?sekme=yolcum' : ''}">${/yolcum/.test(t) ? 'Yolcum nerede' : 'Otobüsüm nerede'} →</a>`, klip: 'takip' });
+    case 'takip': return bot('Otobüsünün nerede olduğunu PNR koduyla, yakınınınkini ise kalkış saatini seçerek görebilirsin.', ['Otobüsüm nerede', 'Yolcum nerede', 'Canlı destek'],
+      { html: `Otobüsünün nerede olduğunu PNR koduyla, yakınınınkini ise kalkış saatini seçerek görebilirsin. <a href="${SAYFA}takip.html${/yolcum/.test(t) ? '?sekme=yolcum' : ''}">${/yolcum/.test(t) ? 'Yolcum nerede' : 'Otobüsüm nerede'} →</a>`, klip: 'takip' });
     case 'iptal': return bot('E-bilet kalkıştan 3 saat öncesine kadar iptal edilebilir. Açık bilet 6 ay geçerlidir. İptal için çağrı merkezimiz yardımcı olur.', ['E-biletimi bul', 'Canlı destek', 'Bilet al'], { klip: 'iptal' });
     case 'bagaj': return bot('Bilet alırken yolcu bilgilerinden sonra ek bagaj ekleyebilirsin. Ayrıntı için çağrı merkezimize sorabilirsin.', ['Bilet al', 'Canlı destek'], { klip: 'bagaj' });
     case 'evcil': return bot('Evcil hayvanla yolculuk için en doğru bilgiyi çağrı merkezimiz verir.', ['Canlı destek', 'Bilet al'], { klip: 'evcil' });

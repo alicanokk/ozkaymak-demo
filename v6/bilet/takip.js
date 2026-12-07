@@ -109,7 +109,7 @@
       if (simdi < z.kalk) { durum = 'henüz kalkmadı'; if (ilkGelecek < 0) ilkGelecek = i; }
       else if (simdi < z.vars) { durum = 'şu an yolda'; if (secili < 0) secili = i; }
       else durum = 'vardı';
-      return [i, u.kalkis + ' kalkış · ' + saatYaz(z.vars) + ' varış (' + durum + ')'];
+      return [i, u.kalkis + ' kalkış · ' + saatYaz(z.vars) + (u.ertesiGun ? ' (ertesi gün)' : '') + ' varış (' + durum + ')'];
     });
     if (secili < 0) secili = ilkGelecek >= 0 ? ilkGelecek : sfListe.length - 1;
     sfSaat.innerHTML = html.map(function (x) { return secenek(String(x[0]), x[1], x[0] === secili); }).join('');
@@ -123,6 +123,8 @@
     var u = sfListe[+sfSaat.value];
     if (!sfNereden.value) { sfNereden.focus(); sfHata.textContent = 'Nereden kalktığını seç.'; return; }
     if (!sfNereye.value) { sfNereye.focus(); sfHata.textContent = 'Nereye gittiğini seç.'; return; }
+    if (sfNereden.value === sfNereye.value) { sfNereye.focus(); sfHata.textContent = 'Kalkış ve varış aynı olamaz.'; return; }
+    if (!sfListe.length) { sfNereye.focus(); sfHata.textContent = 'Bu güzergâhta sefer bulunamadı. Başka bir şehir ya da gün seç.'; return; }
     if (!u) { sfSaat.focus(); sfHata.textContent = 'Kalkış saatini seç.'; sfSaat.closest('.alan').classList.add('hatali'); return; }
     sfHata.textContent = '';
     goster({ pnr: u.id, durum: { sefer: u } });
