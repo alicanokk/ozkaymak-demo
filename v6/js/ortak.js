@@ -149,7 +149,7 @@ function altHtml(anaSayfa) {
   <div class="alt-izgara">
     <div>
       <img src="${a('img/ozkaymak_logo.png')}" alt="Özkaymak" width="135" height="27" loading="lazy">
-      <p>1960'tan beri Konya'dan Türkiye'nin dört bir yanına.</p>
+      <p>1960'tan beri Türkiye'nin dört bir yanına.</p>
       <a class="magaza" href="${ILETISIM.play}" target="_blank" rel="noopener" aria-label="Özkaymak uygulaması, Google Play">${IKON.play}<span><small>Uygulamayı indir</small>Google Play</span></a>
     </div>
     <div>

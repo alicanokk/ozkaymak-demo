@@ -59,3 +59,11 @@
 .a02-ebilet a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #b4bdd3; text-decoration: underline; text-decoration-color: rgba(180,189,211,.4); text-underline-offset: 4px; transition: color .25s var(--v6-yumusak), text-decoration-color .25s var(--v6-yumusak); }
 .a02-ebilet a:hover { color: #fff; text-decoration-color: currentColor; }
 .a02-ebilet a:focus-visible { outline: 3px solid var(--v6-safak); outline-offset: 2px; border-radius: 6px; }
+
+/* 2026-12-07 Alican: «buradaki yazıların görünürlüğünü büyüt» — açılıştaki küçük yazılar büyüdü, başlık aynı */
+.a02-ic .v6-etiket { font-size: clamp(12px, calc(1.05vw + 4px), 18px); }
+.a02-alt { font-size: clamp(19px, 1.6vw, 26px); color: #d0d6e6; }
+.a02-alan span { font-size: 13px; }
+.a02-alan select, .a02-alan input { font-size: 19px; }
+.a02-ara { font-size: 19px; }
+.a02-ebilet a { font-size: 17px; color: #d0d6e6; }
