@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yolcu bilgileri | Özkaymak</title>
+<link rel="icon" href="../../img/ozkaymak_favicon.png">
+<link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="ortak.css">
+<link rel="stylesheet" href="ozet-ek.css">
+<style>
+  .yigin { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .yolcu-kart h3 { margin: 0; font-family: var(--font-baslik); font-size: 20px; }
+  .yolcu-kart .no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lacivert); color: #fff; font-size: 14px; font-weight: 700; margin-right: 10px; }
+  .yolcu-kart .tur { font-size: 13px; color: var(--gri-koyu); }
+  .ek-baslik { margin: 0 0 4px; font-family: var(--font-baslik); font-size: 22px; }
+  .ek-alt { margin: 0 0 18px; color: var(--gri-koyu); font-size: 15px; }
+  .ek-satir { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; align-items: end; padding: 14px 0; border-top: 1px solid var(--cizgi); }
+  #ek-liste .ek-satir:first-child { border-top: 0; padding-top: 0; }
+  .ek-satir .kim { font-weight: 700; grid-column: 1 / -1; }
+  .sigorta b { display: block; }
+  .sigorta small { color: var(--gri-koyu); }
+  .sigorta .fiyat { margin-left: auto; font-weight: 700; font-size: 11px; letter-spacing: .06em; color: var(--gri-koyu); align-self: center; }
+  .firma-etiket { font-size: 10px; letter-spacing: .06em; color: var(--gri-koyu); font-weight: 700; white-space: nowrap; }
+  .yolcu-kart input, .yolcu-kart select { scroll-margin-bottom: 24px; }
+  @media (max-width: 960px) { body.yaziyor .ozet { display: none; } body.yaziyor.ozetli { padding-bottom: 16px; } }
+  @media (max-width: 560px) { .ek-satir { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .eylem-cubugu #ileri { white-space: nowrap; padding: 0 18px; flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<div data-ozk-ust></div>
+<div data-ozk-adimlar="3"></div>
+<main class="sayfa"><div class="bolum">
+  <div class="sayfa-baslik" style="padding-top:0"><h1 style="margin:0 0 4px">Yolcu bilgileri</h1><p>Adları kimliğinde yazdığı gibi gir. Bu bir demo: örnek bilgiler hazır, değiştirebilirsin; hiçbir bilgi bir yere gönderilmez.</p></div>
+  <div class="sayfa-ikili" style="margin-top:20px">
+    <div class="yigin">
+      <div id="yolcular" class="yigin"></div>
+      <section class="kart" id="ekstralar">
+        <h2 class="ek-baslik">Ekstralar</h2>
+        <p class="ek-alt" id="ek-alt">İstersen ek bagaj, yol menüsü ve sigorta ekle. Fiyatlar özete anında yansır.</p>
+        <div id="ek-liste"></div>
+        <label class="secenek sigorta" style="margin-top:16px">
+          <input type="checkbox" id="sigorta">
+          <span><b>Seyahat sigortası &mdash; kapsam <span class="firma-etiket">[FİRMADAN ALINACAK]</span></b><small>Kapsam ve fiyat firmadan alınacak.</small></span>
+          <span class="fiyat" id="sigorta-fiyat"></span>
+        </label>
+      </section>
+      <div id="uyari" class="hata-kutu" role="alert" hidden></div>
+      <div class="eylem-cubugu">
+        <a class="btn btn-ikincil" href="koltuk.html">Geri</a>
+        <button class="btn btn-birincil btn-buyuk" id="ileri" type="button">Ödemeye geç</button>
+      </div>
+    </div>
+    <aside data-ozk-ozet></aside>
+  </div>
+</div></main>
+<script src="veri-ozellik.js"></script>
+<script src="ozet-ek.js"></script>
+<script src="ortak.js"></script>
+<script>
+(function () {
+  var T = window.Ozk;
+  var d = T.al(['sefer', 'koltuklar', 'yolcular', 'ekstralar']);
+  var y = d.arama.yolcu;
+  var turler = [], i;
+  for (i = 0; i < (+y.yetiskin || 0); i++) turler.push('yetiskin');
+  for (i = 0; i < (+y.cocuk || 0); i++) turler.push('cocuk');
+  for (i = 0; i < (+y.bebek || 0); i++) turler.push('bebek');
+  if (!turler.length) turler.push('yetiskin');
+  var n = turler.length;
+  var TUR_AD = { yetiskin: 'Yetişkin', cocuk: 'Çocuk (2-11 yaş)', bebek: 'Bebek (0-2 yaş)' };
+
+  var yol = (d.yolcular || []).slice(0, n);
+  while (yol.length < n) {
+    var k0 = yol.length;
+    yol.push({ tur: turler[k0], ad: 'Misafir', soyad: 'Yolcu ' + (k0 + 1), cinsiyet: 'E', dogum: turler[k0] === 'bebek' ? '2025-03-14' : turler[k0] === 'cocuk' ? '2016-06-21' : '1990-05-05', eposta: '', tel: '' });
+  }
+  yol.forEach(function (p, k) { p.tur = turler[k]; });
+  var ek = d.ekstralar || {};
+  var bagaj = [], yemek = [];
+  for (i = 0; i < n; i++) {
+    bagaj.push(+(ek.bagaj || [])[i] || 0);
+    yemek.push((ek.yemek || [])[i] || null);
+  }
+  var durum = { yolcular: yol, ekstralar: { bagaj: bagaj, yemek: yemek, sigorta: !!ek.sigorta } };
+  function kaydet() { T.yaz({ yolcular: durum.yolcular, ekstralar: durum.ekstralar }); }
+
+  var yer = document.getElementById('yolcular');
+  var e = T.esc;
+  var html = '';
+  yol.forEach(function (p, k) {
+    html += '<section class="kart yolcu-kart" data-k="' + k + '"><div class="kart-baslik"><h3><span class="no">' + (k + 1) + '</span>' + (k + 1) + '. yolcu</h3><span class="tur">' + TUR_AD[p.tur] + '</span></div>' +
+      '<div class="form-izgara">' +
+      '<div class="alan"><label for="ad' + k + '">Ad</label><input id="ad' + k + '" data-f="ad" autocomplete="off" value="' + e(p.ad) + '"></div>' +
+      '<div class="alan"><label for="soyad' + k + '">Soyad</label><input id="soyad' + k + '" data-f="soyad" autocomplete="off" value="' + e(p.soyad) + '"></div>' +
+      '<div class="alan"><label for="cins' + k + '">Cinsiyet</label><select id="cins' + k + '" data-f="cinsiyet"><option value="K"' + (p.cinsiyet === 'K' ? ' selected' : '') + '>Kadın</option><option value="E"' + (p.cinsiyet === 'E' ? ' selected' : '') + '>Erkek</option></select></div>' +
+      '<div class="alan"><label for="dogum' + k + '">Doğum tarihi</label><input id="dogum' + k + '" data-f="dogum" type="date" value="' + e(p.dogum) + '"></div>';
+    if (k === 0) {
+      html += '<div class="alan"><label for="eposta0">E-posta</label><input id="eposta0" data-f="eposta" type="email" autocomplete="off" value="' + e(p.eposta) + '"></div>' +
+        '<div class="alan"><label for="tel0">Telefon</label><input id="tel0" data-f="tel" type="tel" autocomplete="off" value="' + e(p.tel) + '"></div>';
+    }
+    html += '</div></section>';
+  });
+  yer.innerHTML = html;
+
+  var bagajSec = T.BAGAJ_SECENEKLERI;
+  var eh = '';
+  yol.forEach(function (p, k) {
+    var ad = e((p.ad + ' ' + p.soyad).trim() || (k + 1) + '. yolcu');
+    eh += '<div class="ek-satir" data-k="' + k + '"><div class="kim">' + ad + '</div>' +
+      '<div class="alan"><label for="bag' + k + '">Ek bagaj &mdash; hak ve seçenekler <span class="firma-etiket">[FİRMADAN ALINACAK]</span></label><select id="bag' + k + '" data-e="bagaj">' +
+      bagajSec.map(function (kg) { return '<option value="' + kg + '"' + (bagaj[k] === kg ? ' selected' : '') + '>' + (kg ? 'Ek bagaj istiyorum' : 'Ek bagaj istemiyorum') + '</option>'; }).join('') + '</select></div>' +
+      '<div class="alan"><label for="yem' + k + '">Yol menüsü &mdash; içerik <span class="firma-etiket">[FİRMADAN ALINACAK]</span></label><select id="yem' + k + '" data-e="yemek"><option value="">Menü istemiyorum</option>' +
+      T.YEMEKLER.map(function (m) { return '<option value="' + m.id + '"' + (yemek[k] === m.id ? ' selected' : '') + '>' + 'Menü istiyorum</option>'; }).join('') + '</select></div></div>';
+  });
+  document.getElementById('ek-liste').innerHTML = eh;
+  var sig = document.getElementById('sigorta');
+  sig.checked = durum.ekstralar.sigorta;
+  document.getElementById('sigorta-fiyat').textContent = '[FİRMADAN ALINACAK]';
+
+  var EPOSTA = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function alanHata(inp, mesaj) {
+    var a = inp.closest('.alan'), h = a.querySelector('.hata');
+    if (mesaj) {
+      a.classList.add('hatali');
+      if (!h) { h = document.createElement('span'); h.className = 'hata'; a.appendChild(h); }
+      h.textContent = mesaj;
+    } else { a.classList.remove('hatali'); if (h) h.remove(); }
+  }
+  function dogrula(inp) {
+    var f = inp.getAttribute('data-f'), v = inp.value.trim();
+    if (f === 'ad') return v ? '' : 'Adı boş bırakma.';
+    if (f === 'soyad') return v ? '' : 'Soyadı boş bırakma.';
+    if (f === 'dogum') return v ? '' : 'Doğum tarihini seç.';
+    if (f === 'eposta') return !v ? 'E-posta gerekli.' : EPOSTA.test(v) ? '' : 'E-posta biçimi geçersiz (ornek@adres.com).';
+    if (f === 'tel') return v.replace(/\D/g, '').length >= 10 ? '' : 'Telefon numarası eksik görünüyor.';
+    return '';
+  }
+  yer.addEventListener('input', function (ev) {
+    var inp = ev.target, kart = inp.closest('.yolcu-kart');
+    if (!kart) return;
+    var k = +kart.getAttribute('data-k'), f = inp.getAttribute('data-f');
+    durum.yolcular[k][f] = inp.value;
+    if (inp.closest('.alan').classList.contains('hatali')) alanHata(inp, dogrula(inp));
+    if (f === 'ad' || f === 'soyad') {
+      var p = durum.yolcular[k];
+      document.querySelector('#ek-liste .ek-satir[data-k="' + k + '"] .kim').textContent = (p.ad + ' ' + p.soyad).trim() || (k + 1) + '. yolcu';
+    }
+    kaydet();
+  });
+  yer.addEventListener('focusout', function (ev) { var inp = ev.target; if (inp.getAttribute && inp.getAttribute('data-f') && inp.closest('.alan')) alanHata(inp, dogrula(inp)); });
+  document.getElementById('ek-liste').addEventListener('change', function (ev) {
+    var s = ev.target, k = +s.closest('.ek-satir').getAttribute('data-k'), t = s.getAttribute('data-e');
+    if (t === 'bagaj') durum.ekstralar.bagaj[k] = +s.value || 0;
+    if (t === 'yemek') durum.ekstralar.yemek[k] = s.value || null;
+    kaydet();
+  });
+  sig.addEventListener('change', function () { durum.ekstralar.sigorta = sig.checked; kaydet(); });
+
+  document.getElementById('ileri').addEventListener('click', function () {
+    var ilk = null, uyari = document.getElementById('uyari');
+    yer.querySelectorAll('[data-f]').forEach(function (inp) {
+      var m = dogrula(inp); alanHata(inp, m);
+      if (m && !ilk) ilk = inp;
+    });
+    if (ilk) {
+      uyari.hidden = false;
+      uyari.textContent = 'Eksik ya da hatalı alanlar var. Kırmızı işaretli yerleri düzeltip tekrar dene.';
+      ilk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      ilk.focus({ preventScroll: true });
+      return;
+    }
+    uyari.hidden = true;
+    kaydet();
+    location.href = 'odeme.html';
+  });
+  /* klavye açıkken alttaki sabit toplam şeridi alanı örtmesin */
+  (function () {
+    var zam = null;
+    function alanMi(el) { return el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && el.type !== 'checkbox'; }
+    document.addEventListener('focusin', function (ev) {
+      if (!alanMi(ev.target)) return;
+      clearTimeout(zam); document.body.classList.add('yaziyor');
+      setTimeout(function () { try { ev.target.scrollIntoView({ block: 'center' }); } catch (x) {} }, 60);
+    });
+    document.addEventListener('focusout', function () {
+      clearTimeout(zam);
+      zam = setTimeout(function () { if (!alanMi(document.activeElement)) document.body.classList.remove('yaziyor'); }, 120);
+    });
+  })();
+  kaydet();
+})();
+</script>
+</body>
+</html>

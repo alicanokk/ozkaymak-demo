@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödeme | Özkaymak</title>
+<link rel="icon" href="../../img/ozkaymak_favicon.png">
+<link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="ortak.css">
+<link rel="stylesheet" href="ozet-ek.css">
+<style>
+  .yigin { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .odeme-izgara { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+  .odeme-yan { position: sticky; top: calc(var(--ust-yukseklik) + 16px); display: flex; flex-direction: column; gap: 16px; }
+  .ucus-rota { display: flex; align-items: center; gap: 16px; }
+  .ucus-rota .kod { font-family: var(--font-baslik); font-size: 30px; font-weight: 700; line-height: 1; }
+  .ucus-rota .kod.uzun { font-size: 22px; overflow-wrap: anywhere; }
+  .ucus-rota .sehir { display: block; font-size: 13px; color: var(--gri-koyu); margin-top: 4px; }
+  .ucus-rota .cizgi { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--gri) 0 6px, transparent 6px 12px); position: relative; min-width: 40px; }
+  .ucus-rota .cizgi::after { content: ''; position: absolute; left: 50%; top: -5px; width: 12px; height: 12px; transform: translateX(-50%); background: var(--beyaz); border: 3px solid var(--mercan); border-radius: 50%; }
+  .ucus-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; color: var(--gri-koyu); font-size: 14.5px; }
+  .ucus-meta b { color: var(--lacivert); }
+  .yolcu-satir { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--cizgi); font-size: 15px; }
+  .yolcu-satir:first-of-type { border-top: 0; }
+  .yolcu-satir small { color: var(--gri-koyu); display: block; }
+  .yolcu-satir .sag { text-align: right; font-weight: 700; }
+  .fiyat-satir { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--cizgi); font-size: 15px; }
+  .fiyat-satir:first-of-type { border-top: 0; }
+  .fiyat-satir span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fiyat-toplam { display: flex; justify-content: space-between; align-items: baseline; padding-top: 16px; margin-top: 6px; border-top: 2px solid var(--lacivert); font-weight: 700; }
+  .fiyat-toplam strong { font-family: var(--font-baslik); font-size: 28px; }
+  .demo-kutu { background: var(--lacivert); color: var(--krem); border-radius: 14px; padding: 16px 18px; border-left: 5px solid var(--mercan-on); }
+  .demo-kutu b { display: block; font-family: var(--font-baslik); font-size: 18px; margin-bottom: 4px; }
+  .demo-kutu p { margin: 0; font-size: 14.5px; opacity: .88; }
+  .yukleniyor { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; background: rgba(33, 57, 106, .86); color: var(--krem); text-align: center; padding: 24px; }
+  .yukleniyor.goster { display: grid; }
+  .donen { width: 64px; height: 64px; border-radius: 50%; border: 5px solid rgba(242, 242, 242, .2); border-top-color: var(--mercan-on); margin: 0 auto 20px; animation: don 0.9s linear infinite; }
+  .yukleniyor p { margin: 0; font-family: var(--font-baslik); font-size: 22px; }
+  .yukleniyor small { display: block; margin-top: 6px; opacity: .7; }
+  @keyframes don { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .donen { animation-duration: 3s; } }
+  @media (max-width: 960px) { .odeme-izgara { grid-template-columns: minmax(0, 1fr); } .odeme-yan { position: static; } }
+  @media (max-width: 560px) { .ucus-rota .kod { font-size: 24px; } .ucus-rota .kod.uzun { font-size: 18px; } }
+</style>
+</head>
+<body>
+<div data-ozk-ust></div>
+<div data-ozk-adimlar="4"></div>
+<main class="sayfa"><div class="bolum">
+  <div class="sayfa-baslik" style="padding-top:0"><h1 style="margin:0 0 4px">Ödeme</h1><p>Son bir bakış at, sonra rezervasyonu tamamla.</p></div>
+  <div class="odeme-izgara" style="margin-top:20px">
+    <div class="yigin">
+      <section class="kart" id="ucus"></section>
+      <section class="kart" id="yolcular"></section>
+      <section class="kart" id="fiyat"></section>
+    </div>
+    <aside class="odeme-yan">
+      <div class="kart kart-koyu" style="text-align:center">
+        <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Ödenecek tutar</div>
+        <div id="yan-toplam" style="font-family:var(--font-baslik);font-size:34px;font-weight:700;margin:4px 0 0"></div>
+      </div>
+      <div class="demo-kutu"><b>Demo: ödeme alınmaz</b><p>Kart bilgisi istenmez ve hiçbir yere gönderilmez. Butona basınca örnek bir rezervasyon kodu üretilir.</p></div>
+      <button class="btn btn-birincil btn-buyuk btn-tam" id="tamamla" type="button">Ödemeyi tamamla</button>
+      <a class="btn btn-ikincil btn-tam" href="yolcu.html">Geri dön</a>
+    </aside>
+  </div>
+  <div id="plan" style="margin-top:28px"></div>
+</div></main>
+<div class="yukleniyor" id="yukleniyor" role="status" aria-live="polite"><div><div class="donen"></div><p>Rezervasyonun hazırlanıyor</p><small>Demo: gerçek ödeme yapılmıyor</small></div></div>
+<script src="veri-ozellik.js"></script>
+<script src="ozet-ek.js"></script>
+<script src="ortak.js"></script>
+<script>
+(function () {
+  var T = window.Ozk, e = T.esc;
+  var d = T.al(['sefer', 'koltuklar', 'yolcular', 'ekstralar']);
+  var u = d.sefer, A = T.sehir(u.nereden) || {}, B = T.sehir(u.nereye) || {};
+  var TUR = { yetiskin: 'Yetişkin', cocuk: 'Çocuk', bebek: 'Bebek' };
+
+  document.getElementById('ucus').innerHTML =
+    '<div class="kart-baslik"><h2 style="font-size:22px">Sefer</h2><span class="rozet">Tek yön</span></div>' +
+    '<div class="ucus-rota"><div><span class="kod' + (u.nereden.length > 8 ? ' uzun' : '') + '">' + e(u.nereden) + '</span><span class="sehir">' + e(A.ad || '') + '</span></div><div class="cizgi"></div><div style="text-align:right"><span class="kod' + (u.nereye.length > 8 ? ' uzun' : '') + '">' + e(u.nereye) + '</span><span class="sehir">' + e(B.ad || '') + '</span></div></div>' +
+    '<div class="ucus-meta"><span><b>' + e(u.no) + '</b></span><span>' + e(u.otobus) + '</span><span>' + e(T.tarihYaz(u.tarih)) + '</span><span>' + e(u.kalkis) + ' &ndash; ' + e(u.varis) + (u.ertesiGun > 0 ? ' (+1)' : '') + '</span><span>' + e(T.sureYaz(u.sure)) + '</span></div>';
+
+  if (window.OzkEk) document.getElementById('plan').innerHTML = window.OzkEk.planHtml(d).replace('class="ek-plan-kart"', 'class="ek-plan-kart ek-tam"');
+
+  var yh = '<div class="kart-baslik"><h2 style="font-size:22px">Yolcular</h2></div>';
+  d.yolcular.forEach(function (y, i) {
+    var k = d.koltuklar.filter(function (x) { return x.yolcu === i; })[0];
+    yh += '<div class="yolcu-satir"><span>' + e((y.ad + ' ' + y.soyad).trim()) + '<small>' + (TUR[y.tur] || '') + '</small></span><span class="sag">' + (k ? 'Koltuk ' + e(k.koltuk) : (y.tur === 'bebek' ? 'Kucakta' : 'Koltuk seçilmedi')) + '</span></div>';
+  });
+  document.getElementById('yolcular').innerHTML = yh;
+
+  var t = T.toplam(d);
+  var fh = '<div class="kart-baslik"><h2 style="font-size:22px">Fiyat dökümü</h2></div>';
+  t.satirlar.forEach(function (s) { fh += '<div class="fiyat-satir"><span>' + e(s.ad) + '</span><span>' + T.tutarYaz(s.tutar) + '</span></div>'; });
+  fh += '<div class="fiyat-toplam"><span>Toplam</span><strong>' + T.tl(t.toplam) + '</strong></div>' +
+    '<p style="margin:12px 0 0;font-size:13px;color:var(--gri-koyu)">Tutarlar örnektir.</p>';
+  document.getElementById('fiyat').innerHTML = fh;
+  document.getElementById('yan-toplam').textContent = T.tl(t.toplam);
+
+  var btn = document.getElementById('tamamla'), kilit = false;
+  btn.addEventListener('click', function () {
+    if (kilit) return;
+    kilit = true;
+    btn.setAttribute('aria-disabled', 'true');
+    document.getElementById('yukleniyor').classList.add('goster');
+    setTimeout(function () {
+      var pnr = T.pnrUret(JSON.stringify(d.yolcular) + u.id + Date.now());
+      T.yaz({ pnr: pnr });
+      location.href = 'bilet.html';
+    }, 2000);
+  });
+})();
+</script>
+</body>
+</html>
