@@ -1,7 +1,8 @@
-// v6 · 03 Türkiye haritası. Kaydırınca düz harita 3D yükselir; bir kalkış şehrine dokununca oradan çıkan hatlar ışık çizgisi olarak yayılır, ikinci dokunuş varışı seçer.
+// v6 · 03 Türkiye haritası. Kaydırınca düz harita 3D yükselir. Önce «Nereden yola çıkıyorsun?»: hiçbir şehir seçili değil, yalnız kalkış şehirleri küçük ışık noktası.
+// Kalkış seçilince oradan çıkan hatlar ışık çizgisi olarak yayılır (origin null iken motorlar hat çizmez); varış seçilince tek güzergâh öne çıkar ve açılış formu da dolar.
 // Veri: ../../veri/harita.json (Özkaymak sefer arama servisi, 02.12.2026 tek gün). Sefer sayısı ve süre yalnız veriden; süre verisi yoksa yazılmaz.
 // WebGL bölüm görünür olunca başlar; WebGL yoksa (ya da ?harita=2d) 2D SVG yedek.
-import { haritaVerisi, sehirBul, egriYol, svgEl, esc, sade, biletAdresi } from './ortak.js?v=20261202162035';
+import { haritaVerisi, sehirBul, egriYol, svgEl, esc, sade, biletAdresi } from './ortak.js?v=20261207ht';
 
 const kok = document.getElementById('03-harita');
 if (kok) basla();
@@ -19,7 +20,8 @@ function basla() {
   const sahne = kok.querySelector('.h03-sahne'), tuval = kok.querySelector('#h03-tuval'), etkKap = kok.querySelector('#h03-etkler');
   const panel = kok.querySelector('#h03-panel'), icerik = kok.querySelector('#h03-icerik'), cipKap = kok.querySelector('#h03-cip');
   const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let H, rotalar = [], sehirler = [], kalkisSehir = [], origin = 'Konya', dest = null, secildi = false;
+  const altYazi = kok.querySelector('.h03-alt'); if (altYazi) altYazi.textContent = 'Nereden nereye? Önce kalkış şehrini seç, sonra varışını. Hatlar ışık gibi yayılır.';
+  let H, rotalar = [], sehirler = [], kalkisSehir = [], origin = null, dest = null;
   let motor = null, ps = az ? 0.92 : 0, gorunur = false, baslatildi = false;
   const etkEl = new Map(), dar = () => matchMedia('(max-width: 900px)').matches;
 
@@ -34,16 +36,17 @@ function basla() {
   const adYaz = (k) => { const m = String(k).match(/^(.*?)\s*\((.*)\)$/); return m ? `${esc(m[1])} <small>${esc(m[2])}</small>` : esc(k); };
   function kalkisHazirla() {
     const gor = new Map();
-    for (const k of Object.keys(H.hat)) {
+    for (const k of kalkisSirasi()) {
       const s = H.sehir[k]; if (!s) continue;
       const key = anahtar(k); if (gor.has(key)) continue;
       gor.set(key, { ad: key, id: k, key, kalkis: k, x: s.x, y: s.y });
     }
     kalkisSehir = [...gor.values()];
   }
-  const kalkisSirasi = () => Object.keys(H.hat).sort((a, b) => (a === 'Konya' ? -1 : b === 'Konya' ? 1 : H.hat[b].length - H.hat[a].length));
+  const kalkisSirasi = () => Object.keys(H.hat).sort((a, b) => H.hat[b].length - H.hat[a].length || a.localeCompare(b, 'tr'));
   function agHazirla() {
     rotalar = [];
+    if (!origin) { sehirler = kalkisSehir.slice(); return; }   // kalkış seçilmedi: yalnız kalkış şehirleri, hat yok
     const o = sehirBul(H, origin), liste = (H.hat[origin] || []).slice().sort((a, b) => b.s - a.s || a.v.localeCompare(b.v, 'tr'));
     const gor = new Map(kalkisSehir.map((c) => [c.key, c]));
     liste.forEach((h) => {
@@ -59,7 +62,7 @@ function basla() {
     sehirler = [...gor.values()];
   }
   const rotaBul = (key) => rotalar.findIndex((r) => r.key === key);
-  const orijinKey = () => anahtar(origin);
+  const orijinKey = () => (origin ? anahtar(origin) : null);
   const sehirAl = (key) => sehirler.find((c) => c.key === key);
 
   // ---------- etiketler ----------
@@ -71,7 +74,7 @@ function basla() {
     liste.forEach((c, n) => {
       const orj = c.key === orijinKey();
       const b = document.createElement('button'); b.type = 'button'; b.dataset.ad = c.key; b.className = 'h03-etk' + (orj ? ' konya' : '') + (SOL.has(c.ad) ? ' sol' : '') + (c.key === dest ? ' sec' : '');
-      b.setAttribute('aria-label', orj ? `${c.ad}: seçili kalkış` : c.kalkis ? `${c.ad}: kalkış yap ya da varış seç` : `${c.ad}: varış seç`);
+      b.setAttribute('aria-label', orj ? `${c.ad}: seçili kalkış` : !origin ? `${c.ad}: kalkış şehri olarak seç` : c.kalkis ? `${c.ad}: kalkış yap ya da varış seç` : `${c.ad}: varış seç`);
       b.innerHTML = `<i></i><span>${esc(c.ad)}</span>`;
       b.addEventListener('click', (e) => { e.stopPropagation(); dokun(c); });
       etkKap.appendChild(b); etkEl.set(c.key, { b, c, n, w: 0 });
@@ -80,59 +83,104 @@ function basla() {
 
   // ---------- seçim mantığı ----------
   function dokun(c) {
-    const varis = rotaBul(c.key) >= 0;
-    if (c.key === orijinKey()) { dest = null; secildi = true; }
-    else if (c.kalkis && (!secildi || !varis)) return kalkisYap(c.kalkis);
-    else { dest = c.key; secildi = true; }
+    if (!origin) { if (c.kalkis) kalkisYap(c.kalkis); return; }   // önce kalkış: yalnız kalkış şehirleri seçilir
+    if (c.key === orijinKey()) dest = null;
+    else if (rotaBul(c.key) >= 0) dest = c.key;
+    else if (c.kalkis) return kalkisYap(c.kalkis);
     guncelle(false);
   }
-  function kalkisYap(k) { origin = k; dest = null; secildi = true; guncelle(true); }
+  function kalkisYap(k) { origin = k; dest = null; guncelle(true); }
+  function kalkisBirak() { origin = null; dest = null; guncelle(true); }
   function guncelle(yeniAg) {
-    if (yeniAg) { agHazirla(); etiketKur(); motor && motor.ag(rotalar, sehirler, sehirBul(H, origin)); }
+    if (yeniAg) { agHazirla(); etiketKur(); motor && motor.ag(rotalar, sehirler, origin ? sehirBul(H, origin) : null); }
     else if (dest && !etkEl.has(dest)) etiketKur();
     for (const [key, o] of etkEl) o.b.classList.toggle('sec', key === dest);
     const c = dest && sehirAl(dest);
     motor && motor.sec(dest ? rotaBul(dest) : -1, c || null);
-    cipGuncelle(); panelYaz();
+    cipGuncelle(); panelYaz(); formaYaz();
+  }
+  // Varış seçilince ana sayfadaki açılış formu (#a02-nereden / #a02-nereye) da aynı hatta ayarlanır.
+  function formaYaz() {
+    const r = dest && rotalar[rotaBul(dest)];
+    const fN = document.getElementById('a02-nereden'), fV = document.getElementById('a02-nereye');
+    if (!r || !origin || !fN || !fV) return;
+    const var_ = (el, v) => [...el.options].some((o) => o.value === v);
+    if (!var_(fN, origin)) return;   // form verisi henüz dolmadıysa dokunma
+    if (fN.value !== origin) { fN.value = origin; fN.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (var_(fV, r.v)) fV.value = r.v;
   }
 
   // ---------- çipler ve panel ----------
   function cipKur() {
-    cipKap.innerHTML = kalkisSirasi().map((k) => `<button type="button" data-k="${esc(k)}" aria-pressed="false">${adYaz(k)}</button>`).join('');
+    cipKap.innerHTML = kalkisSirasi().filter((k) => H.sehir[k]).map((k) => `<button type="button" data-k="${esc(k)}" aria-pressed="false">${adYaz(k)}</button>`).join('');
     cipKap.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) kalkisYap(b.dataset.k); });
+    cipKap.hidden = !origin;
   }
   let sonCip = null;
   function cipGuncelle() {
+    cipKap.hidden = !origin;   // kalkış seçilmeden çip satırı yok: seçim panelin içindeki büyük listede
     for (const b of cipKap.children) {
-      const a = b.dataset.k === origin; b.setAttribute('aria-pressed', String(a));
+      const a = !!origin && b.dataset.k === origin; b.setAttribute('aria-pressed', String(a));
       if (a && sonCip !== origin) cipKap.scrollTo({ left: b.offsetLeft - (cipKap.clientWidth - b.offsetWidth) / 2, behavior: az ? 'auto' : 'smooth' });
     }
     sonCip = origin;
   }
   const sefer = (r) => `${r.s} sefer`;
+  const takipKutu = () => `
+        <div class="h03-takip">
+          <p class="h03-ek">Yolculuğun başladı mı?</p>
+          <div class="h03-takip-dugme">
+            <a href="${new URL('../bilet/takip.html', import.meta.url).href}"><b>Otobüsüm nerede</b><span>PNR numaranla otobüsünü haritada izle</span></a>
+            <a href="${new URL('../bilet/takip.html?sekme=yolcum', import.meta.url).href}"><b>Yolcum nerede</b><span>Seni karşılayacağın kişinin otobüsünü izle</span></a>
+          </div>
+        </div>`;
+  // 2026-12-07 Alican: varışın yakınında Özkaymak oteli varsa güzergâh detayında konaklama önerisi (bilet/oteller.js)
+  const otelKutu = (ad) => {
+    const O = window.OzkOtel, l = O ? O.yakin(ad) : [];
+    if (!l.length) return '';
+    const d = O.durakAdi(ad);
+    return `
+        <div class="h03-takip h03-otel">
+          <p class="h03-ek">Konaklama · Özkaymak Otelleri</p>
+          <p class="h03-otel-soru">${esc(O.datif(d))} gidiyorsun. Konaklayacak yerin var mı?</p>
+          <div class="h03-takip-dugme">${l.map((x) => `
+            <a href="${esc(x.o.rezervasyon || x.o.web)}" target="_blank" rel="noopener"><b>${esc(x.o.tamAd)} <span aria-hidden="true">↗</span></b><span>${esc(x.o.yer)} · ${esc(O.uzaklikYaz(x, d))}</span></a>`).join('')}
+          </div>
+        </div>`;
+  };
   function panelYaz() {
-    const oAd = sade(origin);
-    if (!dest) {
+    const oAd = origin ? sade(origin) : '';
+    if (!origin) {
+      const ks = kalkisSirasi().filter((k) => H.sehir[k]);
       icerik.innerHTML = `
-        <p class="h03-ek">Kalkış</p>
-        <h3 class="h03-sehir">${adYaz(origin)}</h3>
-        <p class="h03-ozet"><b>${rotalar.length} varış noktası.</b> ${TARIH} tarihli seferler; aynı otobüs yol üstündeki her durak için ayrıca sayılır. ${secildi ? 'Haritada bir varışa dokun.' : 'Haritada bir şehre dokun: o şehir kalkış olur.'}</p>
+        <p class="h03-ek">Nereden nereye</p>
+        <h3 class="h03-soru">Nereden yola çıkıyorsun?</h3>
+        <p class="h03-ozet"><b>${ks.length} kalkış şehri.</b> Haritadaki ışığa dokun ya da aşağıdan seç: o şehirden çıkan hatlar yayılır, sonra varışını seçersin.</p>
+        <div class="h03-kalkis" role="group" aria-label="Kalkış şehri">${ks.map((k) => `<button type="button" data-k="${esc(k)}" aria-pressed="false">${adYaz(k)}</button>`).join('')}</div>${takipKutu()}`;
+      icerik.querySelector('.h03-kalkis').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) kalkisYap(b.dataset.k); });
+    } else if (!dest) {
+      icerik.innerHTML = `
+        <p class="h03-ek">Kalkış · ${adYaz(origin)}</p>
+        <h3 class="h03-soru">Nereye gideceksin?</h3>
+        <p class="h03-ozet"><b>${rotalar.length} varış noktası.</b> ${TARIH} tarihli seferler; aynı otobüs yol üstündeki her durak için ayrıca sayılır. Listeden ya da haritadan bir varış seç.</p>
         <input type="search" class="h03-ara" placeholder="Varış ara" aria-label="Varış ara" autocomplete="off">
         <ul class="h03-liste">${rotalar.map((r, i) => `<li data-ad="${esc(r.v.toLocaleLowerCase('tr'))}"${i >= 8 ? ' class="fazla"' : ''}><button type="button" data-k="${esc(r.key)}"><span>${esc(r.v)}</span><span>${sefer(r)}</span></button></li>`).join('')}</ul>
-        ${rotalar.length > 8 ? `<button type="button" class="h03-tumu">Tüm varışlar (${rotalar.length})</button>` : ''}`;
+        ${rotalar.length > 8 ? `<button type="button" class="h03-tumu">Tüm varışlar (${rotalar.length})</button>` : ''}
+        <button type="button" class="h03-geri" data-e="k">Kalkışı değiştir</button>${takipKutu()}`;
       const ul = icerik.querySelector('.h03-liste');
       icerik.querySelector('.h03-tumu')?.addEventListener('click', (e) => { ul.classList.add('acik'); e.currentTarget.remove(); });
       icerik.querySelector('.h03-ara').addEventListener('input', (e) => {
         const q = e.target.value.toLocaleLowerCase('tr').trim(); ul.classList.toggle('acik', !!q); icerik.querySelector('.h03-tumu')?.toggleAttribute('hidden', !!q);
         ul.querySelectorAll('li').forEach((li) => { li.hidden = !!q && !li.dataset.ad.includes(q); });
       });
-      ul.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { dest = b.dataset.k; secildi = true; guncelle(false); }));
+      ul.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { dest = b.dataset.k; guncelle(false); }));
+      icerik.querySelector('.h03-geri').addEventListener('click', kalkisBirak);
     } else {
       const i = rotaBul(dest), r = rotalar[i], c = sehirAl(dest), dAd = r ? r.v : (c ? c.id : dest);
       const sure = r && surePar(r.v);
       const bilet = `<a class="h03-bag" href="${biletAdresi({ nereden: origin, nereye: dAd })}">Bu hatta bilet ara <span aria-hidden="true">→</span></a>`;
-      const geri = `<button type="button" class="h03-geri" data-e="v">← ${esc(oAd)} varışları</button><button type="button" class="h03-geri" data-e="k">Kalkışı değiştir</button>`;
-      icerik.innerHTML = r ? `
+      const geri = `<button type="button" class="h03-geri" data-e="v">← Varışı değiştir</button><button type="button" class="h03-geri" data-e="k">Kalkışı değiştir</button>`;
+      icerik.innerHTML = (r ? `
         <p class="h03-ek">${esc(oAd)} → ${esc(sade(dAd))}</p>
         <h3 class="h03-sehir">${esc(sade(dAd))}</h3>
         <div class="h03-buyuk"><strong>${r.s}</strong><span>sefer · ${TARIH}</span></div>
@@ -143,8 +191,8 @@ function basla() {
         </ul>${bilet}${geri}` : `
         <p class="h03-ek">${esc(oAd)} → ${esc(sade(dAd))}</p>
         <h3 class="h03-sehir">${esc(sade(dAd))}</h3>
-        <p class="h03-ozet">Bu hat için ${TARIH} tarihli sefer verisi yok. Güncel seferleri bilet sayfasında görebilirsin.</p>${bilet}${geri}`;
-      icerik.querySelectorAll('.h03-geri').forEach((b) => b.addEventListener('click', () => { dest = null; secildi = b.dataset.e === 'v'; guncelle(false); }));
+        <p class="h03-ozet">Bu hat için ${TARIH} tarihli sefer verisi yok. Güncel seferleri bilet sayfasında görebilirsin.</p>${bilet}${geri}`) + otelKutu(dAd) + takipKutu();
+      icerik.querySelectorAll('.h03-geri').forEach((b) => b.addEventListener('click', () => { if (b.dataset.e === 'k') kalkisBirak(); else { dest = null; guncelle(false); } }));
     }
     panel.scrollTop = 0;
   }
@@ -163,7 +211,7 @@ function basla() {
   }
   function etiketleriYerlestir(p) {
     const ac = p > 0.32, kutular = [];
-    const sira = (o) => (o.n === 0 ? -2 : o.c.key === dest ? -1 : o.n);   // kalkış ve seçili varış önce yer alır
+    const sira = (o) => (o.c.key === orijinKey() ? -2 : o.c.key === dest ? -1 : o.n);   // kalkış ve seçili varış önce yer alır
     const sirali = [...etkEl.values()].sort((a, b) => sira(a) - sira(b));
     for (const o of sirali) {
       const q = motor.proj(o.c.x, o.c.y);
@@ -176,9 +224,9 @@ function basla() {
       o.b.style.transform = `translate(${(sol ? q.x - o.w : q.x).toFixed(1)}px,${q.y.toFixed(1)}px)`;
       const x0 = sol ? q.x - o.w - 4 : q.x - 4, y0 = q.y - 11;
       const dis = q.x < 4 || q.y < 4 || q.x > tuval.clientWidth - 4 || q.y > tuval.clientHeight - 4;
-      const onemli = o.n === 0 || o.c.key === dest;
+      const onemli = o.c.key === orijinKey() || o.c.key === dest;
       const cak = !onemli && kutular.some((k) => x0 < k[0] + k[2] && x0 + o.w + 8 > k[0] && y0 < k[1] + k[3] && y0 + 22 > k[1]);
-      const goster = !dis && !cak && (ac || (o.n === 0 && p > 0.04));
+      const goster = !dis && !cak && (ac || (o.c.key === orijinKey() && p > 0.04));
       if (goster) kutular.push([x0, y0, o.w + 8, 22]);
       o.b.classList.toggle('ac', goster);
       o.b.style.pointerEvents = goster ? '' : 'none';
@@ -233,7 +281,7 @@ function basla() {
     }
     tuval.classList.add('hazir');
     tuval.dataset.motor = motor.ad;
-    window.__h03 = { kalkis: (k) => kalkisYap(k), varis: (k) => { dest = k; secildi = true; guncelle(false); }, motor: motor.ad, get ps() { return ps; } };
+    window.__h03 = { kalkis: (k) => kalkisYap(k), varis: (k) => { dest = k; guncelle(false); }, motor: motor.ad, get ps() { return ps; }, get origin() { return origin; } };
     gorunur && requestAnimationFrame(dongu);
   }
   new IntersectionObserver((e) => {
@@ -246,7 +294,7 @@ function basla() {
   async function webglMotor() {
     { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('webgl yok'); }   // yoksa three hiç yüklenmez
     const THREE = await import('three');
-    const { mergeGeometries } = await import('../../premium/vendor/BufferGeometryUtils.js?v=20261202162035');
+    const { mergeGeometries } = await import('../../premium/vendor/BufferGeometryUtils.js?v=20261207tema');
     const telefon = dar() || matchMedia('(pointer: coarse)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: !telefon, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, telefon ? 1.5 : 2));
@@ -351,14 +399,14 @@ function basla() {
       }));
       if (geos.length) [[0.05, 0], [0.2, 1]].forEach(([r, h]) => { const m = new THREE.Mesh(tubeYap(r), hatMats[h]); m.frustumCulled = false; ust.add(m); hatMeshler.push(m); });
       if (nokta) { ust.remove(nokta); nokta.geometry.dispose(); }
-      const dp = sehs.filter((c) => c.key !== sade(o.ad)).flatMap((c) => { const [x, z] = dunya(c.x, c.y); return [x, 0.22, z]; });
+      const dp = sehs.filter((c) => !o || c.key !== sade(o.ad)).flatMap((c) => { const [x, z] = dunya(c.x, c.y); return [x, 0.22, z]; });
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
       nokta = new THREE.Points(g, noktaMat); ust.add(nokta);
-      [kx, kz] = dunya(o.x, o.y); U.uKonya.value.set(kx, 0, kz);
-      for (const s of [parilti, cekirdek, dalga]) s.position.set(kx, s.position.y, kz);
+      if (o) { [kx, kz] = dunya(o.x, o.y); U.uKonya.value.set(kx, 0, kz); } else U.uKonya.value.set(1e4, 0, 1e4);   // kalkış yok: parlama haritanın çok uzağında
+      for (const s of [parilti, cekirdek, dalga]) { s.visible = !!o; if (o) s.position.set(kx, s.position.y, kz); }
       t0 = null;
     }
-    agKur(rotalar, sehirler, sehirBul(H, origin));
+    agKur(rotalar, sehirler, origin ? sehirBul(H, origin) : null);
 
     // kamera, boyut
     let W = 1, Hh = 1, taban = 100, pw = 0, kayPx = 0;
@@ -422,9 +470,9 @@ function basla() {
     function agKur(rot, sehs, o) {
       hatK.innerHTML = ''; nk.innerHTML = ''; n = rot.length; secI = -1; t0 = null;
       yollar = rot.map((r) => { const p = svgEl('path', { d: egriYol(r.pts), class: 'h03-hat', pathLength: 1 }); p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = '1'; hatK.appendChild(p); return p; });
-      for (const c of sehs) { const orj = c.key === sade(o.ad); nk.appendChild(svgEl('circle', { cx: c.x, cy: c.y, r: orj ? 6 : 3, class: 'h03-nk' + (orj ? ' konya' : '') })); }
+      for (const c of sehs) { const orj = !!o && c.key === sade(o.ad); nk.appendChild(svgEl('circle', { cx: c.x, cy: c.y, r: orj ? 6 : 3, class: 'h03-nk' + (orj ? ' konya' : '') })); }
     }
-    agKur(rotalar, sehirler, sehirBul(H, origin));
+    agKur(rotalar, sehirler, origin ? sehirBul(H, origin) : null);
     return {
       ad: 'svg',
       kare(p, t) {

@@ -7,7 +7,9 @@
 <title>Seferler | Özkaymak</title>
 <link rel="icon" href="../../img/ozkaymak_favicon.png">
 <link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu')document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
 <link rel="stylesheet" href="ortak.css">
+<link rel="stylesheet" href="oteller.css?v=20261207otel3">
 <style>
 .rota-ozet { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--lacivert); color: var(--krem); border-radius: var(--yaricap); padding: 18px 22px; margin-top: 22px; }
 .rota-ozet .rz { font-family: var(--font-baslik); font-size: clamp(20px, 2.8vw, 28px); font-weight: 700; display: flex; align-items: center; gap: 12px; }
@@ -87,6 +89,7 @@
 .sayfa.bolum { padding-left: 24px; padding-right: 24px; }
 @media (max-width: 640px) { .sayfa.bolum { padding-left: 16px; padding-right: 16px; } }
 </style>
+<link rel="stylesheet" href="tema-koyu.css?v=20261207tema">
 </head>
 <body>
 <div data-ozk-ust></div>
@@ -103,6 +106,7 @@
         <div class="bosluk"></div>
         <a class="btn btn-ikincil btn-kucuk" href="../#02-acilis">Aramayı düzenle</a>
       </section>
+      <div id="ot-serit"></div>
 
       <div class="seritc" id="serit" role="group" aria-label="Tarih seç"></div>
 
@@ -124,12 +128,14 @@
 
       <div id="liste"></div>
       <div class="not-kutu" id="bos" style="display:none">Bu filtrelerle sefer bulunamadı. Filtreleri kaldırıp tekrar dene.</div>
+      <div id="ot-bolum"></div>
     </div>
     <aside data-ozk-ozet></aside>
   </div>
 </main>
 
-<script src="ortak.js"></script>
+<script src="ortak.js?v=20261207ht"></script>
+<script src="oteller.js?v=20261207otel3"></script>
 <script>
 (function () {
   var T = window.Ozk, $ = function (id) { return document.getElementById(id); };
@@ -228,7 +234,14 @@
     }).join('');
   }
 
-  function hepsi() { baslik(); seritCiz(); listeCiz(); }
+  /* 2026-12-07 Alican: gidilen yerde Özkaymak oteli varsa «konaklayacak yerin var mı?» önerisi */
+  function otelCiz() {
+    var O = window.OzkOtel; if (!O) return;
+    var h = O.bolumHtml(a.nereye, { tarihYazi: T.tarihYaz(a.gidis).split(',')[0] });
+    $('ot-bolum').innerHTML = h;
+    $('ot-serit').innerHTML = h ? O.seritHtml(a.nereye, 'ot-bolum') : '';
+  }
+  function hepsi() { baslik(); seritCiz(); listeCiz(); otelCiz(); }
 
   $('serit').addEventListener('click', function (e) {
     var b = e.target.closest('.gun'); if (!b) return;
