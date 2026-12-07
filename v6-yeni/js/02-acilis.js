@@ -1,5 +1,5 @@
 // 02 Açılış: bilet arama (hat verisi ../../veri/harita.json) ve yol animasyonunun görünür olunca çalışması.
-import { $, esc, sade, isoGun, yarin, biletAdresi, haritaVerisi, bildir } from './ortak.js?v=20261202162035';
+import { $, esc, sade, isoGun, yarin, biletAdresi, haritaVerisi, bildir } from './ortak.js?v=20261207ht';
 
 const kok = document.getElementById('02-acilis');
 if (kok) {

@@ -119,7 +119,7 @@ function webglVar() {
 
 async function yukle3d({ telefon }) {
   const [THREE, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
-    import('three'), import('../../premium/vendor/GLTFLoader.js?v=20261202162035'), import('../../premium/vendor/meshopt_decoder.module.js?v=20261202162035'),
+    import('three'), import('../../premium/vendor/GLTFLoader.js?v=20261207tema'), import('../../premium/vendor/meshopt_decoder.module.js?v=20261207tema'),
   ]);
   const tuval = kok.querySelector('.g01-tuval');
   let renderer;
@@ -198,7 +198,7 @@ async function yukle3d({ telefon }) {
     // yalnız dış kabuk; iç kabin ve sürücü yeri sahneden çıkar (sınır kutusuna da girmesin)
     for (const c of [...dis.children]) if (!/^dis_/i.test(c.name || '')) dis.remove(c);
     // SPEC malzeme adlarından görünüm: cam yarı saydam, boya vernikli, krom, lastik (ortak yükleyicideki aynı işlev)
-    const { malzemeUyarla } = await import('../../premium/js/tourismo-yukle.js?v=20261202162035');
+    const { malzemeUyarla } = await import('../../premium/js/tourismo-yukle.js?v=20261207tema');
     // iç kabin çıkarıldığı için camlar yarı saydam kalırsa karşı yüzün içi boş görünür: cam opaklığı 0,82 (yalnız bu sahne)
     malzemeUyarla(THREE, dis, { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), camOpaklik: 0.82 });
     dis.updateMatrixWorld(true);
