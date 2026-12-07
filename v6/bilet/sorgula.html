@@ -50,11 +50,12 @@
       <a class="btn btn-ikincil btn-kucuk" id="wa" href="https://wa.me/905496200642" target="_blank" rel="noopener">WhatsApp'tan yardım iste</a>
     </div>
     <p class="sorgu-deneme" id="deneme"></p>
+    <p class="sorgu-deneme"><a class="btn btn-ikincil btn-kucuk" id="takip-bag" href="takip.html">Otobüsüm nerede?</a></p>
   </div>
 </div></main>
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js"></script>
-<script src="ortak.js?v=20261207tema"></script>
+<script src="ortak.js?v=20261207ht"></script>
 <script>
 (function () {
   var T = window.Ozk;
@@ -77,6 +78,7 @@
   pnrIn.addEventListener('input', function () {
     var p = T.pnrTemizle(pnrIn.value).slice(0, 6);
     if (p !== pnrIn.value) pnrIn.value = p;
+    document.getElementById('takip-bag').href = T.pnrGecerli(p) ? 'takip.html?pnr=' + encodeURIComponent(p) : 'takip.html';
     if (pnrIn.getAttribute('aria-invalid')) alanHata(pnrIn, pnrHata, '');
     sonucGizle();
   });
@@ -135,7 +137,7 @@
 
   /* adreste ?pnr=KOD varsa alanı doldur (PNR adreste olabilir, telefon asla) */
   var oncekiPnr = T.pnrTemizle(T.sorgu('pnr')).slice(0, 6);
-  if (oncekiPnr) { pnrIn.value = oncekiPnr; telIn.focus(); }
+  if (oncekiPnr) { pnrIn.value = oncekiPnr; telIn.focus(); if (T.pnrGecerli(oncekiPnr)) document.getElementById('takip-bag').href = 'takip.html?pnr=' + encodeURIComponent(oncekiPnr); }
 })();
 </script>
 </body>

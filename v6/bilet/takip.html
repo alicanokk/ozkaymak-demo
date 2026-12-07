@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otobüsüm nerede | Özkaymak</title>
+<link rel="icon" href="../../img/ozkaymak_favicon.png">
+<link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu')document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
+<link rel="stylesheet" href="ortak.css">
+<style>
+  .sorgu-kolon { max-width: 600px; margin: 0 auto; }
+  .tk-sekmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; margin: 0 0 16px; background: var(--krem-2); border-radius: 14px; }
+  .tk-sekmeler button { min-height: 48px; border: 0; border-radius: 10px; background: transparent; color: var(--gri-koyu); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; transition: background .15s, color .15s; }
+  .tk-sekmeler button[aria-selected="true"] { background: var(--lacivert-3); color: #fff; box-shadow: var(--golge); }
+  html[data-tema="koyu"] .tk-sekmeler button[aria-selected="true"] { background: #2d4191; color: #fff; }
+  .tk-sekmeler button:focus-visible { outline: 3px solid var(--mercan); outline-offset: 2px; }
+  .sorgu-form { display: flex; flex-direction: column; gap: 20px; }
+  .sorgu-form .alan input { min-height: 52px; }
+  .sorgu-form #pnr-kod { text-transform: uppercase; letter-spacing: .18em; font-weight: 700; }
+  .sorgu-form .alan .hata:empty { display: none; }
+  .sorgu-form .alan input[aria-invalid="true"] { border-color: var(--hata); }
+  .sorgu-form .btn { min-height: 52px; }
+  .sorgu-form[hidden] { display: none; }
+  .sorgu-form .alan select { min-height: 52px; }
+  .tk-ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tk-yol-degis { align-self: center; padding: 6px 4px; border: 0; background: none; color: var(--lacivert-3); font: inherit; font-weight: 700; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .tk-yol-degis:focus-visible { outline: 3px solid var(--mercan); outline-offset: 2px; border-radius: 6px; }
+  .sorgu-sonuc { margin-top: 18px; }
+  .sorgu-sonuc p { margin: 0 0 12px; }
+  .sorgu-sonuc .btn { min-height: 44px; }
+  .sorgu-deneme { margin: 18px 0 0; text-align: center; font-size: 13.5px; color: var(--gri); }
+  .tk-demo { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--krem-2); border-left: 4px solid var(--lacivert-3); font-size: 13.5px; color: var(--gri-koyu); }
+  .tk-sonuc { margin-top: 22px; }
+  .tk-kart { padding: 22px; }
+  .tk-ust { margin: 0 0 6px; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+  .tk-ust span { display: block; margin-top: 2px; font-weight: 500; font-size: 13px; color: var(--gri-koyu); letter-spacing: 0; }
+  .tk-durum { margin: 8px 0 6px; font-size: 21px; line-height: 1.3; }
+  .tk-ayrinti { margin: 0 0 22px; color: var(--gri-koyu); font-size: 14.5px; }
+  .tk-cubuk { position: relative; height: 44px; margin: 0 14px; }
+  .tk-iz, .tk-dolu { position: absolute; left: 0; top: 19px; height: 6px; border-radius: 3px; }
+  .tk-iz { right: 0; background: var(--cizgi); }
+  .tk-dolu { background: var(--mercan); }
+  .tk-nokta { position: absolute; top: 15px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--beyaz); border: 3px solid var(--cizgi); }
+  .tk-nokta.gecti { border-color: var(--mercan); }
+  .tk-otobus { position: absolute; top: 0; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: var(--mercan); color: #fff; border: 3px solid var(--beyaz); box-shadow: var(--golge); display: grid; place-items: center; transition: left .8s ease; }
+  .tk-otobus svg { width: 22px; height: 22px; }
+  .tk-uclar { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0 16px; font-size: 12.5px; font-weight: 700; color: var(--gri-koyu); }
+  .tk-liste { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--cizgi); }
+  .tk-liste li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid var(--cizgi); color: var(--gri-koyu); font-size: 14.5px; }
+  .tk-liste li.gecti { color: var(--gri); }
+  .tk-liste li.gecti .tk-ad::before { content: "\2713\00a0"; color: var(--basari); font-weight: 800; }
+  .tk-liste li.simdi { color: var(--lacivert); font-weight: 800; }
+  .tk-ad small { display: block; margin-top: 1px; font-weight: 500; font-size: 12px; }
+  .tk-saat { font-variant-numeric: tabular-nums; font-weight: 700; }
+  @media (max-width: 760px) {
+    .sorgu-kolon .kart { padding: 18px; }
+    .tk-ikili { grid-template-columns: 1fr; }
+    .tk-durum { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tk-otobus { transition: none; } }
+</style>
+<link rel="stylesheet" href="tema-koyu.css?v=20261207tema">
+</head>
+<body>
+<div data-ozk-ust></div>
+<main class="sayfa"><div class="bolum">
+  <div class="sorgu-kolon">
+    <div class="sayfa-baslik" style="padding-top:0"><h1 style="margin:0 0 4px" id="baslik">Otobüsüm nerede</h1><p id="lead"></p></div>
+    <div class="tk-sekmeler" role="tablist" aria-label="Kimin otobüsü">
+      <button type="button" role="tab" data-sekme="kendi" aria-selected="true">Otobüsüm nerede</button>
+      <button type="button" role="tab" data-sekme="yolcum" aria-selected="false" tabindex="-1">Yolcum nerede</button>
+    </div>
+    <form class="kart sorgu-form" id="takip-form" novalidate>
+      <div class="alan" id="alan-pnr">
+        <label for="pnr-kod">PNR kodu</label>
+        <input id="pnr-kod" name="pnr" type="text" inputmode="text" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Örnek: OZ7K2Q" aria-describedby="pnr-hata" required>
+        <span class="hata" id="pnr-hata" aria-live="polite"></span>
+      </div>
+      <div class="alan" id="alan-tel">
+        <label for="tel-no" id="tel-etiket">Telefon numaran</label>
+        <input id="tel-no" name="tel" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="05xx xxx xx xx" aria-describedby="tel-hata" required>
+        <span class="hata" id="tel-hata" aria-live="polite"></span>
+      </div>
+      <button class="btn btn-birincil btn-buyuk btn-tam" id="goster" type="submit">Otobüsüm nerede?</button>
+      <button type="button" class="tk-yol-degis" data-yol="sefer">PNR kodunu bilmiyorum, saatle bul →</button>
+    </form>
+    <form class="kart sorgu-form" id="sefer-form" novalidate hidden>
+      <div class="tk-ikili">
+        <div class="alan"><label for="sf-nereden">Nereden?</label><select id="sf-nereden"></select></div>
+        <div class="alan"><label for="sf-nereye">Nereye?</label><select id="sf-nereye"></select></div>
+      </div>
+      <div class="alan"><label for="sf-tarih">Hangi gün?</label><select id="sf-tarih"></select></div>
+      <div class="alan">
+        <label for="sf-saat">Kalkış saati</label>
+        <select id="sf-saat" aria-describedby="sf-hata"></select>
+        <span class="hata" id="sf-hata" aria-live="polite"></span>
+      </div>
+      <button class="btn btn-birincil btn-buyuk btn-tam" id="sf-goster" type="submit">Yolcum nerede?</button>
+      <button type="button" class="tk-yol-degis" data-yol="pnr">PNR kodunu biliyorum →</button>
+    </form>
+    <div class="hata-kutu sorgu-sonuc" id="yok" role="alert" hidden>
+      <p>Bu PNR ve telefonla eşleşen bilet bulamadık. Bilgileri kontrol edip yeniden dene.</p>
+      <a class="btn btn-ikincil btn-kucuk" href="https://wa.me/905496200642" target="_blank" rel="noopener">WhatsApp'tan yardım iste</a>
+    </div>
+    <div class="tk-sonuc" id="sonuc" hidden></div>
+    <p class="tk-demo" role="note">Bu bir tanıtım demosudur; konum benzetimdir. Otobüsün yeri, kalkış ve varış saatine göre güzergâh üzerinde hesaplanır; gerçek canlı konum değildir.</p>
+    <p class="sorgu-deneme" id="deneme"></p>
+  </div>
+</div></main>
+<script src="veri-ozellik.js"></script>
+<script src="ozet-ek.js"></script>
+<script src="ortak.js?v=20261207ht"></script>
+<script src="takip.js?v=20261207yl2"></script>
+</body>
+</html>

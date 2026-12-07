@@ -1,6 +1,6 @@
 // Sesli asistan (2026-12-07): WhatsApp düğmesinin üstünde. Konuşarak ya da yazarak «Konya'dan Ankara'ya yarın» → seferler.
 // Tarayıcıda çalışır (Web Speech API, tr-TR); sunucu ve anahtar yok. Anlamadığını WhatsApp'a / çağrı merkezine yönlendirir.
-import { esc, sade, isoGun, biletAdresi, haritaVerisi, ILETISIM } from './ortak.js?v=20261207tema';
+import { esc, sade, isoGun, biletAdresi, haritaVerisi, ILETISIM } from './ortak.js?v=20261207ht';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const SENTEZ = window.speechSynthesis;
@@ -88,6 +88,7 @@ const tarihSoyle = (d) => { const f = gunFarki(d); return (f === 0 ? 'bugün, ' 
 
 // ---------- niyet ----------
 const NIYET = [
+  ['takip', /\b(otobus\w* nerede|yolcum nerede|yolcum|otobusum|takip)/],
   ['iptal', /\b(iptal|iade|ertele|degistir|acik bilet|vazgec)/],
   ['pnr', /\b(pnr|e ?bilet|biletimi|bilet sorgula|biletim|rezervasyon|bilet kodu|bilet no)/],
   ['bagaj', /\b(bagaj|valiz|bavul|esya)/],
@@ -104,10 +105,10 @@ const NIYET = [
 const niyetBul = (t) => (NIYET.find(([, re]) => re.test(t)) || [null])[0];
 
 // ---------- arayüz ----------
-const HIZLI_ILK = ['Bilet al', 'Sefer saatleri', 'E-biletimi bul', 'Bilet iptali', 'Bagaj', 'Canlı destek'];
+const HIZLI_ILK = ['Bilet al', 'Sefer saatleri', 'E-biletimi bul', 'Otobüsüm nerede', 'Bilet iptali', 'Bagaj', 'Canlı destek'];
 let kok, akis, hizli, durum, girdi, mik, sesBtn;
 const SES_TERCIH = localStorage.getItem('ozk-asistan-ses'); // '1' / '0' / null (seçilmedi)
-let sesAcik = SES_TERCIH === '1';
+let sesAcik = SES_TERCIH !== '0'; // varsayılan açık; kullanıcı kapattıysa ('0') saygı görür
 let tanima = null, dinliyor = false, sonGirdiSes = false, gitZaman = null;
 const durumu = { nereden: null, nereye: null, tarih: null };
 
@@ -144,7 +145,7 @@ function kur() {
   sesBtn.addEventListener('click', () => {
     sesAcik = !sesAcik; localStorage.setItem('ozk-asistan-ses', sesAcik ? '1' : '0');
     sesDugmesi();
-    if (!sesAcik && SENTEZ) SENTEZ.cancel();
+    if (!sesAcik) { klipDur(); if (SENTEZ) SENTEZ.cancel(); }
   });
   p.querySelector('.as-form').addEventListener('submit', (e) => {
     e.preventDefault(); const v = girdi.value.trim(); if (!v) return;
@@ -155,7 +156,7 @@ function kur() {
     const b = e.target.closest('button'); if (!b) return;
     sonGirdiSes = false; clearTimeout(gitZaman);
     if (b.dataset.s === '__tarih') { durumu.tarih = null; mesaj('as-mesaj--sen', 'Başka tarih'); return rotaIlerle(); }
-    if (b.dataset.s === '__yeni') { sifirla(); mesaj('as-mesaj--sen', 'Yeni arama'); return bot('Nereden nereye yolculuk yapacaksınız?', ornekRotalar(), { sor: true }); }
+    if (b.dataset.s === '__yeni') { sifirla(); mesaj('as-mesaj--sen', 'Yeni arama'); return bot('Nereden nereye yolculuk yapacaksınız?', ornekRotalar(), { sor: true, klip: 'nereden-nereye' }); }
     isle(b.textContent);
   });
 }
@@ -165,13 +166,13 @@ function ac(d) {
   document.body.classList.add('as-acik'); kok.setAttribute('aria-hidden', 'false'); d.setAttribute('aria-expanded', 'true');
   if (!acildi) {
     acildi = true;
-    bot('Merhaba, Özkaymak\'a hoş geldiniz. Nereden nereye yolculuk yapacaksınız?', HIZLI_ILK);
+    bot('Merhaba, Özkaymak\'a hoş geldiniz. Nereden nereye yolculuk yapacaksınız?', HIZLI_ILK, { klip: 'karsilama' });
   }
   setTimeout(() => (SR ? mik : girdi).focus(), 50);
 }
 function kapat(d) {
   document.body.classList.remove('as-acik'); kok.setAttribute('aria-hidden', 'true'); d.setAttribute('aria-expanded', 'false');
-  dinlemeyiBitir(); if (SENTEZ) SENTEZ.cancel(); clearTimeout(gitZaman);
+  dinlemeyiBitir(); klipDur(); if (SENTEZ) SENTEZ.cancel(); clearTimeout(gitZaman);
   d.focus();
 }
 
@@ -180,10 +181,10 @@ function mesaj(sinif, html) {
   akis.appendChild(m); akis.scrollTop = akis.scrollHeight; return m;
 }
 function secenek(l) { hizli.innerHTML = (l || []).map((x) => `<button type="button">${esc(x)}</button>`).join(''); }
-function bot(metin, secenekler, { html = null, sor = false } = {}) {
+function bot(metin, secenekler, { html = null, sor = false, klip = null } = {}) {
   mesaj('as-mesaj--bot', html || esc(metin));
   secenek(secenekler);
-  konus(metin, sor);
+  konus(metin, sor, klip);
 }
 
 // ---------- ses ----------
@@ -195,23 +196,42 @@ function sesSec() {
   if (!SENTEZ) return;
   const l = SENTEZ.getVoices().filter((v) => /^tr/i.test(v.lang)).sort((a, b) => sesPuani(b) - sesPuani(a));
   trSes = l[0] || null;
-  if (localStorage.getItem('ozk-asistan-ses') === null) { sesAcik = !!trSes && sesPuani(trSes) >= 1; sesDugmesi(); }
 }
 function sesDugmesi() { if (sesBtn) { sesBtn.setAttribute('aria-pressed', String(sesAcik)); sesBtn.innerHTML = sesAcik ? IK.ses : IK.sessiz; } }
 if (SENTEZ) { sesSec(); SENTEZ.addEventListener?.('voiceschanged', sesSec); }
-function konus(metin, sonraDinle) {
-  const dinleSonra = () => { if (sonraDinle && sonGirdiSes && SR && document.body.classList.contains('as-acik')) setTimeout(dinle, 250); };
-  if (!sesAcik || !SENTEZ) { dinleSonra(); return; }
+// Önceden kaydedilmiş ElevenLabs klipleri (ses/asistan/<ad>.mp3). Klip yoksa yalnız iyi bir tarayıcı sesi varsa konuşur.
+let calan = null;
+function klipDur() {
+  if (!calan) return;
+  const a = calan; calan = null; a.onended = null; a.onerror = null;
+  try { a.pause(); } catch (_) {}
+}
+function tarayiciKonus(metin, dinleSonra, yalnizIyi) {
+  if (!SENTEZ || !trSes || (yalnizIyi && sesPuani(trSes) < 1)) { dinleSonra(); return; }
   SENTEZ.cancel();
   const u = new SpeechSynthesisUtterance(metin.replace(/→/g, ''));
-  u.lang = 'tr-TR'; if (trSes) u.voice = trSes; u.rate = 1;
+  u.lang = 'tr-TR'; u.voice = trSes; u.rate = 1;
   u.onend = dinleSonra;
   SENTEZ.speak(u);
+}
+function konus(metin, sonraDinle, klip) {
+  const dinleSonra = () => { if (sonraDinle && sonGirdiSes && SR && document.body.classList.contains('as-acik')) setTimeout(dinle, 250); };
+  klipDur(); if (SENTEZ) SENTEZ.cancel();
+  if (!sesAcik) { dinleSonra(); return; }
+  if (!klip) { tarayiciKonus(metin, dinleSonra, true); return; }
+  let a;
+  try { a = new Audio(new URL('../ses/asistan/' + klip + '.mp3', import.meta.url)); } catch (_) { tarayiciKonus(metin, dinleSonra, false); return; }
+  calan = a;
+  const dus = () => { if (calan !== a) return; calan = null; a.onended = null; a.onerror = null; tarayiciKonus(metin, dinleSonra, false); };
+  a.onended = () => { if (calan === a) calan = null; dinleSonra(); };
+  a.onerror = dus;
+  const p = a.play();
+  if (p && p.catch) p.catch(dus);
 }
 function dinle() {
   if (!SR || dinliyor) return;
   clearTimeout(gitZaman);
-  if (SENTEZ) SENTEZ.cancel();
+  klipDur(); if (SENTEZ) SENTEZ.cancel();
   tanima = new SR(); tanima.lang = 'tr-TR'; tanima.interimResults = true; tanima.maxAlternatives = 1; tanima.continuous = false;
   let son = '';
   tanima.onresult = (e) => {
@@ -246,7 +266,7 @@ function isle(ham) {
 
   if (niyet === 'pnr') {
     bot('E-biletini PNR kodun ve telefon numaranla hemen bulabilirsin.', ['Bilet al', 'Canlı destek'],
-      { html: `E-biletini PNR kodun ve telefon numaranla hemen bulabilirsin. <a href="${SAYFA}sorgula.html">E-biletimi bul →</a>` });
+      { html: `E-biletini PNR kodun ve telefon numaranla hemen bulabilirsin. <a href="${SAYFA}sorgula.html">E-biletimi bul →</a>`, klip: 'pnr' });
     return;
   }
   {
@@ -255,27 +275,29 @@ function isle(ham) {
       const yon = /^(d|t)/.test(bilinmeyen[2]) ? 'nereden' : 'nereye';
       rotaGuncelle(sehirler.filter((x) => x.rol !== yon), tarih);
       durumu[yon] = null;
-      return bot(`${bilinmeyen[1]} hat listemizde görünmüyor. ${yon === 'nereden' ? 'Nereden yola çıkacaksın?' : 'Nereye gideceksin?'} Çağrı merkezimiz de yardımcı olur.`, yon === 'nereden' ? ['Konya', 'Ankara', 'İstanbul', 'İzmir'] : ['Ankara', 'İstanbul', 'Antalya', 'Canlı destek'], { sor: true });
+      return bot(`${bilinmeyen[1]} hat listemizde görünmüyor. ${yon === 'nereden' ? 'Nereden yola çıkacaksın?' : 'Nereye gideceksin?'} Çağrı merkezimiz de yardımcı olur.`, yon === 'nereden' ? ['Konya', 'Ankara', 'İstanbul', 'İzmir'] : ['Ankara', 'İstanbul', 'Antalya', 'Canlı destek'], { sor: true, klip: 'sehir-yok' });
     }
   }
-  if ((sehirler.length || tarih) && !['otel', 'iptal', 'pnr', 'bagaj', 'evcil', 'canli'].includes(niyet)) { rotaGuncelle(sehirler, tarih); return rotaIlerle(); }
+  if ((sehirler.length || tarih) && !['otel', 'iptal', 'pnr', 'takip', 'bagaj', 'evcil', 'canli'].includes(niyet)) { rotaGuncelle(sehirler, tarih); return rotaIlerle(); }
   switch (niyet) {
-    case 'iptal': return bot('E-bilet kalkıştan 3 saat öncesine kadar iptal edilebilir. Açık bilet 6 ay geçerlidir. İptal için çağrı merkezimiz yardımcı olur.', ['E-biletimi bul', 'Canlı destek', 'Bilet al']);
-    case 'bagaj': return bot('Bilet alırken yolcu bilgilerinden sonra ek bagaj ekleyebilirsin. Ayrıntı için çağrı merkezimize sorabilirsin.', ['Bilet al', 'Canlı destek']);
-    case 'evcil': return bot('Evcil hayvanla yolculuk için en doğru bilgiyi çağrı merkezimiz verir.', ['Canlı destek', 'Bilet al']);
+    case 'takip': return bot('Otobüsünün ya da yakınının otobüsünün nerede olduğunu PNR koduyla görebilirsin.', ['Otobüsüm nerede', 'Yolcum nerede', 'Canlı destek'],
+      { html: `Otobüsünün ya da yakınının otobüsünün nerede olduğunu PNR koduyla görebilirsin. <a href="${SAYFA}takip.html${/yolcum/.test(t) ? '?sekme=yolcum' : ''}">${/yolcum/.test(t) ? 'Yolcum nerede' : 'Otobüsüm nerede'} →</a>`, klip: 'takip' });
+    case 'iptal': return bot('E-bilet kalkıştan 3 saat öncesine kadar iptal edilebilir. Açık bilet 6 ay geçerlidir. İptal için çağrı merkezimiz yardımcı olur.', ['E-biletimi bul', 'Canlı destek', 'Bilet al'], { klip: 'iptal' });
+    case 'bagaj': return bot('Bilet alırken yolcu bilgilerinden sonra ek bagaj ekleyebilirsin. Ayrıntı için çağrı merkezimize sorabilirsin.', ['Bilet al', 'Canlı destek'], { klip: 'bagaj' });
+    case 'evcil': return bot('Evcil hayvanla yolculuk için en doğru bilgiyi çağrı merkezimiz verir.', ['Canlı destek', 'Bilet al'], { klip: 'evcil' });
     case 'yht': return bot('Ankara ve İstanbul\'dan hızlı trenle Konya\'ya gelip Özkaymak\'a aktarma yapabilirsin. Seydişehir, Manavgat, Alanya ve Antalya\'ya otobüsle devam edersin.', ['Bilet al', 'Canlı destek'],
-      { html: 'Ankara ve İstanbul\'dan hızlı trenle Konya\'ya gelip Özkaymak\'a aktarma yapabilirsin. Seydişehir, Manavgat, Alanya ve Antalya\'ya otobüsle devam edersin. <a href="#04-yht">Bağlantıyı gör →</a>' });
+      { html: 'Ankara ve İstanbul\'dan hızlı trenle Konya\'ya gelip Özkaymak\'a aktarma yapabilirsin. Seydişehir, Manavgat, Alanya ve Antalya\'ya otobüsle devam edersin. <a href="#04-yht">Bağlantıyı gör →</a>', klip: 'yht' });
     case 'otel': return bot('Konya, Antalya, Kemer ve Alanya\'da yedi Özkaymak oteli var.', ['Bilet al', 'Canlı destek'],
-      { html: 'Konya, Antalya, Kemer ve Alanya\'da yedi Özkaymak oteli var. <a href="#s07-oteller">Otelleri gör →</a>' });
-    case 'koltuk': return bot('Koltuğunu otobüsün içinde gezerek seçebilirsin. Önce nereden nereye gideceğini söyle.', ['Bilet al'], { sor: true });
+      { html: 'Konya, Antalya, Kemer ve Alanya\'da yedi Özkaymak oteli var. <a href="#s07-oteller">Otelleri gör →</a>', klip: 'otel' });
+    case 'koltuk': return bot('Koltuğunu otobüsün içinde gezerek seçebilirsin. Önce nereden nereye gideceğini söyle.', ['Bilet al'], { sor: true, klip: 'koltuk' });
     case 'canli': return bot(`Çağrı merkezimiz: ${ILETISIM.cagri}. WhatsApp'tan da yazabilirsin.`, ['Bilet al', 'E-biletimi bul'],
-      { html: `Çağrı merkezimiz: <a href="${ILETISIM.cagriTel}">${esc(ILETISIM.cagri)}</a>. <a href="${ILETISIM.wa1Bag}" target="_blank" rel="noopener">WhatsApp'tan yaz →</a>` });
-    case 'fiyat': return bot('Fiyat sefere göre değişir. Nereden nereye gideceksin?', ornekRotalar(), { sor: true });
-    case 'tesekkur': return bot('Rica ederim. İyi yolculuklar!', HIZLI_ILK);
-    case 'selam': return bot('Merhaba! Nereden nereye yolculuk yapacaksınız?', ornekRotalar(), { sor: true });
+      { html: `Çağrı merkezimiz: <a href="${ILETISIM.cagriTel}">${esc(ILETISIM.cagri)}</a>. <a href="${ILETISIM.wa1Bag}" target="_blank" rel="noopener">WhatsApp'tan yaz →</a>`, klip: 'canli' });
+    case 'fiyat': return bot('Fiyat sefere göre değişir. Nereden nereye gideceksin?', ornekRotalar(), { sor: true, klip: 'fiyat' });
+    case 'tesekkur': return bot('Rica ederim. İyi yolculuklar!', HIZLI_ILK, { klip: 'tesekkur' });
+    case 'selam': return bot('Merhaba! Nereden nereye yolculuk yapacaksınız?', ornekRotalar(), { sor: true, klip: 'selam' });
     case 'sefer': return rotaIlerle();
   }
-  bot('Tam anlayamadım. Şöyle diyebilirsin: «Konya\'dan Ankara\'ya yarın».', HIZLI_ILK, { sor: true });
+  bot('Tam anlayamadım. Şöyle diyebilirsin: «Konya\'dan Ankara\'ya yarın».', HIZLI_ILK, { sor: true, klip: 'anlamadim' });
 }
 function ornekRotalar() { return ['Konya → Ankara', 'Konya → İstanbul', 'Ankara → Antalya', 'İzmir → Konya']; }
 
@@ -299,16 +321,16 @@ function rotaIlerle() {
   const { nereden, nereye, tarih } = durumu;
   if (nereden && !kalkislar().includes(nereden)) {
     durumu.nereden = null;
-    return bot(`${nereden} çıkışlı seferimiz yok. Kalkış noktalarımız: ${[...new Set(kalkislar())].join(', ')}. Nereden yola çıkacaksın?`, ['Konya', 'Ankara', 'İstanbul', 'İzmir'], { sor: true });
+    return bot(`${nereden} çıkışlı seferimiz yok. Kalkış noktalarımız: ${[...new Set(kalkislar())].join(', ')}. Nereden yola çıkacaksın?`, ['Konya', 'Ankara', 'İstanbul', 'İzmir'], { sor: true, klip: 'kalkis-yok' });
   }
-  if (!nereden && !nereye) return bot('Nereden nereye yolculuk yapacaksınız?', ornekRotalar(), { sor: true });
-  if (!nereden) return bot(`${nereye} için nereden yola çıkacaksın?`, kalkislar().filter((k) => hatVar(k, nereye)).slice(0, 5), { sor: true });
-  if (!nereye) return bot(`${nereden}'dan nereye gideceksin?`.replace(/'dan/, ekAblatif(nereden)), varislar(nereden).filter((x) => ['Ankara', 'İstanbul', 'İzmir', 'Antalya', 'Konya', 'Alanya', 'Adana', 'Mersin'].includes(x)).slice(0, 5), { sor: true });
+  if (!nereden && !nereye) return bot('Nereden nereye yolculuk yapacaksınız?', ornekRotalar(), { sor: true, klip: 'nereden-nereye' });
+  if (!nereden) return bot(`${nereye} için nereden yola çıkacaksın?`, kalkislar().filter((k) => hatVar(k, nereye)).slice(0, 5), { sor: true, klip: 'nereden' });
+  if (!nereye) return bot(`${nereden}'dan nereye gideceksin?`.replace(/'dan/, ekAblatif(nereden)), varislar(nereden).filter((x) => ['Ankara', 'İstanbul', 'İzmir', 'Antalya', 'Konya', 'Alanya', 'Adana', 'Mersin'].includes(x)).slice(0, 5), { sor: true, klip: 'nereye' });
   if (!hatVar(nereden, nereye)) {
     const v = nereye; durumu.nereye = null;
-    return bot(`${nereden}${ekAblatif(nereden)} ${v}${ekDatif(v)} doğrudan seferimiz yok. Başka bir yer söyler misin? Çağrı merkezimiz de aktarmalı yolları anlatabilir.`, ['Canlı destek', ...varislar(nereden).slice(0, 3)], { sor: true });
+    return bot(`${nereden}${ekAblatif(nereden)} ${v}${ekDatif(v)} doğrudan seferimiz yok. Başka bir yer söyler misin? Çağrı merkezimiz de aktarmalı yolları anlatabilir.`, ['Canlı destek', ...varislar(nereden).slice(0, 3)], { sor: true, klip: 'sefer-yok' });
   }
-  if (!tarih) return bot('Hangi gün gideceksin?', ['Bugün', 'Yarın', GUN_AD[ekle(2).getDay()], 'Cuma', 'Cumartesi'], { sor: true });
+  if (!tarih) return bot('Hangi gün gideceksin?', ['Bugün', 'Yarın', GUN_AD[ekle(2).getDay()], 'Cuma', 'Cumartesi'], { sor: true, klip: 'hangi-gun' });
   const adres = biletAdresi({ nereden, nereye, tarih: isoGun(tarih) });
   const ozet = `${nereden} → ${nereye}`;
   const metin = `${nereden}${ekAblatif(nereden)} ${nereye}${ekDatif(nereye)}, ${tarihSoyle(tarih)} için seferleri açıyorum.`;
@@ -318,8 +340,8 @@ function rotaIlerle() {
   akis.appendChild(kart); akis.scrollTop = akis.scrollHeight;
   secenek(['Başka tarih', 'Yeni arama']);
   hizli.querySelectorAll('button').forEach((b, i) => { b.dataset.s = i === 0 ? '__tarih' : '__yeni'; });
-  konus(metin, false);
-  gitZaman = setTimeout(() => { location.href = adres; }, sesAcik && SENTEZ ? 4200 : 2200);
+  konus(metin, false, 'aciyorum');
+  gitZaman = setTimeout(() => { location.href = adres; }, sesAcik ? 4200 : 2200);
 }
 // Türkçe ek uyumu (son ünlü ve sert ünsüz)
 function sonUnlu(s) { const m = katla(s).match(/[aeiou](?=[^aeiou]*$)/); return m ? m[0] : 'a'; }

@@ -551,6 +551,7 @@
   var MENU = [
     { ad: 'Sefer ara', href: 'seferler.html' },
     { ad: 'Biletim', href: 'sorgula.html' },
+    { ad: 'Otobüsüm nerede', href: 'takip.html' },
     { ad: 'Hatlar', href: '../#03-harita' },
     { ad: 'İletişim', href: '../#09-alt' }
   ];
