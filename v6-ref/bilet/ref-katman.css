@@ -50,3 +50,7 @@
   .ref-katman.kabin .ref-kapat { top: 60px; }
   .ref-kapat { top: 96px; right: 8px; min-height: 36px; padding: 0 12px; font-size: 12.5px; }
 }
+
+/* kabinde hareketsizlikte düğmeler söner (kare örtüsüz kalır) */
+.sahne.ref-acik.ref-kabin .bakis, .ref-katman.kabin .ref-kapat { transition: opacity .4s; }
+.sahne.ref-acik.ref-kabin.ref-sakin .bakis, .sahne.ref-acik.ref-kabin.ref-sakin .ref-kapat { opacity: 0; pointer-events: none; }

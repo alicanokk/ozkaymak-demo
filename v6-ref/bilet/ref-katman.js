@@ -50,7 +50,9 @@
   function goster(im) {
     var hepsi = [].slice.call(kat.querySelectorAll('img')), acikOlan = hepsi.filter(function (x) { return x.classList.contains('on'); });
     if (gecisTm) { clearTimeout(gecisTm); gecisTm = null; }
-    if (!im || !acikOlan.length || (acikOlan.length === 1 && acikOlan[0] === im)) {
+    /* hâlâ sönmekte olan kare varsa (hızlı ardışık tıklama) yeni kare onun bitmesini bekler */
+    var sonen = hepsi.some(function (x) { return x !== im && parseFloat(getComputedStyle(x).opacity) > 0.01; });
+    if (!im || (!acikOlan.length && !sonen) || (acikOlan.length === 1 && acikOlan[0] === im && !sonen)) {
       hepsi.forEach(function (x) { x.classList.toggle('on', x === im); }); return;
     }
     hepsi.forEach(function (x) { x.classList.remove('on'); });
@@ -73,12 +75,13 @@
     sahne.classList.add('ref-acik');
     sahne.classList.toggle('ref-dis', tip === 'dis');
     sahne.classList.toggle('ref-kabin', tip === 'kabin');
+    if (typeof uyan === 'function') uyan();
   }
   function kapat() {
     turDur();
     R.acik = false; R.tip = null; R.kab = null; R.kestirme = false;
     kat.classList.remove('acik', 'dis-mod', 'kabin', 'kayar', 'suruk'); kat.setAttribute('aria-hidden', 'true');
-    sahne.classList.remove('ref-acik', 'ref-dis', 'ref-kabin');
+    sahne.classList.remove('ref-acik', 'ref-dis', 'ref-kabin', 'ref-sakin');
     goster(null);
   }
 
@@ -113,6 +116,15 @@
   var ipTm = null, ipEl = document.createElement('div');
   ipEl.className = 'ref-ipucu'; ipEl.textContent = 'Sürükle: kabinin geri kalanını gör'; kat.appendChild(ipEl);
   function ipucu() { ipEl.classList.add('goster'); clearTimeout(ipTm); ipTm = setTimeout(function () { ipEl.classList.remove('goster'); }, 2600); }
+
+  /* kabin karesinde düğmeler 2,5 sn hareketsizlikte söner: kare tamamen açık kalır; fare/dokunuşla geri gelir */
+  var sakinTm = null;
+  function uyan() {
+    sahne.classList.remove('ref-sakin');
+    clearTimeout(sakinTm);
+    if (R.acik && R.tip === 'kabin') sakinTm = setTimeout(function () { if (R.acik && R.tip === 'kabin') sahne.classList.add('ref-sakin'); }, 2500);
+  }
+  ['pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ad) { addEventListener(ad, uyan, { passive: true, capture: true }); });
 
   /* ---------- Otobüsü gez: 6 kare kendiliğinden ---------- */
   var TUR = [{ d: 0 }, { d: 1 }, { d: 2 }, { d: 3 }, { k: 'koridor' }, { k: 'sofor' }];
