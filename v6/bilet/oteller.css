@@ -58,6 +58,8 @@ html.ot-dlg-acik { overflow: hidden; }
 .ot-ozellik li { padding: 6px 11px; border-radius: 10px; background: var(--lacivert-3); color: #fff; font-size: 13.5px; font-weight: 700; }
 .ot-olanak { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .ot-olanak li { padding: 5px 10px; border-radius: 999px; background: var(--krem-2); border: 1px solid var(--cizgi); color: var(--gri-koyu); font-size: 13px; }
+html[data-tema="koyu"] .ot-odalar button[aria-selected="true"], html[data-tema="koyu"] .ot-ozellik li { background: #2d4191; border-color: #2d4191; color: #fff; }
+html[data-tema="koyu"] .ot-dlg::backdrop { background: rgba(0, 0, 0, .7); }
 .ot-ortak { margin: 0; font-size: 12.5px; color: var(--gri-koyu); }
 .ot-ortak[hidden] { display: none; }
 .ot-dlg-eylem { padding-top: 4px; }
