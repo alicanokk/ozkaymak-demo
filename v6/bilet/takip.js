@@ -47,7 +47,7 @@
 
   var dm = T.demoBilgi();
   var DENEME_PNR = 'Denemek için: PNR ' + dm.pnr + ' · Telefon ' + dm.telYazi;
-  var DENEME_PLAKA = 'Denemek için örnek plakalar: ' + FILO.map(function (f) { return plakaYaz(f.plaka).replace(/ /g, ' '); }).join(' · ');
+  var DENEME_PLAKA = 'Denemek için örnek plakalar: ' + FILO.map(function (f) { return plakaYaz(f.plaka).replace(/ /g, '\u00a0'); }).join(' · ');
   var YOK_PNR = 'Bu PNR ve telefonla eşleşen bilet bulamadık. Bilgileri kontrol edip yeniden dene.';
   var YOK_PLAKA = 'Bu plakayla şu an kayıtlı bir Özkaymak seferi bulamadık. Plakayı kontrol et ya da PNR ile ara.';
 
