@@ -170,7 +170,7 @@ function ac(d) {
   document.body.classList.add('as-acik'); kok.setAttribute('aria-hidden', 'false'); d.setAttribute('aria-expanded', 'true');
   if (!acildi) {
     acildi = true;
-    bot('Merhaba, Özkaymak\'a hoş geldiniz. Nereden nereye yolculuk yapacaksınız?', HIZLI_ILK, { klip: 'karsilama' });
+    bot('Özkaymak Turizm\'e hoş geldiniz. Nereden nereye yolculuk yapacaksınız?', HIZLI_ILK, { klip: 'karsilama-turizm' });
   }
   setTimeout(() => (SR ? mik : girdi).focus(), 50);
 }
@@ -224,7 +224,7 @@ function konus(metin, sonraDinle, klip) {
   if (!sesAcik) { dinleSonra(); return; }
   if (!klip) { tarayiciKonus(metin, dinleSonra, true); return; }
   let a;
-  try { a = new Audio(new URL('../ses/asistan/' + klip + '.mp3?v=20261207ayca2', import.meta.url)); } catch (_) { tarayiciKonus(metin, dinleSonra, false); return; }
+  try { a = new Audio(new URL('../ses/asistan/' + klip + '.mp3?v=20261207turizm', import.meta.url)); } catch (_) { tarayiciKonus(metin, dinleSonra, false); return; }
   calan = a;
   const dus = () => { if (calan !== a) return; calan = null; a.onended = null; a.onerror = null; tarayiciKonus(metin, dinleSonra, false); };
   a.onended = () => { if (calan === a) calan = null; dinleSonra(); };
