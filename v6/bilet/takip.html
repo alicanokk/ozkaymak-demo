@@ -19,6 +19,9 @@
   .sorgu-form { display: flex; flex-direction: column; gap: 20px; }
   .sorgu-form .alan input { min-height: 52px; }
   .sorgu-form #pnr-kod { text-transform: uppercase; letter-spacing: .18em; font-weight: 700; }
+  .sorgu-form #plaka-no { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+  #plaka-ipucu { font-size: 13px; color: var(--gri-koyu); }
+  .tk-yollar { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
   .sorgu-form .alan .hata:empty { display: none; }
   .sorgu-form .alan input[aria-invalid="true"] { border-color: var(--hata); }
   .sorgu-form .btn { min-height: 52px; }
@@ -72,6 +75,19 @@
       <button type="button" role="tab" data-sekme="kendi" aria-selected="true">Otobüsüm nerede</button>
       <button type="button" role="tab" data-sekme="yolcum" aria-selected="false" tabindex="-1">Yolcum nerede</button>
     </div>
+    <form class="kart sorgu-form" id="plaka-form" novalidate hidden>
+      <div class="alan">
+        <label for="plaka-no">Otobüsün plakası</label>
+        <input id="plaka-no" name="plaka" type="text" inputmode="text" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Örnek: 42 OZK 42" aria-describedby="plaka-hata plaka-ipucu" required>
+        <span class="hata" id="plaka-hata" aria-live="polite"></span>
+        <small id="plaka-ipucu">Plaka otobüsün önünde ve arkasında yazar.</small>
+      </div>
+      <button class="btn btn-birincil btn-buyuk btn-tam" id="plaka-goster" type="submit">Otobüsüm nerede?</button>
+      <div class="tk-yollar">
+        <button type="button" class="tk-yol-degis" data-yol="pnr">PNR ve telefonla bul →</button>
+        <button type="button" class="tk-yol-degis" data-yol="sefer">Saatle bul →</button>
+      </div>
+    </form>
     <form class="kart sorgu-form" id="takip-form" novalidate>
       <div class="alan" id="alan-pnr">
         <label for="pnr-kod">PNR kodu</label>
@@ -84,7 +100,10 @@
         <span class="hata" id="tel-hata" aria-live="polite"></span>
       </div>
       <button class="btn btn-birincil btn-buyuk btn-tam" id="goster" type="submit">Otobüsüm nerede?</button>
-      <button type="button" class="tk-yol-degis" data-yol="sefer">PNR kodunu bilmiyorum, saatle bul →</button>
+      <div class="tk-yollar">
+        <button type="button" class="tk-yol-degis" data-yol="plaka">Plakayla bul →</button>
+        <button type="button" class="tk-yol-degis" data-yol="sefer">PNR kodunu bilmiyorum, saatle bul →</button>
+      </div>
     </form>
     <form class="kart sorgu-form" id="sefer-form" novalidate hidden>
       <div class="tk-ikili">
@@ -98,10 +117,13 @@
         <span class="hata" id="sf-hata" aria-live="polite"></span>
       </div>
       <button class="btn btn-birincil btn-buyuk btn-tam" id="sf-goster" type="submit">Yolcum nerede?</button>
-      <button type="button" class="tk-yol-degis" data-yol="pnr">PNR kodunu biliyorum →</button>
+      <div class="tk-yollar">
+        <button type="button" class="tk-yol-degis" data-yol="plaka">Plakayı biliyorum →</button>
+        <button type="button" class="tk-yol-degis" data-yol="pnr">PNR kodunu biliyorum →</button>
+      </div>
     </form>
     <div class="hata-kutu sorgu-sonuc" id="yok" role="alert" hidden>
-      <p>Bu PNR ve telefonla eşleşen bilet bulamadık. Bilgileri kontrol edip yeniden dene.</p>
+      <p id="yok-metin">Bu PNR ve telefonla eşleşen bilet bulamadık. Bilgileri kontrol edip yeniden dene.</p>
       <a class="btn btn-ikincil btn-kucuk" href="https://wa.me/905496200642" target="_blank" rel="noopener">WhatsApp'tan yardım iste</a>
     </div>
     <div class="tk-sonuc" id="sonuc" hidden></div>
@@ -112,6 +134,6 @@
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js"></script>
 <script src="ortak.js?v=20261207ht"></script>
-<script src="takip.js?v=20261207yl3"></script>
+<script src="takip.js?v=20261208plaka"></script>
 </body>
 </html>
