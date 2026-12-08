@@ -3,7 +3,9 @@
    kalkış ve varış saatine göre güzergâh üzerinde saat bazlı BENZETİLİR (premium/js/otobusum-nerede.js'teki mantık).
    Telefon numarası adrese hiç yazılmaz; adreste yalnız ?pnr= ve ?sekme= olabilir.
    2026-12-07 Alican: «Yolcum nerede'de insanlar PNR kodunu bilmeyebilir; hangi saatte nereden kalkış yapacaksın»
-   → PNR'sız yol: nereden, nereye, gün ve kalkış saati seçilir (seferler ortak.js'teki T.seferler ile aynı). */
+   → PNR'sız yol: nereden, nereye, gün ve kalkış saati seçilir (seferler ortak.js'teki T.seferler ile aynı).
+   2026-12-08 Alican: «buraya plaka girince olsun» → plakayla yol (Otobüsüm nerede'de varsayılan).
+   Demo filo: üç örnek plaka üç hatta bağlıdır; gerçek sistemde plaka → sefer eşlemesi firmanın filo verisinden gelir. */
 (function () {
   var T = window.Ozk, e = T.esc;
   var HARITA = '../../premium/veri/harita.json';
@@ -11,11 +13,13 @@
     kendi: {
       lead: 'Rezervasyon kodunu (PNR) ve bilet alırken yazdığın telefon numarasını gir; otobüsünün şu an nerede olduğunu gör.',
       leadSefer: 'Nereden nereye, hangi gün ve saatte yola çıkıyorsun? Seç, otobüsünün şu an nerede olduğunu gör. PNR kodu gerekmez.',
+      leadPlaka: 'Bindiğin otobüsün plakasını gir; otobüsünün şu an nerede olduğunu gör. PNR kodu gerekmez.',
       tel: 'Telefon numaran', dugme: 'Otobüsüm nerede?', ozne: 'Otobüsün', onceki: 'Otobüsün'
     },
     yolcum: {
       lead: 'Yakının için PNR kodunu ve yolcunun biletteki telefon numarasını gir; yakınının otobüsünün şu an nerede olduğunu gör.',
       leadSefer: 'Yakının nereden nereye, hangi gün ve saatte yola çıktı? Seç, otobüsünün şu an nerede olduğunu gör. PNR kodu gerekmez.',
+      leadPlaka: 'Yakınının bindiği otobüsün plakasını gir; otobüsün şu an nerede olduğunu gör. PNR kodu gerekmez.',
       tel: 'Yolcunun telefon numarası', dugme: 'Yolcum nerede?', ozne: 'Yakınının otobüsü', onceki: 'Yakınının otobüsü'
     }
   };
@@ -31,8 +35,72 @@
     sfNereye = document.getElementById('sf-nereye'), sfTarih = document.getElementById('sf-tarih'),
     sfSaat = document.getElementById('sf-saat'), sfHata = document.getElementById('sf-hata');
 
+  var plForm = document.getElementById('plaka-form'), plIn = document.getElementById('plaka-no'),
+    plHata = document.getElementById('plaka-hata'), yokMetin = document.getElementById('yok-metin');
+
+  /* Demo filo: plaka → hat. Gerçek değil; örnek plakalar. */
+  var FILO = [
+    { plaka: '42OZK42', a: 'Konya', b: 'Ankara' },
+    { plaka: '42OZK07', a: 'Konya', b: 'Antalya' },
+    { plaka: '42OZK15', a: 'Konya', b: 'Alanya' }
+  ];
+
   var dm = T.demoBilgi();
-  document.getElementById('deneme').textContent = 'Denemek için: PNR ' + dm.pnr + ' · Telefon ' + dm.telYazi;
+  var DENEME_PNR = 'Denemek için: PNR ' + dm.pnr + ' · Telefon ' + dm.telYazi;
+  var DENEME_PLAKA = 'Denemek için örnek plakalar: ' + FILO.map(function (f) { return plakaYaz(f.plaka).replace(/ /g, ' '); }).join(' · ');
+  var YOK_PNR = 'Bu PNR ve telefonla eşleşen bilet bulamadık. Bilgileri kontrol edip yeniden dene.';
+  var YOK_PLAKA = 'Bu plakayla şu an kayıtlı bir Özkaymak seferi bulamadık. Plakayı kontrol et ya da PNR ile ara.';
+
+  /* ---------- plaka ---------- */
+  function plakaTemizle(s) {
+    var tr = { 'İ': 'I', 'Ö': 'O', 'Ç': 'C', 'Ş': 'S', 'Ğ': 'G', 'Ü': 'U' };   // plakada bu harfler yok; yazılırsa karşılığı alınır
+    return String(s || '').toLocaleUpperCase('tr').replace(/[İÖÇŞĞÜ]/g, function (h) { return tr[h]; }).replace(/[^0-9A-Z]/g, '');
+  }
+  function plakaGecerli(p) { return /^(0[1-9]|[1-7][0-9]|8[01])[A-Z]{1,3}[0-9]{2,4}$/.test(p); }
+  function plakaYaz(p) {
+    var m = /^(\d{2})([A-Z]{1,3})(\d{2,4})$/.exec(p);
+    return m ? m[1] + ' ' + m[2] + ' ' + m[3] : p;
+  }
+  function plakaMesaj() {
+    var p = plakaTemizle(plIn.value);
+    if (!p) return 'Plakayı yaz.';
+    if (!plakaGecerli(p)) return 'Plaka 42 ABC 123 biçiminde olmalı (il kodu, harf, rakam).';
+    return '';
+  }
+  /* Plakanın hattında şu an yolda olan sefer; yoksa bugünün sıradaki seferi; o da yoksa bugünün son seferi */
+  function plakaSeferi(f) {
+    var simdi = new Date(), i, z, l;
+    var dun = T.seferler(f.a, f.b, T.bugunIso(-1)), bugun = T.seferler(f.a, f.b, T.bugunIso(0));
+    l = dun.concat(bugun);
+    for (i = 0; i < l.length; i++) { z = seferZaman(l[i]); if (simdi >= z.kalk && simdi < z.vars) return l[i]; }
+    for (i = 0; i < bugun.length; i++) { z = seferZaman(bugun[i]); if (simdi < z.kalk) return bugun[i]; }
+    return bugun.length ? bugun[bugun.length - 1] : null;
+  }
+  plIn.addEventListener('input', function () {
+    var ham = plIn.value, yeni = ham.toLocaleUpperCase('tr').replace(/[^0-9A-ZİÇĞÖŞÜ ]/g, '').replace(/\s{2,}/g, ' ');
+    if (yeni !== ham) plIn.value = yeni;
+    if (plIn.getAttribute('aria-invalid')) alanHata(plIn, plHata, '');
+    yok.hidden = true;
+  });
+  plIn.addEventListener('blur', function () { if (plIn.value) alanHata(plIn, plHata, plakaMesaj()); });
+  plForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    yok.hidden = true;
+    var m = plakaMesaj();
+    alanHata(plIn, plHata, m);
+    if (m) { plIn.focus(); return; }
+    var p = plakaTemizle(plIn.value), f = null;
+    FILO.forEach(function (x) { if (x.plaka === p) f = x; });
+    var u = f && plakaSeferi(f);
+    if (!u) {
+      kayit = null; sonuc.hidden = true; clearInterval(zamanlayici);
+      yokMetin.textContent = YOK_PLAKA;
+      yok.hidden = false;
+      return;
+    }
+    plIn.value = plakaYaz(p);
+    goster({ pnr: u.id, plaka: plakaYaz(p), durum: { sefer: u } });
+  });
 
   /* ---------- sekmeler ---------- */
   function sekmeSec(s, odak) {
@@ -47,7 +115,8 @@
     document.getElementById('tel-etiket').textContent = SEKME[s].tel;
     document.getElementById('goster').textContent = SEKME[s].dugme;
     document.getElementById('sf-goster').textContent = SEKME[s].dugme;
-    yolSec(s === 'yolcum' ? 'sefer' : 'pnr');
+    document.getElementById('plaka-goster').textContent = SEKME[s].dugme;
+    yolSec(s === 'yolcum' ? 'sefer' : 'plaka');
     document.getElementById('baslik').textContent = s === 'kendi' ? 'Otobüsüm nerede' : 'Yolcum nerede';
     document.title = (s === 'kendi' ? 'Otobüsüm nerede' : 'Yolcum nerede') + ' | Özkaymak';
     yok.hidden = true;
@@ -66,13 +135,17 @@
 
   /* ---------- yol: PNR ile mi, sefer (güzergâh + saat) ile mi ---------- */
   function yolSec(y, odak) {
-    yol = y === 'sefer' ? 'sefer' : 'pnr';
+    yol = y === 'sefer' || y === 'plaka' ? y : 'pnr';
     form.hidden = yol !== 'pnr';
     sfForm.hidden = yol !== 'sefer';
-    document.getElementById('lead').textContent = yol === 'sefer' ? SEKME[sekme].leadSefer : SEKME[sekme].lead;
-    document.getElementById('deneme').hidden = yol !== 'pnr';
+    plForm.hidden = yol !== 'plaka';
+    document.getElementById('lead').textContent = yol === 'sefer' ? SEKME[sekme].leadSefer : yol === 'plaka' ? SEKME[sekme].leadPlaka : SEKME[sekme].lead;
+    var dn = document.getElementById('deneme');
+    dn.hidden = yol === 'sefer';
+    dn.textContent = yol === 'plaka' ? DENEME_PLAKA : DENEME_PNR;
+    yokMetin.textContent = yol === 'plaka' ? YOK_PLAKA : YOK_PNR;
     yok.hidden = true;
-    if (odak) (yol === 'sefer' ? sfNereden : pnrIn).focus();
+    if (odak) (yol === 'sefer' ? sfNereden : yol === 'plaka' ? plIn : pnrIn).focus();
   }
   Array.prototype.slice.call(document.querySelectorAll('[data-yol]')).forEach(function (b) {
     b.addEventListener('click', function () { yolSec(b.getAttribute('data-yol'), true); });
@@ -323,7 +396,7 @@
 
     sonuc.innerHTML =
       '<div class="kart tk-kart">' +
-        '<p class="tk-ust">' + e(u.nereden) + ' → ' + e(u.nereye) + ' <span>' + e(u.no) + ' · ' + e(T.tarihYaz(u.tarih, true)) + '</span></p>' +
+        '<p class="tk-ust">' + e(u.nereden) + ' → ' + e(u.nereye) + ' <span>' + (kayit.plaka ? 'Plaka ' + e(kayit.plaka) + ' · ' : '') + e(u.no) + ' · ' + e(T.tarihYaz(u.tarih, true)) + '</span></p>' +
         '<h2 class="tk-durum" aria-live="polite">' + e(durumMetin) + '</h2>' +
         '<p class="tk-ayrinti">' + ayrinti + '</p>' +
         '<div class="tk-cubuk" role="img" aria-label="Güzergâhın yüzde ' + Math.round(h.p * 100) + ' kadarı tamamlandı">' +
