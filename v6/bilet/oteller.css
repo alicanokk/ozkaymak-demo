@@ -25,4 +25,53 @@
   .ot-liste { grid-template-columns: minmax(0, 1fr); }
   .ot-foto { aspect-ratio: 2 / 1; }
 }
-@media print { .ot-oner, .ot-serit { display: none !important; } }
+/* Odaları gez (2026-12-08 Alican: «direk oda oda da gösterebilirsin») */
+.ot-gez { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; }
+.ot-gez-sayi { font-weight: 600; font-size: 12.5px; color: var(--gri-koyu); }
+html.ot-dlg-acik { overflow: hidden; }
+.ot-dlg { width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 18px; background: var(--beyaz); color: var(--lacivert); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); overflow: auto; }
+.ot-dlg::backdrop { background: rgba(10, 18, 40, .62); }
+.ot-dlg-ust { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px 12px; background: var(--beyaz); }
+.ot-dlg-ust h2 { margin: 0; font-family: var(--font-baslik); font-size: 22px; line-height: 1.2; color: var(--lacivert); }
+.ot-dlg-yer { margin: 4px 0 0; font-size: 13.5px; color: var(--gri-koyu); }
+.ot-kapat { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--cizgi); border-radius: 50%; background: var(--krem-2); color: var(--lacivert); cursor: pointer; }
+.ot-kapat:focus-visible, .ot-odalar button:focus-visible, .ot-ok:focus-visible, .ot-kucukler button:focus-visible { outline: 3px solid var(--mercan); outline-offset: 2px; }
+.ot-odalar { display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 12px; scrollbar-width: thin; }
+.ot-odalar button { flex: none; min-height: 44px; padding: 8px 14px; border: 1px solid var(--cizgi); border-radius: 999px; background: var(--krem-2); color: var(--lacivert); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.ot-odalar button span { font-weight: 500; font-size: 12.5px; color: var(--gri-koyu); }
+.ot-odalar button[aria-selected="true"] { background: var(--lacivert-3); border-color: var(--lacivert-3); color: #fff; }
+.ot-odalar button[aria-selected="true"] span { color: rgba(255, 255, 255, .82); }
+.ot-oda { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-areas: "galeri bilgi" "kucuk bilgi"; gap: 12px 22px; padding: 0 20px 20px; }
+.ot-galeri { grid-area: galeri; position: relative; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 14px; background: var(--cizgi); }
+.ot-galeri img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ot-ok { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: #14213d; font-size: 28px; line-height: 1; cursor: pointer; box-shadow: var(--golge); }
+.ot-ok[hidden] { display: none; }
+.ot-onceki { left: 10px; } .ot-sonraki { right: 10px; }
+.ot-sayac { position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(10, 18, 40, .7); color: #fff; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ot-kucukler { grid-area: kucuk; display: flex; gap: 8px; overflow-x: auto; }
+.ot-kucukler button { flex: none; width: 84px; height: 58px; padding: 0; border: 2px solid transparent; border-radius: 9px; overflow: hidden; background: var(--cizgi); cursor: pointer; opacity: .7; }
+.ot-kucukler button[aria-current="true"] { border-color: var(--mercan); opacity: 1; }
+.ot-kucukler img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ot-oda-bilgi { grid-area: bilgi; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ot-oda-bilgi h3 { margin: 0; font-family: var(--font-baslik); font-size: 22px; line-height: 1.2; color: var(--lacivert); }
+.ot-ozellik { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ot-ozellik li { padding: 6px 11px; border-radius: 10px; background: var(--lacivert-3); color: #fff; font-size: 13.5px; font-weight: 700; }
+.ot-olanak { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ot-olanak li { padding: 5px 10px; border-radius: 999px; background: var(--krem-2); border: 1px solid var(--cizgi); color: var(--gri-koyu); font-size: 13px; }
+html[data-tema="koyu"] .ot-odalar button[aria-selected="true"], html[data-tema="koyu"] .ot-ozellik li { background: #2d4191; border-color: #2d4191; color: #fff; }
+html[data-tema="koyu"] .ot-dlg::backdrop { background: rgba(0, 0, 0, .7); }
+.ot-ortak { margin: 0; font-size: 12.5px; color: var(--gri-koyu); }
+.ot-ortak[hidden] { display: none; }
+.ot-dlg-eylem { padding-top: 4px; }
+.ot-kaynak { margin: 0; font-size: 12px; color: var(--gri-koyu); overflow-wrap: anywhere; }
+.ot-kaynak a { color: var(--lacivert-3); }
+@media (max-width: 760px) {
+  .ot-dlg { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .ot-oda { grid-template-columns: minmax(0, 1fr); grid-template-areas: "galeri" "kucuk" "bilgi"; padding: 0 14px 18px; }
+  .ot-dlg-ust { padding: 14px 14px 10px; }
+  .ot-odalar { padding: 0 14px 10px; }
+  .ot-dlg-ust h2 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: no-preference) { .ot-galeri img { animation: ot-gir .25s ease; } }
+@keyframes ot-gir { from { opacity: .4; } to { opacity: 1; } }
+@media print { .ot-oner, .ot-serit, .ot-dlg { display: none !important; } }
