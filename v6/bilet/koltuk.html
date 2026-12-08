@@ -711,6 +711,7 @@ function koltukIc() {
     '  vec3 ic = diffuseColor.rgb * texelColor.rgb;',
     '  float acik = smoothstep(0.3, 0.6, max(texelColor.r, max(texelColor.g, texelColor.b)));',
     '  vec3 pc = pow(max(texelColor.rgb, vec3(0.0)), vec3(uGr.x)) * diffuseColor.rgb * vec3(1.0, 1.0, mix(uGr.z, 1.0, acik)) + vec3(uGr.y);',      /* plan notası: kontrast + sıcaklık, referans önizleme 05'e göre ölçülüp ayarlandı */
+    '  pc *= mix(uGb, 1.0, smoothstep(0.03, 0.12, max(texelColor.r, max(texelColor.g, texelColor.b)) - min(texelColor.r, min(texelColor.g, texelColor.b))));',      /* yalnız mobil: renksiz (gri kumaş) pikselleri çarpanla aç, kırmızıya dokunma */
     '  pc = mix(pc, vec3(dot(pc, vec3(0.2126, 0.7152, 0.0722))), acik * 0.6);',      /* açık renkli yüzeyler (koltuk arkası kabuğu) sarıya kaçmasın; koyu kumaş kalibre kalır */
     '  diffuseColor.rgb = mix(ic, pc, uPk); diffuseColor.a *= texelColor.a;',
     '#endif'
@@ -718,15 +719,16 @@ function koltukIc() {
   var REC_MAX = 0.2;
   var PLAN_GR = { value: new T.Vector3(LOW ? 1.8 : 1.39, LOW ? 0.001 : 0.0, LOW ? 0.55 : 0.64) };      /* x: kontrast üssü, y: taban ışık, z: mavi çarpanı; 2026-12-08 son ekran görüntüsünde (bloom kapalı) referans 05'e ΔE<3 için ölçülüp ayarlandı */
   (function () { var q = qs('pgr'); if (q) { var a = q.split(',').map(Number); PLAN_GR.value.set(a[0], a[1], a[2]); } })();
+  var PLAN_GB = { value: +(qs('pgb') || (LOW ? 4.8 : 1.0)) };      /* gri kumaş çarpanı (mobil) */
   function koltukMat(src) {
     var m = new T.MeshBasicMaterial({ map: src.map, color: 0xffffff, side: src.side });
     m.userData.pal = { value: new T.Color(1, 1, 1) }; m.userData.pk = { value: 1 }; m.userData.rec = { value: 0 };
     m.customProgramCacheKey = function () { return 'koltuk'; };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uGr = PLAN_GR; sh.uniforms.uPal = m.userData.pal; sh.uniforms.uPk = m.userData.pk; sh.uniforms.uRec = m.userData.rec;
+      sh.uniforms.uGr = PLAN_GR; sh.uniforms.uGb = PLAN_GB; sh.uniforms.uPal = m.userData.pal; sh.uniforms.uPk = m.userData.pk; sh.uniforms.uRec = m.userData.rec;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uRec;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n{ float rw = smoothstep(0.42, 0.5, position.y) * smoothstep(0.1, 0.24, position.z); float a = rw * uRec; vec3 q = transformed - vec3(0.0, 0.44, 0.27); transformed = vec3(q.x, q.y * cos(a) - q.z * sin(a), q.y * sin(a) + q.z * cos(a)) + vec3(0.0, 0.44, 0.27); }');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPal, uGr; uniform float uPk;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPal, uGr; uniform float uPk, uGb;')
         .replace('#include <map_fragment>', SEAT_FRAG);
     };
     return m;
@@ -1140,7 +1142,7 @@ function koltukIc() {
   /* 2026-12-08: planda da modelin gerçek kumaşı (koyu gri + kırmızı mermer) görünür, mavi palet kalktı (Alican: «otobüs çok kötü»).
      Durum numara etiketinde (.kno-bos / .kno-dolu / .kno-sec) ve ince işaretle gösterilir: dolu koltuk kararır, seçili beyaza yakın parlar. */
   var CE_IC = { bos: 1.0, dolu: 0.62, sec: 1.06, hover: 1.04 };
-  var PLAN_S = +(qs('pseat') || (LOW ? 2.8 : 2.5));
+  var PLAN_S = +(qs('pseat') || (LOW ? 2.62 : 2.5));
   var CE_PLAN = { bos: 1, dolu: 0.36, sec: 1.28, hover: 1.28 };     /* planda ışık dokusuz: gece sahnesinde kumaş görünsün diye artırılmış parlaklık */
   var PAL = { k: 1, hedef: 1 };
   function koltukDurumu(s) {
