@@ -32,17 +32,20 @@ body.v6 { background: var(--v6-gece); color: #eef1f8; font-family: 'Montserrat',
 .v6-belir.gorundu { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .v6-belir { opacity: 1; transform: none; transition: none; } }
 
-/* ---------- Üst bant: Türk bayrağı (2:3, yalnız CSS ile hafif dalgalanma; GPU dönüşümü, JS yok) ---------- */
-.bayrak { position: relative; flex: none; display: block; width: 54px; height: 36px; margin-left: 6px; }
-.bayrak::before { content: ""; position: absolute; left: -3px; top: -5px; bottom: -5px; width: 2px; border-radius: 2px; background: linear-gradient(#e9edf5, #8d96a8); }
+/* ---------- Üst bant: Türk bayrağı (2:3, yalnız CSS ile hafif dalgalanma; GPU dönüşümü, JS yok) ----------
+   Bayrak akışta YER KAPLAMAZ (mutlak konum): logo, menü, düğmeler ve rozet bayraksız halle aynı yerde kalır.
+   Geniş ekranda (>1180) üst bandın sağ kenar boşluğuna, daha dar ekranda sağ grubun solundaki boş yere oturur; 530 px ve altında boş yer yok, gizlenir. */
+.ust-sag { position: relative; }
+.bayrak { position: absolute; top: 50%; left: calc(100% + 8px); display: block; width: 33px; height: 22px; margin-top: -11px; pointer-events: none; }
+.bayrak::before { content: ""; position: absolute; left: -3px; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: linear-gradient(#e9edf5, #8d96a8); }
 .bayrak svg { display: block; width: 100%; height: 100%; transform-origin: 0 50%; animation: bayrak-dalga 6.5s ease-in-out infinite; will-change: transform; }
 .bayrak-isik { animation: bayrak-isik 6.5s linear infinite; }
 @keyframes bayrak-dalga {
   0%, 100% { transform: perspective(160px) rotateY(0deg) skewY(0deg); }
-  30% { transform: perspective(160px) rotateY(-9deg) skewY(1.6deg); }
-  65% { transform: perspective(160px) rotateY(-4deg) skewY(-1.4deg); }
+  30% { transform: perspective(160px) rotateY(-1.4deg) skewY(.4deg); }
+  65% { transform: perspective(160px) rotateY(-.7deg) skewY(-.35deg); }
 }
 @keyframes bayrak-isik { from { transform: translateX(-130px); } to { transform: translateX(300px); } }
-@media (max-width: 420px) { .bayrak { width: 33px; height: 22px; margin-left: 4px; } }
-@media (max-width: 350px) { .bayrak { width: 27px; height: 18px; } }
+@media (max-width: 1180px) { .bayrak { left: auto; right: calc(100% + 14px); } }
+@media (max-width: 530px) { .bayrak { display: none; } }
 @media (prefers-reduced-motion: reduce) { .bayrak svg, .bayrak-isik { animation: none; } .bayrak-isik { display: none; } }
