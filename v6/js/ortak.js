@@ -115,6 +115,9 @@ const MOBIL_EK = [
   { ad: 'Rakamlarla Özkaymak', ana: '#05-rakamlar' },
 ];
 
+// Türk bayrağı: 2893 sayılı Kanun ek cetveli oranları (G=200 birim: boy 300, ay 50/40 yarıçap, merkezler arası 12,5, yıldız dairesi 25 yarıçap). Dalgalanma CSS'te (temel.css).
+const BAYRAK = '<span class="bayrak" role="img" aria-label="Türk bayrağı"><svg viewBox="0 0 300 200" aria-hidden="true" focusable="false"><defs><linearGradient id="bayrak-g"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".35" stop-color="#000" stop-opacity=".2"/><stop offset=".72" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="300" height="200" fill="#E30A17"/><path fill="#fff" d="M142.25,73.26A50,50 0 1,0 142.25,126.74A40,40 0 1,1 142.25,73.26Z"/><path fill="#fff" d="M154.17,100L171.44,94.39L171.44,76.22L182.12,90.92L199.39,85.31L188.72,100L199.39,114.69L182.12,109.08L171.44,123.78L171.44,105.61Z"/><rect class="bayrak-isik" width="130" height="200" fill="url(#bayrak-g)"/></svg></span>';
+
 function ustHtml(anaSayfa, aktif) {
   const bag = (m) => (m.url || m.ana);
   const cur = (m) => (m.s && m.s === aktif ? ' aria-current="page"' : '');
@@ -124,6 +127,7 @@ function ustHtml(anaSayfa, aktif) {
   <a class="logo" href="${anaSayfa ? '#yolculuk' : '#02-acilis'}" aria-label="Özkaymak ana sayfa"><img src="${adres('img/ozkaymak_logo.png')}" alt="Özkaymak" width="135" height="27"></a>
   <nav class="menu" aria-label="Ana menü">${menu}</nav>
   <div class="ust-sag">
+    ${BAYRAK}
     <button type="button" class="tema-dugme" data-tema-dugme aria-label="Açık temaya geç" aria-pressed="false" title="Açık temaya geç">${IKON_GUNES}${IKON_AY}</button>
     <a class="dugme dugme-kucuk bilet-baglanti" href="${anaSayfa ? '#bilet' : biletAdresi()}">Bilet al</a>
     <button type="button" class="menu-dugme" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu"><span></span></button>

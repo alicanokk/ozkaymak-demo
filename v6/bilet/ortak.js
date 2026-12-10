@@ -591,6 +591,9 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) uygula(temaOku()); });              // geri tuşu (bfcache)
   }
 
+  // Türk bayrağı (2893 sayılı Kanun ek cetveli oranları); dalgalanma ortak.css'te.
+  var BAYRAK = '<span class="bayrak" role="img" aria-label="Türk bayrağı"><svg viewBox="0 0 300 200" aria-hidden="true" focusable="false"><defs><linearGradient id="bayrak-g"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".35" stop-color="#000" stop-opacity=".2"/><stop offset=".72" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="300" height="200" fill="#E30A17"/><path fill="#fff" d="M142.25,73.26A50,50 0 1,0 142.25,126.74A40,40 0 1,1 142.25,73.26Z"/><path fill="#fff" d="M154.17,100L171.44,94.39L171.44,76.22L182.12,90.92L199.39,85.31L188.72,100L199.39,114.69L182.12,109.08L171.44,123.78L171.44,105.61Z"/><rect class="bayrak-isik" width="130" height="200" fill="url(#bayrak-g)"/></svg></span>';
+
   function ustBar(hedefEl) {
     var el = hedefBul(hedefEl, null, true);
     var sayfa = (location.pathname.split('/').pop() || 'seferler.html');
@@ -605,6 +608,7 @@
         return '<a href="' + m.href + '"' + (m.href === sayfa ? ' aria-current="page"' : '') + '>' + esc(m.ad) + '</a>';
       }).join('') + '</nav>' +
       '<span class="ust-demo">Demo</span>' +
+      BAYRAK +
       '<button class="tema-dugme" type="button" data-tema-dugme aria-label="Koyu temaya geç" aria-pressed="true" title="Koyu temaya geç">' + TEMA_GUNES + TEMA_AY + '</button>' +
       '<button class="menu-dugme" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ozk-menu"><span></span><span></span><span></span></button>' +
       '</div>';
