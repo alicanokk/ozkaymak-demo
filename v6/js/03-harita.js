@@ -2,7 +2,7 @@
 // Kalkış seçilince oradan çıkan hatlar ışık çizgisi olarak yayılır (origin null iken motorlar hat çizmez); varış seçilince tek güzergâh öne çıkar ve açılış formu da dolar.
 // Veri: ../../veri/harita.json (Özkaymak sefer arama servisi, 02.12.2026 tek gün). Sefer sayısı ve süre yalnız veriden; süre verisi yoksa yazılmaz.
 // WebGL bölüm görünür olunca başlar; WebGL yoksa (ya da ?harita=2d) 2D SVG yedek.
-import { haritaVerisi, sehirBul, egriYol, svgEl, esc, sade, biletAdresi } from './ortak.js?v=20261211bb';
+import { haritaVerisi, sehirBul, egriYol, svgEl, esc, sade, biletAdresi } from './ortak.js?v=20261211bc';
 
 const kok = document.getElementById('03-harita');
 if (kok) basla();

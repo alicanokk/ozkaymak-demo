@@ -1,5 +1,5 @@
 // 09 Uygulama ve iletişim bandı: değerler ortak.js ILETISIM sabitinden.
-import { $, $$, IKON, ILETISIM } from './ortak.js?v=20261211bb';
+import { $, $$, IKON, ILETISIM } from './ortak.js?v=20261211bc';
 $$('[id="09-alt"] [data-ikon]').forEach((i) => { i.innerHTML = IKON[i.dataset.ikon] || ''; });
 const u = $('#b09-uygulama'), c = $('#b09-cagri'), w = $('#b09-wa');
 if (u) u.href = ILETISIM.play;
