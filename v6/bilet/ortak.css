@@ -283,15 +283,15 @@ body .say .kontrol button { width: 44px; height: 44px; }
    Konum ve boy (en çok 107×46, en az 60×26) js/ortak.js bayrakYerles() ile satır içi verilir; aşağıdaki değerler JS yokken/sığmayınca geçen yedek konumdur.
    Geniş ekranda DEMO rozetinin soluna, mobilde tema düğmesinin soluna oturur; sığmayan aralıkta gizlenir. */
 .ust-ic { position: relative; }
-.bayrak { --bk-g: rgba(227, 10, 23, .5); position: absolute; top: 50%; display: block; width: 78px; height: 34px; margin-top: -17px; pointer-events: none; }
+.bayrak { --bk-g: rgba(227, 10, 23, .5); z-index: 60; transition: width .35s ease, height .35s ease, top .35s ease, left .35s ease; position: absolute; top: 50%; display: block; width: 78px; height: 34px; margin-top: -17px; pointer-events: none; }
 html[data-tema="acik"] .bayrak { --bk-g: rgba(60, 10, 20, .28); }
 .bayrak { right: 171px; }
-.bayrak svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px var(--bk-g)); animation: bk-n 5s ease-in-out infinite; }
-.bk-k { animation: bk-k 6.5s linear infinite; }
+.bayrak svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px var(--bk-g)); animation: bk-n 4.5s ease-in-out infinite; transform-origin: 50% 50%; }
+.bk-k { animation: bk-k 4.5s linear infinite; }
 .bk-p { animation: bk-p 9s cubic-bezier(.4, 0, .2, 1) infinite; }
-@keyframes bk-k { to { transform: translateX(800px); } }
+@keyframes bk-k { to { transform: translateX(600px); } }
 @keyframes bk-p { 0% { transform: translateX(0); } 24%, 100% { transform: translateX(1280px); } }
-@keyframes bk-n { 0%, 100% { filter: drop-shadow(0 0 3px var(--bk-g)); } 50% { filter: drop-shadow(0 0 7px var(--bk-g)); } }
+@keyframes bk-n { 0%, 100% { transform: rotate(-1deg); filter: drop-shadow(0 0 3px var(--bk-g)); } 50% { transform: rotate(1deg); filter: drop-shadow(0 0 8px var(--bk-g)); } }
 @media (prefers-reduced-motion: reduce) { .bayrak svg, .bk-k, .bk-p { animation: none; } .bk-g { filter: none; } .bk-s, .bk-p { display: none; } }
 @media (max-width: 992px) { .bayrak { display: none; } }
 @media (max-width: 760px) { .bayrak { display: block; right: 150px; } }
