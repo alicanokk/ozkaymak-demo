@@ -1,0 +1,10 @@
+.r05-bolum{overflow:hidden}
+.r05-liste{list-style:none;margin:clamp(40px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,4vw,56px) clamp(20px,3vw,48px)}
+.r05-oge{border-top:2px solid var(--v6-murekkep);padding-top:20px;min-width:0}
+.r05-oge--buyuk{grid-column:1/-1;border-top-color:var(--v6-kirmizi)}
+.r05-sayi{display:block;font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--v6-mavi);font-size:clamp(56px,6.4vw,110px);font-variant-numeric:tabular-nums}
+.r05-oge--buyuk .r05-sayi{font-size:clamp(96px,22vw,340px);color:var(--v6-murekkep)}
+.r05-ad{display:block;margin-top:14px;font-size:clamp(14px,1.3vw,19px);font-weight:600;color:#4a5268}
+.r05-oge:nth-child(2){transition-delay:.05s}.r05-oge:nth-child(3){transition-delay:.12s}.r05-oge:nth-child(4){transition-delay:.19s}.r05-oge:nth-child(5){transition-delay:.26s}
+@media(max-width:900px){.r05-liste{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.r05-sayi{font-size:clamp(40px,12.5vw,64px)}}
