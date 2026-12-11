@@ -31,3 +31,21 @@ body.v6 { background: var(--v6-gece); color: #eef1f8; font-family: 'Montserrat',
 .v6-belir { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--v6-yumusak), transform .9s var(--v6-yumusak); }
 .v6-belir.gorundu { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .v6-belir { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Üst bant: harita biçimli, dalgalanan Türk bayrağı (yalnız SVG filtresi + CSS; JS yok) ----------
+   Bayrak akışta YER KAPLAMAZ (mutlak konum): logo, menü, düğmeler ve rozet bayraksız halle aynı yerde kalır.
+   Dalga: yer değiştirme haritası (degrade) yatayda kayar; kenarlar, ay-yıldız ve ışık-gölge birlikte dalgalanır.
+   1400 px ve üstü DEMO rozetiyle menü arasındaki boşlukta, 1181-1399 sağ kenar boşluğunda küçük, 576-1180 sağ grubun solunda; 575 px ve altında gizli. */
+.bayrak { --bk-g: rgba(227, 10, 23, .5); position: absolute; top: 50%; display: block; width: 78px; height: 34px; margin-top: -17px; pointer-events: none; }
+html[data-tema="acik"] .bayrak { --bk-g: rgba(60, 10, 20, .28); }
+.bayrak { left: calc(50% - 264px); }
+.bayrak svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px var(--bk-g)); animation: bk-n 5s ease-in-out infinite; }
+.bk-k { animation: bk-k 6.5s linear infinite; }
+.bk-p { animation: bk-p 9s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes bk-k { to { transform: translateX(800px); } }
+@keyframes bk-p { 0% { transform: translateX(0); } 24%, 100% { transform: translateX(1280px); } }
+@keyframes bk-n { 0%, 100% { filter: drop-shadow(0 0 3px var(--bk-g)); } 50% { filter: drop-shadow(0 0 7px var(--bk-g)); } }
+@media (prefers-reduced-motion: reduce) { .bayrak svg, .bk-k, .bk-p { animation: none; } .bk-g { filter: none; } .bk-s, .bk-p { display: none; } }
+@media (max-width: 1399px) { .ust-sag { position: relative; } .bayrak { left: calc(100% + 8px); width: 34px; height: 15px; margin-top: -7px; } }
+@media (max-width: 1180px) { .bayrak { left: auto; right: calc(100% + 14px); width: 78px; height: 34px; margin-top: -17px; } }
+@media (max-width: 575px) { .bayrak { display: none; } }

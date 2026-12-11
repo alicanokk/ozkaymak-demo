@@ -1,10 +1,10 @@
 // 08 Yolculuk deneyimi: bilet akışına bağlantı (ortak.js adresi).
-import { $, biletAdresi } from './ortak.js?v=20261207ht';
+import { $, biletAdresi } from './ortak.js?v=20261211hr';
 const a = $('#d08-bilet');
 if (a) a.href = biletAdresi();
 
 // 3D koltuk deneyimi: tıklayınca bilet akışının koltuk sayfası iframe'de açılır (ilk açılışı yavaşlatmaz)
-import { koltukAdresi } from './ortak.js?v=20261207ht';
+import { koltukAdresi } from './ortak.js?v=20261211hr';
 {
   const c = document.getElementById('d08-cerceve'), b = document.getElementById('d08-baslat'), t = document.getElementById('d08-tam');
   if (c && b) {
