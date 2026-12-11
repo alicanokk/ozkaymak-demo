@@ -280,6 +280,7 @@ body .say .kontrol button { width: 44px; height: 44px; }
 
 /* ---------- Üst bar: harita biçimli, dalgalanan Türk bayrağı (v6/css/temel.css ile aynı) ----------
    Bayrak akışta YER KAPLAMAZ (mutlak konum): logo, menü, DEMO rozeti ve düğmeler bayraksız halle aynı yerde kalır.
+   Konum ve boy (en çok 107×46, en az 60×26) js/ortak.js bayrakYerles() ile satır içi verilir; aşağıdaki değerler JS yokken/sığmayınca geçen yedek konumdur.
    Geniş ekranda DEMO rozetinin soluna, mobilde tema düğmesinin soluna oturur; sığmayan aralıkta gizlenir. */
 .ust-ic { position: relative; }
 .bayrak { --bk-g: rgba(227, 10, 23, .5); position: absolute; top: 50%; display: block; width: 78px; height: 34px; margin-top: -17px; pointer-events: none; }
