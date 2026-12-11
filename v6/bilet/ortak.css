@@ -278,21 +278,22 @@ body .say .kontrol button { width: 44px; height: 44px; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* ---------- Üst bar: Türk bayrağı (v6/css/temel.css ile aynı; 2:3, yalnız CSS dalgalanma) ----------
+/* ---------- Üst bar: harita biçimli, dalgalanan Türk bayrağı (v6/css/temel.css ile aynı) ----------
    Bayrak akışta YER KAPLAMAZ (mutlak konum): logo, menü, DEMO rozeti ve düğmeler bayraksız halle aynı yerde kalır.
-   Geniş ekranda DEMO rozetinin soluna (menüyle rozet arasındaki boşluğa), mobilde tema düğmesinin soluna oturur; 761-980 px arası boş yer yok, gizlenir. */
+   Geniş ekranda DEMO rozetinin soluna, mobilde tema düğmesinin soluna oturur; sığmayan aralıkta gizlenir. */
 .ust-ic { position: relative; }
-.bayrak { position: absolute; top: 50%; right: 171px; display: block; width: 54px; height: 36px; margin-top: -18px; pointer-events: none; }
-.bayrak::before { content: ""; position: absolute; left: -3px; top: -5px; bottom: -5px; width: 2px; border-radius: 2px; background: linear-gradient(#e9edf5, #8d96a8); }
-.bayrak svg { display: block; width: 100%; height: 100%; transform-origin: 0 50%; animation: bayrak-dalga 6.5s ease-in-out infinite; will-change: transform; }
-.bayrak-isik { animation: bayrak-isik 6.5s linear infinite; }
-@keyframes bayrak-dalga {
-  0%, 100% { transform: perspective(160px) rotateY(0deg) skewY(0deg); }
-  30% { transform: perspective(160px) rotateY(-1.4deg) skewY(.4deg); }
-  65% { transform: perspective(160px) rotateY(-.7deg) skewY(-.35deg); }
-}
-@keyframes bayrak-isik { from { transform: translateX(-130px); } to { transform: translateX(300px); } }
-@media (max-width: 980px) { .bayrak { display: none; } }
-@media (max-width: 760px) { .bayrak { display: block; right: 150px; width: 33px; height: 22px; margin-top: -11px; } .bayrak::before { top: -4px; bottom: -4px; } }
+.bayrak { --bk-g: rgba(227, 10, 23, .5); position: absolute; top: 50%; display: block; width: 78px; height: 34px; margin-top: -17px; pointer-events: none; }
+html[data-tema="acik"] .bayrak { --bk-g: rgba(60, 10, 20, .28); }
+.bayrak { right: 171px; }
+.bayrak svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px var(--bk-g)); animation: bk-n 5s ease-in-out infinite; }
+.bk-k { animation: bk-k 6.5s linear infinite; }
+.bk-p { animation: bk-p 9s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes bk-k { to { transform: translateX(800px); } }
+@keyframes bk-p { 0% { transform: translateX(0); } 24%, 100% { transform: translateX(1280px); } }
+@keyframes bk-n { 0%, 100% { filter: drop-shadow(0 0 3px var(--bk-g)); } 50% { filter: drop-shadow(0 0 7px var(--bk-g)); } }
+@media (prefers-reduced-motion: reduce) { .bayrak svg, .bk-k, .bk-p { animation: none; } .bk-g { filter: none; } .bk-s, .bk-p { display: none; } }
+@media (max-width: 992px) { .bayrak { display: none; } }
+@media (max-width: 760px) { .bayrak { display: block; right: 150px; } }
 @media (max-width: 640px) { .bayrak { right: 126px; } }
-@media (prefers-reduced-motion: reduce) { .bayrak svg, .bayrak-isik { animation: none; } .bayrak-isik { display: none; } }
+@media (max-width: 380px) { .bayrak { width: 60px; height: 26px; margin-top: -13px; } }
+@media (max-width: 333px) { .bayrak { display: none; } }

@@ -1,5 +1,5 @@
 // v6 ortak başlangıç: menü, alt bilgi, WhatsApp, çerez (ortak.js) + .v6-belir görünürlük gözlemcisi. Bölüm JS'leri kendi dosyalarında.
-import { ustAltKur } from './ortak.js?v=20261210by';
+import { ustAltKur } from './ortak.js?v=20261211hr';
 ustAltKur({ anaSayfa: true });
 // ortak menü eski ana sayfanın kimliklerine bağlı (#icerde, #hatlar…); v6 bölümlerine yeniden bağla.
 const V6_BAG = {

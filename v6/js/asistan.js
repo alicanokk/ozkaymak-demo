@@ -1,6 +1,6 @@
 // Sesli asistan (2026-12-07): WhatsApp düğmesinin üstünde. Konuşarak ya da yazarak «Konya'dan Ankara'ya yarın» → seferler.
 // Tarayıcıda çalışır (Web Speech API, tr-TR); sunucu ve anahtar yok. Anlamadığını WhatsApp'a / çağrı merkezine yönlendirir.
-import { esc, sade, isoGun, biletAdresi, haritaVerisi, ILETISIM } from './ortak.js?v=20261210by';
+import { esc, sade, isoGun, biletAdresi, haritaVerisi, ILETISIM } from './ortak.js?v=20261211hr';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const SENTEZ = window.speechSynthesis;

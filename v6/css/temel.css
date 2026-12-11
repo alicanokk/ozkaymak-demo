@@ -32,20 +32,20 @@ body.v6 { background: var(--v6-gece); color: #eef1f8; font-family: 'Montserrat',
 .v6-belir.gorundu { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .v6-belir { opacity: 1; transform: none; transition: none; } }
 
-/* ---------- Üst bant: Türk bayrağı (2:3, yalnız CSS ile hafif dalgalanma; GPU dönüşümü, JS yok) ----------
+/* ---------- Üst bant: harita biçimli, dalgalanan Türk bayrağı (yalnız SVG filtresi + CSS; JS yok) ----------
    Bayrak akışta YER KAPLAMAZ (mutlak konum): logo, menü, düğmeler ve rozet bayraksız halle aynı yerde kalır.
-   Geniş ekranda (>1180) üst bandın sağ kenar boşluğuna, daha dar ekranda sağ grubun solundaki boş yere oturur; 530 px ve altında boş yer yok, gizlenir. */
-.ust-sag { position: relative; }
-.bayrak { position: absolute; top: 50%; left: calc(100% + 8px); display: block; width: 33px; height: 22px; margin-top: -11px; pointer-events: none; }
-.bayrak::before { content: ""; position: absolute; left: -3px; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: linear-gradient(#e9edf5, #8d96a8); }
-.bayrak svg { display: block; width: 100%; height: 100%; transform-origin: 0 50%; animation: bayrak-dalga 6.5s ease-in-out infinite; will-change: transform; }
-.bayrak-isik { animation: bayrak-isik 6.5s linear infinite; }
-@keyframes bayrak-dalga {
-  0%, 100% { transform: perspective(160px) rotateY(0deg) skewY(0deg); }
-  30% { transform: perspective(160px) rotateY(-1.4deg) skewY(.4deg); }
-  65% { transform: perspective(160px) rotateY(-.7deg) skewY(-.35deg); }
-}
-@keyframes bayrak-isik { from { transform: translateX(-130px); } to { transform: translateX(300px); } }
-@media (max-width: 1180px) { .bayrak { left: auto; right: calc(100% + 14px); } }
-@media (max-width: 530px) { .bayrak { display: none; } }
-@media (prefers-reduced-motion: reduce) { .bayrak svg, .bayrak-isik { animation: none; } .bayrak-isik { display: none; } }
+   Dalga: yer değiştirme haritası (degrade) yatayda kayar; kenarlar, ay-yıldız ve ışık-gölge birlikte dalgalanır.
+   1400 px ve üstü DEMO rozetiyle menü arasındaki boşlukta, 1181-1399 sağ kenar boşluğunda küçük, 576-1180 sağ grubun solunda; 575 px ve altında gizli. */
+.bayrak { --bk-g: rgba(227, 10, 23, .5); position: absolute; top: 50%; display: block; width: 78px; height: 34px; margin-top: -17px; pointer-events: none; }
+html[data-tema="acik"] .bayrak { --bk-g: rgba(60, 10, 20, .28); }
+.bayrak { left: calc(50% - 264px); }
+.bayrak svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px var(--bk-g)); animation: bk-n 5s ease-in-out infinite; }
+.bk-k { animation: bk-k 6.5s linear infinite; }
+.bk-p { animation: bk-p 9s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes bk-k { to { transform: translateX(800px); } }
+@keyframes bk-p { 0% { transform: translateX(0); } 24%, 100% { transform: translateX(1280px); } }
+@keyframes bk-n { 0%, 100% { filter: drop-shadow(0 0 3px var(--bk-g)); } 50% { filter: drop-shadow(0 0 7px var(--bk-g)); } }
+@media (prefers-reduced-motion: reduce) { .bayrak svg, .bk-k, .bk-p { animation: none; } .bk-g { filter: none; } .bk-s, .bk-p { display: none; } }
+@media (max-width: 1399px) { .ust-sag { position: relative; } .bayrak { left: calc(100% + 8px); width: 34px; height: 15px; margin-top: -7px; } }
+@media (max-width: 1180px) { .bayrak { left: auto; right: calc(100% + 14px); width: 78px; height: 34px; margin-top: -17px; } }
+@media (max-width: 575px) { .bayrak { display: none; } }
