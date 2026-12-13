@@ -510,7 +510,7 @@
 
   /* ---------- Fiyat ---------- */
   function bagajFiyat() { return null; }
-  function tutarYaz(n) { return n == null ? 'firmadan alınacak' : tl(n); }
+  function tutarYaz(n) { return n == null ? 'Çağrı merkezinden' : tl(n); }
   function toplam(d) {
     var satirlar = [], t = 0;
     if (!d || !d.sefer) return { satirlar: [], toplam: 0 };

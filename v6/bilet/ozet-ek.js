@@ -55,8 +55,8 @@
       h += '<li><span class="ek-simge">' + (SIMGE[x.simge] || '') + '</span><span class="ek-ikram-ad">' + esc(KISA[x.simge] || x.ad) + '</span></li>';
     });
     h += '</ul>' +
-      '<p class="ek-not">Sefer süresine (' + esc(sureYaz(u.sure)) + ') göre sıcak-soğuk içecek ve atıştırmalık ikram edilir. Kesin ikram kalemleri: ' + yok() + '</p>' +
-      '<p class="ek-teyit">Genel ifadedir, firmadan teyit edilecek.</p></section>';
+      '<p class="ek-not">Sefer süresine (' + esc(sureYaz(u.sure)) + ') göre sıcak-soğuk içecek ve atıştırmalık ikram edilir.</p>' +
+      '<p class="ek-teyit">Bilgi için çağrı merkezimizi arayabilirsiniz.</p></section>';
     return h;
   }
 
@@ -72,17 +72,15 @@
     h += '<li class="ek-dur ek-ara"><span class="ek-saat"></span><div class="ek-ic"><b>Ara duraklar</b>';
     if (ara.liste && ara.liste.length) {
       h += '<ul class="ek-cipler">' + ara.liste.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
-        '<span class="ek-kucuk">Yolcu alma ve indirme durakları; dinlenme molası değildir. Ara durak saatleri: ' + yok() + '</span>';
+        '<span class="ek-kucuk">Yolcu alma ve indirme durakları; dinlenme molası değildir.</span>';
     } else if (ara.liste) {
       h += '<span class="ek-kucuk">Bu hatta ara durak yok.</span>';
     } else {
-      h += '<span class="ek-kucuk">Ara durak bilgisi: ' + yok() + '</span>';
+      h += '<span class="ek-kucuk">Ara durak bilgisi için çağrı merkezimizi arayabilirsiniz.</span>';
     }
     h += '</div></li>';
-    h += '<li class="ek-dur ek-mola"><span class="ek-saat"></span><div class="ek-ic"><b>Mola</b><span class="ek-kucuk">Yeri ve süresi: ' + yok() + '</span></div></li>';
-    h += '<li class="ek-dur ek-ikram-an"><span class="ek-saat"></span><div class="ek-ic"><b>İkram</b><span class="ek-kucuk">Zamanı: ' + yok() + '</span></div></li>';
     h += '<li class="ek-dur ek-varis"><span class="ek-saat">' + esc(u.varis) + esn + '</span><div class="ek-ic"><b>Varış</b><span>' + esc(B.ad || u.nereye) + '</span></div></li>';
-    h += '</ol><p class="ek-teyit">Saatler örnektir. Ara duraklar firmanın sefer sorgusundan (02.12.2026) alındı; firmadan teyit edilecek.</p></section>';
+    h += '</ol><p class="ek-teyit">Saatler örnektir. Bilgi için çağrı merkezimizi arayabilirsiniz.</p></section>';
     return h;
   }
 
