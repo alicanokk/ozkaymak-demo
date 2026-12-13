@@ -7,10 +7,10 @@ import { esc, sade, isoGun, biletAdresi, haritaVerisi, ILETISIM } from './ortak.
 const KLIP_HIZ = 0.94;          // 1 = kayıt hızı
 const KLIP_SES = 0.9;           // 0..1 hedef ses düzeyi
 const KLIP_GIRIS_MS = 150;      // ses 0'dan hedefe bu sürede çıkar
-const KLIP_NEFES_MS = 120;      // klipten önce kısa nefes payı
+const KLIP_NEFES_MS = 120;      // klip başlayınca ilk bu kadar süre ses 0'da (play() gecikmesiz çağrılır)
 const KLIP_SONU_PAYI_MS = 500;  // klip bitince yönlendirmeden önce küçük pay
 const YONLENDIR_EN_AZ_MS = 2200; // sessizken (klip yok/çalmadı) yazıyı okutmak için en az bekleme
-const YONLENDIR_EN_COK_MS = 12000; // klip hiç bitmezse üst sınır
+const YONLENDIR_EN_COK_MS = 6000; // klip hiç bitmezse üst sınır
 // Yedek tarayıcı sesi
 const YEDEK_HIZ = 0.92;
 const YEDEK_TON = 1;
@@ -163,7 +163,7 @@ function kur() {
   sesBtn.addEventListener('click', () => {
     sesAcik = !sesAcik; depoYaz('ozk-asistan-ses', sesAcik ? '1' : '0');
     sesDugmesi();
-    if (!sesAcik) { klipDur(); sentezDur(); }
+    if (!sesAcik) { klipDur(); sentezDur(); bekleyeniBitir(); }
   });
   p.querySelector('.as-form').addEventListener('submit', (e) => {
     e.preventDefault(); const v = girdi.value.trim(); if (!v) return;
@@ -223,11 +223,15 @@ function sesDugmesi() { if (sesBtn) { sesBtn.setAttribute('aria-pressed', String
 if (SENTEZ) { sesSec(); SENTEZ.addEventListener?.('voiceschanged', sesSec); }
 // Önceden kaydedilmiş ElevenLabs klipleri (ses/asistan/<ad>.mp3). Klip yoksa yalnız iyi bir tarayıcı sesi varsa konuşur.
 let calan = null;
+// Konuşma yarıda kesilince (sessize alma, yeni konuşma, durdurma) bekleyen `bitince` hemen çalışsın diye saklanır; en çok bir kez.
+let bekleyenBitir = null;
+function bekleyeniBitir() { const f = bekleyenBitir; bekleyenBitir = null; if (f) f(); }
 function klipDur() {
   if (!calan) return;
   const a = calan; calan = null; a.onended = null; a.onerror = null;
   clearTimeout(a._basla); clearInterval(a._giris);
   try { a.pause(); } catch (_) {}
+  bekleyeniBitir();
 }
 let konusmaNo = 0;
 function sentezDur() { konusmaNo++; if (SENTEZ) SENTEZ.cancel(); }
@@ -252,32 +256,31 @@ function tarayiciKonus(metin, dinleSonra, yalnizIyi) {
 // bitince: konuşma (klip ya da yedek ses) bitince ya da hiç konuşulmayacaksa bir kez çağrılır.
 function konus(metin, sonraDinle, klip, bitince) {
   let bitti = false;
-  const bitir = () => { if (bitti) return; bitti = true; if (bitince) bitince(); };
+  const bitir = () => { if (bitti) return; bitti = true; if (bekleyenBitir === bitir) bekleyenBitir = null; if (bitince) bitince(); };
   const dinleSonra = () => { bitir(); if (sonraDinle && sonGirdiSes && SR && document.body.classList.contains('as-acik')) setTimeout(dinle, 250); };
   klipDur(); sentezDur();
+  if (bitince) bekleyenBitir = bitir;
   if (!sesAcik) { dinleSonra(); return; }
   if (!klip) { tarayiciKonus(metin, dinleSonra, true); return; }
   let a;
   try { a = new Audio(new URL('../ses/asistan/' + klip + '.mp3?v=20261207turizm', import.meta.url)); } catch (_) { tarayiciKonus(metin, dinleSonra, false); return; }
   calan = a;
-  a.defaultPlaybackRate = KLIP_HIZ; a.playbackRate = KLIP_HIZ;
-  a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
-  a.volume = 0;
+  try { a.defaultPlaybackRate = KLIP_HIZ; a.playbackRate = KLIP_HIZ; } catch (_) {}
+  try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (_) {}
+  const sesYaz = (v) => { try { a.volume = v; } catch (_) {} }; // iOS'ta volume salt okunur: sessizce etkisiz
+  sesYaz(0);
   const dus = () => { if (calan !== a) return; calan = null; a.onended = null; a.onerror = null; clearInterval(a._giris); tarayiciKonus(metin, dinleSonra, false); };
   a.onended = () => { if (calan === a) calan = null; clearInterval(a._giris); dinleSonra(); };
   a.onerror = dus;
-  a._basla = setTimeout(() => {
-    if (calan !== a) return;
-    const p = a.play();
-    if (p && p.catch) p.catch(dus);
-    const t0 = performance.now();
-    a._giris = setInterval(() => {
-      if (calan !== a) { clearInterval(a._giris); return; }
-      const k = Math.min(1, (performance.now() - t0) / KLIP_GIRIS_MS);
-      a.volume = KLIP_SES * k;
-      if (k >= 1) clearInterval(a._giris);
-    }, 20);
-  }, KLIP_NEFES_MS);
+  const p = a.play(); // gecikmesiz, kullanıcı dokunuşuyla aynı çağrı yığınında (iOS)
+  if (p && p.catch) p.catch(dus);
+  const t0 = performance.now();
+  a._giris = setInterval(() => {
+    if (calan !== a) { clearInterval(a._giris); return; }
+    const k = Math.min(1, Math.max(0, (performance.now() - t0 - KLIP_NEFES_MS) / KLIP_GIRIS_MS));
+    sesYaz(KLIP_SES * k);
+    if (k >= 1) clearInterval(a._giris);
+  }, 20);
 }
 // Klip bitene kadar bekleyip sayfaya geçer (klip kesilmesin); en az/en çok süre sınırlı.
 function konusupGit(metin, klip, adres, sessizMs) {
