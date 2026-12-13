@@ -2,6 +2,21 @@
 // Tarayıcıda çalışır (Web Speech API, tr-TR); sunucu ve anahtar yok. Anlamadığını WhatsApp'a / çağrı merkezine yönlendirir.
 import { esc, sade, isoGun, biletAdresi, haritaVerisi, ILETISIM } from './ortak.js?v=20261211bd';
 
+// ---------- ses ayarları (tek yerden) ----------
+// Klip (hazır mp3) çalma: sakin, yumuşak, kurumsal. Hız düşünce ses kalınlaşmasın diye preservesPitch açık.
+const KLIP_HIZ = 0.94;          // 1 = kayıt hızı
+const KLIP_SES = 0.9;           // 0..1 hedef ses düzeyi
+const KLIP_GIRIS_MS = 150;      // ses 0'dan hedefe bu sürede çıkar
+const KLIP_NEFES_MS = 120;      // klipten önce kısa nefes payı
+const KLIP_SONU_PAYI_MS = 500;  // klip bitince yönlendirmeden önce küçük pay
+const YONLENDIR_EN_AZ_MS = 2200; // sessizken (klip yok/çalmadı) yazıyı okutmak için en az bekleme
+const YONLENDIR_EN_COK_MS = 12000; // klip hiç bitmezse üst sınır
+// Yedek tarayıcı sesi
+const YEDEK_HIZ = 0.92;
+const YEDEK_TON = 1;
+const YEDEK_SES = 0.9;
+const YEDEK_ARA_MS = 250;       // cümleler arası duraklama
+
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const SENTEZ = window.speechSynthesis;
 const SAYFA = new URL('../bilet/', import.meta.url).href;
@@ -111,7 +126,8 @@ const depoOku = (k) => { try { return localStorage.getItem(k); } catch (_) { ret
 const depoYaz = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* depolama kapalı: tercih bu sayfada kalır */ } };
 const SES_TERCIH = depoOku('ozk-asistan-ses'); // '1' / '0' / null (seçilmedi)
 let sesAcik = SES_TERCIH !== '0'; // varsayılan açık; kullanıcı kapattıysa ('0') saygı görür
-let tanima = null, dinliyor = false, sonGirdiSes = false, gitZaman = null;
+let tanima = null, dinliyor = false, sonGirdiSes = false, gitZaman = null, yonlendirmeNo = 0;
+function yonlendirmeIptal() { yonlendirmeNo++; clearTimeout(gitZaman); }
 const durumu = { nereden: null, nereye: null, tarih: null };
 
 function kur() {
@@ -124,7 +140,7 @@ function kur() {
   p.innerHTML = `
     <div class="as-bas">
       <span class="as-bas-ikon">${IK.kulaklik}</span>
-      <div class="as-bas-yazi"><b>Sesli asistan</b><small>Konuş ya da yaz, hemen yönlendireyim.</small></div>
+      <div class="as-bas-yazi"><b>Sesli asistan</b><small>Konuşun ya da yazın, sizi hemen yönlendireyim.</small></div>
       <button type="button" class="as-ses" aria-pressed="${sesAcik}" aria-label="Sesli yanıt">${sesAcik ? IK.ses : IK.sessiz}</button>
       <button type="button" class="as-kapat" aria-label="Asistanı kapat">${IK.kapat}</button>
     </div>
@@ -132,7 +148,7 @@ function kur() {
     <div class="as-hizli" role="group" aria-label="Hızlı seçenekler"></div>
     <div class="as-durum" role="status"></div>
     <div class="as-alt">
-      <form class="as-form"><input type="text" enterkeyhint="send" autocomplete="off" aria-label="Mesajını yaz" placeholder="Örn. Konya'dan Ankara'ya yarın"></form>
+      <form class="as-form"><input type="text" enterkeyhint="send" autocomplete="off" aria-label="Mesajınızı yazın" placeholder="Örn. Konya'dan Ankara'ya yarın"></form>
       <button type="button" class="as-mik" aria-label="Konuşmak için dokun">${IK.mik}</button>
     </div>
     <p class="as-not">Tanıtım demosu. Ses tanıma tarayıcının kendi hizmetiyle yapılır.</p>`;
@@ -147,7 +163,7 @@ function kur() {
   sesBtn.addEventListener('click', () => {
     sesAcik = !sesAcik; depoYaz('ozk-asistan-ses', sesAcik ? '1' : '0');
     sesDugmesi();
-    if (!sesAcik) { klipDur(); if (SENTEZ) SENTEZ.cancel(); }
+    if (!sesAcik) { klipDur(); sentezDur(); }
   });
   p.querySelector('.as-form').addEventListener('submit', (e) => {
     e.preventDefault(); const v = girdi.value.trim(); if (!v) return;
@@ -156,7 +172,7 @@ function kur() {
   mik.addEventListener('click', () => (dinliyor ? dinlemeyiBitir() : dinle()));
   hizli.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    sonGirdiSes = false; clearTimeout(gitZaman);
+    sonGirdiSes = false; yonlendirmeIptal();
     if (b.dataset.s === '__otel') { mesaj('as-mesaj--sen', esc(b.textContent)); return otelGoster(durumu.otelDurak); }
     if (b.dataset.s === '__git') { mesaj('as-mesaj--sen', esc(b.textContent)); return seferlereGit(); }
     if (b.dataset.s === '__tarih') { durumu.tarih = null; mesaj('as-mesaj--sen', 'Başka tarih'); return rotaIlerle(); }
@@ -176,7 +192,7 @@ function ac(d) {
 }
 function kapat(d) {
   document.body.classList.remove('as-acik'); kok.setAttribute('aria-hidden', 'true'); d.setAttribute('aria-expanded', 'false');
-  dinlemeyiBitir(); klipDur(); if (SENTEZ) SENTEZ.cancel(); clearTimeout(gitZaman);
+  dinlemeyiBitir(); klipDur(); sentezDur(); yonlendirmeIptal();
   d.focus();
 }
 
@@ -196,9 +212,11 @@ function bot(metin, secenekler, { html = null, sor = false, klip = null } = {}) 
 // Yalnız robotik ses varsa ve kullanıcı seçmediyse asistan sessiz başlar, yazıyla yanıtlar.
 let trSes = null;
 const sesPuani = (v) => /natural|online|neural|do[gğ]al/i.test(v.name) ? 3 : /google/i.test(v.name) ? 2 : /tolga|desktop/i.test(v.name) ? 0 : 1;
+// Türkçe ses hiç yoksa trSes = null kalır: İngilizce sesle Türkçe okutulmaz, yalnız ekrana yazılır.
 function sesSec() {
   if (!SENTEZ) return;
-  const l = SENTEZ.getVoices().filter((v) => /^tr/i.test(v.lang)).sort((a, b) => sesPuani(b) - sesPuani(a));
+  const trTR = (v) => /^tr[-_]TR$/i.test(v.lang) ? 1 : 0;
+  const l = SENTEZ.getVoices().filter((v) => /^tr/i.test(v.lang)).sort((a, b) => (sesPuani(b) - sesPuani(a)) || (trTR(b) - trTR(a)));
   trSes = l[0] || null;
 }
 function sesDugmesi() { if (sesBtn) { sesBtn.setAttribute('aria-pressed', String(sesAcik)); sesBtn.innerHTML = sesAcik ? IK.ses : IK.sessiz; } }
@@ -208,34 +226,76 @@ let calan = null;
 function klipDur() {
   if (!calan) return;
   const a = calan; calan = null; a.onended = null; a.onerror = null;
+  clearTimeout(a._basla); clearInterval(a._giris);
   try { a.pause(); } catch (_) {}
 }
+let konusmaNo = 0;
+function sentezDur() { konusmaNo++; if (SENTEZ) SENTEZ.cancel(); }
+// Yedek ses: metin cümlelere bölünür, aralarına kısa duraklama konur; yeni konuşma/iptal gelince kuyruk silinir.
 function tarayiciKonus(metin, dinleSonra, yalnizIyi) {
   if (!SENTEZ || !trSes || (yalnizIyi && sesPuani(trSes) < 1)) { dinleSonra(); return; }
-  SENTEZ.cancel();
-  const u = new SpeechSynthesisUtterance(metin.replace(/→/g, ''));
-  u.lang = 'tr-TR'; u.voice = trSes; u.rate = 1;
-  u.onend = dinleSonra;
-  SENTEZ.speak(u);
+  sentezDur();
+  const no = konusmaNo;
+  const parcalar = (metin.replace(/[→«»]/g, '').match(/[^.!?…]+[.!?…]*/g) || []).map((x) => x.trim()).filter(Boolean);
+  let i = 0;
+  const sonraki = () => {
+    if (no !== konusmaNo) return;
+    if (i >= parcalar.length) { dinleSonra(); return; }
+    const u = new SpeechSynthesisUtterance(parcalar[i]);
+    u.lang = 'tr-TR'; u.voice = trSes; u.rate = YEDEK_HIZ; u.pitch = YEDEK_TON; u.volume = YEDEK_SES;
+    const bitti = () => { if (no !== konusmaNo) return; i++; if (i < parcalar.length) setTimeout(sonraki, YEDEK_ARA_MS); else sonraki(); };
+    u.onend = bitti; u.onerror = bitti;
+    SENTEZ.speak(u);
+  };
+  sonraki();
 }
-function konus(metin, sonraDinle, klip) {
-  const dinleSonra = () => { if (sonraDinle && sonGirdiSes && SR && document.body.classList.contains('as-acik')) setTimeout(dinle, 250); };
-  klipDur(); if (SENTEZ) SENTEZ.cancel();
+// bitince: konuşma (klip ya da yedek ses) bitince ya da hiç konuşulmayacaksa bir kez çağrılır.
+function konus(metin, sonraDinle, klip, bitince) {
+  let bitti = false;
+  const bitir = () => { if (bitti) return; bitti = true; if (bitince) bitince(); };
+  const dinleSonra = () => { bitir(); if (sonraDinle && sonGirdiSes && SR && document.body.classList.contains('as-acik')) setTimeout(dinle, 250); };
+  klipDur(); sentezDur();
   if (!sesAcik) { dinleSonra(); return; }
   if (!klip) { tarayiciKonus(metin, dinleSonra, true); return; }
   let a;
   try { a = new Audio(new URL('../ses/asistan/' + klip + '.mp3?v=20261207turizm', import.meta.url)); } catch (_) { tarayiciKonus(metin, dinleSonra, false); return; }
   calan = a;
-  const dus = () => { if (calan !== a) return; calan = null; a.onended = null; a.onerror = null; tarayiciKonus(metin, dinleSonra, false); };
-  a.onended = () => { if (calan === a) calan = null; dinleSonra(); };
+  a.defaultPlaybackRate = KLIP_HIZ; a.playbackRate = KLIP_HIZ;
+  a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+  a.volume = 0;
+  const dus = () => { if (calan !== a) return; calan = null; a.onended = null; a.onerror = null; clearInterval(a._giris); tarayiciKonus(metin, dinleSonra, false); };
+  a.onended = () => { if (calan === a) calan = null; clearInterval(a._giris); dinleSonra(); };
   a.onerror = dus;
-  const p = a.play();
-  if (p && p.catch) p.catch(dus);
+  a._basla = setTimeout(() => {
+    if (calan !== a) return;
+    const p = a.play();
+    if (p && p.catch) p.catch(dus);
+    const t0 = performance.now();
+    a._giris = setInterval(() => {
+      if (calan !== a) { clearInterval(a._giris); return; }
+      const k = Math.min(1, (performance.now() - t0) / KLIP_GIRIS_MS);
+      a.volume = KLIP_SES * k;
+      if (k >= 1) clearInterval(a._giris);
+    }, 20);
+  }, KLIP_NEFES_MS);
+}
+// Klip bitene kadar bekleyip sayfaya geçer (klip kesilmesin); en az/en çok süre sınırlı.
+function konusupGit(metin, klip, adres, sessizMs) {
+  yonlendirmeIptal();
+  const no = yonlendirmeNo, t0 = performance.now();
+  const git = () => { if (no === yonlendirmeNo) location.href = adres; };
+  if (!sesAcik) { konus(metin, false, klip); gitZaman = setTimeout(git, sessizMs); return; }
+  gitZaman = setTimeout(git, YONLENDIR_EN_COK_MS);
+  konus(metin, false, klip, () => {
+    if (no !== yonlendirmeNo) return;
+    clearTimeout(gitZaman);
+    gitZaman = setTimeout(git, Math.max(KLIP_SONU_PAYI_MS, YONLENDIR_EN_AZ_MS - (performance.now() - t0)));
+  });
 }
 function dinle() {
   if (!SR || dinliyor) return;
-  clearTimeout(gitZaman);
-  klipDur(); if (SENTEZ) SENTEZ.cancel();
+  yonlendirmeIptal();
+  klipDur(); sentezDur();
   tanima = new SR(); tanima.lang = 'tr-TR'; tanima.interimResults = true; tanima.maxAlternatives = 1; tanima.continuous = false;
   let son = '';
   tanima.onresult = (e) => {
@@ -244,9 +304,9 @@ function dinle() {
     durum.textContent = (son + ara) ? '«' + (son + ara) + '»' : 'Dinliyorum…';
   };
   tanima.onerror = (e) => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') durum.textContent = 'Mikrofon izni yok. Adres çubuğundan izin ver ya da yazarak sor.';
-    else if (e.error === 'no-speech') durum.textContent = 'Ses gelmedi. Tekrar dokun ya da yaz.';
-    else durum.textContent = 'Ses alınamadı. Yazarak da sorabilirsin.';
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') durum.textContent = 'Mikrofon izni yok. Adres çubuğundan izin verebilir ya da yazarak sorabilirsiniz.';
+    else if (e.error === 'no-speech') durum.textContent = 'Ses gelmedi. Tekrar dokunabilir ya da yazabilirsiniz.';
+    else durum.textContent = 'Ses alınamadı. Yazarak da sorabilirsiniz.';
   };
   tanima.onend = () => {
     dinliyor = false; kok.classList.remove('as-dinliyor'); mik.setAttribute('aria-label', 'Konuşmak için dokun');
@@ -261,7 +321,7 @@ function dinlemeyiBitir() { if (tanima && dinliyor) { try { tanima.stop(); } cat
 // ---------- konuşma akışı ----------
 function sifirla() { durumu.nereden = durumu.nereye = durumu.tarih = null; durumu.otelDurak = durumu.adres = null; }
 function isle(ham) {
-  clearTimeout(gitZaman);
+  yonlendirmeIptal();
   mesaj('as-mesaj--sen', esc(ham));
   const t = katla(ham);
   const sehirler = sehirBul(t);
@@ -370,14 +430,14 @@ function rotaIlerle() {
     return;
   }
   durumu.otelDurak = null;
-  konus(metin, false, 'aciyorum');
-  gitZaman = setTimeout(() => { location.href = adres; }, sesAcik ? 4200 : 2200);
+  konusupGit(metin, 'aciyorum', adres, 2200);
 }
 function seferlereGit() {
   if (!durumu.adres) return rotaIlerle();
   const adres = durumu.adres;
-  bot('Seferleri açıyorum. İyi yolculuklar!', [], { klip: 'aciyorum' });
-  gitZaman = setTimeout(() => { location.href = adres; }, sesAcik ? 2600 : 900);
+  const m = 'Seferleri açıyorum. İyi yolculuklar!';
+  mesaj('as-mesaj--bot', esc(m)); secenek([]);
+  konusupGit(m, 'aciyorum', adres, 900);
 }
 // Varış yakınındaki Özkaymak otelleri (bilet/oteller.js): fotoğraf, yer, uzaklık, oda ayır / ara, WhatsApp
 function otelGoster(ad) {
@@ -401,8 +461,9 @@ function otelGoster(ad) {
   konus('İşte otellerimiz. Oda ayırmak için otelin sayfasını açabilir ya da WhatsApp\'tan sorabilirsiniz.', false, 'oteller');
 }
 // Türkçe ek uyumu (son ünlü ve sert ünsüz)
-function sonUnlu(s) { const m = katla(s).match(/[aeiou](?=[^aeiou]*$)/); return m ? m[0] : 'a'; }
-const kalin = (s) => ['a', 'o', 'u'].includes(sonUnlu(s)) || /[aıou][^aeıioöuü]*$/i.test(s.toLocaleLowerCase('tr'));
+// Son ünlü katlanmadan bakılır: ö/ü ince ünlüdür (Ürgüp'ten, Bolu'dan).
+function sonUnlu(s) { const m = String(s).toLocaleLowerCase('tr').match(/[aeıioöuü](?=[^aeıioöuü]*$)/); return m ? m[0] : 'a'; }
+const kalin = (s) => 'aıou'.includes(sonUnlu(s));
 function ekAblatif(s) { const sert = /[çfhkpsştç]$/i.test(s.toLocaleLowerCase('tr')); return "'" + (sert ? 't' : 'd') + (kalin(s) ? 'an' : 'en'); }
 function ekDatif(s) { const l = s.toLocaleLowerCase('tr'); const unluSon = /[aeıioöuü]$/.test(l); return "'" + (unluSon ? 'y' : '') + (kalin(s) ? 'a' : 'e'); }
 
