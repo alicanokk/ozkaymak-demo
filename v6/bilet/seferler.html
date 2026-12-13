@@ -27,6 +27,8 @@
 .gun small { display: block; color: var(--gri-koyu); font-size: 12px; }
 .gun b { display: block; font-size: 14.5px; }
 .gun span { display: block; margin-top: 4px; font-weight: 700; font-size: 13px; color: var(--mercan-koyu); }
+.gun:disabled { opacity: .4; cursor: not-allowed; }
+.gun:disabled:hover { border-color: var(--cizgi); }
 .gun.secili { background: var(--lacivert); border-color: var(--lacivert); color: #fff; }
 .gun.secili small { color: rgba(255,255,255,.7); } .gun.secili span { color: #fff; }
 
@@ -179,8 +181,8 @@
   function seritCiz() {
     var g = T.gunler(a.gidis, 7, a.nereden, a.nereye);
     $('serit').innerHTML = g.map(function (x) {
-      var t = x.tarih;
-      return '<button type="button" class="gun' + (x.secili ? ' secili' : '') + '" data-t="' + t + '" aria-pressed="' + x.secili + '"><small>' + T.tarihYaz(t, true).split(', ')[0] + '</small><b>' + T.tarihYaz(t, true).split(', ')[1] + '</b><span>' + (x.adet ? x.adet + ' sefer' : '-') + '</span></button>';
+      var t = x.tarih, gecmis = t < T.bugunIso(0);
+      return '<button type="button" class="gun' + (x.secili ? ' secili' : '') + '"' + (gecmis ? ' disabled' : '') + ' data-t="' + t + '" aria-pressed="' + x.secili + '"><small>' + T.tarihYaz(t, true).split(', ')[0] + '</small><b>' + T.tarihYaz(t, true).split(', ')[1] + '</b><span>' + (x.adet ? x.adet + ' sefer' : '-') + '</span></button>';
     }).join('');
     var s = $('serit').querySelector('.secili');
     if (s && s.scrollIntoView) { try { $('serit').scrollLeft = s.offsetLeft - ($('serit').clientWidth - s.offsetWidth) / 2; } catch (e) {} }
