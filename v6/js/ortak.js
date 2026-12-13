@@ -349,7 +349,8 @@ export function ustAltKur({ anaSayfa = false } = {}) {
     const d = document.createElement('span');
     d.className = 'demo-ibare'; d.setAttribute('role', 'note');
     d.title = "Bu sayfa bir tanıtım demosudur; Özkaymak'ın resmi sitesi değildir.";
-    d.innerHTML = "Tanıtım demosu<span class=\"uzun\"> · resmi site değildir</span>";
+    d.setAttribute('aria-label', "Tanıtım demosu, resmi site değildir");
+    d.textContent = "Tanıtım demosu";
     const logo = $('.logo', ust);
     if (logo) logo.after(d); else ust.prepend(d);
     bayrakYerles(ust, d);
