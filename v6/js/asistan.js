@@ -1,6 +1,6 @@
 // Sesli asistan (2026-12-07): WhatsApp düğmesinin üstünde. Konuşarak ya da yazarak «Konya'dan Ankara'ya yarın» → seferler.
 // Tarayıcıda çalışır (Web Speech API, tr-TR); sunucu ve anahtar yok. Anlamadığını WhatsApp'a / çağrı merkezine yönlendirir.
-import { esc, sade, isoGun, biletAdresi, haritaVerisi, ILETISIM } from './ortak.js?v=20261211bd';
+import { esc, sade, isoGun, biletAdresi, haritaVerisi, ILETISIM } from './ortak.js?v=20261213bf';
 
 // ---------- ses ayarları (tek yerden) ----------
 // Klip (hazır mp3) çalma: sakin, yumuşak, kurumsal. Hız düşünce ses kalınlaşmasın diye preservesPitch açık.
@@ -286,7 +286,7 @@ function konus(metin, sonraDinle, klip, bitince) {
 function konusupGit(metin, klip, adres, sessizMs) {
   yonlendirmeIptal();
   const no = yonlendirmeNo, t0 = performance.now();
-  const git = () => { if (no === yonlendirmeNo) location.href = adres; };
+  const git = () => { if (no !== yonlendirmeNo) return; yonlendirmeIptal(); location.href = adres; }; // en çok bir kez: sayaç artar, bekleyen zamanlayıcı ve geç gelen bitince etkisiz kalır
   if (!sesAcik) { konus(metin, false, klip); gitZaman = setTimeout(git, sessizMs); return; }
   gitZaman = setTimeout(git, YONLENDIR_EN_COK_MS);
   konus(metin, false, klip, () => {
