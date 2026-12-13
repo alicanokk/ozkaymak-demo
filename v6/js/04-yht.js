@@ -2,7 +2,7 @@
 import { biletAdresi } from './ortak.js?v=20261211bd';
 const kok = document.getElementById('04-yht');
 if (kok) {
-  const a = kok.querySelector('#y04-bilet'); if (a) a.href = biletAdresi();
+  const a = kok.querySelector('#y04-bilet'); if (a) a.href = biletAdresi({ nereden: 'Konya', nereye: 'Antalya' });
   const azalt = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tren = [...kok.querySelectorAll('.y04-iz--tren')], ozk = [...kok.querySelectorAll('.y04-iz--ozk')];
   [...tren, ...ozk].forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.dataset.l = L; p.style.strokeDashoffset = L; });
