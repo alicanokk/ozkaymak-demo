@@ -153,22 +153,24 @@
   /* yalnız kendi anahtarları: 'constructor', '__proto__', 'toString' gibi prototip adları tanınmış sayılmaz */
   function duzenVar(ad) { return typeof ad === 'string' && !DUZEN_DOSYA_YOK && Object.prototype.hasOwnProperty.call(DUZENLER, ad) && ad !== DUZEN_VARSAYILAN && DUZENLER[ad] !== null && typeof DUZENLER[ad] === 'object'; }
   var duzen = (function () {
-    var q = sorgu('duzen'), s = null, kim = DUZEN_VARSAYILAN, uyari = [];
+    var q = sorgu('duzen'), s = null, kim = DUZEN_VARSAYILAN, uyari = [], istenen = false;
     if (DUZEN_DOSYA_YOK) uyari.push('duzen/duzenler.js yüklenemedi: yalnız yerleşik eski düzen (' + DUZEN_VARSAYILAN + ') kullanılıyor, ?duzen= bayrakları yok sayıldı');
     if (q) {
       if (q === DUZEN_VARSAYILAN) { try { sessionStorage.removeItem(DUZEN_ANAHTAR); } catch (e) { /* geç */ } }
       else if (duzenVar(q)) { try { sessionStorage.setItem(DUZEN_ANAHTAR, q); } catch (e) { s = q; } }
       else if (!DUZEN_DOSYA_YOK) uyari.push('bilinmeyen düzen bayrağı: ?duzen=' + q + ' yok sayıldı, kaydedilmedi (geçerli: ' + Object.keys(DUZENLER).join(', ') + ')');
     }
+    if (q && q !== DUZEN_VARSAYILAN) { istenen = true; if (DUZEN_DOSYA_YOK) { try { sessionStorage.setItem(DUZEN_ANAHTAR, q); } catch (e) { /* geç */ } } }
     try {
       var kayit = sessionStorage.getItem(DUZEN_ANAHTAR);
+      if (kayit && kayit !== DUZEN_VARSAYILAN && q !== DUZEN_VARSAYILAN) istenen = true;
       if (kayit) {
         if (duzenVar(kayit) || kayit === DUZEN_VARSAYILAN) s = kayit;
         else if (!DUZEN_DOSYA_YOK) { sessionStorage.removeItem(DUZEN_ANAHTAR); uyari.push('bozuk kayıtlı düzen temizlendi: ' + kayit); }
       }
     } catch (e) { /* geç */ }
     if (s && s !== DUZEN_VARSAYILAN && duzenVar(s)) kim = s;
-    return { kimlik: kim, varsayilan: kim === DUZEN_VARSAYILAN, bayrak: kim !== DUZEN_VARSAYILAN, uyari: uyari };
+    return { kimlik: kim, varsayilan: kim === DUZEN_VARSAYILAN, bayrak: kim !== DUZEN_VARSAYILAN, uyari: uyari, yuklenemedi: DUZEN_DOSYA_YOK && istenen };
   })();
   /* null alan yolları: '_' ile başlayan notlar ve 'tahmin_' alanları sayılmaz */
   function bosAlanlar(o, yol, out) {
@@ -860,6 +862,14 @@
     if (a) adimlar(a, +(a.getAttribute('data-ozk-adimlar') || a.getAttribute('data-turna-adimlar')) || 1);
     var o = document.querySelector('[data-ozk-ozet],[data-turna-ozet]');
     if (o) ozet(o);
+    /* yeni düzen istenmiş ama duzenler.js yüklenememiş: eski düzen açılır, kullanıcı ekranda bilgilendirilir */
+    if (duzen.yuklenemedi) {
+      var m = document.querySelector('main'), n = document.createElement('div');
+      n.className = 'not-kutu'; n.id = 'duzenYuklenemedi'; n.setAttribute('role', 'status');
+      n.textContent = 'Yeni koltuk düzeni yüklenemedi; eski düzen gösteriliyor.';
+      if (document.body.classList.contains('koltuk-sayfa')) n.style.cssText = 'position:absolute;left:12px;right:12px;top:124px;z-index:40;color:#1b1b1b';
+      if (m) m.insertBefore(n, m.firstChild); else document.body.insertBefore(n, document.body.firstChild);
+    }
     if (!document.querySelector('.alt-not')) {
       var f = document.createElement('footer');
       document.body.appendChild(f);
