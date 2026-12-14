@@ -94,7 +94,7 @@ def main():
         raise SystemExit(1)
     metin = uret(veriler)
     if '--denetle' in sys.argv:
-        eski = CIKTI.read_text(encoding='utf-8') if CIKTI.exists() else ''
+        eski = CIKTI.read_text(encoding='utf-8').replace('\r\n', '\n') if CIKTI.exists() else ''
         if eski != metin:
             print('duzenler.js güncel değil: python araclar/duzen_derle.py çalıştır')
             raise SystemExit(1)

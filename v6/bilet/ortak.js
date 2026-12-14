@@ -140,42 +140,88 @@
   }
   function paketBul() { return PAKETLER[0]; }
 
-  /* ---------- Kabin: Mercedes-Benz Tourismo, 2+1, 12 sıra, 36 koltuk (bilet/model/yerlesim.json ile aynı) ---------- */
-  var kabin = (function () {
-    var koltuklar = [], harita = {}, siraZ = {};
-    var TAHTA = { tekli: -0.85, 'ikili-koridor': 0.37, 'ikili-cam': 0.92 };
-    var HARF = { tekli: 'A', 'ikili-koridor': 'B', 'ikili-cam': 'C' };
-    var TARAFLAR = ['tekli', 'ikili-koridor', 'ikili-cam'];
-    var no = 0, r, i, taraf, konum, k;
-    for (r = 1; r <= 12; r++) {
-      siraZ[r] = Math.round((2.3 + (r - 1) * 0.84) * 100) / 100;
-      for (i = 0; i < 3; i++) {
-        taraf = TARAFLAR[i];
-        no++;
-        konum = taraf === 'ikili-koridor' ? 'koridor' : 'cam';
-        k = { no: no, sira: r, harf: HARF[taraf], sinif: 'ekonomi', taraf: taraf, tip: taraf, ucret: 0, konum: konum,
-          pencere: konum === 'cam', cam: konum === 'cam', koridor: taraf !== 'ikili-cam',
-          kanatGorunur: false, acil: false, x: TAHTA[taraf], z: siraZ[r],
-          aciklama: (taraf === 'tekli' ? 'Tekli, sol cam yanı' : taraf === 'ikili-cam' ? 'İkili, cam yanı' : 'İkili, koridor yanı') + (r === 1 ? ' (ön sıra)' : '') };
-        koltuklar.push(k); harita[no] = k;
-      }
+  /* ---------- Koltuk düzeni: veri duzen/duzen-*.json (duzenler.js ile window.OzkDuzenler) ----------
+     Varsayılan 'eski' (12 sıra, 36 koltuk, bilet/model/kabin.glb). ?duzen=tourismo bayrağı yeni düzeni seçer ve
+     sekme boyunca (sessionStorage 'ozk-duzen') kalır; ?duzen=eski bayrağı siler. Yeni düzen eksikse (numara, ölçü,
+     model) sessizce eski düzene DÖNÜLMEZ: kabin.hazir = false, eksikler kabin.eksik ve konsolda. */
+  var DUZEN_ANAHTAR = 'ozk-duzen', DUZEN_VARSAYILAN = 'eski';
+  var DUZENLER = window.OzkDuzenler || null;
+  var duzen = (function () {
+    var q = sorgu('duzen'), s = null, kim = DUZEN_VARSAYILAN, uyari = [];
+    if (q) {
+      if (q === DUZEN_VARSAYILAN) { try { sessionStorage.removeItem(DUZEN_ANAHTAR); } catch (e) { /* geç */ } }
+      else if (DUZENLER && DUZENLER[q]) { try { sessionStorage.setItem(DUZEN_ANAHTAR, q); } catch (e) { s = q; } }
+      else uyari.push('bilinmeyen düzen bayrağı: ?duzen=' + q + ' (geçerli: ' + (DUZENLER ? Object.keys(DUZENLER).join(', ') : '-') + ')');
     }
+    try { s = sessionStorage.getItem(DUZEN_ANAHTAR) || s; } catch (e) { /* geç */ }
+    if (s && s !== DUZEN_VARSAYILAN) {
+      if (DUZENLER && DUZENLER[s]) kim = s;
+      else uyari.push('kayıtlı düzen bulunamadı: ' + s);
+    }
+    return { kimlik: kim, varsayilan: kim === DUZEN_VARSAYILAN, bayrak: kim !== DUZEN_VARSAYILAN, uyari: uyari };
+  })();
+  /* null alan yolları: '_' ile başlayan notlar ve 'tahmin_' alanları sayılmaz */
+  function bosAlanlar(o, yol, out) {
+    if (o === null || o === undefined) { out.push(yol); return out; }
+    if (Array.isArray(o)) { o.forEach(function (x, i) { bosAlanlar(x, yol + '[' + i + ']', out); }); return out; }
+    if (typeof o === 'object') Object.keys(o).forEach(function (k) { if (k.charAt(0) !== '_' && k.indexOf('tahmin_') !== 0) bosAlanlar(o[k], yol ? yol + '.' + k : k, out); });
+    return out;
+  }
+  var kabin = (function () {
+    var V = DUZENLER && DUZENLER[duzen.kimlik], eksik = [];
+    var koltuklar = [], harita = {}, siraZ = {}, sayac = { tekli: 0, ikili: 0 };
+    var HARF = { tekli: 'A', 'ikili-koridor': 'B', 'ikili-cam': 'C' };
+    if (!V) { V = { koltuklar: [], eksen: {}, sahne: null, kapilar: [] }; eksik.push('düzen verisi yüklenmedi (duzen/duzenler.js)'); }
+    var eks = V.eksen || {}, blender = eks.tur === 'blender';
+    if (blender && (eks.zref == null || eks.zemin_z == null)) eksik.push('eksen.zref (ön cam iç yüzü, Blender y) ölçülmedi: koltuk konumu siteye çevrilemiyor');
+    var numarasiz = 0;
+    V.koltuklar.forEach(function (k0) {
+      if (k0.satilabilir === false) return;
+      var taraf = k0.yan, r = k0.sira, konum = taraf === 'ikili-koridor' ? 'koridor' : 'cam';
+      var no = k0.no == null ? null : k0.no, p = k0.konum || {};
+      var z = blender ? (eks.zref == null ? null : Math.round((eks.zref - p.y) * 1000) / 1000) : p.z;
+      if (no == null) numarasiz++;
+      var k = { no: no, sira: r, harf: HARF[taraf], sinif: 'ekonomi', taraf: taraf, tip: taraf, ucret: 0, konum: konum,
+        pencere: konum === 'cam', cam: konum === 'cam', koridor: taraf !== 'ikili-cam',
+        kanatGorunur: false, acil: false, x: p.x, z: z,
+        aciklama: (taraf === 'tekli' ? 'Tekli, sol cam yanı' : taraf === 'ikili-cam' ? 'İkili, cam yanı' : 'İkili, koridor yanı') + (r === 1 ? ' (ön sıra)' : ''),
+        id: k0.id, glb: k0.glb_dugum || null };
+      koltuklar.push(k);
+      if (no != null) harita[no] = k;
+      if (siraZ[r] === undefined) siraZ[r] = z;
+      sayac[taraf === 'tekli' ? 'tekli' : 'ikili']++;
+    });
+    if (numarasiz) eksik.push('koltuk numaraları boş: ' + numarasiz + '/' + koltuklar.length + ' (firmadan gelecek)');
+    var bos = V.sahne ? bosAlanlar(V.sahne, 'sahne', []) : ['sahne'];
+    if (bos.length) eksik.push('koltuk sayfası ölçüleri boş: ' + bos.length + ' alan (ilki ' + bos[0] + ')');
+    var siralar = Object.keys(siraZ).map(Number).sort(function (a, b) { return a - b; });
     return {
-      boy: 12.3, genislik: 2.4,
+      boy: V.boy_m, genislik: V.genislik_m,
       kanat: { ilk: 0, son: 0 }, acil: [],
       ucretler: KOLTUK_UCRET,
-      siralar: { ekonomi: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      siralar: { ekonomi: siralar },
       harfler: { ekonomi: ['A', 'B', 'C'] },
       gruplar: { ekonomi: [['A'], ['B', 'C']] },
       duzen: { ekonomi: '1+2' },
-      bolumler: { tekli: { ad: 'Tekli', adet: 12 }, ikili: { ad: 'İkili', adet: 24 } },
+      bolumler: { tekli: { ad: 'Tekli', adet: sayac.tekli }, ikili: { ad: 'İkili', adet: sayac.ikili } },
       servis: [],
       koltuklar: koltuklar,
       z: function (sira) { return siraZ[sira]; },
       bul: function (n) { return harita[parseInt(n, 10)] || null; },
-      liste: function () { return koltuklar.slice(); }
+      liste: function () { return koltuklar.slice(); },
+      /* düzen verisi (duzen/duzen-*.json) */
+      kimlik: duzen.kimlik, ad: V.ad || '', duzenMetni: V.duzen_metni || '', adim: V.adim_m,
+      model: V.model_yolu || null, kesitGorseli: V.kesit_gorseli || null,
+      kapilar: V.kapilar || [], rehber: V.rehber || null, sahne: V.sahne || null,
+      tercih: V.tercih || [], tur: V.tur || [],
+      hazir: !eksik.length, eksik: eksik
     };
   })();
+  duzen.hazir = kabin.hazir; duzen.eksik = kabin.eksik;
+  try {
+    duzen.uyari.forEach(function (u) { console.warn('[koltuk düzeni] ' + u); });
+    if (!kabin.hazir) console.warn('[koltuk düzeni] «' + duzen.kimlik + '» düzeni hazır değil, koltuk seçimi «hazırlanıyor» durumunda: ' + kabin.eksik.join(' | '));
+  } catch (e) { /* konsol yok */ }
 
   /* koltuk ücreti: yok (koltuk nesnesi ya da numara) */
   function koltukUcret() { return 0; }
@@ -308,7 +354,7 @@
   function ornekKoltuklar(d) {
     var n = yolcuSayisi(d.arama, false);
     var dolular = d.sefer ? dolu(d.sefer.id) : BOS_KUME;
-    var tercih = [15, 14, 17, 16, 18, 13, 20, 19];
+    var tercih = kabin.tercih;          /* düzen verisi: önerilen koltuk numaraları */
     var out = [], i, k;
     for (i = 0; i < n; i++) {
       var sec = null;
@@ -319,7 +365,7 @@
       if (!sec) {
         for (k = 0; k < kabin.koltuklar.length; k++) {
           var c = kabin.koltuklar[k];
-          if (!dolular.has(c.no) && !out.some(function (o) { return o.koltuk === c.no; })) { sec = c; break; }
+          if (c.no != null && !dolular.has(c.no) && !out.some(function (o) { return o.koltuk === c.no; })) { sec = c; break; }
         }
       }
       if (sec) out.push({ yolcu: i, koltuk: sec.no, tip: sec.tip, ucret: 0 });
@@ -370,6 +416,11 @@
     }
     var d = normalizeEt(oku());
     var degisti = false;
+    /* başka düzenden kalmış koltuk numarası (ör. bayrak değişti): bu düzende yoksa seçimden düşer */
+    if (d.koltuklar.length) {
+      var gecerli = d.koltuklar.filter(function (k) { return k && kabin.bul(k.koltuk); });
+      if (gecerli.length !== d.koltuklar.length) { d.koltuklar = gecerli; degisti = true; }
+    }
     (gerek || []).forEach(function (a) {
       if ((a === 'sefer' || a === 'ucus') && !d.sefer) { d.sefer = ornekSefer(d.arama); degisti = true; }
       if (a === 'yolcular' && !d.yolcular.length) { d.yolcular = ornekYolcular(d.arama); degisti = true; }
@@ -820,7 +871,7 @@
     YEMEK_FIYAT: YEMEK_FIYAT, SIGORTA_FIYAT: SIGORTA_FIYAT, FIYAT: FIYAT, OTOBUS: OTOBUS,
     /* seferler (ucuslar / ucusSec eski adlar) */
     seferler: seferler, ucuslar: seferler, enUcuz: enUcuz, gunler: gunler, seferSec: seferSec, ucusSec: seferSec, dolu: dolu,
-    kabin: kabin, koltukUcret: koltukUcret,
+    kabin: kabin, koltukUcret: koltukUcret, duzen: duzen,
     toplam: toplam, tl: tl, tarihYaz: tarihYaz, sureYaz: sureYaz, tarihEkle: tarihEkle, bugunIso: bugunIso, sorgu: sorgu, esc: esc, pnrUret: pnrUret,
     ustBar: ustBar, adimlar: adimlar, ozet: ozet, altNot: altNot, bildir: bildir,
     ALT_NOT: ALT_NOT, LOGO: LOGO, LOGO_SVG: LOGO_SVG, rng: rng

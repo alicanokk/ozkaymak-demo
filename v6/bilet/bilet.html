@@ -125,7 +125,8 @@
 </div></main>
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js?v=20261214sd"></script>
-<script src="ortak.js?v=20261214sd"></script>
+<script src="duzen/duzenler.js?v=20261214dz"></script>
+<script src="ortak.js?v=20261214dz"></script>
 <script src="oteller.js?v=20261208oda"></script>
 <script>
 (function () {
@@ -177,6 +178,13 @@
       '</div></article>';
   });
   document.getElementById('kartlar').innerHTML = h;
+  /* «Koltuğunun yeri» görseli düzen verisinden (duzen/duzen-*.json kesit_gorseli); yoksa eski düzenin resmi gösterilmez */
+  (function () {
+    var kb = T.kabin || {}, img = document.querySelector('.manzara .gorsel img');
+    if (!img || !kb.kimlik) return;
+    if (!kb.kesitGorseli) { img.parentNode.innerHTML = '<p style="margin:0;padding:24px;text-align:center">Yeni koltuk düzeninin görseli hazırlanıyor.</p>'; return; }
+    if (img.getAttribute('src') !== kb.kesitGorseli) img.setAttribute('src', kb.kesitGorseli);
+  })();
   /* 2026-12-07 Alican: bilet alındı, varışta Özkaymak oteli varsa konaklama önerisi */
   if (window.OzkOtel) document.getElementById('ot-bolum').innerHTML = window.OzkOtel.bolumHtml(u.nereye, { tarihYazi: T.tarihYaz(u.tarih).split(',')[0] });
 
