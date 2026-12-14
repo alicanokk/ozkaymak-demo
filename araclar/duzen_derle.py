@@ -7,16 +7,22 @@ Neden ayrı .js: bilet sayfaları ortak.js'i eşzamanlı yükler ve Ozk.kabin'i 
 fetch ile okumak akışı eşzamansız yapardı. JSON tek kaynak kalır, .js onun birebir kopyasıdır.
 
 Kullanım:
-  python araclar/duzen_derle.py            # duzenler.js'i yeniden yazar
-  python araclar/duzen_derle.py --denetle  # şema denetimi + duzenler.js güncel mi (değilse çıkış 1)
+  python araclar/duzen_derle.py            # duzenler.js'i ve ortak.js içindeki eski düzen yedeğini yeniden yazar
+  python araclar/duzen_derle.py --denetle  # şema denetimi + duzenler.js ve ortak.js yedeği güncel mi (değilse çıkış 1)
+
+Yedek: duzenler.js yüklenemezse bayraksız sitenin eski düzeni çalışsın diye 'eski' düzen ortak.js içine de
+(YEDEK_BASLA / YEDEK_BITIS işaretleri arasına) aynı kaynaktan yazılır; iki kopya ayrışamaz, --denetle eşitliği doğrular.
 """
 import json
 import pathlib
+import re
 import sys
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 KLASOR = KOK / 'v6' / 'bilet' / 'duzen'
 CIKTI = KLASOR / 'duzenler.js'
+ORTAK = KOK / 'v6' / 'bilet' / 'ortak.js'
+YEDEK_RE = re.compile(r'(/\*YEDEK_BASLA\*/)(.*?)(/\*YEDEK_BITIS\*/)', re.S)
 YANLAR = {'tekli', 'ikili-koridor', 'ikili-cam'}
 VARSAYILAN = 'eski'
 
@@ -68,6 +74,13 @@ def denetle_sema(kim, v):
             if g in dugum:
                 hata.append('%s: glb_dugum tekrar (%s)' % (kid, g))
             dugum.add(g)
+    dolap = v.get('ikram_dolabi')
+    if dolap is not None:
+        if dolap.get('satilabilir') is not False or dolap.get('tiklanabilir') is not False:
+            hata.append('ikram_dolabi satilabilir/tiklanabilir false olmalı')
+        for e in ('x0', 'x1', 'y0', 'y1', 'z0', 'z1'):
+            if not isinstance((dolap.get('sinir_blender_m') or {}).get(e), (int, float)):
+                hata.append('ikram_dolabi.sinir_blender_m.%s sayı olmalı' % e)
     if kim == VARSAYILAN:
         if any(k.get('no') is None for k in v['koltuklar']):
             hata.append('varsayılan düzende numarasız koltuk olamaz')
@@ -78,6 +91,19 @@ def uret(veriler):
     govde = json.dumps(veriler, ensure_ascii=False, separators=(',', ':'), sort_keys=False)
     return ('/* OTOMATİK ÜRETİLDİ: araclar/duzen_derle.py. Elle değiştirme; kaynak v6/bilet/duzen/duzen-*.json. */\n'
             'window.OzkDuzenler = ' + govde + ';\n')
+
+
+def yedek_json(veriler):
+    return json.dumps(veriler[VARSAYILAN], ensure_ascii=False, separators=(',', ':'), sort_keys=False)
+
+
+def ortak_yeni(veriler):
+    """ortak.js metni, yedek bloğu güncel eski düzenle. İşaret yoksa hata."""
+    metin = ORTAK.read_bytes().decode('utf-8')   # satır sonları aynen korunur
+    if not YEDEK_RE.search(metin):
+        raise SystemExit('ortak.js içinde /*YEDEK_BASLA*/ ... /*YEDEK_BITIS*/ işaretleri yok')
+    jt = yedek_json(veriler)
+    return metin, YEDEK_RE.sub(lambda m: m.group(1) + jt + m.group(3), metin, count=1)
 
 
 def main():
@@ -98,13 +124,21 @@ def main():
         if eski != metin:
             print('duzenler.js güncel değil: python araclar/duzen_derle.py çalıştır')
             raise SystemExit(1)
+        eski_o, yeni_o = ortak_yeni(veriler)
+        if eski_o != yeni_o:
+            print('ortak.js eski düzen yedeği güncel değil: python araclar/duzen_derle.py çalıştır')
+            raise SystemExit(1)
         for kim, v in veriler.items():
             sat = [k for k in v['koltuklar'] if k['satilabilir']]
             bos = sum(1 for k in sat if k.get('no') is None)
             print('%s: %d satılabilir koltuk, %d numarasız' % (kim, len(sat), bos))
-        print('tamam: şema geçerli, duzenler.js güncel')
+        print('tamam: şema geçerli, duzenler.js ve ortak.js yedeği güncel')
         return
     CIKTI.write_text(metin, encoding='utf-8', newline='\n')
+    eski_o, yeni_o = ortak_yeni(veriler)
+    if eski_o != yeni_o:
+        ORTAK.write_bytes(yeni_o.encode('utf-8'))
+        print('yedek güncellendi: ortak.js')
     print('yazıldı: %s (%d bayt)' % (CIKTI.relative_to(KOK), len(metin.encode('utf-8'))))
 
 
