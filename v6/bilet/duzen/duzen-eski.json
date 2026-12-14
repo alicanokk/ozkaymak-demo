@@ -191,6 +191,19 @@
       "z0": 0.9,
       "z1": 12.1,
       "donus_z": 11
+    },
+    "govde_ek": {"logo_z": 3.55, "logo_y": 0.1, "logo_en": 2.35, "on_logo_y": 1.95, "klima_z": 2.9, "klima_boy": 6.2, "far_x": 0.86,
+      "_kaynak": "origin/main koltuk.html sabitleri (logo 698-700, klima kutusu 661-664, far 685); değiştirirsen bayraksız site değişir"},
+    "koltuk_yerel": {
+      "mentese": {"y": 0.44, "z": 0.27}, "maske": {"y0": 0.42, "y1": 0.5, "z0": 0.1, "z1": 0.24}, "rec_max": 0.2,
+      "goz": {"y": 1.2, "z": 0.21, "tekli_x": -0.02},
+      "tik": {"w": 0.5, "h": 1.2, "d": 0.62, "y": 0.62, "z": 0.17, "tekli_x": -0.03},
+      "ao": {"w": 0.62, "d": 0.95, "z": 0.15, "tekli_x": -0.03},
+      "diz": {"y": 0.6, "z": -0.25, "tekli_x": -0.03},
+      "lamba": {"y": 1.64, "z": -0.2, "koridor_x": 0.12},
+      "merkez": {"y": 0.74, "z": 0.16},
+      "ife": {"w": 0.298, "h": 0.166, "y": 1.06, "z": 0.598, "rx": 0.1405, "x": {"tekli": 0, "ikili-koridor": 0, "ikili-cam": 0}},
+      "_kaynak": "origin/main koltuk.html koltuk sabitleri: yatırma 720/728, ekran 787, AO 812-814, tıklama kutusu 821-825, göz 1233-1236, merkez 1251, diz 1999, lamba 942; değiştirirsen bayraksız site değişir"
     }
   },
   "koltuklar": [
