@@ -27,6 +27,69 @@ YANLAR = {'tekli', 'ikili-koridor', 'ikili-cam'}
 VARSAYILAN = 'eski'
 
 
+def numaralama_hatalari(v):
+    """Koltuk numaralaması (numaralamalar + etkin_numaralama) tutarlı mı: her satılabilir koltuk numaralı,
+    tekrar yok, bilinmeyen kimlik yok, rehber/satılamaz numarasız."""
+    hata = []
+    nms = v.get('numaralamalar')
+    if nms is None:
+        return hata
+    etkin = v.get('etkin_numaralama')
+    if etkin not in nms:
+        hata.append('etkin_numaralama %r numaralamalar içinde yok' % (etkin,))
+    sat = [k['id'] for k in v.get('koltuklar', []) if k.get('satilabilir')]
+    kapali = set(k['id'] for k in v.get('koltuklar', []) if not k.get('satilabilir'))
+    rehber = (v.get('rehber') or {}).get('id')
+    if rehber:
+        kapali.add(rehber)
+    for ad, nm in nms.items():
+        for kid in sat:
+            if kid not in nm:
+                hata.append('%s: %s numarasız' % (ad, kid))
+        for kid, no in nm.items():
+            if kid in kapali:
+                hata.append('%s: satılamaz/rehber %s numaralanamaz' % (ad, kid))
+            elif kid not in sat:
+                hata.append('%s: bilinmeyen koltuk kimliği %s' % (ad, kid))
+            if not isinstance(no, int) or isinstance(no, bool) or no < 1:
+                hata.append('%s: %s numarası tam sayı olmalı' % (ad, kid))
+        degerler = list(nm.values())
+        if len(set(degerler)) != len(degerler):
+            hata.append('%s: numara tekrarı' % ad)
+        if len(nm) != len(sat):
+            hata.append('%s: %d numara, %d satılabilir koltuk' % (ad, len(nm), len(sat)))
+    yok = v.get('bu_aracta_yok')
+    if yok is not None and etkin in nms:
+        etkin_no = set(nms[etkin].values())
+        if set(yok) & etkin_no:
+            hata.append('bu_aracta_yok etkin numaralarla kesişiyor: %s' % sorted(set(yok) & etkin_no))
+        if len(set(yok)) != len(yok):
+            hata.append('bu_aracta_yok içinde tekrar var')
+        if etkin_no | set(yok) != set(range(1, 42)):
+            hata.append('etkin numaralar + bu_aracta_yok, 1..41 değil')
+        yer = v.get('bu_aracta_yok_yer') or {}
+        for n in yok:
+            if str(n) not in yer:
+                hata.append('bu_aracta_yok_yer: %s için yer yok' % n)
+    return hata
+
+
+def numaralama_isle(v):
+    """Etkin numaralamayı koltukların no alanına yazar (bellekte; JSON kaynağı değişmez). Hata listesi döner."""
+    hata = numaralama_hatalari(v)
+    if hata or v.get('numaralamalar') is None:
+        return hata
+    nm = v['numaralamalar'][v['etkin_numaralama']]
+    for k in v['koltuklar']:
+        if k.get('satilabilir'):
+            k['no'] = nm[k['id']]
+        else:
+            k['no'] = None
+    if v.get('rehber'):
+        v['rehber']['no'] = None
+    return hata
+
+
 def oku():
     veriler = {}
     for yol in sorted(KLASOR.glob('duzen-*.json')):
@@ -34,6 +97,9 @@ def oku():
         kim = v.get('kimlik')
         if yol.stem != 'duzen-' + str(kim):
             raise SystemExit('%s: kimlik alanı dosya adıyla uyuşmuyor (%r)' % (yol.name, kim))
+        hata = numaralama_isle(v)
+        if hata:
+            raise SystemExit('%s: %s' % (yol.name, '; '.join(hata)))
         veriler[kim] = v
     if VARSAYILAN not in veriler:
         raise SystemExit('varsayılan düzen (%s) yok' % VARSAYILAN)

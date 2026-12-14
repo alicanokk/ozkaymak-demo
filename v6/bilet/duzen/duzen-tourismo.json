@@ -60,6 +60,15 @@
     "olcu_m": {"en": 1.44, "boy": 0.58, "yukseklik": 0.77},
     "_not": "URETIM-NOTU-2 madde 9. Boy (y) gerçekte ölçülemedi; model 07 koltuğunun kapladığı boşluğa göre. Alican'a açık soru: dolap tüm ikili sırayı mı kaplıyor (35 yolcu) yoksa yanında koridor koltuğu duruyor mu (36 yolcu); şimdilik 35 (model kararı)."
   },
+  "numaralama_durumu": "onaylandi",
+  "_numara_not": "Alican onayladı, 15 Aralık 2026 gece (ana oturum üzerinden aktarıldı); kaynak: firmanın bilet ekranındaki A şeması (41 koltuk), eşleme ESLEME-A.md (35 yolcu durumu, Seçenek 1: 4'ten başlar). Bu yalnız numaralama kararıdır; yayın/PR onayı değildir. 1'den başlayan seçenek (a_onden) veride durur; geçmek için yalnız etkin_numaralama değerini değiştir, sonra python araclar/duzen_derle.py. Koltukların no alanı kaynakta null kalır; derleyici etkin numaralamayı duzenler.js içindeki no alanına yazar. Rehber numarasız ve satılamaz. bu_aracta_yok: A şemasında olup modelde koltuğu olmayan numaralar (etkin numaralama için); sonradan koltuk eklenirse bu numaralar kullanılır, mevcut numaralar kaymaz.",
+  "bu_aracta_yok": [1, 2, 3, 24, 25, 39],
+  "bu_aracta_yok_yer": {"1": {"kolon": 1, "yan": "tekli"}, "2": {"kolon": 1, "yan": "ikili-koridor"}, "3": {"kolon": 1, "yan": "ikili-cam"}, "24": {"kolon": 8, "yan": "ikili-koridor", "not": "orta kapı arkası, ikram dolabının yeri"}, "25": {"kolon": 8, "yan": "ikili-cam", "not": "orta kapı arkası, ikram dolabının yeri"}, "39": {"kolon": 13, "yan": "arka-orta", "not": "koridor ekseni, 38 ile 40 arası"}},
+  "etkin_numaralama": "a_kapiya_hizali",
+  "numaralamalar": {
+    "a_kapiya_hizali": {"t01": 4, "t02": 5, "t03": 6, "t04": 7, "t05": 8, "t06": 9, "t07": 10, "t08": 11, "t09": 12, "t10": 13, "t11": 14, "t12": 15, "t13": 16, "t14": 17, "t15": 18, "t16": 19, "t17": 20, "t18": 21, "t19": 22, "t20": 23, "t23": 26, "t24": 27, "t25": 28, "t26": 29, "t27": 30, "t28": 31, "t29": 32, "t30": 33, "t31": 34, "t32": 35, "t33": 36, "t34": 37, "t35": 38, "t36": 40, "t37": 41},
+    "a_onden": {"t01": 1, "t02": 2, "t03": 3, "t04": 4, "t05": 5, "t06": 6, "t07": 7, "t08": 8, "t09": 9, "t10": 10, "t11": 11, "t12": 12, "t13": 13, "t14": 14, "t15": 15, "t16": 16, "t17": 17, "t18": 18, "t19": 22, "t20": 23, "t23": 26, "t24": 27, "t25": 28, "t26": 29, "t27": 30, "t28": 31, "t29": 32, "t30": 33, "t31": 34, "t32": 35, "t33": 36, "t34": 37, "t35": 38, "t36": 40, "t37": 41}
+  },
   "tercih": [],
   "tur": [],
   "_tercih_tur_not": "tercih (örnek akışta önerilen koltuklar) ve tur (otomatik gezinti koltukları) koltuk NUMARASIYLA yazılır; numaralar gelince doldur",
