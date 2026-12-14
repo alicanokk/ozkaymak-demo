@@ -1,0 +1,196 @@
+{
+  "_not": "Satın alınan orijinal Tourismo modelinin düzeni (Alican kararı: model esas, olduğu gibi). 37 yolcu koltuğu (tekli 13 sıra; ikili 12 sıra x 2) + 1 rehber (satışa kapalı); ön ve orta kapı. Koltuk NUMARALARI firmadan gelecek: no alanları bilerek null, uydurulmaz. Konumlar Blender dünya ekseninde (URETIM-NOTU.md koltuk tablosu); site eksenine çevirmek için eksen.zref ölçülmeli. null olan her alan doldurulana kadar koltuk sayfası «hazırlanıyor» durumunda kalır.",
+  "kimlik": "tourismo",
+  "ad": "Mercedes-Benz Tourismo (orijinal model), 2+1, 37 yolcu + 1 rehber",
+  "duzen_metni": "2+1",
+  "model": "kabin-v2.glb",
+  "model_yolu": "../../bilet/model/kabin-v2.glb",
+  "kesit_gorseli": null,
+  "boy_m": null,
+  "genislik_m": null,
+  "adim_m": 0.775,
+  "_adim_not": "tekli sütunun ortalama sıra adımı: (0,975 - (-8,322)) / 12, URETIM-NOTU tablosundan hesap; ikili sütunda orta kapı boşluğu 1,80 m",
+  "eksen": {
+    "tur": "blender",
+    "zemin_z": 1.48,
+    "zref": null,
+    "_not": "site ekseni: x = x_b; y = z_b - zemin_z; z = zref - y_b. zref = ön camın iç yüzünün Blender y değeri: ÖLÇÜLMEDİ (BAGLAMA-PLANI 2b, tahmin 3,30 DOĞRULANMADI, kullanılmaz). zemin_z = kabin zemini (URETIM-NOTU)."
+  },
+  "kapilar": [
+    {
+      "ad": "on-kapi",
+      "taraf": "sag",
+      "tahmin_blender_y": [
+        1.4,
+        2.3
+      ]
+    },
+    {
+      "ad": "orta-kapi",
+      "taraf": "sag",
+      "tahmin_blender_y": [
+        -3.7,
+        -2.8
+      ]
+    }
+  ],
+  "_kapilar_not": "kapı y aralıkları BAGLAMA-PLANI 1b-20 tahmini, DOĞRULANMADI; boşluk ölçüleri sahne.kapi_bosluklari içinde ölçülünce yazılır",
+  "rehber": {
+    "id": "r01",
+    "no": null,
+    "satilabilir": false,
+    "konum": {
+      "x": 0.529,
+      "y": 2.033,
+      "z": 1.273
+    },
+    "kaynak_ad": "koltuk_o_00_R",
+    "glb_dugum": "rehber_koltuk"
+  },
+  "tercih": [],
+  "tur": [],
+  "_tercih_tur_not": "tercih (örnek akışta önerilen koltuklar) ve tur (otomatik gezinti koltukları) koltuk NUMARASIYLA yazılır; numaralar gelince doldur",
+  "sahne": {
+    "_not": "koltuk.html ölçüleri yeni model için henüz ölçülmedi (kabin-v2.glb yok). Hepsi null: uydurma değer yok. Doldurma kılavuzu: BAGLAMA-PLANI.md 1b ve 2. bölüm.",
+    "olcu": {
+      "zoff": null,
+      "yer": null,
+      "bw": null,
+      "yb": null,
+      "yt": null,
+      "ycut": null,
+      "zf": null,
+      "zr": null,
+      "aks": null,
+      "teker_r": null,
+      "ax": null
+    },
+    "kesit": {
+      "yan_x": null,
+      "z0": null,
+      "z1": null,
+      "arka_z": null
+    },
+    "pencere_bandi": {
+      "ax_min": null,
+      "y0": null,
+      "y1": null,
+      "yc": null,
+      "yh": null,
+      "r": null
+    },
+    "pencereler": null,
+    "sofor_penceresi": {
+      "taraf": "sol",
+      "z": null,
+      "yari": null
+    },
+    "kapi_bosluklari": [
+      {
+        "ad": "on-kapi",
+        "taraf": "sag",
+        "z": null,
+        "yari": null,
+        "yc": null,
+        "yh": null,
+        "r": null
+      },
+      {
+        "ad": "orta-kapi",
+        "taraf": "sag",
+        "z": null,
+        "yari": null,
+        "yc": null,
+        "yh": null,
+        "r": null
+      }
+    ],
+    "etiketler": [
+      {
+        "yazi": "Şoför",
+        "x": null,
+        "z": null
+      },
+      {
+        "yazi": "Kapı",
+        "x": null,
+        "z": null
+      },
+      {
+        "yazi": "Orta kapı",
+        "x": null,
+        "z": null
+      }
+    ],
+    "bolumler": {
+      "tekli": {
+        "x0": null,
+        "x1": null,
+        "xc": null,
+        "isabet": null
+      },
+      "ikili": {
+        "x0": null,
+        "x1": null,
+        "xc": null,
+        "isabet": null
+      }
+    },
+    "raf": {
+      "bant_x": null,
+      "bant_y": null,
+      "bantlar": null,
+      "led_x": null,
+      "led_y": null,
+      "led_z0": null,
+      "led_z1": null
+    },
+    "dis_bakis": {
+      "x": null,
+      "y0": null,
+      "y1": null,
+      "z0": null,
+      "z1": null,
+      "donus_z": null
+    }
+  },
+  "koltuklar": [
+    {"id": "t01", "no": null, "sira": 1, "yan": "tekli", "konum": {"x": -0.971, "y": 0.975, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_01_T", "glb_dugum": "koltuk_t01"},
+    {"id": "t02", "no": null, "sira": 1, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": 1.094, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_01_K", "glb_dugum": "koltuk_t02"},
+    {"id": "t03", "no": null, "sira": 1, "yan": "ikili-cam", "konum": {"x": 0.988, "y": 1.094, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_01_C", "glb_dugum": "koltuk_t03"},
+    {"id": "t04", "no": null, "sira": 2, "yan": "tekli", "konum": {"x": -0.971, "y": 0.18, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_02_T", "glb_dugum": "koltuk_t04"},
+    {"id": "t05", "no": null, "sira": 2, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": 0.299, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_02_K", "glb_dugum": "koltuk_t05"},
+    {"id": "t06", "no": null, "sira": 2, "yan": "ikili-cam", "konum": {"x": 0.988, "y": 0.299, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_02_C", "glb_dugum": "koltuk_t06"},
+    {"id": "t07", "no": null, "sira": 3, "yan": "tekli", "konum": {"x": -0.971, "y": -0.605, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_03_T", "glb_dugum": "koltuk_t07"},
+    {"id": "t08", "no": null, "sira": 3, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -0.485, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_03_K", "glb_dugum": "koltuk_t08"},
+    {"id": "t09", "no": null, "sira": 3, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -0.485, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_03_C", "glb_dugum": "koltuk_t09"},
+    {"id": "t10", "no": null, "sira": 4, "yan": "tekli", "konum": {"x": -0.971, "y": -1.374, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_04_T", "glb_dugum": "koltuk_t10"},
+    {"id": "t11", "no": null, "sira": 4, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -1.254, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_04_K", "glb_dugum": "koltuk_t11"},
+    {"id": "t12", "no": null, "sira": 4, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -1.254, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_04_C", "glb_dugum": "koltuk_t12"},
+    {"id": "t13", "no": null, "sira": 5, "yan": "tekli", "konum": {"x": -0.971, "y": -2.153, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_05_T", "glb_dugum": "koltuk_t13"},
+    {"id": "t14", "no": null, "sira": 5, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -2.034, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_05_K", "glb_dugum": "koltuk_t14"},
+    {"id": "t15", "no": null, "sira": 5, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -2.034, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_05_C", "glb_dugum": "koltuk_t15"},
+    {"id": "t16", "no": null, "sira": 6, "yan": "tekli", "konum": {"x": -0.971, "y": -2.905, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_06_T", "glb_dugum": "koltuk_t16"},
+    {"id": "t17", "no": null, "sira": 6, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -2.785, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_06_K", "glb_dugum": "koltuk_t17"},
+    {"id": "t18", "no": null, "sira": 6, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -2.785, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_06_C", "glb_dugum": "koltuk_t18"},
+    {"id": "t19", "no": null, "sira": 7, "yan": "tekli", "konum": {"x": -0.971, "y": -3.711, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_07_T", "glb_dugum": "koltuk_t19"},
+    {"id": "t20", "no": null, "sira": 8, "yan": "tekli", "konum": {"x": -0.971, "y": -4.538, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_08_T", "glb_dugum": "koltuk_t20"},
+    {"id": "t21", "no": null, "sira": 8, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -4.583, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_07_K", "glb_dugum": "koltuk_t21"},
+    {"id": "t22", "no": null, "sira": 8, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -4.583, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_07_C", "glb_dugum": "koltuk_t22"},
+    {"id": "t23", "no": null, "sira": 9, "yan": "tekli", "konum": {"x": -0.971, "y": -5.32, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_09_T", "glb_dugum": "koltuk_t23"},
+    {"id": "t24", "no": null, "sira": 9, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -5.336, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_08_K", "glb_dugum": "koltuk_t24"},
+    {"id": "t25", "no": null, "sira": 9, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -5.336, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_08_C", "glb_dugum": "koltuk_t25"},
+    {"id": "t26", "no": null, "sira": 10, "yan": "tekli", "konum": {"x": -0.971, "y": -6.074, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_10_T", "glb_dugum": "koltuk_t26"},
+    {"id": "t27", "no": null, "sira": 10, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -6.076, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_09_K", "glb_dugum": "koltuk_t27"},
+    {"id": "t28", "no": null, "sira": 10, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -6.076, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_09_C", "glb_dugum": "koltuk_t28"},
+    {"id": "t29", "no": null, "sira": 11, "yan": "tekli", "konum": {"x": -0.971, "y": -6.818, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_11_T", "glb_dugum": "koltuk_t29"},
+    {"id": "t30", "no": null, "sira": 11, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -6.805, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_10_K", "glb_dugum": "koltuk_t30"},
+    {"id": "t31", "no": null, "sira": 11, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -6.805, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_10_C", "glb_dugum": "koltuk_t31"},
+    {"id": "t32", "no": null, "sira": 12, "yan": "tekli", "konum": {"x": -0.971, "y": -7.563, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_12_T", "glb_dugum": "koltuk_t32"},
+    {"id": "t33", "no": null, "sira": 12, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -7.55, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_11_K", "glb_dugum": "koltuk_t33"},
+    {"id": "t34", "no": null, "sira": 12, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -7.55, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_11_C", "glb_dugum": "koltuk_t34"},
+    {"id": "t35", "no": null, "sira": 13, "yan": "tekli", "konum": {"x": -0.971, "y": -8.322, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_13_T", "glb_dugum": "koltuk_t35"},
+    {"id": "t36", "no": null, "sira": 13, "yan": "ikili-koridor", "konum": {"x": 0.246, "y": -8.322, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_12_K", "glb_dugum": "koltuk_t36"},
+    {"id": "t37", "no": null, "sira": 13, "yan": "ikili-cam", "konum": {"x": 0.988, "y": -8.322, "z": 1.48}, "satilabilir": true, "kaynak_ad": "koltuk_o_12_C", "glb_dugum": "koltuk_t37"}
+  ]
+}
