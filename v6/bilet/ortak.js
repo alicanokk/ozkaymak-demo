@@ -284,7 +284,7 @@
 
   function ornekSefer(arama) {
     var l = seferler(arama.nereden, arama.nereye, arama.gidis);
-    if (!l.length) { l = seferler('Konya', 'Ankara', '2026-12-12'); }
+    if (!l.length) { l = seferler('Konya', 'Ankara', bugunIso(1)); }
     return seferSec(l[Math.min(1, l.length - 1)]);
   }
   function ornekYolcular(arama) {
@@ -334,7 +334,7 @@
   }
   function ornek() {
     var d = bosDurum();
-    d.arama.gidis = '2026-12-12';
+    d.arama.gidis = bugunIso(1);
     d.sefer = ornekSefer(d.arama);
     d.yolcular = ornekYolcular(d.arama);
     d.koltuklar = ornekKoltuklar(d);
@@ -510,7 +510,7 @@
 
   /* ---------- Fiyat ---------- */
   function bagajFiyat() { return null; }
-  function tutarYaz(n) { return n == null ? 'firmadan alınacak' : tl(n); }
+  function tutarYaz(n) { return n == null ? 'Çağrı merkezinden' : tl(n); }
   function toplam(d) {
     var satirlar = [], t = 0;
     if (!d || !d.sefer) return { satirlar: [], toplam: 0 };

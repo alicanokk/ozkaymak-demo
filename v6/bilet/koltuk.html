@@ -258,7 +258,7 @@ body.koltuk-sayfa { position: fixed; inset: 0; width: 100%; overscroll-behavior:
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="ortak.js?v=20261213bf"></script>
+<script src="ortak.js?v=20261214sd"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================
@@ -2285,7 +2285,7 @@ function koltukIc() {
   }
   function modelYukle() {
     var oran = $('yukleOran');
-    glbGetir('../../bilet/model/kabin.glb', function (o) { oran.textContent = '%' + Math.round(o * 100); })
+    glbGetir('../../bilet/model/kabin.glb', function (o) { oran.textContent = '%' + Math.max(0, Math.min(100, Math.round(o * 100))); })
       .then(function (buf) {
         try { performance.mark('k-glb-indi'); } catch (x) { }
         return new Promise(function (ok, no) { new T.GLTFLoader().parse(buf, '../../bilet/model/', ok, no); });
@@ -2303,7 +2303,7 @@ function koltukIc() {
      VERİ KURALI: değerler satis/veri-ozellik.js (OzkOzellik) dosyasından; kaynaksız olan [FİRMADAN ALINACAK].
      ===================================================================== */
   var OZV = window.OzkOzellik || null;
-  var FA = '[FİRMADAN ALINACAK]';
+  var FA = 'Çağrı merkezinden';
   var EK = { sekme: null };
   var EKI = {
     oz: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
@@ -2355,8 +2355,7 @@ function koltukIc() {
       if (v && v.var === true) h += oz(a[1], a[2], '', (v.not ? v.not + ' ' : '') + 'Kaynak: ' + v.kaynak);
     });
     var usb = ozBul('usb');
-    if (usb && usb.var !== true) h += '<span class="oz belirsiz">' + EKI.usb + 'USB <span class="fa">' + FA + '</span></span>';
-    h += '</div><p class="ek-not">Donanım: Özkaymak kurumsal sayfası ve araç çekimi. Wi-Fi araca göre değişebilir. Hepsi firmadan teyit edilecek.</p>';
+    h += '</div><p class="ek-not">Donanım: Özkaymak kurumsal sayfası ve araç çekimi. Wi-Fi araca göre değişebilir. Bilgi için çağrı merkezimizi arayabilirsiniz.</p>';
     return h;
   }
   function ytIkon(v) {
@@ -2372,7 +2371,7 @@ function koltukIc() {
       '<div class="yt-ust"><b>Koltuğu yatır</b><output id="ytDeger" for="ytSurgu">' + (v === 0 ? 'Dik' : '%' + v) + '</output></div>' +
       '<input class="yt-surgu" id="ytSurgu" type="range" min="0" max="100" step="1" value="' + v + '" style="--yt:' + v + '%" aria-label="Koltuğu yatır: dikten tam yatığa">' +
       '<div class="yt-uc"><span>Dik</span><span>Tam yatık</span></div></div></div>' +
-      '<p class="ek-not">Sürgüyü çek, 3D koltuk yatsın. Gerçek yatma açısı: <span class="fa">' + FA + '</span>. 3D\'deki eğim temsilîdir.</p>' +
+      '<p class="ek-not">Sürgüyü çek, 3D koltuk yatsın. 3D\'deki eğim temsilîdir.</p>' +
       '<button class="ek-dug" type="button" data-ek-e="yandan" aria-pressed="' + (DIS.hedef ? 'true' : 'false') + '">' + EKI.goz + '<span>' + (DIS.hedef ? 'Göz hizasına dön' : 'Koltuğa yandan bak') + '</span></button>';
   }
   function dizSvg(s) {
@@ -2393,13 +2392,13 @@ function koltukIc() {
       '<path d="M' + ((X0 + C) / 2) + ' ' + (ky - 3) + 'V' + (ky - 15) + '" stroke="#ff5a57" stroke-width="1.4"/>';
     /* ölçü etiketi HTML'de: telefonda da okunur boyda kalır */
     var et = '<span class="dz-et" style="top:' + ((ky - 15) / 190 * 100).toFixed(1) + '%">' + FA + '</span>';
-    return '<div class="dz-cizim"><svg class="dz-svg" viewBox="0 0 ' + W + ' 190" role="img" aria-label="Yandan görünüm: oturan yolcunun dizi ile ' + (s.onSira ? 'öndeki bölme' : 'öndeki koltuk') + ' arası. Mesafe firmadan alınacak.">' +
+    return '<div class="dz-cizim"><svg class="dz-svg" viewBox="0 0 ' + W + ' 190" role="img" aria-label="Yandan görünüm: oturan yolcunun dizi ile ' + (s.onSira ? 'öndeki bölme' : 'öndeki koltuk') + ' arası. Çizim temsilîdir.">' +
       '<path d="M0 ' + Y + 'H' + W + '" stroke="rgba(242,244,248,.22)" stroke-width="2"/>' + on + ben + olcu + '</svg>' + et + '</div>';
   }
   function dizHtml(s) {
     var sinir = OZV && OZV.koltuk ? OZV.koltuk.yonetmelikAltSinirCm : null;
     return '<div class="dz">' + dizSvg(s) + '<div>' +
-      '<div class="dz-satir"><span>Diz mesafesi</span><span class="fa">' + FA + '</span><small>Dizinden ' + (s.onSira ? 'öndeki bölmeye' : 'ön koltuğa') + ' kalan boşluk. Ölçü firmadan alınınca burada yazacak.</small></div>' +
+      '<div class="dz-satir"><span>Diz mesafesi</span><span class="fa">' + FA + '</span><small>Dizinden ' + (s.onSira ? 'öndeki bölmeye' : 'ön koltuğa') + ' kalan boşluk. Ölçü için çağrı merkezimizi arayabilirsiniz.</small></div>' +
       '</div></div>' +
       (sinir ? '<p class="ek-not dz-dip">Bilgi: UN R107 yönetmeliği, koltuk sırtlığının önü ile ön koltuğun arkası arasında en az ' + sinir + ' cm boşluk ister. Genel kuraldır, bu koltuğun ölçüsü değildir. Çizim temsilîdir.</p>' : '') +
       '<button class="ek-dug" type="button" data-ek-e="diz3d" aria-pressed="' + (DIZ.acik ? 'true' : 'false') + '">' + EKI.diz + '<span>' + (DIZ.acik ? '3D işareti gizle' : '3D\'de yerini göster') + '</span></button>';

@@ -8,7 +8,6 @@
 .as-dugme svg { width: 24px; height: 24px; flex: none; }
 .as-dugme .as-nokta { width: 8px; height: 8px; border-radius: 50%; background: #ffb36b; box-shadow: 0 0 0 0 rgba(255,179,107,.6); animation: as-nabiz 2.4s infinite; }
 @keyframes as-nabiz { 0% { box-shadow: 0 0 0 0 rgba(255,179,107,.55); } 70% { box-shadow: 0 0 0 9px rgba(255,179,107,0); } 100% { box-shadow: 0 0 0 0 rgba(255,179,107,0); } }
-.cerez-acik .as-dugme { bottom: calc(var(--cerez-boy, 0px) + 86px); }
 .menu-acik .as-dugme, .menu-acik .as-panel, .as-acik .as-dugme { opacity: 0; pointer-events: none; }
 
 .as-panel { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); z-index: 42;
@@ -17,7 +16,6 @@
   box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); font-family: 'Montserrat', system-ui, sans-serif;
   opacity: 0; transform: translateY(16px) scale(.98); pointer-events: none; visibility: hidden; transition: opacity .25s, transform .3s var(--v6-yumusak), visibility 0s .3s; }
 .as-acik .as-panel { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .25s, transform .3s var(--v6-yumusak), visibility 0s; }
-.cerez-acik .as-panel { bottom: calc(var(--cerez-boy, 0px) + 86px); max-height: calc(100vh - var(--cerez-boy, 0px) - 120px); }
 
 .as-bas { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
 .as-bas-ikon { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #2d4191; flex: none; }
@@ -66,9 +64,7 @@
   .as-dugme { padding: 13px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 66px); }
   .as-dugme span, .as-dugme .as-nokta { display: none; }
   .as-dugme svg { width: 26px; height: 26px; }
-  .cerez-acik .as-dugme { bottom: calc(var(--cerez-boy, 0px) + 90px); }
   .as-panel { right: 8px; left: 8px; width: auto; bottom: max(8px, env(safe-area-inset-bottom)); max-height: calc(100vh - 80px); }
-  .cerez-acik .as-panel { bottom: max(8px, env(safe-area-inset-bottom)); max-height: calc(100vh - 80px); }
 }
 @media (prefers-reduced-motion: reduce) { .as-dugme .as-nokta, .as-dinliyor .as-mik::after { animation: none; } }
 
@@ -105,3 +101,43 @@ html[data-tema="acik"] .as-form input:focus { border-color: #2d4191; }
 html[data-tema="acik"] .as-otel { background: #fff6ec; border-color: #f0b77d; }
 html[data-tema="acik"] .as-otel-yazi > span { color: #5a6378; }
 html[data-tema="acik"] .as-otel-eylem a.ikincil { color: #0d1226; border-color: rgba(13,18,38,.25); }
+
+/* ---- Sunum düzeltmesi (2026-12-14): çerez kartı bayrağa, menüye, başlığa ve arama formuna değmesin ----
+   640 px ve üstünde küçük kart sağ üstte, bayrağın sarktığı alanın (alt kenar ~103 px) hemen altında durur: soldaki başlık ve form,
+   üstteki çubuk ve sağ alttaki düğmeler örtülmez. 639 px ve altında ince tek satır şerit çubuğun altında durur.
+   Çerez kartı açıkken düğmeler yerinde kalır (yukarı kayma yok). Kabul/ret ve saklama aynı. */
+body.v6 .cerez-band { top: 108px; bottom: auto; left: auto; right: 16px; width: min(300px, calc(100vw - 32px)); z-index: 40; transform: translateY(-12px);
+  grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; border-radius: 14px; box-shadow: 0 14px 34px -14px rgba(0,0,0,.6); }
+body.v6 .cerez-band.gorunur { transform: none; }
+body.v6 .cerez-band p { font-size: 12px; line-height: 1.35; }
+body.v6 .cerez-band p b { display: inline; margin: 0 6px 0 0; font-size: 12.5px; }
+body.v6 .cerez-band .dugmeler { gap: 6px; }
+body.v6 .cerez-band .dugmeler .dugme { flex: 1; min-height: 34px; padding: 6px 10px; font-size: 12px; line-height: 1.2; }
+@media (min-width: 640px) and (max-width: 899px) { body.v6 .cerez-band { width: 250px; } }
+@media (max-width: 639px) {
+  body.v6 .cerez-band { grid-template-columns: 1fr auto; align-items: center; top: 68px; left: 12px; right: 12px; width: auto; gap: 8px; padding: 5px 6px 5px 12px; transform: translateY(-12px); }
+  body.v6 .cerez-band p { font-size: 0; }
+  body.v6 .cerez-band p { white-space: nowrap; min-width: 0; overflow: hidden; }
+  body.v6 .cerez-band p::before { content: 'Zorunlu çerezler kullanılır.'; font-size: 11.5px; line-height: 1.3; white-space: nowrap; }
+  body.v6 .cerez-band p b { display: none; }
+  body.v6 .cerez-band .dugmeler { gap: 5px; flex-wrap: nowrap; }
+  body.v6 .cerez-band .dugmeler .dugme { flex: none; min-height: 32px; padding: 5px 9px; font-size: 11.5px; white-space: nowrap; }
+}
+@media (max-width: 420px) {
+  body.v6 .cerez-band { gap: 6px; padding: 5px 5px 5px 10px; }
+  body.v6 .cerez-band p::before { content: 'Zorunlu çerezler.'; font-size: 11px; }
+  body.v6 .cerez-band .dugmeler { gap: 4px; }
+  body.v6 .cerez-band .dugmeler .dugme { padding: 5px 8px; font-size: 11px; }
+}
+@media (min-width: 1321px) { body.v6.cerez-acik .wa-dugme { bottom: max(16px, env(safe-area-inset-bottom)); } }
+
+/* ---- Sunum düzeltmesi (2026-12-14): sabit düğmeler dar ekranda formu kapatmasın ----
+   1320 px ve altında iki düğme küçük, yalnız simge, sağ kenarda; form ve bağlantılar düğmelere ~44 px yer bırakır; işlev ve metinleri aynı. */
+@media (max-width: 1320px) {
+  body.v6 .as-dugme, body.v6 .wa-dugme { right: max(6px, env(safe-area-inset-right)); padding: 8px; }
+  body.v6 .as-dugme span, body.v6 .as-dugme .as-nokta, body.v6 .wa-dugme span { display: none; }
+  body.v6 .as-dugme svg, body.v6 .wa-dugme svg { width: 22px; height: 22px; }
+  body.v6 .wa-dugme { bottom: max(12px, env(safe-area-inset-bottom)); }
+  body.v6 .as-dugme { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 48px); }
+}
+@media (max-width: 1100px) { body.v6 .a02-form, body.v6 .a02-ebilet { margin-right: 44px; } }

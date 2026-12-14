@@ -162,7 +162,7 @@ function basla() {
       icerik.innerHTML = `
         <p class="h03-ek">Kalkış · ${adYaz(origin)}</p>
         <h3 class="h03-soru">Nereye gideceksin?</h3>
-        <p class="h03-ozet"><b>${rotalar.length} varış noktası.</b> ${TARIH} tarihli seferler; aynı otobüs yol üstündeki her durak için ayrıca sayılır. Listeden ya da haritadan bir varış seç.</p>
+        <p class="h03-ozet"><b>${rotalar.length} varış noktası.</b> Örnek bir günün seferleri; aynı otobüs yol üstündeki her durak için ayrıca sayılır. Listeden ya da haritadan bir varış seç.</p>
         <input type="search" class="h03-ara" placeholder="Varış ara" aria-label="Varış ara" autocomplete="off">
         <ul class="h03-liste">${rotalar.map((r, i) => `<li data-ad="${esc(r.v.toLocaleLowerCase('tr'))}"${i >= 8 ? ' class="fazla"' : ''}><button type="button" data-k="${esc(r.key)}"><span>${esc(r.v)}</span><span>${sefer(r)}</span></button></li>`).join('')}</ul>
         ${rotalar.length > 8 ? `<button type="button" class="h03-tumu">Tüm varışlar (${rotalar.length})</button>` : ''}
@@ -183,15 +183,15 @@ function basla() {
       icerik.innerHTML = (r ? `
         <p class="h03-ek">${esc(oAd)} → ${esc(sade(dAd))}</p>
         <h3 class="h03-sehir">${esc(sade(dAd))}</h3>
-        <div class="h03-buyuk"><strong>${r.s}</strong><span>sefer · ${TARIH}</span></div>
+        <div class="h03-buyuk"><strong>${r.s}</strong><span>sefer · örnek gün</span></div>
         <ul class="h03-bilgi">
           <li><span>Güzergâh</span><span>${r.g.map(durak).join(' · ')}</span></li>
           <li><span>Listelenen fiyat</span><span>${TL(r.f)} TL</span></li>
-          ${sure ? `<li><span>Süre (${esc(sade(sure.a))} → ${esc(sade(sure.b))})</span><span>${esc(sure.s)}</span></li>` : ''}
+          ${sure ? `<li><span>Süre</span><span>${esc(sure.s)}</span></li>` : ''}
         </ul>${bilet}${geri}` : `
         <p class="h03-ek">${esc(oAd)} → ${esc(sade(dAd))}</p>
         <h3 class="h03-sehir">${esc(sade(dAd))}</h3>
-        <p class="h03-ozet">Bu hat için ${TARIH} tarihli sefer verisi yok. Güncel seferleri bilet sayfasında görebilirsin.</p>${bilet}${geri}`) + otelKutu(dAd) + takipKutu();
+        <p class="h03-ozet">Bu hat için örnek sefer verisi yok. Güncel seferleri bilet sayfasında görebilirsin.</p>${bilet}${geri}`) + otelKutu(dAd) + takipKutu();
       icerik.querySelectorAll('.h03-geri').forEach((b) => b.addEventListener('click', () => { if (b.dataset.e === 'k') kalkisBirak(); else { dest = null; guncelle(false); } }));
     }
     panel.scrollTop = 0;
