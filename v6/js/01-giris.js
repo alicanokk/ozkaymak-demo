@@ -5,11 +5,13 @@ const kok_html = document.documentElement;
 // Sayaç ilk karede (basla çağrısı) başlar. Otobüs geçişi ts anında başlar: şafak, model beklenirken kısa sürer.
 // 3D hazır olunca (ya da 2D yedeğe geçilince) ts = max(b0, o an); en geç MODEL_BEKLE sn. Toplam en çok ~6,4 sn.
 const SURE = { b0: 0.15, b1: 4.0, p0: 4.95, son: 6.0 };   // otobüs geçişi, perde başı, bitiş (sn)
-// Yeni araç (1,5 MB) yavaş telefon bağlantısında 1,8 sn'ye yetişmeyebilir: yalnız tourismo modunda 4,5 sn beklenir
+// Yeni araç (1,5 MB) yavaş telefon bağlantısında 1,8 sn'ye yetişmeyebilir: yalnız tourismo modunda 6 sn beklenir
 // (bekleme süresince şafak ekranı durur). Aşılırsa eski yedek davranış (2D). Eski araçta 1,8 sn aynen.
 const YENI_ARAC = document.documentElement.getAttribute('data-arac') !== 'eski';
-const MODEL_BEKLE = YENI_ARAC ? 4.5 : 1.8;
-const INME_SINIR = YENI_ARAC ? 2900 : 2500;   // model dosyasının inme sınırı (ms)
+// Yeni araçta TEK toplam sınır: inme + ayrıştırma + ön ısıtma birlikte MODEL_BEKLE (6 sn) içinde bitmeli; ayrı inme sınırı
+// bağlamaz (canlı denetimde glb geç inince 2,9 sn'lik inme sınırı aracı düşürüyordu). Eski araçta 1,8 sn / 2,5 sn aynen.
+const MODEL_BEKLE = YENI_ARAC ? 6 : 1.8;
+const INME_SINIR = YENI_ARAC ? MODEL_BEKLE * 1000 : 2500;   // model dosyasının inme sınırı (ms)
 let ts = Infinity;
 function zamanla(an) {
   ts = Math.max(SURE.b0, an);
@@ -332,7 +334,7 @@ async function yukle3d({ telefon }) {
   const ekran = (x, y, z) => { v.set(x, y, z).project(cam); return [(v.x + 1) * 50, (1 - v.y) * 50]; };
   let sonX = null;
 
-  return {
+  const api = {
     arac: yeni ? 'tourismo' : 'eski',
     yerlestir(e, t) {
       const gerek = halfW + YARI + 3;
@@ -355,4 +357,14 @@ async function yukle3d({ telefon }) {
       renderer.dispose(); renderer.forceContextLoss();
     },
   };
+  // Isıtma (animasyon başlamadan, tuval henüz görünmezken): araç ilk karede kadraj dışında olduğu için three gölgelendiricilerini,
+  // dokularını ve geometrisini ancak araç kadraja girerken hazırlıyordu; geçişin başında 0,2–1,3 sn'lik kare takılması buydu
+  // (ölçüm: site-hazirlik/anasayfa/akicilik/OKU.md). Gölgelendiriciler paralel derlenir (ana iş parçacığı kilitlenmez),
+  // sonra araç kadraj ortasındayken bir kare görünmez tuvale çizilir (doku + geometri yüklemesi). Görünen ilk kare değişmez.
+  if (yeni) try {   // eski araçta davranış main ile aynı kalsın
+    await renderer.compileAsync(sahne, cam);
+    sahne.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if (m.map) renderer.initTexture(m.map); }); });
+    api.yerlestir(0.5, 0); renderer.render(sahne, cam); api.yerlestir(0, 0);
+  } catch (e) {}
+  return api;
 }
