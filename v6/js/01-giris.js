@@ -5,11 +5,13 @@ const kok_html = document.documentElement;
 // Sayaç ilk karede (basla çağrısı) başlar. Otobüs geçişi ts anında başlar: şafak, model beklenirken kısa sürer.
 // 3D hazır olunca (ya da 2D yedeğe geçilince) ts = max(b0, o an); en geç MODEL_BEKLE sn. Toplam en çok ~6,4 sn.
 const SURE = { b0: 0.15, b1: 4.0, p0: 4.95, son: 6.0 };   // otobüs geçişi, perde başı, bitiş (sn)
-// Yeni araç (1,5 MB) yavaş telefon bağlantısında 1,8 sn'ye yetişmeyebilir: yalnız tourismo modunda 4,5 sn beklenir
+// Yeni araç (1,5 MB) yavaş telefon bağlantısında 1,8 sn'ye yetişmeyebilir: yalnız tourismo modunda 6 sn beklenir
 // (bekleme süresince şafak ekranı durur). Aşılırsa eski yedek davranış (2D). Eski araçta 1,8 sn aynen.
 const YENI_ARAC = document.documentElement.getAttribute('data-arac') !== 'eski';
-const MODEL_BEKLE = YENI_ARAC ? 4.5 : 1.8;
-const INME_SINIR = YENI_ARAC ? 2900 : 2500;   // model dosyasının inme sınırı (ms)
+// Yeni araçta TEK toplam sınır: inme + ayrıştırma + ön ısıtma birlikte MODEL_BEKLE (6 sn) içinde bitmeli; ayrı inme sınırı
+// bağlamaz (canlı denetimde glb geç inince 2,9 sn'lik inme sınırı aracı düşürüyordu). Eski araçta 1,8 sn / 2,5 sn aynen.
+const MODEL_BEKLE = YENI_ARAC ? 6 : 1.8;
+const INME_SINIR = YENI_ARAC ? MODEL_BEKLE * 1000 : 2500;   // model dosyasının inme sınırı (ms)
 let ts = Infinity;
 function zamanla(an) {
   ts = Math.max(SURE.b0, an);
