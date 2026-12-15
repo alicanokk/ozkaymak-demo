@@ -5,7 +5,7 @@
   "duzen_metni": "2+1",
   "model": "kabin-v2.glb",
   "model_yolu": "model/kabin-v2.glb",
-  "kesit_gorseli": null,
+  "kesit_gorseli": "sema",
   "boy_m": null,
   "genislik_m": null,
   "adim_m": 0.775,
