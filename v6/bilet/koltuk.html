@@ -760,7 +760,7 @@ function koltukIc() {
   var DUGUM_VAR = Object.keys(DUGUM).length > 0;
   /* görünen nesneye göre tıklama: modelde rehber koltuğu / ikram dolabı varsa (yeni düzen) ışın önce koltuk ağlarına ve bunlara
      bakar; eski modelde bu düğümler yok, tıklama eskisi gibi yalnız tıklama kutularıyla */
-  var gorunur = [], yutanVar = false, gizliKoltuk = null;
+  var gorunur = [], yutanVar = false, gizliKoltuk = null, yutKutu = [], sonYut = false;
   var ekranMesh = {};     /* modeldeki koltuk arkası ekran (koltuğun çocuğu ekran_*): koltuk numarası -> ağ; yatırmada sırtlıkla döner */
   function glbIsle(gltf) {
     var g = gltf.scene, ustAd = { tavan: 1, raf_sag: 1, raf_sol: 1 };
@@ -800,6 +800,22 @@ function koltukIc() {
     g.traverse(function (o) { if (o.userData.ust) ust.push(o); });
     ust.forEach(function (o) { roofGroup.add(o); o.position.z += ZOFF; });
     kok.add(g);
+    /* rehber koltuğu ve ikram dolabı (süpürgelik dahil): ağların dünya sınır kutusu + 3 cm, görünmez engel kutusu.
+       Ağın kenarından kaçan ışın arkadaki koltuğun tıklama kutusuna geçmesin. */
+    if (yutanVar) {
+      kok.updateMatrixWorld(true);
+      var kutu = {};
+      gorunur.forEach(function (o) {
+        if (!o.userData.yut) return;
+        var ad = /rehber/.test((o.name || '') + ' ' + ((o.parent && o.parent.name) || '')) ? 'rehber' : 'dolap';
+        (kutu[ad] = kutu[ad] || new T.Box3()).expandByObject(o);
+      });
+      Object.keys(kutu).forEach(function (ad) {
+        var b = kutu[ad].expandByScalar(0.03), c = b.getCenter(new T.Vector3()), sz = b.getSize(new T.Vector3());
+        var m = new T.Mesh(new T.BoxGeometry(sz.x, sz.y, sz.z), new T.MeshBasicMaterial({ visible: false }));
+        m.position.copy(c); m.visible = false; m.userData.yut = true; m.userData.ad = ad; m.updateMatrixWorld(true); yutKutu.push(m);
+      });
+    }
   }
 
   try { performance.mark('m5-seat0'); } catch (x) { }
@@ -1777,8 +1793,12 @@ function koltukIc() {
   function koltukBul(cx, cy) {
     isin(cx, cy);
     if (yutanVar) {     /* ilk görünen: koltuk ağıysa o koltuk, rehber/dolapsa hiçbiri; boşluğa denk gelirse tıklama kutusu (kenara yakın tık) */
-      var g = ray.intersectObjects(gorunur, false);
-      if (g.length) return g[0].object.userData.yut ? null : K.bul(g[0].object.userData.koltukNo);
+      sonYut = false;
+      var g = ray.intersectObjects(gorunur.concat(yutKutu), false);
+      if (g.length) { sonYut = !!g[0].object.userData.yut; return sonYut ? null : K.bul(g[0].object.userData.koltukNo); }
+      var h0 = ray.intersectObjects(hitList.concat(yutKutu), false);
+      sonYut = !!(h0.length && h0[0].object.userData.yut);
+      return h0.length && !sonYut ? h0[0].object.userData.koltuk : null;
     }
     var h = ray.intersectObjects(hitList, false); return h.length ? h[0].object.userData.koltuk : null;
   }
@@ -1883,6 +1903,7 @@ function koltukIc() {
   }
   function tik(e) {
     if (mod === 'plan') {
+      if (yutanVar) { koltukBul(e.clientX, e.clientY); if (sonYut) return; }     /* rehber/dolap: tık hiçbir şey başlatmaz */
       var s = (yakinMi() || e.pointerType === 'touch') ? koltukBul(e.clientX, e.clientY) : null;
       if (s && yakinMi()) { if (!doluMu(s)) koltugaIn(s); return; }
       var b = bolumBulNokta(e.clientX, e.clientY);
@@ -2609,7 +2630,7 @@ function koltukIc() {
   window.__sahne = { scene: scene, cam: cam, renderer: renderer };
   window.__koltuk = {
     koltugaIn: koltugaIn, planaGec: planaGec, planaDon: planaDon,
-    S: S, rig: rig, look: look, bol: bol, plan: plan, BOLUMLER: BOLUMLER, FIYAT: FIYAT, poseB: poseB, K: K, REC: REC, KAB: KAB,
+    S: S, rig: rig, look: look, bol: bol, yutKutu: yutKutu, plan: plan, BOLUMLER: BOLUMLER, FIYAT: FIYAT, poseB: poseB, K: K, REC: REC, KAB: KAB,
     get mod() { return mod; }, get postAcik() { return postAcik; }, get blur() { return blurAcik; }, get glb() { return glbHazir; },
     dalis: function (id, anlik) { dalis(bolumBul(id), anlik); },
     disUcak: disUcakAc, disUcakKapat: disUcakKapat, tur: turBaslat, EX: EX, TUR: TUR, disKoltuk: disDegistir, DIS: DIS, doluMu: doluMu,
