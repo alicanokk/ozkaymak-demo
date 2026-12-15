@@ -7,6 +7,22 @@
 <meta name="description" content="Özkaymak: şehirlerarası yolcu taşımacılığı. Hatlar, YHT bağlantısı, oteller ve bilet.">
 <meta name="theme-color" content="#0b1430">
 <script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu'){document.documentElement.setAttribute('data-tema',t);if(t==='acik'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}}}catch(e){}</script>
+<script>
+// Giriş animasyonundaki araç anahtarı (tek satır): 'tourismo' (yeni dış model) | 'eski' (premium/model/dis.glb); ?arac=eski|tourismo bu sayfa için ezer.
+(function () {
+  var r = document.documentElement;
+  var ARAC = 'tourismo';
+  try { var q = new URLSearchParams(location.search).get('arac'); if (q === 'eski' || q === 'tourismo') ARAC = q; } catch (e) {}
+  r.setAttribute('data-arac', ARAC);
+  // 1,5 MB'lık yeni model stil dosyaları beklenmeden, en erken anda inmeye başlar (giriş oynamayacaksa ya da WebGL yoksa inmez)
+  try {
+    if (ARAC !== 'tourismo' || sessionStorage.getItem('v6-giris-oynadi') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return;
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = 'model/tourismo-dis.glb?v=20261215z'; l.crossOrigin = 'anonymous'; l.setAttribute('fetchpriority', 'low'); document.head.appendChild(l);   // düşük öncelik: sayfanın stil/betiklerini geciktirmesin
+    ['../premium/vendor/three.module.min.js', '../premium/vendor/GLTFLoader.js?v=20261207tema', '../premium/vendor/meshopt_decoder.module.js?v=20261207tema'].forEach(function (h) { var m = document.createElement('link'); m.rel = 'modulepreload'; m.href = h; document.head.appendChild(m); });
+  } catch (e) {}
+})();
+</script>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../premium/img/ozkaymak_favicon.png">
 <link rel="preload" href="../premium/fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
@@ -31,12 +47,13 @@
 <script>
 (function () {
   var r = document.documentElement;
+  var ARAC = r.getAttribute('data-arac');   // anahtar <head>'deki ilk betikte
   try { if (sessionStorage.getItem('v6-giris-oynadi')) { r.classList.add('g01-bitti'); return; } } catch (e) {}
   r.classList.add('g01-kilit');
   try {
     // WebGL yoksa model ön yüklenmez (kullanılmayan preload uyarısı çıkmasın)
     var c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
-    if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (ARAC === 'eski' && gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {   // tourismo ön yüklemesi <head>'de, stil dosyalarından önce
       var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = '../premium/model/dis.glb'; l.crossOrigin = 'anonymous'; document.head.appendChild(l);
       var m = document.createElement('link'); m.rel = 'modulepreload'; m.href = '../premium/vendor/three.module.min.js'; document.head.appendChild(m);
     }
@@ -398,7 +415,7 @@
   </div>
 </section>
 <script type="module" src="js/v6.js?v=20261213bf"></script>
-<script type="module" src="js/01-giris.js?v=20261207ht"></script>
+<script type="module" src="js/01-giris.js?v=20261215za"></script>
 <script type="module" src="js/02-acilis.js?v=20261213bf"></script>
 <script src="bilet/oteller.js?v=20261208oda"></script>
 <script type="module" src="js/03-harita.js?v=20261214sd"></script>

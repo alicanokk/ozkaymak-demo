@@ -5,15 +5,21 @@ const kok_html = document.documentElement;
 // Sayaç ilk karede (basla çağrısı) başlar. Otobüs geçişi ts anında başlar: şafak, model beklenirken kısa sürer.
 // 3D hazır olunca (ya da 2D yedeğe geçilince) ts = max(b0, o an); en geç MODEL_BEKLE sn. Toplam en çok ~6,4 sn.
 const SURE = { b0: 0.15, b1: 4.0, p0: 4.95, son: 6.0 };   // otobüs geçişi, perde başı, bitiş (sn)
-const MODEL_BEKLE = 1.8;
+// Yeni araç (1,5 MB) yavaş telefon bağlantısında 1,8 sn'ye yetişmeyebilir: yalnız tourismo modunda 2,6 sn beklenir
+// (bekleme süresince şafak ekranı durur). Aşılırsa eski yedek davranış (2D). Eski araçta 1,8 sn aynen.
+const YENI_ARAC = document.documentElement.getAttribute('data-arac') !== 'eski';
+const MODEL_BEKLE = YENI_ARAC ? 2.6 : 1.8;
+const INME_SINIR = YENI_ARAC ? 2900 : 2500;   // model dosyasının inme sınırı (ms)
 let ts = Infinity;
 function zamanla(an) {
   ts = Math.max(SURE.b0, an);
   SURE.b1 = Math.max(4.0, ts + 2.6); SURE.p0 = SURE.b1 + 0.95; SURE.son = SURE.p0 + 1.05;
 }
-// ?model=yeni: birleşik Tourismo (model/tourismo.glb, yalnız dis_ düğümleri). Bayrak yoksa eski model/dis.glb, hiçbir şey değişmez.
-const YENI = false; // yayın: sunumdaki model (dis.glb)
-const MODEL = new URL(YENI ? '../../premium/model/tourismo.glb' : '../../premium/model/dis.glb', import.meta.url).href;
+// Araç anahtarı index.html'deki giriş betiğinde (ARAC = 'tourismo' | 'eski', ?arac= ezer) → <html data-arac>.
+// tourismo: v6/model/tourismo-dis.glb (satın alınan Mercedes Tourismo, küçültülmüş dış). Yüklenemezse sessizce eski dis.glb.
+const ARAC = YENI_ARAC ? 'tourismo' : 'eski';
+const MODEL_ESKI = new URL('../../premium/model/dis.glb', import.meta.url).href;
+const MODEL_YENI = new URL('../model/tourismo-dis.glb?v=20261215z', import.meta.url).href;   // index.html ön yüklemesiyle aynı adres
 const ESKI_BOY = 12.69;   // eski dis.glb sınır kutusu boyu (m): yeni model aynı kadraj için bu boya ölçeklenir
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const yumusak = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -72,7 +78,7 @@ function basla() {
     if (dondur == null && t >= SURE.son) { bitir(false); return; }
     rafId = requestAnimationFrame(dongu);
   }
-  window.__g01 = { dondur: (t) => { dondur = t; if (ts === Infinity) zamanla(t); }, serbest: () => { dondur = null; t0 = performance.now(); }, sahne: () => !!sahne };
+  window.__g01 = { dondur: (t) => { dondur = t; if (ts === Infinity) zamanla(t); }, serbest: () => { dondur = null; t0 = performance.now(); }, sahne: () => !!sahne, arac: () => sahne && sahne.arac };
 
   // ---- azaltılmış hareket: kısa solma ----
   if (azHareket) {
@@ -188,25 +194,41 @@ async function yukle3d({ telefon }) {
   sahne.add(otobus);
   const yukleyici = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   // 2,5 sn sınırı yalnız model dosyasının inmesi için (ön yükleme sayesinde çoğu zaman önbellekten gelir)
-  const inme = fetch(MODEL).then((r) => { if (!r.ok) throw new Error('model'); return r.arrayBuffer(); });
-  const veri = await Promise.race([inme, new Promise((ok) => setTimeout(() => ok(null), 2500))]);
-  if (!veri) { renderer.dispose(); return null; }
-  const g = await new Promise((ok, hata) => yukleyici.parse(veri, MODEL.slice(0, MODEL.lastIndexOf('/') + 1), ok, hata));
+  const tavan = Date.now() + INME_SINIR;
+  const getir = async (adres) => {
+    const inme = fetch(adres).then((r) => { if (!r.ok) throw new Error('model ' + r.status); return r.arrayBuffer(); });
+    const veri = await Promise.race([inme, new Promise((ok) => setTimeout(() => ok(null), Math.max(0, tavan - Date.now())))]);
+    if (!veri) return null;   // süre doldu: 2D yedek (eski davranış)
+    return new Promise((ok, hata) => yukleyici.parse(veri, adres.slice(0, adres.lastIndexOf('/') + 1), ok, hata));
+  };
+  let g = null, yeni = ARAC === 'tourismo';
+  if (yeni) {
+    try { g = await getir(MODEL_YENI); }
+    catch (e) { console.warn('[01-giris] Tourismo modeli yüklenemedi, eski araç gösteriliyor:', e && e.message ? e.message : e); yeni = false; }
+  }
+  if (!yeni) g = await getir(MODEL_ESKI);
+  if (!g) { renderer.dispose(); return null; }
   const dis = g.scene;
   const teker = [];
-  if (YENI) {
-    // yalnız dış kabuk; iç kabin ve sürücü yeri sahneden çıkar (sınır kutusuna da girmesin)
-    for (const c of [...dis.children]) if (!/^dis_/i.test(c.name || '')) dis.remove(c);
-    // SPEC malzeme adlarından görünüm: cam yarı saydam, boya vernikli, krom, lastik (ortak yükleyicideki aynı işlev)
-    const { malzemeUyarla } = await import('../../premium/js/tourismo-yukle.js?v=20261207tema');
-    // iç kabin çıkarıldığı için camlar yarı saydam kalırsa karşı yüzün içi boş görünür: cam opaklığı 0,82 (yalnız bu sahne)
-    malzemeUyarla(THREE, dis, { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), camOpaklik: 0.82 });
+  const aniz = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  if (yeni) {
+    // Tourismo dış (dis-v2.glb): metre, +Y yukarı, ön −Z (eski modelle aynı eksen), cam opak koyu.
+    // Malzemeler glb'den gelir; yalnız şafak ışığında gövde ve camın parlaklığı eski sahneye denk olsun diye ayarlanır.
+    dis.traverse((o) => {
+      if (!o.isMesh) return;
+      if (/^(lastik|jant)_/.test(o.name)) teker.push(o);
+      const m = o.material;
+      if (m.map) m.map.anisotropy = aniz;
+      // cam: dokusu düz siyah; görünen renk yalnız yansımaydı (şafakta kahverengi). Referans karelerdeki koyu ton (yan cam ≈ 27/255) sabit, ışık ve yansıma yok.
+      if (m.name === 'cam00') { o.material = new THREE.MeshBasicMaterial({ color: 0x1b1b1c, toneMapped: false, side: THREE.DoubleSide }); }
+      if (m.name === 'paint00') { m.roughness = 0.3; m.clearcoat = 1; m.clearcoatRoughness = 0.06; }
+    });
     dis.updateMatrixWorld(true);
     const ham = new THREE.Box3().setFromObject(dis);
-    dis.scale.setScalar(ESKI_BOY / (ham.max.z - ham.min.z));
+    dis.scale.setScalar(ESKI_BOY / (ham.max.z - ham.min.z));   // aynı kadraj: eski aracın boyuna (×1,024)
     dis.updateMatrixWorld(true);
   }
-  if (!YENI) dis.traverse((o) => {
+  if (!yeni) dis.traverse((o) => {
     if (!o.isMesh) return;
     const m = o.material;
     if (/^(lastik|jant)_/.test(o.name)) teker.push(o);
@@ -230,9 +252,16 @@ async function yukle3d({ telefon }) {
   otobus.add(dis);
   const YARI = boy / 2;               // dünyada ön ucun orta noktadan uzaklığı
   let FAR_Y = 0.85, FAR_X = 1.0, FAR_Z = -YARI + 0.05;   // far konumu (otobüs yerel; ön = -z)
-  if (YENI) {   // far konumu modelden: sağ far merceği
-    const mercek = dis.getObjectByName('dis_detay_far_mercek_sag');
-    if (mercek) { otobus.updateMatrixWorld(true); const p = otobus.worldToLocal(mercek.getWorldPosition(new THREE.Vector3())); FAR_X = Math.abs(p.x); FAR_Y = p.y; FAR_Z = p.z - 0.05; }
+  let TEKER_R = 0.48;   // eski modelin tekerlek yarıçapı (m)
+  if (yeni) {
+    otobus.updateMatrixWorld(true);
+    const yerel = (o) => { const b = new THREE.Box3().setFromObject(o); return b.applyMatrix4(new THREE.Matrix4().copy(otobus.matrixWorld).invert()); };
+    // far: ön uçtaki ince far camı ağı (malzeme farcam, boyu < 0,5 m); iki far x'te simetrik, merkezleri kenardan içeride
+    let far = null;
+    dis.traverse((o) => { if (o.isMesh && o.material.name === 'farcam') { const b = yerel(o); if (b.max.z - b.min.z < 0.5 && (!far || b.min.z < far.min.z)) far = b; } });
+    if (far) { FAR_X = far.max.x * 0.8; FAR_Y = (far.min.y + far.max.y) / 2; FAR_Z = far.min.z - 0.05; }
+    const lastik = teker.find((o) => o.name.startsWith('lastik'));
+    if (lastik) { const b = yerel(lastik); TEKER_R = (b.max.y - b.min.y) / 2; }
   }
 
   // far ışığı: iki spot + hacimli koni + parıltı
@@ -262,8 +291,10 @@ async function yukle3d({ telefon }) {
     const koni = new THREE.Mesh(koniGeo, koniMat);
     koni.position.set(px, FAR_Y, pz); koni.rotation.x = -0.05; koni.renderOrder = 3;
     otobus.add(koni);
-    const p1 = new THREE.Sprite(sprMat); p1.scale.set(1.5, 1.5, 1); p1.position.set(px, FAR_Y, pz - 0.1);
-    const p2 = new THREE.Sprite(korMat); p2.scale.set(5.2, 3.2, 1); p2.position.set(px, FAR_Y, pz - 0.2);
+    // parıltı: eski araçta 1,5×1,5 ve 5,2×3,2. Yeni aracın farı tamponda (≈0,55 m), ön «Özkaymak» yazısı hemen üstünde (≈1,0–1,25 m):
+    // parıltı boyu yazının altında kalacak kadar daraltılır, genişlik aynı.
+    const p1 = new THREE.Sprite(sprMat); p1.scale.set(yeni ? 1.1 : 1.5, yeni ? 0.75 : 1.5, 1); p1.position.set(px, FAR_Y, pz - 0.1);
+    const p2 = new THREE.Sprite(korMat); p2.scale.set(5.2, yeni ? 1.0 : 3.2, 1); p2.position.set(px, FAR_Y, pz - 0.2);
     otobus.add(p1, p2);
     farlar.push(p1);
   }
@@ -302,12 +333,13 @@ async function yukle3d({ telefon }) {
   let sonX = null;
 
   return {
+    arac: yeni ? 'tourismo' : 'eski',
     yerlestir(e, t) {
       const gerek = halfW + YARI + 3;
       const x = THREE.MathUtils.lerp(-gerek, gerek, e);
       otobus.position.x = x; golge.position.x = x;
       // tekerler: yol = x farkı; yerel x ekseni etrafında dönüş (ön -z'ye gider)
-      for (const o of teker) o.rotation.x = -(x / 0.48) * (o.name.startsWith('jant') ? 1 : 1);
+      for (const o of teker) o.rotation.x = -(x / TEKER_R);
       koniMat.uniforms.guc.value = 0.22 * yumusak((e - 0.0) / 0.1) * (1 - yumusak((e - 0.9) / 0.1));
       const cx = CAM_X0 + t * 0.32;
       cam.position.set(cx, hc, d); cam.lookAt(cx, cam.userData.hedefY, 0);
