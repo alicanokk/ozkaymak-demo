@@ -10,7 +10,7 @@
 <link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
 <script>/* açıkça seçilen düzenin (?duzen=, yoksa sekmedeki ozk-duzen) modeli hemen önyüklenir ve posteri seçilir. Seçim yoksa
    bunu ortak.js yapar (varsayılan düzen tek yerde: ortak.js DUZEN_VARSAYILAN). Yol listesi duzen-*.json model_yolu ile aynı. */
-(function () { var M = { eski: '../../bilet/model/kabin.glb', tourismo: 'model/kabin-v2.glb?v=20261215g4' }, k = null;
+(function () { var M = { eski: '../../bilet/model/kabin.glb', tourismo: 'model/kabin-v2.glb?v=20261215g5' }, k = null;
   try { var q = new URLSearchParams(location.search).get('duzen'), s = sessionStorage.getItem('ozk-duzen');
     if (q && M.hasOwnProperty(q)) k = q; else if (s && M.hasOwnProperty(s)) k = s; } catch (e) { }
   if (!k) return;
@@ -270,8 +270,8 @@ html[data-duzen=tourismo] #bakis [data-b=arka] { display: none; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="duzen/duzenler.js?v=20261215dz13"></script>
-<script src="ortak.js?v=20261215dz13"></script>
+<script src="duzen/duzenler.js?v=20261215dz14"></script>
+<script src="ortak.js?v=20261215dz14"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================
