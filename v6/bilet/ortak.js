@@ -237,6 +237,14 @@
     };
   })();
   duzen.hazir = kabin.hazir; duzen.eksik = kabin.eksik;
+  /* koltuk sayfası: seçilen düzen sayfada işaretli (poster CSS'i) ve modeli önyüklenir; koltuk.html başındaki betik yalnız açık seçimi bilir */
+  try {
+    document.documentElement.setAttribute('data-duzen', duzen.kimlik);
+    var onYuk = document.querySelector('link[data-ozk-model]');
+    if (document.getElementById('cv') && kabin.model && kabin.hazir && (!onYuk || onYuk.getAttribute('data-ozk-model') !== duzen.kimlik)) {
+      var l = document.createElement('link'); l.rel = 'preload'; l.href = kabin.model; l.as = 'fetch'; l.type = 'model/gltf-binary'; l.crossOrigin = 'anonymous'; l.setAttribute('data-ozk-model', duzen.kimlik); document.head.appendChild(l);
+    }
+  } catch (e) { /* önyükleme yalnız hız içindir */ }
   try {
     duzen.uyari.forEach(function (u) { console.warn('[koltuk düzeni] ' + u); });
     if (!kabin.hazir) console.warn('[koltuk düzeni] «' + duzen.kimlik + '» düzeni hazır değil, koltuk seçimi «hazırlanıyor» durumunda: ' + kabin.eksik.join(' | '));

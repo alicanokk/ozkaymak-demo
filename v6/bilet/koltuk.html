@@ -8,13 +8,14 @@
 <meta name="description" content="Özkaymak bilet demosu: gece sahnesinde 3D otobüs, bölüme dalış ve koltuktan bakış.">
 <link rel="icon" type="image/png" href="../../img/ozkaymak_favicon.png">
 <link rel="preload" href="../../fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
-<script>/* model önyüklemesi ve yükleme posteri düzen bayrağına göre (ortak.js ile aynı kural: ?duzen=, yoksa sekmedeki ozk-duzen; bilinmeyen ad eski düzen).
-   Yol listesi duzen/duzen-*.json model_yolu ile aynı tutulur. */
-(function () { var M = { eski: '../../bilet/model/kabin.glb', tourismo: 'model/kabin-v2.glb' }, k = 'eski';
+<script>/* açıkça seçilen düzenin (?duzen=, yoksa sekmedeki ozk-duzen) modeli hemen önyüklenir ve posteri seçilir. Seçim yoksa
+   bunu ortak.js yapar (varsayılan düzen tek yerde: ortak.js DUZEN_VARSAYILAN). Yol listesi duzen-*.json model_yolu ile aynı. */
+(function () { var M = { eski: '../../bilet/model/kabin.glb', tourismo: 'model/kabin-v2.glb' }, k = null;
   try { var q = new URLSearchParams(location.search).get('duzen'), s = sessionStorage.getItem('ozk-duzen');
-    if (q === 'eski') k = 'eski'; else if (q && M.hasOwnProperty(q)) k = q; else if (s && M.hasOwnProperty(s)) k = s; } catch (e) { }
+    if (q && M.hasOwnProperty(q)) k = q; else if (s && M.hasOwnProperty(s)) k = s; } catch (e) { }
+  if (!k) return;
   document.documentElement.setAttribute('data-duzen', k);
-  var l = document.createElement('link'); l.rel = 'preload'; l.href = M[k]; l.as = 'fetch'; l.type = 'model/gltf-binary'; l.crossOrigin = 'anonymous'; document.head.appendChild(l); })();</script>
+  var l = document.createElement('link'); l.rel = 'preload'; l.href = M[k]; l.as = 'fetch'; l.type = 'model/gltf-binary'; l.crossOrigin = 'anonymous'; l.setAttribute('data-ozk-model', k); document.head.appendChild(l); })();</script>
 <link rel="stylesheet" href="ortak.css?v=20261213bf">
 <style>
 /* =====================================================================
