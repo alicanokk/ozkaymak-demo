@@ -31,13 +31,16 @@
 <script>
 (function () {
   var r = document.documentElement;
+  var ARAC = 'tourismo'; // giriş animasyonundaki araç: 'tourismo' (yeni dış model) | 'eski' (premium/model/dis.glb); ?arac=eski|tourismo bu sayfa için ezer
+  try { var q = new URLSearchParams(location.search).get('arac'); if (q === 'eski' || q === 'tourismo') ARAC = q; } catch (e) {}
+  r.setAttribute('data-arac', ARAC);
   try { if (sessionStorage.getItem('v6-giris-oynadi')) { r.classList.add('g01-bitti'); return; } } catch (e) {}
   r.classList.add('g01-kilit');
   try {
     // WebGL yoksa model ön yüklenmez (kullanılmayan preload uyarısı çıkmasın)
     var c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
     if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = '../premium/model/dis.glb'; l.crossOrigin = 'anonymous'; document.head.appendChild(l);
+      var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = ARAC === 'eski' ? '../premium/model/dis.glb' : 'model/tourismo-dis.glb?v=20261215t'; l.crossOrigin = 'anonymous'; document.head.appendChild(l);
       var m = document.createElement('link'); m.rel = 'modulepreload'; m.href = '../premium/vendor/three.module.min.js'; document.head.appendChild(m);
     }
   } catch (e) {}
@@ -398,7 +401,7 @@
   </div>
 </section>
 <script type="module" src="js/v6.js?v=20261213bf"></script>
-<script type="module" src="js/01-giris.js?v=20261207ht"></script>
+<script type="module" src="js/01-giris.js?v=20261215t"></script>
 <script type="module" src="js/02-acilis.js?v=20261213bf"></script>
 <script src="bilet/oteller.js?v=20261208oda"></script>
 <script type="module" src="js/03-harita.js?v=20261214sd"></script>
