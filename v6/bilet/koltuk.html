@@ -268,8 +268,8 @@ html[data-duzen=tourismo] .yukleniyor:not(.canli) { background-image: url(medya/
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="duzen/duzenler.js?v=20261215dz6"></script>
-<script src="ortak.js?v=20261215dz6"></script>
+<script src="duzen/duzenler.js?v=20261215dz7"></script>
+<script src="ortak.js?v=20261215dz7"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================
@@ -760,7 +760,7 @@ function koltukIc() {
   var DUGUM_VAR = Object.keys(DUGUM).length > 0;
   /* görünen nesneye göre tıklama: modelde rehber koltuğu / ikram dolabı varsa (yeni düzen) ışın önce koltuk ağlarına ve bunlara
      bakar; eski modelde bu düğümler yok, tıklama eskisi gibi yalnız tıklama kutularıyla */
-  var gorunur = [], yutanVar = false;
+  var gorunur = [], yutanVar = false, gizliKoltuk = null;
   var ekranMesh = {};     /* modeldeki koltuk arkası ekran (koltuğun çocuğu ekran_*): koltuk numarası -> ağ; yatırmada sırtlıkla döner */
   function glbIsle(gltf) {
     var g = gltf.scene, ustAd = { tavan: 1, raf_sag: 1, raf_sol: 1 };
@@ -2229,6 +2229,16 @@ function koltukIc() {
       if (!drag) { look.tyaw += look.vy * dt; look.tpitch = clamp(look.tpitch + look.vp * dt, -PITCH_SINIR, PITCH_SINIR); look.vy *= dec; look.vp *= dec; }
       look.yaw += (look.tyaw - look.yaw) * kk; look.pitch += (look.tpitch - look.pitch) * kk; look.fov += (look.tfov - look.fov) * kk;
       rigAta(bakPoz(sB, look.yaw, look.pitch, look.fov));
+    }
+    /* yeni model: koltuktan bakarken kendi koltuğu gizli (kulaklık ve sırtlık kadrajı kapatmasın); dışarıdan bakışta görünür.
+       Eski modelde (yutanVar yok) dokunulmaz. */
+    if (yutanVar) {
+      var gizNo = (mod === 'bak' && DIS.v < 0.35) ? S.bakilan : null;
+      if (gizNo !== gizliKoltuk) {
+        if (gizliKoltuk != null && koltukMesh[gizliKoltuk]) koltukMesh[gizliKoltuk].visible = true;
+        if (gizNo != null && koltukMesh[gizNo]) koltukMesh[gizNo].visible = false;
+        gizliKoltuk = gizNo;
+      }
     }
     uygula();
     sky.position.copy(cam.position);
