@@ -56,9 +56,9 @@
     "kaplar": "ikili sıranın tamamı (cam + koridor)",
     "kalkan_koltuklar": ["koltuk_o_07_C", "koltuk_o_07_K"],
     "sira_yeri": "orta kapının hemen arkası, kapıya bitişik",
-    "sinir_blender_m": {"x0": -0.129, "x1": 1.31, "y0": -4.835, "y1": -4.252, "z0": 1.484, "z1": 2.258},
+    "sinir_blender_m": {"x0": -0.164, "x1": 1.31, "y0": -4.835, "y1": -4.252, "z0": 1.484, "z1": 2.258},
     "olcu_m": {"en": 1.44, "boy": 0.58, "yukseklik": 0.77},
-    "_not": "URETIM-NOTU-2 madde 9. Boy (y) gerçekte ölçülemedi; model 07 koltuğunun kapladığı boşluğa göre. Alican'a açık soru: dolap tüm ikili sırayı mı kaplıyor (35 yolcu) yoksa yanında koridor koltuğu duruyor mu (36 yolcu); şimdilik 35 (model kararı)."
+    "_not": "URETIM-NOTU-2 madde 9; x0 v5 glb ikram_dolabi ağından (dolap_supurgelik dahil, -0,164). Boy (y) gerçekte ölçülemedi; model 07 koltuğunun kapladığı boşluğa göre. Alican'a açık soru: dolap tüm ikili sırayı mı kaplıyor (35 yolcu) yoksa yanında koridor koltuğu duruyor mu (36 yolcu); şimdilik 35 (model kararı)."
   },
   "numaralama_durumu": "onaylandi",
   "_numara_not": "Alican onayladı, 15 Aralık 2026 gece (ana oturum üzerinden aktarıldı); kaynak: firmanın bilet ekranındaki A şeması (41 koltuk), eşleme ESLEME-A.md (35 yolcu durumu, Seçenek 1: 4'ten başlar). Bu yalnız numaralama kararıdır; yayın/PR onayı değildir. 1'den başlayan seçenek (a_onden) veride durur; geçmek için yalnız etkin_numaralama değerini değiştir, sonra python araclar/duzen_derle.py. Koltukların no alanı kaynakta null kalır; derleyici etkin numaralamayı duzenler.js içindeki no alanına yazar. Rehber numarasız ve satılamaz. bu_aracta_yok: A şemasında olup modelde koltuğu olmayan numaralar (etkin numaralama için); sonradan koltuk eklenirse bu numaralar kullanılır, mevcut numaralar kaymaz.",
