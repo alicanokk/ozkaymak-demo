@@ -262,9 +262,10 @@
       },
       "rec_max": 0.2,
       "goz": {
-        "y": 1.16,
-        "z": 0.03,
-        "tekli_x": 0
+        "y": 1.235,
+        "z": 0.1,
+        "tekli_x": 0,
+        "_kaynak": "y = oturak üstü 0,445 (kesit) + oturma göz yüksekliği 0,79 (insan ölçüsü, yaklaşık); z: sırtlık ön yüzü göz hizasında 0,234 (kesit eğimi y0,45→0,045, y1,1→0,209), baş arkası sırtlıkta, baş yastığa 4 cm gömük, göz başın arkasından 0,17 önde: 0,234 + 0,04 - 0,17 ≈ 0,10. Öndeki ekrana göz uzaklığı ~0,53 m (eski düzende 0,45). Bakış görünümünde kendi koltuğu gizlenir (kulaklık görüşü kapatmasın)."
       },
       "tik": {
         "w": 0.62,
