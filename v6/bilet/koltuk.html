@@ -268,8 +268,8 @@ html[data-duzen=tourismo] .yukleniyor:not(.canli) { background-image: url(medya/
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="duzen/duzenler.js?v=20261215dz5"></script>
-<script src="ortak.js?v=20261215dz5"></script>
+<script src="duzen/duzenler.js?v=20261215dz6"></script>
+<script src="ortak.js?v=20261215dz6"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================
@@ -758,6 +758,9 @@ function koltukIc() {
   var DUGUM = {};
   Ozk.kabin.koltuklar.forEach(function (k0) { if (k0.glb && k0.no != null) DUGUM[k0.glb] = parseInt(k0.no, 10); });
   var DUGUM_VAR = Object.keys(DUGUM).length > 0;
+  /* görünen nesneye göre tıklama: modelde rehber koltuğu / ikram dolabı varsa (yeni düzen) ışın önce koltuk ağlarına ve bunlara
+     bakar; eski modelde bu düğümler yok, tıklama eskisi gibi yalnız tıklama kutularıyla */
+  var gorunur = [], yutanVar = false;
   var ekranMesh = {};     /* modeldeki koltuk arkası ekran (koltuğun çocuğu ekran_*): koltuk numarası -> ağ; yatırmada sırtlıkla döner */
   function glbIsle(gltf) {
     var g = gltf.scene, ustAd = { tavan: 1, raf_sag: 1, raf_sol: 1 };
@@ -773,8 +776,11 @@ function koltukIc() {
       var ks = DUGUM_VAR ? (DUGUM[n] != null ? [n, DUGUM[n]] : null) : /^koltuk_(\d+)$/.exec(n);     /* glb düğüm adı -> koltuk numarası: düzen verisindeki glb_dugum */
       if (ks) {
         var no = +ks[1], km = koltukMat(m); o.material = km; seatMats.push(km); koltukMesh[no] = o; km.userData.no = no;
+        o.userData.koltukNo = no; gorunur.push(o);
         return;
       }
+      /* rehber koltuğu ve ikram dolabı tıklamayı yutar (arkasındaki koltuk seçilmez) */
+      if (/^(rehber_koltuk|ikram_dolabi)/.test(n) || (o.parent && /^(rehber_koltuk|ikram_dolabi)/.test(o.parent.name || ''))) { o.userData.yut = true; gorunur.push(o); yutanVar = true; }
       if (/^cam|^on_cam/.test(n)) {
         if (!glass) { glass = kesitYama(new T.MeshBasicMaterial({ color: lin('#5d7385'), transparent: true, opacity: 0.12, depthWrite: false, side: T.DoubleSide }), 'cam'); glass.userData.c0 = glass.color.clone(); }
         o.material = glass; o.renderOrder = 3; return;
@@ -1768,7 +1774,14 @@ function koltukIc() {
     ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, cam);
   }
-  function koltukBul(cx, cy) { isin(cx, cy); var h = ray.intersectObjects(hitList, false); return h.length ? h[0].object.userData.koltuk : null; }
+  function koltukBul(cx, cy) {
+    isin(cx, cy);
+    if (yutanVar) {     /* ilk görünen: koltuk ağıysa o koltuk, rehber/dolapsa hiçbiri; boşluğa denk gelirse tıklama kutusu (kenara yakın tık) */
+      var g = ray.intersectObjects(gorunur, false);
+      if (g.length) return g[0].object.userData.yut ? null : K.bul(g[0].object.userData.koltukNo);
+    }
+    var h = ray.intersectObjects(hitList, false); return h.length ? h[0].object.userData.koltuk : null;
+  }
   function bolumBulNokta(cx, cy) {
     isin(cx, cy);
     if (ray.ray.intersectPlane(yuzey, yuzeyP)) return bolumX(yuzeyP.x, yuzeyP.z);
