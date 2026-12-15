@@ -163,6 +163,9 @@ body.koltuk-sayfa { position: fixed; inset: 0; width: 100%; overscroll-behavior:
 .yukleniyor.canli { background-image: none; background-color: transparent; pointer-events: none; }
 .yukleniyor.canli > div { top: 100px; }
 @media (max-aspect-ratio: 1/1) { .yukleniyor { background-image: url(medya/plan-dikey.jpg); background-size: auto 100%; } .yukleniyor > div { top: 52px; } .yukleniyor.canli > div { top: 96px; } }
+/* yeni düzen (?duzen=tourismo): poster yeni modelin plan görünümünden; eski düzenin resmi görünmez */
+html[data-duzen=tourismo] .yukleniyor { background-image: url(medya/plan-yatay-tourismo.jpg); }
+@media (max-aspect-ratio: 1/1) { html[data-duzen=tourismo] .yukleniyor { background-image: url(medya/plan-dikey-tourismo.jpg); } }
 @keyframes suz { 0%, 100% { transform: translateX(-3px) scale(.94); opacity: .65; } 50% { transform: translateX(3px) scale(1); opacity: 1; } }
 @media (max-width: 760px) {
   .arac { right: 8px; top: 96px; gap: 6px; }
@@ -264,8 +267,8 @@ body.koltuk-sayfa { position: fixed; inset: 0; width: 100%; overscroll-behavior:
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="duzen/duzenler.js?v=20261214dz4"></script>
-<script src="ortak.js?v=20261214dz4"></script>
+<script src="duzen/duzenler.js?v=20261215dz5"></script>
+<script src="ortak.js?v=20261215dz5"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================

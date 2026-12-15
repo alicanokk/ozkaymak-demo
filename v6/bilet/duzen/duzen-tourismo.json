@@ -241,13 +241,13 @@
     },
     "govde_ek": {
       "logo_z": 3.28,
-      "logo_y": 0.41,
+      "logo_y": 0.19,
       "logo_en": 2.6,
       "on_logo_y": -0.3,
       "klima_z": 5.34,
       "klima_boy": 2.69,
       "far_x": 0.86,
-      "_kaynak": "dis_yan_sag karesinden perspektif ölçümle (kameralar_v4.json; ±5 cm): yan yazı Z 1,97-4,60, Y 0,41; çatı klima kutusu Z 5,34-8,03; ön yazı ek_dis_on karesinden ön camın altında (yaklaşık); far_x eski değer"
+      "_kaynak": "dis_yan_sag karesinden perspektif ölçümle (kameralar_v4.json; ±5 cm): yan yazı Z 1,97-4,60, Y 0,41 (siteye 0,19 yazıldı: plan kesiti 0,45 yazının üstünü kesip koltukların üstüne bindiriyordu, sapma bilerek); çatı klima kutusu Z 5,34-8,03; ön yazı ek_dis_on karesinden ön camın altında (yaklaşık); far_x eski değer"
     },
     "koltuk_yerel": {
       "mentese": {
