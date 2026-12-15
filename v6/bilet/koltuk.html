@@ -270,8 +270,8 @@ html[data-duzen=tourismo] #bakis [data-b=arka] { display: none; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="duzen/duzenler.js?v=20261215dz8"></script>
-<script src="ortak.js?v=20261215dz8"></script>
+<script src="duzen/duzenler.js?v=20261215dz9"></script>
+<script src="ortak.js?v=20261215dz9"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================
@@ -1278,11 +1278,23 @@ function koltukIc() {
   function aisleOf() { return AX; }
   function aisleDir(s) { return aisleOf(s) - s.x >= 0 ? 1 : -1; }
   function yawToward(dir) { return -dir * Math.PI / 2; }
+  var SON_SIRA = K.koltuklar.reduce(function (m, k) { return Math.max(m, k.sira || 0); }, 0), YAW_SON = 1.0;   /* ~57°: son sırada yana/arkaya dönüş yok (cam gözün önünde bitiyor, arkası düz duvar) */
+  function sonSiraKisit(s) { return !!(yutanVar && s && s.sira === SON_SIRA); }
   function goz(s) { return { x: s.x + (s.taraf === 'tekli' ? KY.goz.tekli_x : 0), y: GOZ_Y, z: s.z + KY.goz.z, ry: 0 }; }
   function varsayilanFov() { return landscape() ? 72 : 80; }
   function gorus(ad, s) {
     var e = goz(s), ry = e.ry, ad2 = aisleDir(s), dur = s.x < 0 ? -1 : 1;
-    if (ad === 'pencere') return { yaw: ry + yawToward(dur), pitch: s.taraf === 'ikili-koridor' ? -0.02 : -0.04 };
+    if (ad === 'pencere') {
+      var pp = s.taraf === 'ikili-koridor' ? -0.02 : -0.04;
+      if (sonSiraKisit(s) && DS.pencereler && DS.pencereler.length) {
+        /* yeni model: o yandaki en yakın camın içinde kalan noktaya bak (son sırada cam gözün önünde bitiyor; duvara bakılmasın) */
+        var enY = null;
+        DS.pencereler.forEach(function (w) { var a = gz(w.z - w.yari + 0.6), b = gz(w.z + w.yari - 0.6), hz = clamp(e.z, Math.min(a, b), Math.max(a, b)); if (enY === null || Math.abs(hz - e.z) < Math.abs(enY - e.z)) enY = hz; });
+        var dxw = (dur < 0 ? -BW : BW) - e.x, dzw = enY - e.z;
+        return { yaw: Math.atan2(-dxw, -dzw), pitch: pp };
+      }
+      return { yaw: ry + yawToward(dur), pitch: pp };
+    }
     if (ad === 'koridor') return { yaw: ry + yawToward(ad2), pitch: -0.16 };
     if (ad === 'arka') return { yaw: ry + Math.PI, pitch: -0.2 };
     if (ad === 'yukari') return { yaw: ry + yawToward(ad2), pitch: 0.66 };
@@ -1520,7 +1532,7 @@ function koltukIc() {
     function bitti() {
       look.yaw = look.tyaw = v.yaw; look.pitch = look.tpitch = v.pitch; look.fov = look.tfov = fov; look.vy = look.vp = 0;
       mod = 'bak'; lambaAta(s); aracGuncelle(); bakisIzi(gorusAd || 'on'); kartCiz();
-      chipIpucu(DOKUNMATIK ? 'Sürükle: 360° bak · İki parmakla yaklaş' : 'Sürükle: 360° bak · Tekerlek: yakınlaştır', 5200);
+      if (!sonSiraKisit(s)) chipIpucu(DOKUNMATIK ? 'Sürükle: 360° bak · İki parmakla yaklaş' : 'Sürükle: 360° bak · Tekerlek: yakınlaştır', 5200);
     }
     if (anlik) { rigAta(P); roofFade(1, 0); gunduz(1); cutU.value.x = 9; mod = 'gecis'; bitti(); return; }
     mod = 'gecis';
@@ -2251,6 +2263,11 @@ function koltukIc() {
       /* 360° bakış: yaw sınırsız, pitch ±60°; yumuşak (damping) dönüş + bırakınca süzülme */
       var sB = K.bul(S.bakilan), kk = 1 - Math.exp(-dt * 11), dec = Math.exp(-dt * 3.4);
       if (!drag) { look.tyaw += look.vy * dt; look.tpitch = clamp(look.tpitch + look.vp * dt, -PITCH_SINIR, PITCH_SINIR); look.vy *= dec; look.vp *= dec; }
+      /* yeni model, son sıra: arka duvar gözün 0,3-0,4 m arkasında; dönüş öne ±YAW_SON ile sınırlı (kamera yumuşakça durur) */
+      if (sonSiraKisit(sB) && DIS.v < 0.01) {
+        var wy = Math.atan2(Math.sin(look.tyaw), Math.cos(look.tyaw));
+        if (Math.abs(wy) > YAW_SON) { look.tyaw += (wy > 0 ? YAW_SON : -YAW_SON) - wy; look.vy = 0; if (drag) drag.tyaw += (wy > 0 ? YAW_SON : -YAW_SON) - wy; }
+      }
       look.yaw += (look.tyaw - look.yaw) * kk; look.pitch += (look.tpitch - look.pitch) * kk; look.fov += (look.tfov - look.fov) * kk;
       rigAta(bakPoz(sB, look.yaw, look.pitch, look.fov));
     }
