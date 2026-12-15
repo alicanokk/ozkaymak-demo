@@ -19,7 +19,7 @@ function zamanla(an) {
 // tourismo: v6/model/tourismo-dis.glb (satın alınan Mercedes Tourismo, küçültülmüş dış). Yüklenemezse sessizce eski dis.glb.
 const ARAC = YENI_ARAC ? 'tourismo' : 'eski';
 const MODEL_ESKI = new URL('../../premium/model/dis.glb', import.meta.url).href;
-const MODEL_YENI = new URL('../model/tourismo-dis.glb?v=20261215y', import.meta.url).href;   // index.html ön yüklemesiyle aynı adres
+const MODEL_YENI = new URL('../model/tourismo-dis.glb?v=20261215z', import.meta.url).href;   // index.html ön yüklemesiyle aynı adres
 const ESKI_BOY = 12.69;   // eski dis.glb sınır kutusu boyu (m): yeni model aynı kadraj için bu boya ölçeklenir
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const yumusak = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
