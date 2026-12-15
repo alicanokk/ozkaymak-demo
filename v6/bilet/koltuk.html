@@ -167,6 +167,8 @@ body.koltuk-sayfa { position: fixed; inset: 0; width: 100%; overscroll-behavior:
 /* yeni düzen (?duzen=tourismo): poster yeni modelin plan görünümünden; eski düzenin resmi görünmez */
 html[data-duzen=tourismo] .yukleniyor:not(.canli) { background-image: url(medya/plan-yatay-tourismo.jpg); }
 @media (max-aspect-ratio: 1/1) { html[data-duzen=tourismo] .yukleniyor:not(.canli) { background-image: url(medya/plan-dikey-tourismo.jpg); } }
+/* yeni düzende «Arkaya bak» ertelendi: arka sırada arka duvara 0,3-0,4 m kalıyor (pişmiş doku gerilmiş), orta sıralarda kendi okuma lambası ışığı tavanda leke */
+html[data-duzen=tourismo] #bakis [data-b=arka] { display: none; }
 @keyframes suz { 0%, 100% { transform: translateX(-3px) scale(.94); opacity: .65; } 50% { transform: translateX(3px) scale(1); opacity: 1; } }
 @media (max-width: 760px) {
   .arac { right: 8px; top: 96px; gap: 6px; }
@@ -268,8 +270,8 @@ html[data-duzen=tourismo] .yukleniyor:not(.canli) { background-image: url(medya/
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="duzen/duzenler.js?v=20261215dz7"></script>
-<script src="ortak.js?v=20261215dz7"></script>
+<script src="duzen/duzenler.js?v=20261215dz8"></script>
+<script src="ortak.js?v=20261215dz8"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================
@@ -1555,6 +1557,7 @@ function koltukIc() {
   function ayarYaw(t) { var d = t - look.tyaw; d = Math.atan2(Math.sin(d), Math.cos(d)); look.tyaw += d; }
   function bakisGit(ad) {
     if (mod !== 'bak' || !S.bakilan) return;
+    if (ad === 'arka' && yutanVar) return;     /* yeni modelde «Arkaya bak» ertelendi (düğme gizli) */
     var g = gorus(ad, K.bul(S.bakilan));
     if (DIS.hedef) { DIS.hedef = 0; if (DIS.tw) DIS.tw.kill(); DIS.tw = gsap.to(DIS, { v: 0, duration: 0.9, ease: 'power2.inOut' }); aracGuncelle(); }
     ayarYaw(g.yaw); look.tpitch = clamp(g.pitch, -PITCH_SINIR, PITCH_SINIR); look.vy = look.vp = 0; look.tfov = varsayilanFov();
