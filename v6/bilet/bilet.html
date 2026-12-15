@@ -65,6 +65,8 @@
   .manzara { max-width: 920px; margin: 36px auto 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: center; }
   .manzara .gorsel { align-self: center; }
   .manzara img { width: 100%; height: auto; border-radius: 14px; display: block; box-shadow: var(--golge); aspect-ratio: 9 / 16; object-fit: cover; object-position: 41% 50%; }
+  .manzara .sema svg { width: 100%; height: auto; border-radius: 14px; display: block; box-shadow: var(--golge); }
+  .manzara .sema .yatay { display: none; }
   .manzara h2 { margin: 0 0 6px; font-family: var(--font-baslik); font-size: 24px; }
   .manzara p { margin: 0 0 14px; color: var(--gri-koyu); }
 
@@ -82,6 +84,8 @@
     .bk-bilgi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .manzara { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .manzara img { aspect-ratio: 16 / 10; object-position: 41% 50%; }
+    .manzara .sema .dikey { display: none; }
+    .manzara .sema .yatay { display: block; }
     .odenen { padding: 18px; }
     .manzara h2 { font-size: 20px; }
     .pnr-kutu strong { font-size: 30px; }
@@ -125,7 +129,8 @@
 </div></main>
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js?v=20261214sd"></script>
-<script src="ortak.js?v=20261214sd"></script>
+<script src="duzen/duzenler.js?v=20261215dz10"></script>
+<script src="ortak.js?v=20261215dz10"></script>
 <script src="oteller.js?v=20261208oda"></script>
 <script>
 (function () {
@@ -177,6 +182,19 @@
       '</div></article>';
   });
   document.getElementById('kartlar').innerHTML = h;
+  /* «Koltuğunun yeri» görseli düzen verisinden (duzen/duzen-*.json kesit_gorseli); yoksa eski düzenin resmi gösterilmez */
+  (function () {
+    var kb = T.kabin || {}, img = document.querySelector('.manzara .gorsel img');
+    if (!img || !kb.kimlik) return;
+    if (!kb.kesitGorseli) { img.parentNode.innerHTML = '<p style="margin:0;padding:24px;text-align:center">Yeni koltuk düzeninin görseli hazırlanıyor.</p>'; return; }
+    if (kb.kesitGorseli === 'sema' && T.kabinSema) {     /* üstten şema veriden çizilir, seçilen koltuk(lar) işaretli */
+      var nolar = d.koltuklar.map(function (x) { return x.koltuk; });
+      img.parentNode.classList.add('sema');
+      img.parentNode.innerHTML = '<div class="dikey">' + T.kabinSema(nolar, 'dikey') + '</div><div class="yatay">' + T.kabinSema(nolar, 'yatay') + '</div>';
+      return;
+    }
+    if (img.getAttribute('src') !== kb.kesitGorseli) img.setAttribute('src', kb.kesitGorseli);
+  })();
   /* 2026-12-07 Alican: bilet alındı, varışta Özkaymak oteli varsa konaklama önerisi */
   if (window.OzkOtel) document.getElementById('ot-bolum').innerHTML = window.OzkOtel.bolumHtml(u.nereye, { tarihYazi: T.tarihYaz(u.tarih).split(',')[0] });
 

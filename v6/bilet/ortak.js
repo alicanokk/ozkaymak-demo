@@ -140,42 +140,166 @@
   }
   function paketBul() { return PAKETLER[0]; }
 
-  /* ---------- Kabin: Mercedes-Benz Tourismo, 2+1, 12 sıra, 36 koltuk (bilet/model/yerlesim.json ile aynı) ---------- */
-  var kabin = (function () {
-    var koltuklar = [], harita = {}, siraZ = {};
-    var TAHTA = { tekli: -0.85, 'ikili-koridor': 0.37, 'ikili-cam': 0.92 };
-    var HARF = { tekli: 'A', 'ikili-koridor': 'B', 'ikili-cam': 'C' };
-    var TARAFLAR = ['tekli', 'ikili-koridor', 'ikili-cam'];
-    var no = 0, r, i, taraf, konum, k;
-    for (r = 1; r <= 12; r++) {
-      siraZ[r] = Math.round((2.3 + (r - 1) * 0.84) * 100) / 100;
-      for (i = 0; i < 3; i++) {
-        taraf = TARAFLAR[i];
-        no++;
-        konum = taraf === 'ikili-koridor' ? 'koridor' : 'cam';
-        k = { no: no, sira: r, harf: HARF[taraf], sinif: 'ekonomi', taraf: taraf, tip: taraf, ucret: 0, konum: konum,
-          pencere: konum === 'cam', cam: konum === 'cam', koridor: taraf !== 'ikili-cam',
-          kanatGorunur: false, acil: false, x: TAHTA[taraf], z: siraZ[r],
-          aciklama: (taraf === 'tekli' ? 'Tekli, sol cam yanı' : taraf === 'ikili-cam' ? 'İkili, cam yanı' : 'İkili, koridor yanı') + (r === 1 ? ' (ön sıra)' : '') };
-        koltuklar.push(k); harita[no] = k;
-      }
+  /* ---------- Koltuk düzeni: veri duzen/duzen-*.json (duzenler.js ile window.OzkDuzenler) ----------
+     Varsayılan 'eski' (12 sıra, 36 koltuk, bilet/model/kabin.glb). ?duzen=tourismo bayrağı yeni düzeni seçer ve
+     sekme boyunca (sessionStorage 'ozk-duzen') kalır; ?duzen=eski bayrağı siler. Yeni düzen eksikse (numara, ölçü,
+     model) sessizce eski düzene DÖNÜLMEZ: kabin.hazir = false, eksikler kabin.eksik ve konsolda. */
+  var DUZEN_ANAHTAR = 'ozk-duzen';
+  var DUZEN_VARSAYILAN = 'tourismo';   /* ANAHTAR: eski düzene geri dönmek için 'tourismo' yerine 'eski' yaz (tek satır); ?duzen=eski ile de eskiye dönülür. ?v= sürümünü de artır. */
+  /* Yedek: duzenler.js yüklenemezse (ağ, önbellek, eksik dağıtım) bayraksız sitenin eski düzeni yine çalışsın. Aşağıdaki JSON
+     duzen-eski.json'dan araclar/duzen_derle.py ile ÜRETİLİR (elle değiştirme; python araclar/duzen_derle.py --denetle eşitliği doğrular). */
+  var YEDEK_ESKI = /*YEDEK_BASLA*/{"_not":"Şimdiki (origin/main 563c040) 36 koltukluk düzenin birebir dökümü: ortak.js kabin döngüsü ve koltuk.html sabitleri. Varsayılan düzen budur; değiştirirsen bayraksız site değişir. Kaynak dosya: bu JSON; duzenler.js araclar/duzen_derle.py ile üretilir.","kimlik":"eski","ad":"Mercedes-Benz Tourismo, 2+1, 12 sıra, 36 koltuk","duzen_metni":"2+1","model":"kabin.glb","model_yolu":"../../bilet/model/kabin.glb","kesit_gorseli":"../../img/kesit.jpg","boy_m":12.3,"genislik_m":2.4,"adim_m":0.84,"eksen":{"tur":"site","_not":"konum doğrudan site/glb ekseninde: ön cam z=0, arkaya +z; x<0 tekli (sol); zemin y=0"},"kapilar":[{"ad":"on-kapi","taraf":"sag"}],"rehber":null,"tercih":[15,14,17,16,18,13,20,19],"tur":[[2,3,1,5],[13,16,10,19],[24,21,27,18],[32,29,35,26]],"sahne":{"_not":"koltuk.html ölçü sabitleri (metre, site ekseni). origin/main koltuk.html satırları: olcu 322-327, kesit 520, pencere/kapı 588-598, bolumler 839-846, raf 877/893/904, etiketler 1566-1567, dis_bakis 1232-1233.","olcu":{"zoff":-5.9,"yer":-1.25,"bw":1.28,"yb":-0.93,"yt":2.27,"ycut":1.95,"zf":-0.16,"zr":12.52,"aks":[1.55,7.75],"teker_r":0.52,"ax":-0.24},"kesit":{"yan_x":-1.0,"z0":1.9,"z1":12.6,"arka_z":12.15},"pencere_bandi":{"ax_min":1.05,"y0":0.62,"y1":1.62,"yc":1.12,"yh":0.5,"r":0.05},"pencereler":[{"z":1.675,"yari":0.875},{"z":3.77,"yari":1.13},{"z":5.9,"yari":0.9},{"z":7.75,"yari":0.85},{"z":9.35,"yari":0.65},{"z":11.05,"yari":0.95}],"sofor_penceresi":{"taraf":"sol","z":0.39,"yari":0.33},"kapi_bosluklari":[{"ad":"on-kapi","taraf":"sag","z":0.39,"yari":0.33,"yc":0.585,"yh":1.03,"r":0.04}],"etiketler":[{"yazi":"Şoför","x":-0.62,"z":0.7},{"yazi":"Kapı","x":0.82,"z":0.42}],"bolumler":{"tekli":{"x0":-1.17,"x1":-0.5,"xc":-0.85,"isabet":[-1.6,-0.5]},"ikili":{"x0":0.04,"x1":1.17,"xc":0.645,"isabet":[-0.2,1.6]}},"raf":{"bant_x":0.636,"bant_y":1.715,"bantlar":[{"z":3.6,"yazi":"fiyat"},{"z":7.2,"yazi":"marka"},{"z":10.4,"yazi":"fiyat"}],"led_x":0.645,"led_y":1.652,"led_z0":1.95,"led_z1":12.2},"dis_bakis":{"x":1.12,"y0":0.45,"y1":1.85,"z0":0.9,"z1":12.1,"donus_z":11},"govde_ek":{"logo_z":3.55,"logo_y":0.1,"logo_en":2.35,"on_logo_y":1.95,"klima_z":2.9,"klima_boy":6.2,"far_x":0.86,"_kaynak":"origin/main koltuk.html sabitleri (logo 698-700, klima kutusu 661-664, far 685); değiştirirsen bayraksız site değişir"},"koltuk_yerel":{"mentese":{"y":0.44,"z":0.27},"maske":{"y0":0.42,"y1":0.5,"z0":0.1,"z1":0.24},"rec_max":0.2,"goz":{"y":1.2,"z":0.21,"tekli_x":-0.02},"tik":{"w":0.5,"h":1.2,"d":0.62,"y":0.62,"z":0.17,"tekli_x":-0.03},"ao":{"w":0.62,"d":0.95,"z":0.15,"tekli_x":-0.03},"diz":{"y":0.6,"z":-0.25,"tekli_x":-0.03},"lamba":{"y":1.64,"z":-0.2,"koridor_x":0.12},"merkez":{"y":0.74,"z":0.16},"ife":{"w":0.298,"h":0.166,"y":1.06,"z":0.598,"rx":0.1405,"x":{"tekli":0,"ikili-koridor":0,"ikili-cam":0}},"_kaynak":"origin/main koltuk.html koltuk sabitleri: yatırma 720/728, ekran 787, AO 812-814, tıklama kutusu 821-825, göz 1233-1236, merkez 1251, diz 1999, lamba 942; değiştirirsen bayraksız site değişir"}},"koltuklar":[{"id":"e01","no":1,"sira":1,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":2.3},"satilabilir":true,"glb_dugum":"koltuk_01"},{"id":"e02","no":2,"sira":1,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":2.3},"satilabilir":true,"glb_dugum":"koltuk_02"},{"id":"e03","no":3,"sira":1,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":2.3},"satilabilir":true,"glb_dugum":"koltuk_03"},{"id":"e04","no":4,"sira":2,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":3.14},"satilabilir":true,"glb_dugum":"koltuk_04"},{"id":"e05","no":5,"sira":2,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":3.14},"satilabilir":true,"glb_dugum":"koltuk_05"},{"id":"e06","no":6,"sira":2,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":3.14},"satilabilir":true,"glb_dugum":"koltuk_06"},{"id":"e07","no":7,"sira":3,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":3.98},"satilabilir":true,"glb_dugum":"koltuk_07"},{"id":"e08","no":8,"sira":3,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":3.98},"satilabilir":true,"glb_dugum":"koltuk_08"},{"id":"e09","no":9,"sira":3,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":3.98},"satilabilir":true,"glb_dugum":"koltuk_09"},{"id":"e10","no":10,"sira":4,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":4.82},"satilabilir":true,"glb_dugum":"koltuk_10"},{"id":"e11","no":11,"sira":4,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":4.82},"satilabilir":true,"glb_dugum":"koltuk_11"},{"id":"e12","no":12,"sira":4,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":4.82},"satilabilir":true,"glb_dugum":"koltuk_12"},{"id":"e13","no":13,"sira":5,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":5.66},"satilabilir":true,"glb_dugum":"koltuk_13"},{"id":"e14","no":14,"sira":5,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":5.66},"satilabilir":true,"glb_dugum":"koltuk_14"},{"id":"e15","no":15,"sira":5,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":5.66},"satilabilir":true,"glb_dugum":"koltuk_15"},{"id":"e16","no":16,"sira":6,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":6.5},"satilabilir":true,"glb_dugum":"koltuk_16"},{"id":"e17","no":17,"sira":6,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":6.5},"satilabilir":true,"glb_dugum":"koltuk_17"},{"id":"e18","no":18,"sira":6,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":6.5},"satilabilir":true,"glb_dugum":"koltuk_18"},{"id":"e19","no":19,"sira":7,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":7.34},"satilabilir":true,"glb_dugum":"koltuk_19"},{"id":"e20","no":20,"sira":7,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":7.34},"satilabilir":true,"glb_dugum":"koltuk_20"},{"id":"e21","no":21,"sira":7,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":7.34},"satilabilir":true,"glb_dugum":"koltuk_21"},{"id":"e22","no":22,"sira":8,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":8.18},"satilabilir":true,"glb_dugum":"koltuk_22"},{"id":"e23","no":23,"sira":8,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":8.18},"satilabilir":true,"glb_dugum":"koltuk_23"},{"id":"e24","no":24,"sira":8,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":8.18},"satilabilir":true,"glb_dugum":"koltuk_24"},{"id":"e25","no":25,"sira":9,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":9.02},"satilabilir":true,"glb_dugum":"koltuk_25"},{"id":"e26","no":26,"sira":9,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":9.02},"satilabilir":true,"glb_dugum":"koltuk_26"},{"id":"e27","no":27,"sira":9,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":9.02},"satilabilir":true,"glb_dugum":"koltuk_27"},{"id":"e28","no":28,"sira":10,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":9.86},"satilabilir":true,"glb_dugum":"koltuk_28"},{"id":"e29","no":29,"sira":10,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":9.86},"satilabilir":true,"glb_dugum":"koltuk_29"},{"id":"e30","no":30,"sira":10,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":9.86},"satilabilir":true,"glb_dugum":"koltuk_30"},{"id":"e31","no":31,"sira":11,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":10.7},"satilabilir":true,"glb_dugum":"koltuk_31"},{"id":"e32","no":32,"sira":11,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":10.7},"satilabilir":true,"glb_dugum":"koltuk_32"},{"id":"e33","no":33,"sira":11,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":10.7},"satilabilir":true,"glb_dugum":"koltuk_33"},{"id":"e34","no":34,"sira":12,"yan":"tekli","konum":{"x":-0.85,"y":0,"z":11.54},"satilabilir":true,"glb_dugum":"koltuk_34"},{"id":"e35","no":35,"sira":12,"yan":"ikili-koridor","konum":{"x":0.37,"y":0,"z":11.54},"satilabilir":true,"glb_dugum":"koltuk_35"},{"id":"e36","no":36,"sira":12,"yan":"ikili-cam","konum":{"x":0.92,"y":0,"z":11.54},"satilabilir":true,"glb_dugum":"koltuk_36"}]}/*YEDEK_BITIS*/;
+  var DUZENLER = window.OzkDuzenler || null, DUZEN_DOSYA_YOK = !DUZENLER;
+  if (DUZEN_DOSYA_YOK) { DUZENLER = { eski: YEDEK_ESKI }; window.OzkDuzenler = DUZENLER; }   /* yedek hep eski düzendir (varsayılan çevrilse de) */
+  /* yalnız kendi anahtarları: 'constructor', '__proto__', 'toString' gibi prototip adları tanınmış sayılmaz */
+  function duzenVar(ad) { return typeof ad === 'string' && !DUZEN_DOSYA_YOK && Object.prototype.hasOwnProperty.call(DUZENLER, ad) && ad !== DUZEN_VARSAYILAN && DUZENLER[ad] !== null && typeof DUZENLER[ad] === 'object'; }
+  var duzen = (function () {
+    var q = sorgu('duzen'), s = null, kim = DUZEN_DOSYA_YOK ? 'eski' : DUZEN_VARSAYILAN, uyari = [], istenen = false;
+    if (DUZEN_DOSYA_YOK) uyari.push('duzen/duzenler.js yüklenemedi: yalnız yerleşik eski düzen kullanılıyor, ?duzen= bayrakları yok sayıldı');
+    if (q) {
+      if (q === DUZEN_VARSAYILAN) { try { sessionStorage.removeItem(DUZEN_ANAHTAR); } catch (e) { /* geç */ } }
+      else if (duzenVar(q)) { try { sessionStorage.setItem(DUZEN_ANAHTAR, q); } catch (e) { s = q; } }
+      else if (!DUZEN_DOSYA_YOK) uyari.push('bilinmeyen düzen bayrağı: ?duzen=' + q + ' yok sayıldı, kaydedilmedi (geçerli: ' + Object.keys(DUZENLER).join(', ') + ')');
     }
+    if (q && q !== DUZEN_VARSAYILAN) { istenen = true; if (DUZEN_DOSYA_YOK) { try { sessionStorage.setItem(DUZEN_ANAHTAR, q); } catch (e) { /* geç */ } } }
+    try {
+      var kayit = sessionStorage.getItem(DUZEN_ANAHTAR);
+      if (kayit && kayit !== DUZEN_VARSAYILAN && q !== DUZEN_VARSAYILAN) istenen = true;
+      if (kayit) {
+        if (duzenVar(kayit) || kayit === DUZEN_VARSAYILAN) s = kayit;
+        else if (!DUZEN_DOSYA_YOK) { sessionStorage.removeItem(DUZEN_ANAHTAR); uyari.push('bozuk kayıtlı düzen temizlendi: ' + kayit); }
+      }
+    } catch (e) { /* geç */ }
+    if (s && s !== DUZEN_VARSAYILAN && duzenVar(s)) kim = s;
+    return { kimlik: kim, varsayilan: kim === DUZEN_VARSAYILAN, bayrak: kim !== DUZEN_VARSAYILAN, uyari: uyari, yuklenemedi: DUZEN_DOSYA_YOK && istenen };
+  })();
+  /* null alan yolları: '_' ile başlayan notlar ve 'tahmin_' alanları sayılmaz */
+  function bosAlanlar(o, yol, out) {
+    if (o === null || o === undefined) { out.push(yol); return out; }
+    if (Array.isArray(o)) { o.forEach(function (x, i) { bosAlanlar(x, yol + '[' + i + ']', out); }); return out; }
+    if (typeof o === 'object') Object.keys(o).forEach(function (k) { if (k.charAt(0) !== '_' && k.indexOf('tahmin_') !== 0) bosAlanlar(o[k], yol ? yol + '.' + k : k, out); });
+    return out;
+  }
+  var kabin = (function () {
+    var V = DUZENLER && DUZENLER[duzen.kimlik], eksik = [];
+    var koltuklar = [], harita = {}, siraZ = {}, sayac = { tekli: 0, ikili: 0 };
+    var HARF = { tekli: 'A', 'ikili-koridor': 'B', 'ikili-cam': 'C' };
+    if (!V) { V = { koltuklar: [], eksen: {}, sahne: null, kapilar: [] }; eksik.push('düzen verisi yok: ' + duzen.kimlik); }
+    var eks = V.eksen || {}, blender = eks.tur === 'blender';
+    if (blender && (eks.zref == null || eks.zemin_z == null)) eksik.push('eksen.zref (ön cam iç yüzü, Blender y) ölçülmedi: koltuk konumu siteye çevrilemiyor');
+    var numarasiz = 0;
+    V.koltuklar.forEach(function (k0) {
+      if (k0.satilabilir === false) return;
+      var taraf = k0.yan, r = k0.sira, konum = taraf === 'ikili-koridor' ? 'koridor' : 'cam';
+      var no = k0.no == null ? null : k0.no, p = k0.konum || {};
+      var z = blender ? (eks.zref == null ? null : Math.round((eks.zref - p.y) * 1000) / 1000) : p.z;
+      if (no == null) numarasiz++;
+      var k = { no: no, sira: r, harf: HARF[taraf], sinif: 'ekonomi', taraf: taraf, tip: taraf, ucret: 0, konum: konum,
+        pencere: konum === 'cam', cam: konum === 'cam', koridor: taraf !== 'ikili-cam',
+        kanatGorunur: false, acil: false, x: p.x, z: z,
+        aciklama: (taraf === 'tekli' ? 'Tekli, sol cam yanı' : taraf === 'ikili-cam' ? 'İkili, cam yanı' : 'İkili, koridor yanı') + (r === 1 ? ' (ön sıra)' : ''),
+        id: k0.id, glb: k0.glb_dugum || null, ekran: k0.ekran !== false };
+      koltuklar.push(k);
+      if (no != null) harita[no] = k;
+      if (siraZ[r] === undefined) siraZ[r] = z;
+      sayac[taraf === 'tekli' ? 'tekli' : 'ikili']++;
+    });
+    if (numarasiz) eksik.push('koltuk numaraları boş: ' + numarasiz + '/' + koltuklar.length + ' (firmadan gelecek)');
+    /* e-bilet üstten şeması için satılamayan parçalar site ekseninde (ikram dolabı, rehber koltuğu) */
+    function sitez(y) { return blender ? (eks.zref == null ? null : Math.round((eks.zref - y) * 1000) / 1000) : y; }
+    var dol = V.ikram_dolabi && V.ikram_dolabi.sinir_blender_m, reh = V.rehber && V.rehber.konum;
+    var semaEk = {
+      dolap: dol ? { x0: dol.x0, x1: dol.x1, z0: sitez(dol.y1), z1: sitez(dol.y0) } : null,
+      rehber: reh ? { x: reh.x, z: blender ? sitez(reh.y) : reh.z } : null
+    };
+    var bos = V.sahne ? bosAlanlar(V.sahne, 'sahne', []) : ['sahne'];
+    if (bos.length) eksik.push('koltuk sayfası ölçüleri boş: ' + bos.length + ' alan (ilki ' + bos[0] + ')');
+    var siralar = Object.keys(siraZ).map(Number).sort(function (a, b) { return a - b; });
     return {
-      boy: 12.3, genislik: 2.4,
+      boy: V.boy_m, genislik: V.genislik_m,
       kanat: { ilk: 0, son: 0 }, acil: [],
       ucretler: KOLTUK_UCRET,
-      siralar: { ekonomi: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      siralar: { ekonomi: siralar },
       harfler: { ekonomi: ['A', 'B', 'C'] },
       gruplar: { ekonomi: [['A'], ['B', 'C']] },
       duzen: { ekonomi: '1+2' },
-      bolumler: { tekli: { ad: 'Tekli', adet: 12 }, ikili: { ad: 'İkili', adet: 24 } },
+      bolumler: { tekli: { ad: 'Tekli', adet: sayac.tekli }, ikili: { ad: 'İkili', adet: sayac.ikili } },
       servis: [],
       koltuklar: koltuklar,
       z: function (sira) { return siraZ[sira]; },
       bul: function (n) { return harita[parseInt(n, 10)] || null; },
-      liste: function () { return koltuklar.slice(); }
+      liste: function () { return koltuklar.slice(); },
+      /* düzen verisi (duzen/duzen-*.json) */
+      kimlik: duzen.kimlik, ad: V.ad || '', duzenMetni: V.duzen_metni || '', adim: V.adim_m,
+      model: V.model_yolu || null, kesitGorseli: V.kesit_gorseli || null,
+      kapilar: V.kapilar || [], rehber: V.rehber || null, sahne: V.sahne || null,
+      tercih: V.tercih || [], tur: V.tur || [], semaEk: semaEk,
+      hazir: !eksik.length, eksik: eksik
     };
   })();
+  duzen.hazir = kabin.hazir; duzen.eksik = kabin.eksik;
+  /* koltuk sayfası: seçilen düzen sayfada işaretli (poster CSS'i) ve modeli önyüklenir; koltuk.html başındaki betik yalnız açık seçimi bilir */
+  try {
+    document.documentElement.setAttribute('data-duzen', duzen.kimlik);
+    var onYuk = document.querySelector('link[data-ozk-model]');
+    if (document.getElementById('cv') && kabin.model && kabin.hazir && (!onYuk || onYuk.getAttribute('data-ozk-model') !== duzen.kimlik)) {
+      var l = document.createElement('link'); l.rel = 'preload'; l.href = kabin.model; l.as = 'fetch'; l.type = 'model/gltf-binary'; l.crossOrigin = 'anonymous'; l.setAttribute('data-ozk-model', duzen.kimlik); document.head.appendChild(l);
+    }
+  } catch (e) { /* önyükleme yalnız hız içindir */ }
+  try {
+    duzen.uyari.forEach(function (u) { console.warn('[koltuk düzeni] ' + u); });
+    if (!kabin.hazir) console.warn('[koltuk düzeni] «' + duzen.kimlik + '» düzeni hazır değil, koltuk seçimi «hazırlanıyor» durumunda: ' + kabin.eksik.join(' | '));
+  } catch (e) { /* konsol yok */ }
+
+  /* ---------- Üstten koltuk şeması (SVG, düzen verisinden): e-biletteki «Koltuğunun yeri» ----------
+     yon 'dikey': ön yukarıda, tekli solda; 'yatay': ön sağda, tekli üstte. Seçilen koltuklar mercan, kapılar sağ yanda boşluk,
+     ikram dolabı ve rehber koltuğu satılamaz parça olarak gri. Ölçek gerçek: koltuk konumları ve kapılar modeldeki yerinde. */
+  function kabinSema(secili, yon) {
+    var S = kabin.sahne, O = S && S.olcu;
+    if (!O || !kabin.koltuklar.length) return '';
+    var sec = {}; (secili || []).forEach(function (n) { sec[parseInt(n, 10)] = 1; });
+    var dikey = yon !== 'yatay', BW = O.bw, ZF = O.zf, ZR = O.zr, m = 0.55;
+    var L = ZR - ZF + 2 * m, G = 2 * BW + 2 * m, s = 40;
+    var W = (dikey ? G : L) * s, H = (dikey ? L : G) * s;
+    function P(x, z) { return dikey ? [(x + BW + m) * s, (z - ZF + m) * s] : [(ZR - z + m) * s, (x + BW + m) * s]; }
+    function kutu(x0, x1, z0, z1, ek) {
+      var a = P(x0, z0), b = P(x1, z1), X = Math.min(a[0], b[0]), Y = Math.min(a[1], b[1]);
+      return '<rect x="' + X.toFixed(1) + '" y="' + Y.toFixed(1) + '" width="' + Math.abs(a[0] - b[0]).toFixed(1) + '" height="' + Math.abs(a[1] - b[1]).toFixed(1) + '" ' + ek + '/>';
+    }
+    function yazi(x, z, t, ek) { var p = P(x, z); return '<text x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '" ' + ek + '>' + esc(t) + '</text>'; }
+    var h = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" role="img" aria-label="Otobüsün üstten koltuk şeması' + (secili && secili.length ? ', seçilen koltuk: ' + esc(secili.join(', ')) : '') + '" font-family="Montserrat, Segoe UI, sans-serif" text-anchor="middle" dominant-baseline="central">';
+    h += '<rect width="100%" height="100%" fill="#f2f2f2"/>';
+    h += kutu(-BW, BW, ZF, ZR, 'rx="' + (0.32 * s) + '" fill="#fff" stroke="#21396a" stroke-width="4"');
+    (S.kapi_bosluklari || []).forEach(function (k) {
+      var xs = k.taraf === 'sol' ? -BW : BW;
+      h += kutu(xs - 0.09, xs + 0.09, k.z - k.yari, k.z + k.yari, 'fill="#db1f1c"');
+    });
+    (S.etiketler || []).forEach(function (e) {
+      if (!/kap/i.test(e.yazi)) return;     /* kapı yazısı gövdenin dışında, kapının hizasında */
+      var kx = (e.x < 0 ? -1 : 1) * (BW + 0.27);
+      h += yazi(kx, e.z, e.yazi, 'font-size="15" font-weight="700" fill="#b8191a"' + (dikey ? ' transform="rotate(' + (e.x < 0 ? -90 : 90) + ' ' + P(kx, e.z).join(' ') + ')"' : ''));
+    });
+    var sof = (S.etiketler || []).filter(function (e) { return /şoför/i.test(e.yazi); })[0];
+    if (sof) { var sp = P(sof.x, sof.z); h += '<circle cx="' + sp[0].toFixed(1) + '" cy="' + sp[1].toFixed(1) + '" r="' + (0.2 * s) + '" fill="none" stroke="#8d9099" stroke-width="4"/>' + yazi(sof.x, sof.z + 0.42, 'Şoför', 'font-size="13" fill="#5b6070"'); }
+    var ek = kabin.semaEk || {};
+    if (ek.dolap && ek.dolap.z0 != null) {
+      h += kutu(ek.dolap.x0, ek.dolap.x1, ek.dolap.z0, ek.dolap.z1, 'rx="4" fill="#d6dae3" stroke="#8d9099" stroke-width="2"');
+      h += yazi((ek.dolap.x0 + ek.dolap.x1) / 2, (ek.dolap.z0 + ek.dolap.z1) / 2, 'İkram', 'font-size="13" font-weight="600" fill="#5b6070"');
+    }
+    if (ek.rehber && ek.rehber.z != null) {
+      h += kutu(ek.rehber.x - 0.31, ek.rehber.x + 0.31, ek.rehber.z - 0.2, ek.rehber.z + 0.2, 'rx="5" fill="#d6dae3" stroke="#8d9099" stroke-width="2"');
+      h += yazi(ek.rehber.x, ek.rehber.z, 'Rehber', 'font-size="10" font-weight="600" fill="#5b6070"');
+    }
+    var KW = 0.31, KD = 0.3;
+    kabin.koltuklar.forEach(function (k) {
+      if (k.no == null || k.z == null) return;
+      var on = !!sec[k.no], cz = k.z + (kabin.kimlik === 'eski' ? 0.18 : 0);
+      h += kutu(k.x - KW, k.x + KW, cz - KD, cz + KD, 'rx="7" fill="' + (on ? '#db1f1c' : '#fff') + '" stroke="' + (on ? '#b8191a' : '#21396a') + '" stroke-width="' + (on ? 4 : 2.5) + '"');
+      h += yazi(k.x, cz, String(k.no), 'font-size="' + (on ? 17 : 14) + '" font-weight="700" fill="' + (on ? '#fff' : '#21396a') + '"');
+    });
+    var on = P(0, ZF - 0.28); h += '<text x="' + on[0].toFixed(1) + '" y="' + on[1].toFixed(1) + '" font-size="14" font-weight="700" fill="#5b6070"' + (dikey ? '' : ' transform="rotate(90 ' + on.join(' ') + ')"') + '>ÖN</text>';
+    return h + '</svg>';
+  }
 
   /* koltuk ücreti: yok (koltuk nesnesi ya da numara) */
   function koltukUcret() { return 0; }
@@ -308,7 +432,7 @@
   function ornekKoltuklar(d) {
     var n = yolcuSayisi(d.arama, false);
     var dolular = d.sefer ? dolu(d.sefer.id) : BOS_KUME;
-    var tercih = [15, 14, 17, 16, 18, 13, 20, 19];
+    var tercih = kabin.tercih;          /* düzen verisi: önerilen koltuk numaraları */
     var out = [], i, k;
     for (i = 0; i < n; i++) {
       var sec = null;
@@ -319,7 +443,7 @@
       if (!sec) {
         for (k = 0; k < kabin.koltuklar.length; k++) {
           var c = kabin.koltuklar[k];
-          if (!dolular.has(c.no) && !out.some(function (o) { return o.koltuk === c.no; })) { sec = c; break; }
+          if (c.no != null && !dolular.has(c.no) && !out.some(function (o) { return o.koltuk === c.no; })) { sec = c; break; }
         }
       }
       if (sec) out.push({ yolcu: i, koltuk: sec.no, tip: sec.tip, ucret: 0 });
@@ -370,6 +494,11 @@
     }
     var d = normalizeEt(oku());
     var degisti = false;
+    /* başka düzenden kalmış koltuk numarası (ör. bayrak değişti): bu düzende yoksa seçimden düşer */
+    if (d.koltuklar.length) {
+      var gecerli = d.koltuklar.filter(function (k) { return k && kabin.bul(k.koltuk); });
+      if (gecerli.length !== d.koltuklar.length) { d.koltuklar = gecerli; degisti = true; }
+    }
     (gerek || []).forEach(function (a) {
       if ((a === 'sefer' || a === 'ucus') && !d.sefer) { d.sefer = ornekSefer(d.arama); degisti = true; }
       if (a === 'yolcular' && !d.yolcular.length) { d.yolcular = ornekYolcular(d.arama); degisti = true; }
@@ -799,6 +928,14 @@
     if (a) adimlar(a, +(a.getAttribute('data-ozk-adimlar') || a.getAttribute('data-turna-adimlar')) || 1);
     var o = document.querySelector('[data-ozk-ozet],[data-turna-ozet]');
     if (o) ozet(o);
+    /* yeni düzen istenmiş ama duzenler.js yüklenememiş: eski düzen açılır, kullanıcı ekranda bilgilendirilir */
+    if (duzen.yuklenemedi) {
+      var m = document.querySelector('main'), n = document.createElement('div');
+      n.className = 'not-kutu'; n.id = 'duzenYuklenemedi'; n.setAttribute('role', 'status');
+      n.textContent = 'Yeni koltuk düzeni yüklenemedi; eski düzen gösteriliyor.';
+      if (document.body.classList.contains('koltuk-sayfa')) n.style.cssText = 'position:absolute;left:12px;right:12px;top:124px;z-index:40;color:#1b1b1b';
+      if (m) m.insertBefore(n, m.firstChild); else document.body.insertBefore(n, document.body.firstChild);
+    }
     if (!document.querySelector('.alt-not')) {
       var f = document.createElement('footer');
       document.body.appendChild(f);
@@ -820,7 +957,7 @@
     YEMEK_FIYAT: YEMEK_FIYAT, SIGORTA_FIYAT: SIGORTA_FIYAT, FIYAT: FIYAT, OTOBUS: OTOBUS,
     /* seferler (ucuslar / ucusSec eski adlar) */
     seferler: seferler, ucuslar: seferler, enUcuz: enUcuz, gunler: gunler, seferSec: seferSec, ucusSec: seferSec, dolu: dolu,
-    kabin: kabin, koltukUcret: koltukUcret,
+    kabin: kabin, kabinSema: kabinSema, koltukUcret: koltukUcret, duzen: duzen,
     toplam: toplam, tl: tl, tarihYaz: tarihYaz, sureYaz: sureYaz, tarihEkle: tarihEkle, bugunIso: bugunIso, sorgu: sorgu, esc: esc, pnrUret: pnrUret,
     ustBar: ustBar, adimlar: adimlar, ozet: ozet, altNot: altNot, bildir: bildir,
     ALT_NOT: ALT_NOT, LOGO: LOGO, LOGO_SVG: LOGO_SVG, rng: rng
