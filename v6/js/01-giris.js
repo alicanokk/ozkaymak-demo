@@ -291,8 +291,10 @@ async function yukle3d({ telefon }) {
     const koni = new THREE.Mesh(koniGeo, koniMat);
     koni.position.set(px, FAR_Y, pz); koni.rotation.x = -0.05; koni.renderOrder = 3;
     otobus.add(koni);
-    const p1 = new THREE.Sprite(sprMat); p1.scale.set(1.5, 1.5, 1); p1.position.set(px, FAR_Y, pz - 0.1);
-    const p2 = new THREE.Sprite(korMat); p2.scale.set(5.2, 3.2, 1); p2.position.set(px, FAR_Y, pz - 0.2);
+    // parıltı: eski araçta 1,5×1,5 ve 5,2×3,2. Yeni aracın farı tamponda (≈0,55 m), ön «Özkaymak» yazısı hemen üstünde (≈1,0–1,25 m):
+    // parıltı boyu yazının altında kalacak kadar daraltılır, genişlik aynı.
+    const p1 = new THREE.Sprite(sprMat); p1.scale.set(yeni ? 1.1 : 1.5, yeni ? 0.75 : 1.5, 1); p1.position.set(px, FAR_Y, pz - 0.1);
+    const p2 = new THREE.Sprite(korMat); p2.scale.set(5.2, yeni ? 1.0 : 3.2, 1); p2.position.set(px, FAR_Y, pz - 0.2);
     otobus.add(p1, p2);
     farlar.push(p1);
   }
