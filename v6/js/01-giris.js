@@ -5,7 +5,11 @@ const kok_html = document.documentElement;
 // Sayaç ilk karede (basla çağrısı) başlar. Otobüs geçişi ts anında başlar: şafak, model beklenirken kısa sürer.
 // 3D hazır olunca (ya da 2D yedeğe geçilince) ts = max(b0, o an); en geç MODEL_BEKLE sn. Toplam en çok ~6,4 sn.
 const SURE = { b0: 0.15, b1: 4.0, p0: 4.95, son: 6.0 };   // otobüs geçişi, perde başı, bitiş (sn)
-const MODEL_BEKLE = 1.8;
+// Yeni araç (1,5 MB) yavaş telefon bağlantısında 1,8 sn'ye yetişmeyebilir: yalnız tourismo modunda 6 sn beklenir
+// (bekleme süresince şafak ekranı durur). Aşılırsa eski yedek davranış (2D). Eski araçta 1,8 sn aynen.
+const YENI_ARAC = document.documentElement.getAttribute('data-arac') !== 'eski';
+const MODEL_BEKLE = YENI_ARAC ? 6.0 : 1.8;
+const INME_SINIR = YENI_ARAC ? 6200 : 2500;   // model dosyasının inme sınırı (ms)
 let ts = Infinity;
 function zamanla(an) {
   ts = Math.max(SURE.b0, an);
@@ -13,7 +17,7 @@ function zamanla(an) {
 }
 // Araç anahtarı index.html'deki giriş betiğinde (ARAC = 'tourismo' | 'eski', ?arac= ezer) → <html data-arac>.
 // tourismo: v6/model/tourismo-dis.glb (satın alınan Mercedes Tourismo, küçültülmüş dış). Yüklenemezse sessizce eski dis.glb.
-const ARAC = document.documentElement.getAttribute('data-arac') === 'eski' ? 'eski' : 'tourismo';
+const ARAC = YENI_ARAC ? 'tourismo' : 'eski';
 const MODEL_ESKI = new URL('../../premium/model/dis.glb', import.meta.url).href;
 const MODEL_YENI = new URL('../model/tourismo-dis.glb?v=20261215t', import.meta.url).href;   // index.html ön yüklemesiyle aynı adres
 const ESKI_BOY = 12.69;   // eski dis.glb sınır kutusu boyu (m): yeni model aynı kadraj için bu boya ölçeklenir
@@ -190,7 +194,7 @@ async function yukle3d({ telefon }) {
   sahne.add(otobus);
   const yukleyici = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   // 2,5 sn sınırı yalnız model dosyasının inmesi için (ön yükleme sayesinde çoğu zaman önbellekten gelir)
-  const tavan = Date.now() + 2500;
+  const tavan = Date.now() + INME_SINIR;
   const getir = async (adres) => {
     const inme = fetch(adres).then((r) => { if (!r.ok) throw new Error('model ' + r.status); return r.arrayBuffer(); });
     const veri = await Promise.race([inme, new Promise((ok) => setTimeout(() => ok(null), Math.max(0, tavan - Date.now())))]);
