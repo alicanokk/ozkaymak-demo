@@ -18,7 +18,7 @@
   try {
     if (ARAC !== 'tourismo' || sessionStorage.getItem('v6-giris-oynadi') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return;
-    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = 'model/tourismo-dis.glb?v=20261215x'; l.crossOrigin = 'anonymous'; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = 'model/tourismo-dis.glb?v=20261215y'; l.crossOrigin = 'anonymous'; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
     ['../premium/vendor/three.module.min.js', '../premium/vendor/GLTFLoader.js?v=20261207tema', '../premium/vendor/meshopt_decoder.module.js?v=20261207tema'].forEach(function (h) { var m = document.createElement('link'); m.rel = 'modulepreload'; m.href = h; document.head.appendChild(m); });
   } catch (e) {}
 })();
@@ -415,7 +415,7 @@
   </div>
 </section>
 <script type="module" src="js/v6.js?v=20261213bf"></script>
-<script type="module" src="js/01-giris.js?v=20261215x"></script>
+<script type="module" src="js/01-giris.js?v=20261215y"></script>
 <script type="module" src="js/02-acilis.js?v=20261213bf"></script>
 <script src="bilet/oteller.js?v=20261208oda"></script>
 <script type="module" src="js/03-harita.js?v=20261214sd"></script>
