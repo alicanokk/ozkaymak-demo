@@ -165,8 +165,8 @@ body.koltuk-sayfa { position: fixed; inset: 0; width: 100%; overscroll-behavior:
 .yukleniyor.canli > div { top: 100px; }
 @media (max-aspect-ratio: 1/1) { .yukleniyor { background-image: url(medya/plan-dikey.jpg); background-size: auto 100%; } .yukleniyor > div { top: 52px; } .yukleniyor.canli > div { top: 96px; } }
 /* yeni düzen (?duzen=tourismo): poster yeni modelin plan görünümünden; eski düzenin resmi görünmez */
-html[data-duzen=tourismo] .yukleniyor { background-image: url(medya/plan-yatay-tourismo.jpg); }
-@media (max-aspect-ratio: 1/1) { html[data-duzen=tourismo] .yukleniyor { background-image: url(medya/plan-dikey-tourismo.jpg); } }
+html[data-duzen=tourismo] .yukleniyor:not(.canli) { background-image: url(medya/plan-yatay-tourismo.jpg); }
+@media (max-aspect-ratio: 1/1) { html[data-duzen=tourismo] .yukleniyor:not(.canli) { background-image: url(medya/plan-dikey-tourismo.jpg); } }
 @keyframes suz { 0%, 100% { transform: translateX(-3px) scale(.94); opacity: .65; } 50% { transform: translateX(3px) scale(1); opacity: 1; } }
 @media (max-width: 760px) {
   .arac { right: 8px; top: 96px; gap: 6px; }
