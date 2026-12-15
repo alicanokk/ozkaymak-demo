@@ -332,7 +332,7 @@ async function yukle3d({ telefon }) {
   const ekran = (x, y, z) => { v.set(x, y, z).project(cam); return [(v.x + 1) * 50, (1 - v.y) * 50]; };
   let sonX = null;
 
-  return {
+  const api = {
     arac: yeni ? 'tourismo' : 'eski',
     yerlestir(e, t) {
       const gerek = halfW + YARI + 3;
@@ -355,4 +355,14 @@ async function yukle3d({ telefon }) {
       renderer.dispose(); renderer.forceContextLoss();
     },
   };
+  // Isıtma (animasyon başlamadan, tuval henüz görünmezken): araç ilk karede kadraj dışında olduğu için three gölgelendiricilerini,
+  // dokularını ve geometrisini ancak araç kadraja girerken hazırlıyordu; geçişin başında 0,2–1,3 sn'lik kare takılması buydu
+  // (ölçüm: site-hazirlik/anasayfa/akicilik/OKU.md). Gölgelendiriciler paralel derlenir (ana iş parçacığı kilitlenmez),
+  // sonra araç kadraj ortasındayken bir kare görünmez tuvale çizilir (doku + geometri yüklemesi). Görünen ilk kare değişmez.
+  if (yeni) try {   // eski araçta davranış main ile aynı kalsın
+    await renderer.compileAsync(sahne, cam);
+    sahne.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if (m.map) renderer.initTexture(m.map); }); });
+    api.yerlestir(0.5, 0); renderer.render(sahne, cam); api.yerlestir(0, 0);
+  } catch (e) {}
+  return api;
 }
