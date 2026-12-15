@@ -219,7 +219,8 @@ async function yukle3d({ telefon }) {
       if (/^(lastik|jant)_/.test(o.name)) teker.push(o);
       const m = o.material;
       if (m.map) m.map.anisotropy = aniz;
-      if (m.name === 'cam00') { o.material = new THREE.MeshPhysicalMaterial({ map: m.map, color: 0x8a93a6, roughness: 0.08, metalness: 0, envMapIntensity: 0.55, side: THREE.DoubleSide }); }
+      // cam: dokusu düz siyah; görünen renk yalnız yansımaydı (şafakta kahverengi). Referans karelerdeki koyu ton (yan cam ≈ 27/255) sabit, ışık ve yansıma yok.
+      if (m.name === 'cam00') { o.material = new THREE.MeshBasicMaterial({ color: 0x1b1b1c, toneMapped: false, side: THREE.DoubleSide }); }
       if (m.name === 'paint00') { m.roughness = 0.3; m.clearcoat = 1; m.clearcoatRoughness = 0.06; }
     });
     dis.updateMatrixWorld(true);
