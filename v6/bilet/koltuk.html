@@ -1529,7 +1529,9 @@ function koltukIc() {
   var TUR = { aktif: false, i: 0, tm: null, tw: null };
   function exPoz() {
     var cp = Math.cos(EX.pitch), ty = 0.35, cz = ORTA_Z;
-    return { px: Math.sin(EX.yaw) * cp * EX.d, py: ty + Math.sin(EX.pitch) * EX.d, pz: cz + Math.cos(EX.yaw) * cp * EX.d, tx: 0, ty: ty, tz: cz, fov: PLAN_FOV, near: 0.3 };
+    /* önden/arkadan en yakında (7 m) kamera ön cama 0,8 m kalıyordu: kadraj tek koyu yüzey. Uçlara doğru en yakın uzaklık 10,5 m'ye açılır */
+    var uc = Math.cos(EX.yaw) * cp, d = Math.max(EX.d, 7 + 3.5 * uc * uc);
+    return { px: Math.sin(EX.yaw) * cp * d, py: ty + Math.sin(EX.pitch) * d, pz: cz + Math.cos(EX.yaw) * cp * d, tx: 0, ty: ty, tz: cz, fov: PLAN_FOV, near: 0.3 };
   }
   function exMesafe() { return landscape() ? 25 : 36; }
   function gorGuncelle() {
