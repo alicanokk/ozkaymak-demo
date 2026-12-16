@@ -30,3 +30,7 @@ html.g01-bitti .g01-giris { display: none; }
 .g01-giris.g01-git { transition: opacity .3s ease; opacity: 0; }
 .g01-giris.g01-az .g01-tuval, .g01-giris.g01-az .g01-isik { display: none; }
 @media (prefers-reduced-motion: reduce) { .g01-tuval { transition: none; } }
+/* Yavaş ağ (index.html baş betiği): yeni araç glb'si en erken anda, DÜŞÜK öncelikle önyüklenir ('high' modül betiklerini geciktirip
+   girişi 2 Mbit'te 0,8 sn geç başlatıyordu). İtalik yazı tipi (322 KB) yalnız katmanın altındaki sayfada: araç inene kadar (load/error)
+   ya da en geç 6,5 sn istenmesin diye em/i geçici düz. Baş betiği kısa tutulur: uzayınca stil linkleri ilk paketin dışına düşüp geç keşfediliyordu. */
+html.g01-yazi-bekle em, html.g01-yazi-bekle i { font-style: normal !important; }
