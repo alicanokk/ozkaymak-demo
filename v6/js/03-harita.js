@@ -294,7 +294,7 @@ function basla() {
   async function webglMotor() {
     { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('webgl yok'); }   // yoksa three hiç yüklenmez
     const THREE = await import('three');
-    const { mergeGeometries } = await import('../../premium/vendor/BufferGeometryUtils.js?v=20261207tema');
+    const { mergeGeometries } = await import('../../premium/vendor/BufferGeometryUtils.js')   /* GLTFLoader ile aynı adres: tek iniş */;
     const telefon = dar() || matchMedia('(pointer: coarse)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: !telefon, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, telefon ? 1.5 : 2));
