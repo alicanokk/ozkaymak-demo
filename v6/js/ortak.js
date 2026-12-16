@@ -108,6 +108,7 @@ const MENU = [
   { ad: 'Biletim', url: BIL('sorgula.html') },
   { ad: 'Otobüsüm nerede', url: BIL('takip.html') },
   { ad: 'Oteller', ana: '#s07-oteller' },
+  { ad: 'Seyahat Bilgileri', url: new URL('../seyahat/', import.meta.url).href, s: 'seyahat' },
   { ad: 'İletişim', ana: '#09-alt' },
 ];
 const MOBIL_EK = [
@@ -225,6 +226,7 @@ function altHtml(anaSayfa) {
         <li><a href="#08-deneyim">Kabin ve koltuk</a></li>
         <li><a href="#s07-oteller">Oteller</a></li>
         <li><a href="${BIL('sorgula.html')}">Biletim</a></li>
+        <li><a href="${new URL('../seyahat/', import.meta.url).href}">Seyahat Bilgileri</a></li>
       </ul>
     </div>
     <div>
