@@ -8,17 +8,16 @@
 <meta name="theme-color" content="#0b1430">
 <script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu'){document.documentElement.setAttribute('data-tema',t);if(t==='acik'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}}}catch(e){}</script>
 <script>
-// Giriş animasyonundaki araç anahtarı (tek satır): 'tourismo' (yeni dış model) | 'eski' (premium/model/dis.glb); ?arac=eski|tourismo bu sayfa için ezer.
+// Araç anahtarı: 'tourismo' | 'eski'; ?arac= ezer. Önyükleme/italik erteleme notu: 01-giris.css sonu. Bu betik KISA kalmalı (stil linkleri ilk pakette kalsın).
 (function () {
-  var r = document.documentElement;
-  var ARAC = 'tourismo';
+  var r = document.documentElement, ARAC = 'tourismo';
   try { var q = new URLSearchParams(location.search).get('arac'); if (q === 'eski' || q === 'tourismo') ARAC = q; } catch (e) {}
   r.setAttribute('data-arac', ARAC);
-  // 1,5 MB'lık yeni model stil dosyaları beklenmeden, en erken anda inmeye başlar (giriş oynamayacaksa ya da WebGL yoksa inmez)
   try {
     if (ARAC !== 'tourismo' || sessionStorage.getItem('v6-giris-oynadi') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return;
-    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = 'model/tourismo-dis.glb?v=20261215z'; l.crossOrigin = 'anonymous'; l.setAttribute('fetchpriority', 'low'); document.head.appendChild(l);   // düşük öncelik: sayfanın stil/betiklerini geciktirmesin
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = 'model/tourismo-dis.glb?v=20261216mo'; l.crossOrigin = 'anonymous'; l.setAttribute('fetchpriority', 'low'); document.head.appendChild(l);
+    r.classList.add('g01-yazi-bekle'); var s = function () { r.classList.remove('g01-yazi-bekle'); }; l.onload = l.onerror = s; setTimeout(s, 6500);
     ['../premium/vendor/three.module.min.js', '../premium/vendor/GLTFLoader.js?v=20261207tema', '../premium/vendor/meshopt_decoder.module.js?v=20261207tema'].forEach(function (h) { var m = document.createElement('link'); m.rel = 'modulepreload'; m.href = h; document.head.appendChild(m); });
   } catch (e) {}
 })();
@@ -29,7 +28,7 @@
 <link rel="stylesheet" href="../premium/css/stil.css?v=20261207tema">
 <link rel="stylesheet" href="../premium/css/sayfalar.css?v=20261207tema">
 <link rel="stylesheet" href="css/temel.css?v=20261213bf">
-<link rel="stylesheet" href="css/01-giris.css?v=20261207tema">
+<link rel="stylesheet" href="css/01-giris.css?v=20261216ya">
 <link rel="stylesheet" href="css/02-acilis.css?v=20261207c">
 <link rel="stylesheet" href="css/03-harita.css?v=20261207otel">
 <link rel="stylesheet" href="css/04-yht.css?v=20261207tema">
@@ -207,7 +206,7 @@
     <div class="k06-izgara">
       <div class="k06-foto-kap" aria-hidden="true">
         <div class="k06-foto-sticky">
-          <img class="k06-foto k06-foto--on" data-k="0" src="img/06-1952.webp" alt="Özkaymak arşivi: Atatürk'ün Konya ziyareti, faytonun sahibi ve sürücüsü Mevlüt Özkaymak" width="720" height="514" decoding="async">
+          <img class="k06-foto k06-foto--on" data-k="0" src="img/06-1952.webp" fetchpriority="low" alt="Özkaymak arşivi: Atatürk'ün Konya ziyareti, faytonun sahibi ve sürücüsü Mevlüt Özkaymak" width="720" height="514" decoding="async">
           <img class="k06-foto" data-k="1" src="img/06-1960.webp" alt="" width="720" height="351" loading="lazy" decoding="async">
           <img class="k06-foto" data-k="2" src="img/06-1974.webp" alt="" width="900" height="647" loading="lazy" decoding="async">
           <img class="k06-foto" data-k="3" src="img/06-2020.webp" alt="" width="1100" height="616" loading="lazy" decoding="async">
@@ -415,10 +414,10 @@
   </div>
 </section>
 <script type="module" src="js/v6.js?v=20261213bf"></script>
-<script type="module" src="js/01-giris.js?v=20261215zd"></script>
+<script type="module" src="js/01-giris.js?v=20261216mz"></script>
 <script type="module" src="js/02-acilis.js?v=20261213bf"></script>
 <script src="bilet/oteller.js?v=20261208oda"></script>
-<script type="module" src="js/03-harita.js?v=20261214sd"></script>
+<script type="module" src="js/03-harita.js?v=20261216ya"></script>
 <script type="module" src="js/04-yht.js?v=20261214sd"></script>
 <script type="module" src="js/05-rakamlar.js?v=20261207ht"></script>
 <script type="module" src="js/06-hikaye.js?v=20261207ht"></script>

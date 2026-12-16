@@ -1,0 +1,3206 @@
+{
+ "kaynak": "https://www.ozkaymak.com.tr/seyahat-bilgileri_subelerimiz.php",
+ "okuma": "2026-12-16 19:39–20:05 (UTC+3 yaklaşık; sunucu Date başlığı 19:39:53 GMT)",
+ "baslik": "SATIŞ OFİSLERİMİZ",
+ "aciklama": "Özkaymak Turizm Bilet satış Ofisleri bilgilerine online tıklayarak ulaşabilirsiniz.",
+ "subeler": [
+  {
+   "no": 1,
+   "ad": "- SAKARYA",
+   "il": null,
+   "adres": null,
+   "telefonlar": [],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 2,
+   "ad": "- ET BALIK TERMİNAL",
+   "il": null,
+   "adres": null,
+   "telefonlar": [],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 3,
+   "ad": "- KIZKALESİ",
+   "il": null,
+   "adres": "Kızkalesi Mah. Silifke Cad. No: 87/A ERDEMLİ/MERSİN",
+   "telefonlar": [
+    {
+     "yazi": "0 324 523 27 17",
+     "tel": "tel:03245232717"
+    },
+    {
+     "yazi": "0 542 842 98 08",
+     "tel": "tel:05428429808"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5329978761985,
+    "boylam": 34.223554483685646
+   }
+  },
+  {
+   "no": 4,
+   "ad": "- PAYAS",
+   "il": null,
+   "adres": null,
+   "telefonlar": [],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 5,
+   "ad": "- MURATPAŞA",
+   "il": null,
+   "adres": "Elmalı Mah. Hasan Subaşı Cad. 8.Sok. İzci Apt. 1/C MURATPAŞA/ANTALYA",
+   "telefonlar": [
+    {
+     "yazi": "0 532 658 96 28",
+     "tel": "tel:05326589628"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.888162439363434,
+    "boylam": 30.703441168354072
+   }
+  },
+  {
+   "no": 6,
+   "ad": "ORTAKÖY/AKSARAY - ORTAKÖY/AKSARAY",
+   "il": "ORTAKÖY/AKSARAY",
+   "adres": null,
+   "telefonlar": [],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 7,
+   "ad": "ADANA - ADANA",
+   "il": "ADANA",
+   "adres": "Fevzipaşa Mahallesi, Turhan Cemal Beriker Blv.No: 432/36O Adana Merkez Otogar Seyhan / Adana ( Peron No:20 )",
+   "telefonlar": [
+    {
+     "yazi": "0 322 428 96 42",
+     "tel": "tel:03224289642"
+    }
+   ],
+   "eposta": [
+    "info@ozkaymak.com.tr"
+   ],
+   "harita": {
+    "enlem": 36.9960092,
+    "boylam": 35.2618098
+   }
+  },
+  {
+   "no": 8,
+   "ad": "adana - altıkat",
+   "il": "adana",
+   "adres": "Çınarlı, Turhan Cemal Beriker Blv. No:41/B Türkalp Apt NO:1 (Divan Oteli Yanı) Seyhan / Adana",
+   "telefonlar": [
+    {
+     "yazi": "0 530 835 87 66",
+     "tel": "tel:05308358766"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.991796692387,
+    "boylam": 35.32473279565524
+   }
+  },
+  {
+   "no": 9,
+   "ad": "ADANA - DÖRTYOL",
+   "il": "ADANA",
+   "adres": "Çınarlı Mah.Turhan Cemal Beriker Blv. No:32 / A Seyhan / Adana",
+   "telefonlar": [
+    {
+     "yazi": "0 530 835 87 63",
+     "tel": "tel:05308358763"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.9924171,
+    "boylam": 35.3242479
+   }
+  },
+  {
+   "no": 10,
+   "ad": "ADAPAZARI - ADAPAZARI",
+   "il": "ADAPAZARI",
+   "adres": "Yeni Terminal D:6, Adapazarı Merkez, Adapazarı, Sakarya (Adapazarı)",
+   "telefonlar": [
+    {
+     "yazi": "0 264 276 51 81",
+     "tel": "tel:02642765181"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.7235687,
+    "boylam": 30.3761909
+   }
+  },
+  {
+   "no": 11,
+   "ad": "AFYON - AFYON",
+   "il": "AFYON",
+   "adres": "Ertuğrul Gazi Mah.,Kümeevler, Afyonkarahisar Otobüs istasyonu D:11-12-13, 03030 Merkez/Afyonkarahisar Merkez/Afyonkarahisar",
+   "telefonlar": [
+    {
+     "yazi": "0 272 229 93 93",
+     "tel": "tel:02722299393"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.7900342,
+    "boylam": 30.509941
+   }
+  },
+  {
+   "no": 12,
+   "ad": "AKSARAY - AKSARAY",
+   "il": "AKSARAY",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 538 425 55 85",
+     "tel": "tel:05384255585"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 13,
+   "ad": "AKŞEHİR - AKŞEHİR",
+   "il": "AKŞEHİR",
+   "adres": "Doğrugöz Mahallesi Yeni İstanbul Caddesi 3311/Z11 AKŞEHİR",
+   "telefonlar": [
+    {
+     "yazi": "0 332 812 60 42",
+     "tel": "tel:03328126042"
+    },
+    {
+     "yazi": "0 543 733 98 41",
+     "tel": "tel:05437339841"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.35138693294131,
+    "boylam": 31.469120609682868
+   }
+  },
+  {
+   "no": 14,
+   "ad": "ALANYA - ALANYA",
+   "il": "ALANYA",
+   "adres": "Saray, Tolupaşa Sk. No:1, 07400 Alanya/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 513 94 60",
+     "tel": "tel:02425139460"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5553394,
+    "boylam": 31.9764886
+   }
+  },
+  {
+   "no": 15,
+   "ad": "ALANYA - ALANYA NİLÜFER",
+   "il": "ALANYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "444 36 31",
+     "tel": "tel:4443631"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5438362,
+    "boylam": 31.9951424
+   }
+  },
+  {
+   "no": 16,
+   "ad": "ALANYA - ALANYUM",
+   "il": "ALANYA",
+   "adres": "Saray, Tolupaşa Sk. No:1, 07400 Alanya/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 515 11 60",
+     "tel": "tel:02425151160"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5546873,
+    "boylam": 31.9771927
+   }
+  },
+  {
+   "no": 17,
+   "ad": "ALANYA - ANIT",
+   "il": "ALANYA",
+   "adres": "Saray, Tolupaşa Sk. No:1, 07400 Alanya/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 512 02 08",
+     "tel": "tel:02425120208"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5506196,
+    "boylam": 31.9814403
+   }
+  },
+  {
+   "no": 18,
+   "ad": "ALANYA - ÇİMTUR",
+   "il": "ALANYA",
+   "adres": "Saray, Tolupaşa Sk. No:1, 07400 Alanya/Antalya",
+   "telefonlar": [],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5506196,
+    "boylam": 31.9814403
+   }
+  },
+  {
+   "no": 19,
+   "ad": "ALANYA - HASTANE KAVŞAĞI",
+   "il": "ALANYA",
+   "adres": "Saray, Tolupaşa Sk. No:1, 07400 Alanya/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 517 36 76",
+     "tel": "tel:02425173676"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5535795,
+    "boylam": 31.9805976
+   }
+  },
+  {
+   "no": 20,
+   "ad": "ALANYA - KONAKLI IŞIKLAR",
+   "il": "ALANYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 565 37 37",
+     "tel": "tel:02425653737"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5438362,
+    "boylam": 31.9951424
+   }
+  },
+  {
+   "no": 21,
+   "ad": "ALANYA - KONAKLI S- KULE",
+   "il": "ALANYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 565 30 07",
+     "tel": "tel:02425653007"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5438362,
+    "boylam": 31.9951424
+   }
+  },
+  {
+   "no": 22,
+   "ad": "ALANYA - TEZTUR",
+   "il": "ALANYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 519 12 50",
+     "tel": "tel:02425191250"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5438362,
+    "boylam": 31.9951424
+   }
+  },
+  {
+   "no": 23,
+   "ad": "ALANYA - TOSMUR",
+   "il": "ALANYA",
+   "adres": "Tosmur, 07450 Alanya/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 514 00 56",
+     "tel": "tel:02425140056"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.5273006,
+    "boylam": 32.0495474
+   }
+  },
+  {
+   "no": 24,
+   "ad": "ALTINKUM - ANTALYA",
+   "il": "ALTINKUM",
+   "adres": "Arapsuyu, Atatürk Bulv. No:222, 07070 Konyaaltı/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 331 11 90",
+     "tel": "tel:02423311190"
+    },
+    {
+     "yazi": "0 242 331 11 91",
+     "tel": "tel:02423311191"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.9211807,
+    "boylam": 30.6671479
+   }
+  },
+  {
+   "no": 25,
+   "ad": "ANAMUR - ANAMUR",
+   "il": "ANAMUR",
+   "adres": "Güzelyurt, 1401. Sk. No:8, 33650 Anamur/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "(0324) 816 65 42",
+     "tel": "tel:03248166542"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.0731363,
+    "boylam": 32.834673
+   }
+  },
+  {
+   "no": 26,
+   "ad": "ANAMUR - İSKELE",
+   "il": "ANAMUR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 505 985 85 50",
+     "tel": "tel:05059858550"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.0799975,
+    "boylam": 32.8659867
+   }
+  },
+  {
+   "no": 27,
+   "ad": "ANKARA - ANKARA",
+   "il": "ANKARA",
+   "adres": "Beştepe, Mevlana Blv. No:82, 06510 Yenimahalle/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 224 00 56",
+     "tel": "tel:03122240056"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9424306,
+    "boylam": 32.7240242
+   }
+  },
+  {
+   "no": 28,
+   "ad": "ANKARA - AYDINLIK EVLER",
+   "il": "ANKARA",
+   "adres": "Aydınlıkevler 06130 Altındağ/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 517 00 99",
+     "tel": "tel:03125170099"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9620021,
+    "boylam": 32.8720956
+   }
+  },
+  {
+   "no": 29,
+   "ad": "ANKARA - BAHÇELİEVLER",
+   "il": "ANKARA",
+   "adres": "Bahçelievler, 7. Cad. No:23/C, 06490 Çankaya/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 213 13 29",
+     "tel": "tel:03122131329"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9205751,
+    "boylam": 32.8230907
+   }
+  },
+  {
+   "no": 30,
+   "ad": "ANKARA - BATIKENT",
+   "il": "ANKARA",
+   "adres": "Kardelen, 1983 Oleyiş 3 Sitesi Oleyis Sitesi A1 Blok 152/C, 06105 Yenimahalle/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 385 07 38",
+     "tel": "tel:03123850738"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9650826,
+    "boylam": 32.7172982
+   }
+  },
+  {
+   "no": 31,
+   "ad": "ANKARA - ÇANKAYA",
+   "il": "ANKARA",
+   "adres": "Kızılay, 2. İzmir Cad. 42/B, 06420 Çankaya/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 440 14 68",
+     "tel": "tel:03124401468"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9190274,
+    "boylam": 32.8017794
+   }
+  },
+  {
+   "no": 32,
+   "ad": "ANKARA - ÇAYYOLU",
+   "il": "ANKARA",
+   "adres": "Kızılay, 2. İzmir Cad. 42/B, 06420 Çankaya/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 235 85 58",
+     "tel": "tel:03122358558"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9013226,
+    "boylam": 32.799099
+   }
+  },
+  {
+   "no": 33,
+   "ad": "ANKARA - CEBECİ",
+   "il": "ANKARA",
+   "adres": "Cebeci Mahallesi, Yeni Ankara Sk. No:21/b, 06590 Çankaya/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 530 546 06 27",
+     "tel": "tel:05305460627"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9013226,
+    "boylam": 32.799099
+   }
+  },
+  {
+   "no": 34,
+   "ad": "ANKARA - DEMETEVLER",
+   "il": "ANKARA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 312 334 73 98",
+     "tel": "tel:03123347398"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9653221,
+    "boylam": 32.7804591
+   }
+  },
+  {
+   "no": 35,
+   "ad": "ANKARA - DUTLUK",
+   "il": "ANKARA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 312 356 56 64",
+     "tel": "tel:03123565664"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9193731,
+    "boylam": 32.9248652
+   }
+  },
+  {
+   "no": 36,
+   "ad": "ANKARA - DİKMEN",
+   "il": "ANKARA",
+   "adres": "İlkadım, Dikmen Cd. No:139/A, 06450 Çankaya/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 481 14 81",
+     "tel": "tel:03124811481"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.8926068,
+    "boylam": 32.8405154
+   }
+  },
+  {
+   "no": 37,
+   "ad": "ANKARA - DİKMEN 2",
+   "il": "ANKARA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 312 481 01 58",
+     "tel": "tel:03124810158"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.8917531,
+    "boylam": 32.8414017
+   }
+  },
+  {
+   "no": 38,
+   "ad": "ANKARA - ELVANKENT",
+   "il": "ANKARA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 312 260 44 50",
+     "tel": "tel:03122604450"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9257821,
+    "boylam": 32.8448905
+   }
+  },
+  {
+   "no": 39,
+   "ad": "ANKARA - ETLİK",
+   "il": "ANKARA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 312 352 80 28",
+     "tel": "tel:03123528028"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9215694,
+    "boylam": 32.8454914
+   }
+  },
+  {
+   "no": 40,
+   "ad": "ANKARA - KEÇİÖREN(TEPEBAŞI)",
+   "il": "ANKARA",
+   "adres": "Tepebaşı, Fatih Cd. 99/F, 06290 Keçiören/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 358 60 16",
+     "tel": "tel:03123586016"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9813426,
+    "boylam": 32.8570631
+   }
+  },
+  {
+   "no": 41,
+   "ad": "ANKARA - KIZILAY",
+   "il": "ANKARA",
+   "adres": "Kızılay, 2. İzmir Cad. 42/B, 06420 Çankaya/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 425 16 20",
+     "tel": "tel:03124251620"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9206653,
+    "boylam": 32.8489635
+   }
+  },
+  {
+   "no": 42,
+   "ad": "ANKARA - SİNCAN 2",
+   "il": "ANKARA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 312 271 27 10",
+     "tel": "tel:03122712710"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.920701,
+    "boylam": 32.8336426
+   }
+  },
+  {
+   "no": 43,
+   "ad": "ANKARA - TREN GARI",
+   "il": "ANKARA",
+   "adres": "Doğanbey, Ankara Gar No:1, 06050 Altındağ/Ankara",
+   "telefonlar": [
+    {
+     "yazi": "0 312 309 05 15 - ( Dahili):75403",
+     "tel": null
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.9035557,
+    "boylam": 32.622682
+   }
+  },
+  {
+   "no": 44,
+   "ad": "Ankara - Gölbaşı - Ankara - Gölbaşı",
+   "il": "Ankara",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0312 484 86 84",
+     "tel": "tel:03124848684"
+    },
+    {
+     "yazi": "0312 484 86 84",
+     "tel": "tel:03124848684"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 45,
+   "ad": "ANTALYA - AKSU",
+   "il": "ANTALYA",
+   "adres": "Çaybaşı, Burhanettin Onat Cd., 07100 Muratpaşa/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "444 42 06",
+     "tel": "tel:4444206"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8877561,
+    "boylam": 30.7184375
+   }
+  },
+  {
+   "no": 46,
+   "ad": "ANTALYA - ALTINKUM",
+   "il": "ANTALYA",
+   "adres": "Arapsuyu, Atatürk Bulv. No:222, 07070 Konyaaltı/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 229 55 85",
+     "tel": "tel:02422295585"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8663781,
+    "boylam": 30.6332613
+   }
+  },
+  {
+   "no": 47,
+   "ad": "ANTALYA - ÇALKAYA",
+   "il": "ANTALYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 531 080 15 11",
+     "tel": "tel:05310801511"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8877855,
+    "boylam": 30.7045402
+   }
+  },
+  {
+   "no": 48,
+   "ad": "ANTALYA - DOĞU GARAJI",
+   "il": "ANTALYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 311 05 17",
+     "tel": "tel:02423110517"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8882723,
+    "boylam": 30.7114465
+   }
+  },
+  {
+   "no": 49,
+   "ad": "ANTALYA - DOKUMA",
+   "il": "ANTALYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 245 85 58",
+     "tel": "tel:02422458558"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.9119024,
+    "boylam": 30.6765442
+   }
+  },
+  {
+   "no": 50,
+   "ad": "ANTALYA - GÜZELOBA",
+   "il": "ANTALYA",
+   "adres": "Güzeloba, Barınaklar Blv., 07230 Muratpaşa/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 349 01 88",
+     "tel": "tel:02423490188"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8568675,
+    "boylam": 30.7845092
+   }
+  },
+  {
+   "no": 51,
+   "ad": "ANTALYA - LİMAN",
+   "il": "ANTALYA",
+   "adres": "Liman, 1. Cad. Zümrüt Apt. No:22 D:1, 07130 Konyaaltı/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 259 45 29",
+     "tel": "tel:02422594529"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8562331,
+    "boylam": 30.6201247
+   }
+  },
+  {
+   "no": 52,
+   "ad": "ANTALYA - M.PAŞA CAMİ TERM.",
+   "il": "ANTALYA",
+   "adres": "Deniz Mahallesi, 121. Sk. No:2, 07050 Muratpaşa/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 247 45 42",
+     "tel": "tel:02422474542"
+    },
+    {
+     "yazi": "0 242 242 13 42",
+     "tel": "tel:02422421342"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8857048,
+    "boylam": 30.6961587
+   }
+  },
+  {
+   "no": 53,
+   "ad": "ANTALYA - MEYDAN",
+   "il": "ANTALYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 322 95 00",
+     "tel": "tel:02423229500"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8857048,
+    "boylam": 30.6961587
+   }
+  },
+  {
+   "no": 54,
+   "ad": "ANTALYA - SİDE",
+   "il": "ANTALYA",
+   "adres": "Side, 07330 Manavgat/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 746 58 08",
+     "tel": "tel:02427465808"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.7817884,
+    "boylam": 31.3951996
+   }
+  },
+  {
+   "no": 55,
+   "ad": "ANTALYA - TRT",
+   "il": "ANTALYA",
+   "adres": "Sorgun, Sorgun Blv. No:65, 07600 Manavgat/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 248 86 63",
+     "tel": "tel:02422488663"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.7786872,
+    "boylam": 31.4241628
+   }
+  },
+  {
+   "no": 56,
+   "ad": "ANTALYA - UNCALI ÇEVİKKUVVET",
+   "il": "ANTALYA",
+   "adres": "Siteler, 07985 Konyaaltı/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 226 13 36",
+     "tel": "tel:02422261336"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8925333,
+    "boylam": 30.6247303
+   }
+  },
+  {
+   "no": 57,
+   "ad": "ANTALYA - İLSAĞLIK",
+   "il": "ANTALYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 228 52 52",
+     "tel": "tel:02422285252"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.9315628,
+    "boylam": 30.7253459
+   }
+  },
+  {
+   "no": 58,
+   "ad": "ANTALYA - YÜZÜNCÜYIL",
+   "il": "ANTALYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 242 05 05",
+     "tel": "tel:02422420505"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8860267,
+    "boylam": 30.6679268
+   }
+  },
+  {
+   "no": 59,
+   "ad": "ANTALYA - ŞİRİNYALI",
+   "il": "ANTALYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 530 100 67 96",
+     "tel": "tel:05301006796"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8860267,
+    "boylam": 30.6679268
+   }
+  },
+  {
+   "no": 60,
+   "ad": "ANTALYA - OTOGAR",
+   "il": "ANTALYA",
+   "adres": "Yeni Doğan, Dumlupınar Blv., 07090 Kepez/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 331 11 91",
+     "tel": "tel:02423311191"
+    },
+    {
+     "yazi": "0 242 331 11 90",
+     "tel": "tel:02423311190"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.922338850988346,
+    "boylam": 30.664937984655747
+   }
+  },
+  {
+   "no": 61,
+   "ad": "ANTALYA-ÇALKAYA - ANTALYA-ÇALKAYA",
+   "il": "ANTALYA-ÇALKAYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 463 12 33",
+     "tel": "tel:02424631233"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8860267,
+    "boylam": 30.6679268
+   }
+  },
+  {
+   "no": 62,
+   "ad": "Avanos - Avanos",
+   "il": "Avanos",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0543 230 5012 0384 511 5011",
+     "tel": null
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 63,
+   "ad": "AYDIN - AYDIN",
+   "il": "AYDIN",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0553 0 46 09 42",
+     "tel": "tel:05530460942"
+    },
+    {
+     "yazi": "0554 499 17 76",
+     "tel": "tel:05544991776"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8860267,
+    "boylam": 30.6679268
+   }
+  },
+  {
+   "no": 64,
+   "ad": "AYDINCIK - AYDINCIK",
+   "il": "AYDINCIK",
+   "adres": "Cumhuriyet, Mersin Antalya Yolu, 33840 Aydıncık/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 841 25 25",
+     "tel": "tel:03248412525"
+    },
+    {
+     "yazi": "0 533 307 13 93",
+     "tel": "tel:05333071393"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.151706,
+    "boylam": 33.3341584
+   }
+  },
+  {
+   "no": 65,
+   "ad": "BORNOVA HAR.MER. - BORNOVA HAR.MER.",
+   "il": "BORNOVA HAR.MER.",
+   "adres": "Gürpınar, 6106/4. Sk. No:44, 35060 Gökdere Köyü/Bornova/İzmir",
+   "telefonlar": [
+    {
+     "yazi": "0 549 814 47 33",
+     "tel": "tel:05498144733"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.4305009,
+    "boylam": 27.2112251
+   }
+  },
+  {
+   "no": 66,
+   "ad": "BALIKESİR - BALIKESİR",
+   "il": "BALIKESİR",
+   "adres": "PAŞAALANI MEVKİ TERMİNAL BİNASI NO 34, 10100 Balıkesir",
+   "telefonlar": [
+    {
+     "yazi": "0 266 246 60 90",
+     "tel": "tel:02662466090"
+    },
+    {
+     "yazi": "0 266 246 60 91",
+     "tel": "tel:02662466091"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.6783608,
+    "boylam": 27.9267346
+   }
+  },
+  {
+   "no": 67,
+   "ad": "BALIKESİR - BALIKESİR M1",
+   "il": "BALIKESİR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 266 246 60 90",
+     "tel": "tel:02662466090"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.6478833,
+    "boylam": 27.8547331
+   }
+  },
+  {
+   "no": 68,
+   "ad": "BALIKESİR - BALIKESİR M5",
+   "il": "BALIKESİR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 266 246 60 90",
+     "tel": "tel:02662466090"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.6478833,
+    "boylam": 27.8547331
+   }
+  },
+  {
+   "no": 69,
+   "ad": "BEYŞEHİR - BEYŞEHİR",
+   "il": "BEYŞEHİR",
+   "adres": "Bahçelievler Mahallesi Isparta Çevre Yolu Caddesi Otogar no 758 iç kapı no 13 Beyşehir/KONYA",
+   "telefonlar": [
+    {
+     "yazi": "0 332 512 33 11",
+     "tel": "tel:03325123311"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.69439732316906,
+    "boylam": 31.724729972017997
+   }
+  },
+  {
+   "no": 70,
+   "ad": "BOZHÜYÜK - BOZHÜYÜK",
+   "il": "BOZHÜYÜK",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 228 314 11 11",
+     "tel": "tel:02283141111"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.9585748,
+    "boylam": 30.5722182
+   }
+  },
+  {
+   "no": 71,
+   "ad": "BOZYAZI - BOZYAZI",
+   "il": "BOZYAZI",
+   "adres": "Merkez, 33836 Bozyazı/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 851 33 42",
+     "tel": "tel:03248513342"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.1223962,
+    "boylam": 33.0328886
+   }
+  },
+  {
+   "no": 72,
+   "ad": "BUCAK - BUCAK",
+   "il": "BUCAK",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 232 442 54 55",
+     "tel": "tel:02324425455"
+    },
+    {
+     "yazi": "0 248 325 12 02",
+     "tel": "tel:02483251202"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 73,
+   "ad": "BURDUR - BURDUR",
+   "il": "BURDUR",
+   "adres": "Aydınlıkevler, Armağan İlci Blv. No:103, 15040 Burdur/Burdur Merkez/Burdur",
+   "telefonlar": [
+    {
+     "yazi": "0 553 951 75 15",
+     "tel": "tel:05539517515"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.7373438,
+    "boylam": 30.3007732
+   }
+  },
+  {
+   "no": 74,
+   "ad": "BURSA - BURSA",
+   "il": "BURSA",
+   "adres": "Aydınlıkevler, Armağan İlci Blv. No:103, 15040 Burdur/Burdur Merkez/Burdur",
+   "telefonlar": [
+    {
+     "yazi": "0 224 261 13 42",
+     "tel": "tel:02242611342"
+    },
+    {
+     "yazi": "0 224 261 16 66",
+     "tel": "tel:02242611666"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.7373438,
+    "boylam": 30.3007732
+   }
+  },
+  {
+   "no": 75,
+   "ad": "BURSA - ESKİ FAKÜLTE",
+   "il": "BURSA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 224 366 88 16",
+     "tel": "tel:02243668816"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.7373438,
+    "boylam": 30.3007732
+   }
+  },
+  {
+   "no": 76,
+   "ad": "BURSA - ET BALIK TERMİNAL",
+   "il": "BURSA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 224 331 88 44",
+     "tel": "tel:02243318844"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.221788,
+    "boylam": 28.9622499
+   }
+  },
+  {
+   "no": 77,
+   "ad": "BURSA - FSM",
+   "il": "BURSA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 224 240 01 99",
+     "tel": "tel:02242400199"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.220967,
+    "boylam": 28.9761641
+   }
+  },
+  {
+   "no": 78,
+   "ad": "BURSA - GÜRSÜ",
+   "il": "BURSA",
+   "adres": "Karapınar, No:, Ankara Yolu Cd. No:2, 16300 Yıldırım/Bursa",
+   "telefonlar": [
+    {
+     "yazi": "0 224 371 32 35",
+     "tel": "tel:02243713235"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.193421,
+    "boylam": 29.1911084
+   }
+  },
+  {
+   "no": 79,
+   "ad": "ÇORUM - ÇORUM",
+   "il": "ÇORUM",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 549 105 85 02",
+     "tel": "tel:05491058502"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 80,
+   "ad": "ÇAY - ÇAY",
+   "il": "ÇAY",
+   "adres": "Aşağı, Afyon - Konya Karayolu D:5, 03720 Çay/Afyonkarahisar",
+   "telefonlar": [
+    {
+     "yazi": "0 531 022 11 22",
+     "tel": "tel:05310221122"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.5927293,
+    "boylam": 31.0232875
+   }
+  },
+  {
+   "no": 258,
+   "ad": "Çaycuma - Çaycuma",
+   "il": "Çaycuma",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 372 615 3455",
+     "tel": "tel:03726153455"
+    },
+    {
+     "yazi": "0542 655 7944",
+     "tel": "tel:05426557944"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 81,
+   "ad": "Cumhuriyet, Otopark, 09295 Didim/Aydın - KUŞADASI",
+   "il": "Cumhuriyet, Otopark, 09295 Didim/Aydın",
+   "adres": "AYDIN",
+   "telefonlar": [
+    {
+     "yazi": "0 256 614 55 42",
+     "tel": "tel:02566145542"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.8488947,
+    "boylam": 27.2608068
+   }
+  },
+  {
+   "no": 82,
+   "ad": "DENİZLİ - DENİZLİ",
+   "il": "DENİZLİ",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 258 371 71 90",
+     "tel": "tel:02583717190"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.7829724,
+    "boylam": 29.0466272
+   }
+  },
+  {
+   "no": 259,
+   "ad": "Devrek - Devrek",
+   "il": "Devrek",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0531 408 3892",
+     "tel": "tel:05314083892"
+    },
+    {
+     "yazi": "0372 556 6890",
+     "tel": "tel:03725566890"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 83,
+   "ad": "DİDİM - ALTINKUM",
+   "il": "DİDİM",
+   "adres": "Cumhuriyet, Otopark, 09295 Didim/Aydın",
+   "telefonlar": [
+    {
+     "yazi": "0 256 813 10 64",
+     "tel": "tel:02568131064"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.3722225,
+    "boylam": 27.2746701
+   }
+  },
+  {
+   "no": 84,
+   "ad": "DİDİM - MAVİŞEHİR",
+   "il": "DİDİM",
+   "adres": "Cumhuriyet, Otopark, 09295 Didim/Aydın",
+   "telefonlar": [
+    {
+     "yazi": "0 256 825 83 26",
+     "tel": "tel:02568258326"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.3682836,
+    "boylam": 27.277071
+   }
+  },
+  {
+   "no": 85,
+   "ad": "DÜZİÇİ - DÜZİÇİ",
+   "il": "DÜZİÇİ",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 328 876 15 55",
+     "tel": "tel:03288761555"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.2486113,
+    "boylam": 36.4370634
+   }
+  },
+  {
+   "no": 86,
+   "ad": "EĞİRDİR - EĞİRDİR",
+   "il": "EĞİRDİR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 246 311 40 37",
+     "tel": "tel:02463114037"
+    },
+    {
+     "yazi": "0 246 311 40 37",
+     "tel": "tel:02463114037"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 87,
+   "ad": "ERDEMLİ - ERDEMLİ",
+   "il": "ERDEMLİ",
+   "adres": "merkez mah alparslan türkeş bulvarı 537/b lcw magazası yanı, 33730 Erdemli/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 515 16 05",
+     "tel": "tel:03245151605"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.6034098,
+    "boylam": 34.3056507
+   }
+  },
+  {
+   "no": 88,
+   "ad": "EREĞLİ - EREĞLİ",
+   "il": "EREĞLİ",
+   "adres": "Pirömer, Rasim Erel Cd. No:8, 42320 Ereğli/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 713 48 48",
+     "tel": "tel:03327134848"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.5118463,
+    "boylam": 34.0464871
+   }
+  },
+  {
+   "no": 89,
+   "ad": "ERMENEK - ERMENEK",
+   "il": "ERMENEK",
+   "adres": "Meydan, Cumhuriyet Cd. No:5, 70400 Ermenek/Karaman",
+   "telefonlar": [
+    {
+     "yazi": "0 338 716 11 03",
+     "tel": "tel:03387161103"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.6407238,
+    "boylam": 32.882689
+   }
+  },
+  {
+   "no": 90,
+   "ad": "GAZİANTEP - GAZİANTEP",
+   "il": "GAZİANTEP",
+   "adres": "Gaziantep Otogarı D:14, Şahinbey Merkez, Şahinbey, Gaziantep",
+   "telefonlar": [
+    {
+     "yazi": "0 342 328 91 91",
+     "tel": "tel:03423289191"
+    },
+    {
+     "yazi": "0 342 328 91 92",
+     "tel": "tel:03423289192"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.0686416,
+    "boylam": 37.3736696
+   }
+  },
+  {
+   "no": 91,
+   "ad": "GAZİPAŞA - GAZİPAŞA",
+   "il": "GAZİPAŞA",
+   "adres": "İstiklal mahallesi terminal sokak 2/c 2/f Gazipaşa - Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 572 49 19",
+     "tel": "tel:02425724919"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.2704075,
+    "boylam": 32.3144865
+   }
+  },
+  {
+   "no": 92,
+   "ad": "GEBZE - GEBZE",
+   "il": "GEBZE",
+   "adres": "Gebze Yeni Terminali D:9, Gebze Merkez, Gebze, Kocaeli (İzmit)",
+   "telefonlar": [
+    {
+     "yazi": "0 262 646 53 26",
+     "tel": "tel:02626465326"
+    },
+    {
+     "yazi": "0 507 226 51 70",
+     "tel": "tel:05072265170"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.7938595,
+    "boylam": 29.4546684
+   }
+  },
+  {
+   "no": 93,
+   "ad": "GÖREME - GÖREME",
+   "il": "GÖREME",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 384 271 24 43",
+     "tel": "tel:03842712443"
+    },
+    {
+     "yazi": "0 384 271 24 44",
+     "tel": "tel:03842712444"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 94,
+   "ad": "GÜNEYYURT - GÜNEYYURT",
+   "il": "GÜNEYYURT",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "03387369100",
+     "tel": "tel:03387369100"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.6822364,
+    "boylam": 32.7995602
+   }
+  },
+  {
+   "no": 95,
+   "ad": "HATAY - DÖRTYOL",
+   "il": "HATAY",
+   "adres": "Belediye Otobüs Terminali D:10, Dörtyol Merkez, Dörtyol, Hatay",
+   "telefonlar": [
+    {
+     "yazi": "0 326 712 30 63",
+     "tel": "tel:03267123063"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8357253,
+    "boylam": 36.1900922
+   }
+  },
+  {
+   "no": 96,
+   "ad": "HATAY - HATAY",
+   "il": "HATAY",
+   "adres": "Saraykent Mah.Şükrü Balcı Caddesi No:12 Hbb Otogar Antakya/Hatay",
+   "telefonlar": [
+    {
+     "yazi": "0 536 988 08 36",
+     "tel": "tel:05369880836"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.23147128557321,
+    "boylam": 36.13631362449144
+   }
+  },
+  {
+   "no": 97,
+   "ad": "HATAY - KIRIKHAN",
+   "il": "HATAY",
+   "adres": "Kurtuluş Mah. Belediye Otogar Peron 6, Kırıkhan Merkez, Kırıkhan, Hatay",
+   "telefonlar": [
+    {
+     "yazi": "0 326 344 13 43",
+     "tel": "tel:03263441343"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.2294438,
+    "boylam": 36.2372764
+   }
+  },
+  {
+   "no": 98,
+   "ad": "HATAY - PAYAS",
+   "il": "HATAY",
+   "adres": "Esentepe, 1. Sk. No:10, 31040 Antakya/Hatay",
+   "telefonlar": [
+    {
+     "yazi": "0 326 227 02 88",
+     "tel": "tel:03262270288"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.2089964,
+    "boylam": 36.1407536
+   }
+  },
+  {
+   "no": 99,
+   "ad": "HAVZA/SAMSUN - HAVZA/SAMSUN",
+   "il": "HAVZA/SAMSUN",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 549 105 84 93",
+     "tel": "tel:05491058493"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 100,
+   "ad": "İNEGÖL - İNEGÖL",
+   "il": "İNEGÖL",
+   "adres": "Osmaniye, Şebboy Cd. No:77, 16400 İnegöl/Bursa",
+   "telefonlar": [
+    {
+     "yazi": "0 224 711 34 55",
+     "tel": "tel:02247113455"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.086365,
+    "boylam": 29.5066653
+   }
+  },
+  {
+   "no": 101,
+   "ad": "ISPARTA - ISPARTA",
+   "il": "ISPARTA",
+   "adres": "Yeni Otogar D:3, Şarkikaraağaç, Isparta",
+   "telefonlar": [
+    {
+     "yazi": "0246 227 32 32",
+     "tel": "tel:02462273232"
+    },
+    {
+     "yazi": "0541 486 32 32",
+     "tel": "tel:05414863232"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.0855951,
+    "boylam": 31.3728879
+   }
+  },
+  {
+   "no": 102,
+   "ad": "İST(ALİBEYKÖY) - İST(ALİBEYKÖY)",
+   "il": "İST(ALİBEYKÖY)",
+   "adres": "Güzeltepe, alibeyköy cep otogarı peron:1,, 34060 Eyüp/İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 212 627 34 42",
+     "tel": "tel:02126273442"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.078929,
+    "boylam": 28.9358797
+   }
+  },
+  {
+   "no": 103,
+   "ad": "İST(DUDULLU KALE TESİSLERİ) - İST(DUDULLU KALE TESİSLERİ)",
+   "il": "İST(DUDULLU KALE TESİSLERİ)",
+   "adres": "Şerif Ali Mah.Miras sok.No:8 (nilüfer tesisleri) Ataşehir/ İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 537 331 94 91",
+     "tel": "tel:05373319491"
+    },
+    {
+     "yazi": "0 216 466 42 55",
+     "tel": "tel:02164664255"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.998703,
+    "boylam": 29.148712
+   }
+  },
+  {
+   "no": 104,
+   "ad": "İST(DUDULLU) - CEVİZLİ",
+   "il": "İST(DUDULLU)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 530 347 62 15",
+     "tel": "tel:05303476215"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.9132539,
+    "boylam": 29.1644492
+   }
+  },
+  {
+   "no": 105,
+   "ad": "İST(DUDULLU) - GÜZELYALI",
+   "il": "İST(DUDULLU)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 216 392 41 19",
+     "tel": "tel:02163924119"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.8569594,
+    "boylam": 29.2709672
+   }
+  },
+  {
+   "no": 106,
+   "ad": "İST(DUDULLU) - HAREM",
+   "il": "İST(DUDULLU)",
+   "adres": "Selimiye, Selimiye Hamam Sk. 60 B, 34668 Üsküdar/İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 216 553 23 51",
+     "tel": "tel:02165532351"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0115316,
+    "boylam": 29.009799
+   }
+  },
+  {
+   "no": 107,
+   "ad": "İST(DUDULLU) - KARTAL",
+   "il": "İST(DUDULLU)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 533 126 94 55",
+     "tel": "tel:05331269455"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.920666,
+    "boylam": 29.1617246
+   }
+  },
+  {
+   "no": 108,
+   "ad": "İST(DUDULLU) - KAYNARCA",
+   "il": "İST(DUDULLU)",
+   "adres": "Kaynarca, Denız Caddesı No:1, 34890 Pendik/İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 543 831 79 64",
+     "tel": "tel:05438317964"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.8769128,
+    "boylam": 29.2601023
+   }
+  },
+  {
+   "no": 109,
+   "ad": "İST(DUDULLU) - PENDİK-2",
+   "il": "İST(DUDULLU)",
+   "adres": "Kaynarca, Denız Caddesı No:1, 34890 Pendik/İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 216 491 20 74",
+     "tel": "tel:02164912074"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.8789173,
+    "boylam": 29.246307
+   }
+  },
+  {
+   "no": 110,
+   "ad": "İST(DUDULLU) - SULTANBEYLİ",
+   "il": "İST(DUDULLU)",
+   "adres": "Adil, Taşkesen Sk. No:2, 34935 Sultanbeyli/İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 216 482 02 42",
+     "tel": "tel:02164820242"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.9735238,
+    "boylam": 29.2602117
+   }
+  },
+  {
+   "no": 111,
+   "ad": "İST(ESENLER) - AVCILAR İST.SYH.",
+   "il": "İST(ESENLER)",
+   "adres": "Cihangir, Konak Sk. No:4, 34310 Avcılar/İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 212 420 03 35",
+     "tel": "tel:02124200335"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.985968,
+    "boylam": 28.7127073
+   }
+  },
+  {
+   "no": 112,
+   "ad": "İST(ESENLER) - BAĞCILAR",
+   "il": "İST(ESENLER)",
+   "adres": "Demirkapı, Bağcılar Asf Cd No:93, 34210 Bağcılar/İstanbul - Avrupa",
+   "telefonlar": [
+    {
+     "yazi": "0 212 462 61 00",
+     "tel": "tel:02124626100"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.04015,
+    "boylam": 28.8914179
+   }
+  },
+  {
+   "no": 113,
+   "ad": "İST(ESENLER) - BAKIRKÖY İST.SYH.",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 560 01 11",
+     "tel": "tel:02125600111"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0032977,
+    "boylam": 28.8401912
+   }
+  },
+  {
+   "no": 114,
+   "ad": "İST(ESENLER) - BEYLİKDÜZÜ",
+   "il": "İST(ESENLER)",
+   "adres": "Büyükşehir, 34200 Beylikdüzü/İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 212 872 00 61",
+     "tel": "tel:02128720061"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 40.9932713,
+    "boylam": 28.6432981
+   }
+  },
+  {
+   "no": 115,
+   "ad": "İST(ESENLER) - ÇAPA VİB",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 586 97 37",
+     "tel": "tel:02125869737"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.076369,
+    "boylam": 28.8220906
+   }
+  },
+  {
+   "no": 116,
+   "ad": "İST(ESENLER) - ESENYURT SAKİNE",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 620 44 40",
+     "tel": "tel:02126204440"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 117,
+   "ad": "İST(ESENLER) - GOP İST.SYH.",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 615 23 66",
+     "tel": "tel:02126152366"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 118,
+   "ad": "İST(ESENLER) - SEFAKÖY SES",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 592 04 54",
+     "tel": "tel:02125920454"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 119,
+   "ad": "İST(ESENLER) - SEFAKÖY İST.SYH.",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 599 69 68",
+     "tel": "tel:02125996968"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 120,
+   "ad": "İST(ESENLER) - İST(ESENLER)",
+   "il": "İST(ESENLER)",
+   "adres": "Altıntepsi, Büyük İstanbul Otogarı No:126, 34035 Bayrampaşa/İstanbul",
+   "telefonlar": [
+    {
+     "yazi": "0 212 658 04 75",
+     "tel": "tel:02126580475"
+    },
+    {
+     "yazi": "0 212 658 04 76",
+     "tel": "tel:02126580476"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 121,
+   "ad": "İST(ESENLER) - ZEYTİNBURNU ADLİYE",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 546 87 55",
+     "tel": "tel:02125468755"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 122,
+   "ad": "İST(ESENLER) - ZEYTİNBURNU BULVAR",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 546 91 08",
+     "tel": "tel:02125469108"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 123,
+   "ad": "İST(ESENLER) - ZEYTİNBURNU ADLİYE",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 546 87 55",
+     "tel": "tel:02125468755"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 124,
+   "ad": "İST(ESENLER) - ZEYTİNBURNU BULVAR",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 546 91 08",
+     "tel": "tel:02125469108"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 125,
+   "ad": "İST(ESENLER) - ZEYTİNBURNU NEBİ",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 558 88 20",
+     "tel": "tel:02125588820"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 126,
+   "ad": "İST(ESENLER) - ZEYTİNBURNU ORUÇ",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 546 87 55",
+     "tel": "tel:02125468755"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 127,
+   "ad": "İST(ESENLER) - ZEYTİNBURNU SÜMER",
+   "il": "İST(ESENLER)",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 212 415 87 27",
+     "tel": "tel:02124158727"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 41.0413052,
+    "boylam": 28.6853032
+   }
+  },
+  {
+   "no": 128,
+   "ad": "İZMİR - İZMİR",
+   "il": "İZMİR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 232 472 07 09",
+     "tel": "tel:02324720709"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.4064224,
+    "boylam": 27.1232224
+   }
+  },
+  {
+   "no": 129,
+   "ad": "İZMİT - İZMİT",
+   "il": "İZMİT",
+   "adres": "Bahçelievler, Halide Edip Adıvar Cd. No:2/C, 35150 Karabağlar/İzmir",
+   "telefonlar": [
+    {
+     "yazi": "0 262 311 61 42",
+     "tel": "tel:02623116142"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.4064224,
+    "boylam": 27.1232224
+   }
+  },
+  {
+   "no": 130,
+   "ad": "KADINHANI - KADINHANI",
+   "il": "KADINHANI",
+   "adres": "Tepebaşı, Venüs Sk. No:1, 42800 Kadınhanı/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 533 615 65 40",
+     "tel": "tel:05336156540"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.2409673,
+    "boylam": 32.1875492
+   }
+  },
+  {
+   "no": 131,
+   "ad": "KAHRAMANMARAŞ - KAHRAMANMARAŞ",
+   "il": "KAHRAMANMARAŞ",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 555 888 76 46",
+     "tel": "tel:05558887646"
+    },
+    {
+     "yazi": "0 344 235 25 65",
+     "tel": "tel:03442352565"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 132,
+   "ad": "KARAMAN - KARAMAN",
+   "il": "KARAMAN",
+   "adres": "Alacasuluk, 100. Yıl Blv. No:85, 70100 Karaman Merkez/Karaman",
+   "telefonlar": [
+    {
+     "yazi": "0 338 214 56 56",
+     "tel": "tel:03382145656"
+    },
+    {
+     "yazi": "0 338 214 56 57",
+     "tel": "tel:03382145657"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.1850277,
+    "boylam": 33.1943953
+   }
+  },
+  {
+   "no": 133,
+   "ad": "KARAMAN TREN GAR - KARAMAN TREN GAR",
+   "il": "KARAMAN TREN GAR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 543 733 99 16",
+     "tel": "tel:05437339916"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 134,
+   "ad": "KARANIPAR - KARAPINAR",
+   "il": "KARANIPAR",
+   "adres": "Alaattin Mahallesi Otogar Cad. Otogar İçi No:3 KARAPINAR/KONYA",
+   "telefonlar": [
+    {
+     "yazi": "0 332 755 51 14",
+     "tel": "tel:03327555114"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.709796500974996,
+    "boylam": 33.54233388908111
+   }
+  },
+  {
+   "no": 135,
+   "ad": "KAVAK/SAMSUN - KAVAK/SAMSUN",
+   "il": "KAVAK/SAMSUN",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 549 105 85 05",
+     "tel": "tel:05491058505"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 136,
+   "ad": "KAYSERİ - KAYSERİ",
+   "il": "KAYSERİ",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 352 327 07 10",
+     "tel": "tel:03523270710"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 137,
+   "ad": "KAZIMKARABEKİR - KAZIMKARABEKİR",
+   "il": "KAZIMKARABEKİR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 542 722 77 14",
+     "tel": "tel:05427227714"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 138,
+   "ad": "KIRŞEHİR - KIRŞEHİR",
+   "il": "KIRŞEHİR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 541 238 38 40",
+     "tel": "tel:05412383840"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 139,
+   "ad": "KONYA - ACENTACILAR",
+   "il": "KONYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 332 320 26 26",
+     "tel": "tel:03323202626"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.8786945,
+    "boylam": 32.3663996
+   }
+  },
+  {
+   "no": 140,
+   "ad": "KONYA - BYD RUMİ TURİZM",
+   "il": "KONYA",
+   "adres": "HAVZAN MAH, Yeni Meram Cd. NO:17/2, 42090 Meram/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 320 26 26",
+     "tel": "tel:03323202626"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.8693704,
+    "boylam": 32.4712751
+   }
+  },
+  {
+   "no": 141,
+   "ad": "KONYA - ESKİ GARAJ",
+   "il": "KONYA",
+   "adres": "Akçeşme, Hacıpasa Sk. No:3, 42020 Karatay/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 351 61 81",
+     "tel": "tel:03323516181"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.8664428,
+    "boylam": 32.5010813
+   }
+  },
+  {
+   "no": 142,
+   "ad": "KONYA - KAMPÜS",
+   "il": "KONYA",
+   "adres": "Ardıçlı, Selçuk Ünv. Alaaddin Keykubat Kampüsü No:317, 42250 Selçuklu/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 241 75 80",
+     "tel": "tel:03322417580"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.0209735,
+    "boylam": 32.5142241
+   }
+  },
+  {
+   "no": 143,
+   "ad": "KONYA - KARAMAN ÇEVRE YOLU",
+   "il": "KONYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 332 357 79 79",
+     "tel": "tel:03323577979"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 144,
+   "ad": "KONYA - KONYA",
+   "il": "KONYA",
+   "adres": "Cumhuriyet, D:23-24, 42250 Selçuklu/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 265 01 61",
+     "tel": "tel:03322650161"
+    },
+    {
+     "yazi": "0 332 265 01 65",
+     "tel": "tel:03322650165"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.9354301,
+    "boylam": 32.5131422
+   }
+  },
+  {
+   "no": 145,
+   "ad": "KONYA - KONYA TREN İSTASYONU",
+   "il": "KONYA",
+   "adres": "Yazır, Doç.Dr. Halil Ürün Cad., 42250 Selçuklu/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 321 78 42",
+     "tel": "tel:03323217842"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.9354301,
+    "boylam": 32.5131422
+   }
+  },
+  {
+   "no": 146,
+   "ad": "KONYA - MALİYE",
+   "il": "KONYA",
+   "adres": "Cumhuriyet, D:23-24, 42250 Selçuklu/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 350 81 86",
+     "tel": "tel:03323508186"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.9458345,
+    "boylam": 32.5110106
+   }
+  },
+  {
+   "no": 147,
+   "ad": "KONYA - MERAM YAKA",
+   "il": "KONYA",
+   "adres": "Melikşah, Yaka Cd. 7 C, 42090 Meram/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 324 54 57",
+     "tel": "tel:03323245457"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.870205,
+    "boylam": 32.4542034
+   }
+  },
+  {
+   "no": 148,
+   "ad": "KONYA - MEVLANA",
+   "il": "KONYA",
+   "adres": "Melikşah, Yaka Cd. 7 C, 42090 Meram/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 353 59 80",
+     "tel": "tel:03323535980"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.870205,
+    "boylam": 32.4542034
+   }
+  },
+  {
+   "no": 149,
+   "ad": "KONYA - OLCAY TURİZM",
+   "il": "KONYA",
+   "adres": "Yazır, Doç.Dr. Halil Ürün Cad., 42250 Selçuklu/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 265 01 18",
+     "tel": "tel:03322650118"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.9507149,
+    "boylam": 32.5073209
+   }
+  },
+  {
+   "no": 150,
+   "ad": "KONYA - YENİ OTEL",
+   "il": "KONYA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 332 235 47 10",
+     "tel": "tel:03322354710"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.9507357,
+    "boylam": 32.5007548
+   }
+  },
+  {
+   "no": 151,
+   "ad": "KONYA - ZAFER",
+   "il": "KONYA",
+   "adres": "Alpaslan Mah., Karaman Cad., 42010 Meram/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 352 29 98",
+     "tel": "tel:03323522998"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.8281484,
+    "boylam": 32.5123561
+   }
+  },
+  {
+   "no": 152,
+   "ad": "KONYA - ŞATO FORM",
+   "il": "KONYA",
+   "adres": "İhsaniye, Kazım Karabekir Cad. Şatoform Apt. No:17/D, 42060 Karatay/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 353 30 10",
+     "tel": "tel:03323533010"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.8704412,
+    "boylam": 32.4774247
+   }
+  },
+  {
+   "no": 153,
+   "ad": "KULU - KULU",
+   "il": "KULU",
+   "adres": "Karşıyaka, D:2, 42780 Kulu/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 641 64 05",
+     "tel": "tel:03326416405"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.0958271,
+    "boylam": 33.0768439
+   }
+  },
+  {
+   "no": 154,
+   "ad": "KÜTAHYA - KÜTAHYA",
+   "il": "KÜTAHYA",
+   "adres": "Perli, Kütahya Yeni Otogarı, 43100 Kütahya Merkez/Kütahya",
+   "telefonlar": [
+    {
+     "yazi": "0 274 225 10 42",
+     "tel": "tel:02742251042"
+    },
+    {
+     "yazi": "0 274 225 17 42",
+     "tel": "tel:02742251742"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.4417914,
+    "boylam": 30.003493
+   }
+  },
+  {
+   "no": 155,
+   "ad": "KÜTAHYA - MÜFTÜLÜK",
+   "il": "KÜTAHYA",
+   "adres": "No:1 Fevzi Çakmak Caddesi Merkez Fatih Mahallesi, 43020 Kütahya",
+   "telefonlar": [
+    {
+     "yazi": "0 274 223 77 32",
+     "tel": "tel:02742237732"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 39.4183253,
+    "boylam": 29.9926509
+   }
+  },
+  {
+   "no": 156,
+   "ad": "MAHMUTLAR - MAHMUTLAR",
+   "il": "MAHMUTLAR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 242 528 37 48",
+     "tel": "tel:02425283748"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 157,
+   "ad": "MANAVGAT - MANAVGAT",
+   "il": "MANAVGAT",
+   "adres": "Sorgun, Sorgun Blv. No:65, 07600 Manavgat/Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 746 83 51",
+     "tel": "tel:02427468351"
+    },
+    {
+     "yazi": "0 242 746 83 61",
+     "tel": "tel:02427468361"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.77875377046353,
+    "boylam": 31.426857378239074
+   }
+  },
+  {
+   "no": 256,
+   "ad": "Manisa - KULA",
+   "il": "Manisa",
+   "adres": "Seyitali Mh. 223. Sk. No:63 Kula/MANİSA (45170)",
+   "telefonlar": [
+    {
+     "yazi": "0 (547) 747 45 45",
+     "tel": "tel:05477474545"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.539974,
+    "boylam": 28.641922
+   }
+  },
+  {
+   "no": 260,
+   "ad": "Mengen - Mengen",
+   "il": "Mengen",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0532 486 6288",
+     "tel": "tel:05324866288"
+    },
+    {
+     "yazi": "0374 356 2560",
+     "tel": "tel:03743562560"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 158,
+   "ad": "MERSİN - MERSİN",
+   "il": "MERSİN",
+   "adres": "toroslar, korukent mah. mimar sinan bulvarı. yeniotogar no:29 mersin toroslar, 33080 Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 321 42 42",
+     "tel": "tel:03243214242"
+    },
+    {
+     "yazi": "0 324 321 06 06",
+     "tel": "tel:03243210606"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8366242,
+    "boylam": 34.6326965
+   }
+  },
+  {
+   "no": 159,
+   "ad": "MERSİN - MEZİTLİ",
+   "il": "MERSİN",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 324 223 63 63",
+     "tel": "tel:03242236363"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 160,
+   "ad": "MERSİN - POZCU",
+   "il": "MERSİN",
+   "adres": "Gazi, Gazi Mustafa Kemal Blv. 329/1, 33130 Yenişehir/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 337 33 33",
+     "tel": "tel:03243373333"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.7845123,
+    "boylam": 34.6001137
+   }
+  },
+  {
+   "no": 161,
+   "ad": "MERSİN - TECE KENT ŞB",
+   "il": "MERSİN",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 324 544 30 42",
+     "tel": "tel:03245443042"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 162,
+   "ad": "MERSİN - YAŞAT",
+   "il": "MERSİN",
+   "adres": "Çankaya, 4716. Sk. No:2, 33070 Akdeniz/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "444 42 06",
+     "tel": "tel:4444206"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.8005054,
+    "boylam": 34.6253353
+   }
+  },
+  {
+   "no": 163,
+   "ad": "MERZİFON - MERZİFON",
+   "il": "MERZİFON",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 549 105 85 01",
+     "tel": "tel:05491058501"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 164,
+   "ad": "MUT - MUT",
+   "il": "MUT",
+   "adres": "karşıyaka mah otogar içi, 33600 mut/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 774 50 42",
+     "tel": "tel:03247745042"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.6450063,
+    "boylam": 33.4334523
+   }
+  },
+  {
+   "no": 165,
+   "ad": "NAZİLLİ - NAZİLLİ",
+   "il": "NAZİLLİ",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 546 916 00 09",
+     "tel": "tel:05469160009"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 166,
+   "ad": "NEVŞEHİR - NEVŞEHİR",
+   "il": "NEVŞEHİR",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 850 259 51 50",
+     "tel": "tel:08502595150"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 167,
+   "ad": "OSMANİYE - OSMANİYE",
+   "il": "OSMANİYE",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 328 813 97 97",
+     "tel": "tel:03288139797"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.0739412,
+    "boylam": 36.2430929
+   }
+  },
+  {
+   "no": 168,
+   "ad": "PAYAS - PAYAS",
+   "il": "PAYAS",
+   "adres": "Payas Otogar Yıldırım Beyazıt, Özkul Çolak Cd. No:2, 31900 Dörtyol/Hatay",
+   "telefonlar": [
+    {
+     "yazi": "0 326 755 81 81",
+     "tel": "tel:03267558181"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.755626135315616,
+    "boylam": 36.21618246650086
+   }
+  },
+  {
+   "no": 169,
+   "ad": "SALİHLİ - SALİHLİ",
+   "il": "SALİHLİ",
+   "adres": "Zafer, 635. Sk. No:32, 45300 Salihli/Manisa",
+   "telefonlar": [
+    {
+     "yazi": "0 507 954 0242",
+     "tel": "tel:05079540242"
+    },
+    {
+     "yazi": "0 236 715 4784",
+     "tel": "tel:02367154784"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.4880005,
+    "boylam": 28.1326082
+   }
+  },
+  {
+   "no": 170,
+   "ad": "SAMSUN - SAMSUN",
+   "il": "SAMSUN",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 549 105 84 91",
+     "tel": "tel:05491058491"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 171,
+   "ad": "ŞANLIURFA - ŞANLIURFA",
+   "il": "ŞANLIURFA",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 414 316 73 00",
+     "tel": "tel:04143167300"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 172,
+   "ad": "SERİK - SERİK",
+   "il": "SERİK",
+   "adres": "Serik Şehirlerarası Otobüs Terminali D:9, Serik Merkez, Serik, Antalya",
+   "telefonlar": [
+    {
+     "yazi": "0 242 722 93 50",
+     "tel": "tel:02427229350"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.915084,
+    "boylam": 31.089914
+   }
+  },
+  {
+   "no": 173,
+   "ad": "SEYDİŞEHİR - SEYDİŞEHİR",
+   "il": "SEYDİŞEHİR",
+   "adres": "Hacı Seyit Ali, Seyit Harun Blv. No:79, 42370 Seydişehir/Konya",
+   "telefonlar": [
+    {
+     "yazi": "0 332 582 65 55",
+     "tel": "tel:03325826555"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.4241326,
+    "boylam": 31.8447986
+   }
+  },
+  {
+   "no": 174,
+   "ad": "SEYDİŞEHİR - SEYDİŞEHİR GÜNAYDIN",
+   "il": "SEYDİŞEHİR",
+   "adres": "Hacı Seyit Ali, Seyit Harun Blv. No:79, 42370 Seydişehir/Konya",
+   "telefonlar": [
+    {
+     "yazi": "3325826555",
+     "tel": null
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 37.4247232,
+    "boylam": 31.8440437
+   }
+  },
+  {
+   "no": 175,
+   "ad": "SİLİFKE - SİLİFKE",
+   "il": "SİLİFKE",
+   "adres": "Mukaddem, İnönü Blv. D:13 D:z, 33950 Silifke/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 714 42 42",
+     "tel": "tel:03247144242"
+    },
+    {
+     "yazi": "0324 714 42 06",
+     "tel": "tel:03247144206"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.3740844,
+    "boylam": 33.9277855
+   }
+  },
+  {
+   "no": 176,
+   "ad": "SİLİFKE - SİLİFKE ALT ŞUBE",
+   "il": "SİLİFKE",
+   "adres": "Mukaddem, İnönü Blv. D:13 D:z, 33950 Silifke/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 714 15 00",
+     "tel": "tel:03247141500"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.3740946,
+    "boylam": 33.9277855
+   }
+  },
+  {
+   "no": 177,
+   "ad": "SUSANOĞLU - SUSANOĞLU",
+   "il": "SUSANOĞLU",
+   "adres": "Atakent, Bakanlıklar Cd., 33990 Silifke/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 722 48 28",
+     "tel": "tel:03247224828"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.4005563,
+    "boylam": 34.0594323
+   }
+  },
+  {
+   "no": 178,
+   "ad": "TARSUS - TARSUS",
+   "il": "TARSUS",
+   "adres": "Beydeğirmeni, Ankara Blv., 33470 Tarsus/Mersin",
+   "telefonlar": [
+    {
+     "yazi": "0 324 616 39 37",
+     "tel": "tel:03246163937"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.9091943,
+    "boylam": 34.8578432
+   }
+  },
+  {
+   "no": 179,
+   "ad": "TAŞKENT - TAŞKENT",
+   "il": "TAŞKENT",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 332 497 13 13",
+     "tel": "tel:03324971313"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 36.9256323,
+    "boylam": 32.491073
+   }
+  },
+  {
+   "no": 180,
+   "ad": "TURGUTLU - TURGUTLU",
+   "il": "TURGUTLU",
+   "adres": "Avşar, İzmir Uşak Yolu No:3550, 45400 Turgutlu/Manisa",
+   "telefonlar": [
+    {
+     "yazi": "0 236 314 41 42",
+     "tel": "tel:02363144142"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.4949857,
+    "boylam": 27.7359532
+   }
+  },
+  {
+   "no": 181,
+   "ad": "UŞAK - UŞAK",
+   "il": "UŞAK",
+   "adres": "Belediye Otogarı, 64200 Merkez/Uşak Merkez/Uşak",
+   "telefonlar": [
+    {
+     "yazi": "0 276 227 30 20",
+     "tel": "tel:02762273020"
+    }
+   ],
+   "eposta": [],
+   "harita": {
+    "enlem": 38.6740966,
+    "boylam": 29.3899107
+   }
+  },
+  {
+   "no": 182,
+   "ad": "YERKÖY - YERKÖY",
+   "il": "YERKÖY",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 354 516 66 67",
+     "tel": "tel:03545166667"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 183,
+   "ad": "YOZGAT - YOZGAT",
+   "il": "YOZGAT",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 354 217 83 23",
+     "tel": "tel:03542178323"
+    },
+    {
+     "yazi": "0 541 358 14 05",
+     "tel": "tel:05413581405"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  },
+  {
+   "no": 257,
+   "ad": "Zonguldak - Zonguldak",
+   "il": "Zonguldak",
+   "adres": null,
+   "telefonlar": [
+    {
+     "yazi": "0 372 257 7171",
+     "tel": "tel:03722577171"
+    },
+    {
+     "yazi": "0 372 251 3652",
+     "tel": "tel:03722513652"
+    }
+   ],
+   "eposta": [],
+   "harita": null
+  }
+ ]
+}

@@ -108,6 +108,8 @@ const MENU = [
   { ad: 'Biletim', url: BIL('sorgula.html') },
   { ad: 'Otobüsüm nerede', url: BIL('takip.html') },
   { ad: 'Oteller', ana: '#s07-oteller' },
+  // dar: masaüstü satırında yalnız kendi sayfasında görünür (ana sayfa bandındaki bayrak/menü yerleşimi değişmesin); her genişlikte mobil menüde ve alt bilgide var.
+  { ad: 'Seyahat Bilgileri', url: new URL('../seyahat/', import.meta.url).href, s: 'seyahat', dar: true },
   { ad: 'İletişim', ana: '#09-alt' },
 ];
 const MOBIL_EK = [
@@ -181,7 +183,7 @@ function bayrakYerles(ust, rozet) {
 function ustHtml(anaSayfa, aktif) {
   const bag = (m) => (m.url || m.ana);
   const cur = (m) => (m.s && m.s === aktif ? ' aria-current="page"' : '');
-  const menu = MENU.map((m) => (m ? `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>` : '<span class="ayrac" aria-hidden="true"></span>')).join('');
+  const menu = MENU.filter((m) => !(m && m.dar && m.s !== aktif)).map((m) => (m ? `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>` : '<span class="ayrac" aria-hidden="true"></span>')).join('');
   const mobil = [...MENU.filter(Boolean), ...MOBIL_EK].map((m) => `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>`).join('');
   return `
   <a class="logo" href="${anaSayfa ? '#yolculuk' : '#02-acilis'}" aria-label="Özkaymak ana sayfa"><img src="${adres('img/ozkaymak_logo.png')}" alt="Özkaymak" width="135" height="27"></a>
@@ -225,6 +227,7 @@ function altHtml(anaSayfa) {
         <li><a href="#08-deneyim">Kabin ve koltuk</a></li>
         <li><a href="#s07-oteller">Oteller</a></li>
         <li><a href="${BIL('sorgula.html')}">Biletim</a></li>
+        <li><a href="${new URL('../seyahat/', import.meta.url).href}">Seyahat Bilgileri</a></li>
       </ul>
     </div>
     <div>

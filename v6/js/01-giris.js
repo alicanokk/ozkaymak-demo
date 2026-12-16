@@ -21,7 +21,7 @@ function zamanla(an) {
 // tourismo: v6/model/tourismo-dis.glb (satın alınan Mercedes Tourismo, küçültülmüş dış). Yüklenemezse sessizce eski dis.glb.
 const ARAC = YENI_ARAC ? 'tourismo' : 'eski';
 const MODEL_ESKI = new URL('../../premium/model/dis.glb', import.meta.url).href;
-const MODEL_YENI = new URL('../model/tourismo-dis.glb?v=20261215z', import.meta.url).href;   // index.html ön yüklemesiyle aynı adres
+const MODEL_YENI = new URL('../model/tourismo-dis.glb?v=20261216mo', import.meta.url).href;   // index.html ön yüklemesiyle aynı adres
 const ESKI_BOY = 12.69;   // eski dis.glb sınır kutusu boyu (m): yeni model aynı kadraj için bu boya ölçeklenir
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const yumusak = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -55,7 +55,8 @@ function basla() {
   const stil = (k, v) => kok.style.setProperty(k, v);
   function perde(t) {
     const c = kolay((t - SURE.p0) / (SURE.son - SURE.p0)) * 58;
-    if (c <= 0) { kok.style.webkitMaskImage = kok.style.maskImage = 'none'; return; }
+    // Perde açılmadan da tam opak bir maske dursun (görünüş aynı): maskenin ilk kurulumu perde anında 150–175 ms'lik kare takılması yapıyordu.
+    if (c <= 0) { kok.style.webkitMaskImage = kok.style.maskImage = 'linear-gradient(90deg,#000 0,#000 100%)'; return; }
     const f = 7 * Math.min(1, c / 7);
     const g = `linear-gradient(90deg,#000 0,#000 ${50 - c - f}%,transparent ${50 - c}%,transparent ${50 + c}%,#000 ${50 + c + f}%,#000 100%)`;
     kok.style.webkitMaskImage = kok.style.maskImage = g;
@@ -200,7 +201,7 @@ async function yukle3d({ telefon }) {
   const getir = async (adres) => {
     const inme = fetch(adres).then((r) => { if (!r.ok) throw new Error('model ' + r.status); return r.arrayBuffer(); });
     const veri = await Promise.race([inme, new Promise((ok) => setTimeout(() => ok(null), Math.max(0, tavan - Date.now())))]);
-    if (!veri) return null;   // süre doldu: 2D yedek (eski davranış)
+    if (!veri || ts !== Infinity) return null;   // süre doldu ya da 2D yedek çoktan başladı: ayrıştırma animasyonu takmasın
     return new Promise((ok, hata) => yukleyici.parse(veri, adres.slice(0, adres.lastIndexOf('/') + 1), ok, hata));
   };
   let g = null, yeni = ARAC === 'tourismo';
@@ -361,7 +362,7 @@ async function yukle3d({ telefon }) {
   // dokularını ve geometrisini ancak araç kadraja girerken hazırlıyordu; geçişin başında 0,2–1,3 sn'lik kare takılması buydu
   // (ölçüm: site-hazirlik/anasayfa/akicilik/OKU.md). Gölgelendiriciler paralel derlenir (ana iş parçacığı kilitlenmez),
   // sonra araç kadraj ortasındayken bir kare görünmez tuvale çizilir (doku + geometri yüklemesi). Görünen ilk kare değişmez.
-  if (yeni) try {   // eski araçta davranış main ile aynı kalsın
+  if (yeni && ts === Infinity) try {   // eski araçta davranış main ile aynı kalsın; 2D yedek başladıysa ısıtma yapılmaz (sahne zaten atılacak)
     await renderer.compileAsync(sahne, cam);
     sahne.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if (m.map) renderer.initTexture(m.map); }); });
     api.yerlestir(0.5, 0); renderer.render(sahne, cam); api.yerlestir(0, 0);
