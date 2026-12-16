@@ -55,7 +55,8 @@ function basla() {
   const stil = (k, v) => kok.style.setProperty(k, v);
   function perde(t) {
     const c = kolay((t - SURE.p0) / (SURE.son - SURE.p0)) * 58;
-    if (c <= 0) { kok.style.webkitMaskImage = kok.style.maskImage = 'none'; return; }
+    // Perde açılmadan da tam opak bir maske dursun (görünüş aynı): maskenin ilk kurulumu perde anında 150–175 ms'lik kare takılması yapıyordu.
+    if (c <= 0) { kok.style.webkitMaskImage = kok.style.maskImage = 'linear-gradient(90deg,#000 0,#000 100%)'; return; }
     const f = 7 * Math.min(1, c / 7);
     const g = `linear-gradient(90deg,#000 0,#000 ${50 - c - f}%,transparent ${50 - c}%,transparent ${50 + c}%,#000 ${50 + c + f}%,#000 100%)`;
     kok.style.webkitMaskImage = kok.style.maskImage = g;
