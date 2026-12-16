@@ -101,3 +101,6 @@ html[data-tema="acik"] .sy-il select option { background: #fff; color: #0d1226; 
   .sy-sube { padding: 16px; }
   .sy-metin p { padding: 16px; }
 }
+
+/* Servis tablosu: kaynaktaki birleşik grup başlıkları (colspan) kapsadıkları sütunların tam üstünde */
+.sy-tablo thead .sy-grup-bas { white-space: nowrap; font-size: 11.5px; letter-spacing: .08em; padding: 12px; border-left: 1px solid var(--sy-kart-cizgi); border-right: 1px solid var(--sy-kart-cizgi); box-shadow: inset 0 -2px 0 var(--v6-kirmizi); }

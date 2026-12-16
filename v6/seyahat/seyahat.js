@@ -9,7 +9,7 @@ const ANA = new URL('../index.html', import.meta.url).href;
 $$('header.ust a[href^="#"], #mobil-menu a[href^="#"], footer.alt a[href^="#"]').forEach((a) => { a.href = ANA + a.getAttribute('href'); });
 
 const veri = (ad) => fetch(new URL(ad, import.meta.url)).then((r) => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.json(); });
-const bilgiSoz = veri('bilgiler.json?v=20261216sy');
+const bilgiSoz = veri('bilgiler.json?v=20261216sy2');
 let subeSoz = null;
 
 // ---------- Sekmeler (adres çubuğundaki #servislerimiz | #subelerimiz | #yolcu-haklari) ----------
@@ -35,7 +35,9 @@ bilgiSoz.then((B) => {
     const v = B.servisler[i];
     $('#sy-servis-ust').textContent = v.ust_metin;
     const bas = v.satirlar.slice(0, v.baslik_satir), gov = v.satirlar.slice(v.baslik_satir);
-    const satir = (r, ust) => '<tr>' + r.map((c, k) => (ust ? `<th scope="col">${esc(c)}</th>` : k === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('') + '</tr>';
+    // Hücreler kaynak tablodaki yapıyla: {m: metin, cs: colspan, rs: rowspan}
+    const ek = (c) => (c.cs > 1 ? ` colspan="${c.cs}"` : '') + (c.rs > 1 ? ` rowspan="${c.rs}"` : '');
+    const satir = (r, ust) => '<tr>' + r.map((c, k) => (ust ? `<th scope="${c.cs > 1 ? 'colgroup' : 'col'}"${ek(c)}${c.cs > 1 ? ' class="sy-grup-bas"' : ''}>${esc(c.m)}</th>` : k === 0 ? `<th scope="row"${ek(c)}>${esc(c.m)}</th>` : `<td${ek(c)}>${esc(c.m)}</td>`)).join('') + '</tr>';
     $('#sy-tablo-kap').innerHTML = `<table class="sy-tablo" data-servis="${esc(v.ad)}"><thead>${bas.map((r) => satir(r, true)).join('')}</thead><tbody>${gov.map((r) => satir(r, false)).join('')}</tbody></table>`;
     $('#sy-servis-not').innerHTML = v.notlar.map((n) => `<li>${telBagla(n)}</li>`).join('');
     $$('button', sehir).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
@@ -66,7 +68,7 @@ function kart(s) {
 
 function subeKur() {
   if (subeSoz) return;
-  subeSoz = veri('subeler.json?v=20261216sy').then((V) => {
+  subeSoz = veri('subeler.json?v=20261216sy2').then((V) => {
     $('#sy-h-sube').textContent = V.baslik;
     $('#sy-sube-aciklama').textContent = V.aciklama;
     const S = V.subeler.map((s) => ({ ...s, _k: katla([s.ad, s.il, s.adres, ...s.telefonlar.map((t) => t.yazi + ' ' + t.yazi.replace(/\D/g, '')), ...s.eposta].join(' ')), _il: ilAnahtar(s.il) }));
