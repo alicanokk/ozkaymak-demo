@@ -755,7 +755,12 @@ function koltukIc() {
   var DIS_MODEL = '../model/tourismo-dis.glb?v=20261215z';     /* v6/js/01-giris.js MODEL_YENI ile aynı adres (önbellek ortak) */
   var MESHOPT = '../../premium/vendor/meshopt_decoder.module.js?v=20261207tema';
   var DIS_BEKLE_SINIR = 15000;     /* ilk basışta en fazla bu kadar beklenir; aşılırsa kod gövdesiyle açılır, model gelince yumuşakça geçer */
-  var DISM = { durum: 0, kok: null, vaat: null, aktif: false, g: { v: 1 }, bekle: false, f: -1, gizli: false };   /* durum: 0 yok, 1 iniyor, 2 hazır, -1 inemedi */
+  var DISM = { durum: 0, kok: null, vaat: null, aktif: false, g: { v: 1 }, bekle: false, f: -1, gizli: false, mats: [] };
+  /* gece planından gündüze geçerken Tourismo da kod gövdesi gibi kararık başlar (gece ışıltısı beyaz gövdeyi patlatmasın) */
+  function disTon(v) {
+    var k = lerp(0.07, 1, v);
+    DISM.mats.forEach(function (m) { m.color.copy(m.userData.c0).multiplyScalar(k); if (m.envMap) m.envMapIntensity = DIS_TON.env * k; });
+  }   /* durum: 0 yok, 1 iniyor, 2 hazır, -1 inemedi */
   var gecisU = { value: 0 };       /* 0 = kod gövdesi, 1 = Tourismo */
   var GECIS_GLSL = '\nuniform float uGf; float gfh(){ return fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); }';
   /* aynı gürültü eşiği: kod gövdesi gfh >= uGf olan pikselde, Tourismo gfh < uGf olan pikselde çizilir */
@@ -810,14 +815,14 @@ function koltukIc() {
       if (m.map) m.map.anisotropy = aniz;
       if (m.name === 'paint00') { m.roughness = 0.3; if ('clearcoat' in m) { m.clearcoat = 1; m.clearcoatRoughness = 0.06; } }
       if (env) { m.envMap = env; m.envMapIntensity = DIS_TON.env; }
-      if (m.color && m.type !== 'MeshBasicMaterial') m.color.multiplyScalar(DIS_TON.boya);
+      if (m.color && m.type !== 'MeshBasicMaterial') { m.color.multiplyScalar(DIS_TON.boya); m.userData.c0 = m.color.clone(); DISM.mats.push(m); }
       kesitYama(m, 'tdis'); gecisYama(m, true);
     });
     var b = new T.Box3().setFromObject(g);
     /* kabinle aynı eksen (ön −z, metre): boyuna orta, kod gövdesinin ortasına; tekerlek altı yola */
     g.position.set(-(b.min.x + b.max.x) / 2, YER - b.min.y, gz((ZF + ZR) / 2) - (b.min.z + b.max.z) / 2);
     var k = new T.Group(); k.name = 'tourismo_dis'; k.visible = false; k.add(g); scene.add(k);
-    DISM.kok = k;
+    DISM.kok = k; disTon(DAY.v);
     return new Promise(function (ok) {
       derle([k], function () {
         if (renderer.initTexture) k.traverse(function (o) { if (o.isMesh && o.material.map) { try { renderer.initTexture(o.material.map); } catch (x) { } } });
@@ -1249,6 +1254,7 @@ function koltukIc() {
     bantK = lerp(0.85, 0.85, v) * (1 - 0.5 * gk); bantO = lerp(1, 0.25, v); bantTonla();
     matOut.color.copy(MATT_N).lerp(MATT_D, v); matRoofOut.color.copy(MATT_N).lerp(MATT_D, v);
     disMats.forEach(function (m) { m.color.copy(m.userData.c0).multiplyScalar(lerp(0.07, 1, v)); });
+    disTon(v);
     yaziMats.forEach(function (m) { m.color.setScalar(lerp(0.12, 1, v)); });
     lambaMats.forEach(function (m) { m.color.copy(m.userData.c0).multiplyScalar(lerp(1, 0.22, v)); });
     matIFE.color.setScalar(lerp(0.1, 1.0, v));
