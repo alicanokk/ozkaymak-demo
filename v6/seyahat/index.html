@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seyahat Bilgileri | Özkaymak</title>
+<meta name="description" content="Özkaymak seyahat bilgileri: servislerimiz, şubelerimiz ve yolcu hakları.">
+<meta name="theme-color" content="#0b1430">
+<meta name="robots" content="noindex, nofollow">
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu'){document.documentElement.setAttribute('data-tema',t);if(t==='acik'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}}}catch(e){}</script>
+<link rel="icon" href="../../premium/img/ozkaymak_favicon.png">
+<link rel="preload" href="../../premium/fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../premium/css/stil.css?v=20261207tema">
+<link rel="stylesheet" href="../../premium/css/sayfalar.css?v=20261207tema">
+<link rel="stylesheet" href="../css/temel.css?v=20261213bf">
+<link rel="stylesheet" href="../css/tema-acik.css?v=20261207tema">
+<link rel="stylesheet" href="seyahat.css?v=20261216sy2">
+</head>
+<body class="v6 ek-sayfa" data-sayfa="seyahat">
+<header class="ust"></header>
+
+<main>
+  <section class="sy-bas" aria-labelledby="sy-h1">
+    <div class="v6-kap">
+      <nav class="sy-kirinti" aria-label="Konum"><a href="../index.html" data-ana>Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">Seyahat Bilgileri</span></nav>
+      <p class="v6-etiket">Özkaymak</p>
+      <h1 id="sy-h1" class="sy-h1">Seyahat Bilgileri</h1>
+      <nav class="sy-sekmeler" aria-label="Seyahat Bilgileri bölümleri">
+        <a href="#servislerimiz" data-sekme="servislerimiz">Servislerimiz</a>
+        <a href="#subelerimiz" data-sekme="subelerimiz">Şubelerimiz</a>
+        <a href="#yolcu-haklari" data-sekme="yolcu-haklari">Yolcu Hakları</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Servislerimiz -->
+  <section class="sy-panel" id="p-servislerimiz" data-panel="servislerimiz" aria-labelledby="sy-h-servis" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="sy-h-servis"></h2>
+      <p class="sy-ust-metin" id="sy-servis-ust"></p>
+      <div class="sy-sehir" role="group" aria-label="Şehir seç" id="sy-sehir"></div>
+      <div class="sy-tablo-kap" tabindex="0" role="region" aria-label="Servis hareket saatleri ve durakları" id="sy-tablo-kap"></div>
+      <ul class="sy-notlar" id="sy-servis-not"></ul>
+    </div>
+  </section>
+
+  <!-- Şubelerimiz -->
+  <section class="sy-panel" id="p-subelerimiz" data-panel="subelerimiz" aria-labelledby="sy-h-sube" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="sy-h-sube"></h2>
+      <p class="sy-ust-metin" id="sy-sube-aciklama"></p>
+      <div class="sy-arac">
+        <label class="sy-ara"><span class="gizli">Şube ara</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sy-ara" type="search" placeholder="İl, şube adı, adres ya da telefon" autocomplete="off" enterkeyhint="search"></label>
+        <label class="sy-il"><span class="gizli">İl seç</span><select id="sy-il"><option value="">Tüm iller</option></select></label>
+      </div>
+      <p class="sy-sayi" id="sy-sayi" aria-live="polite"></p>
+      <div class="sy-liste" id="sy-liste"></div>
+    </div>
+  </section>
+
+  <!-- Yolcu Hakları -->
+  <section class="sy-panel" id="p-yolcu-haklari" data-panel="yolcu-haklari" aria-labelledby="sy-h-yolcu" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="sy-h-yolcu"></h2>
+      <div class="sy-metin" id="sy-yolcu"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+<script type="module" src="seyahat.js?v=20261216sy2"></script>
+</body>
+</html>
