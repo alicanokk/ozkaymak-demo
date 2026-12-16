@@ -270,8 +270,8 @@ html[data-duzen=tourismo] #bakis [data-b=arka] { display: none; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="duzen/duzenler.js?v=20261215dz16"></script>
-<script src="ortak.js?v=20261215dz16"></script>
+<script src="duzen/duzenler.js?v=20261216or1"></script>
+<script src="ortak.js?v=20261216or1"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================
@@ -405,9 +405,9 @@ function koltukIc() {
   renderer.shadowMap.enabled = false;            /* gölge haritası yok: ilk karede derlenecek gölgelendirici sayısı az kalır */
   var NIGHT_CLEAR = new T.Color(0x070a12), DAY_CLEAR = new T.Color(0xbcd2ee), tmpC = new T.Color();
   renderer.setClearColor(NIGHT_CLEAR, 1);
-  /* ?ortam=a|b: sade stüdyo ortamı (bozkır, tepeler, güneş diski yok; otobüs altında yumuşak ışık havuzu + temas gölgesi).
-     a = açık nötr, b = koyu nötr. Parametresiz: bugünkü bozkır (değişmedi). */
-  var ORTAM = { a: { ust: '#e7e9ed', ufuk: '#d8dbe0', yakin: '#cdd0d5', havuz: '#e3e5e9' }, b: { ust: '#0e1219', ufuk: '#1b2029', yakin: '#161a22', havuz: '#2b313c' } }[qs('ortam')] || null;
+  /* Ortam: koyu nötr stüdyo (bozkır, tepeler, güneş diski yok; ufukta yumuşak açık geçiş, otobüs altında ışık havuzu + temas gölgesi).
+     2026-12-16 Alican seçti (B). Eski bozkır manzarası geri dönüş için: ?ortam=eski */
+  var ORTAM = qs('ortam') === 'eski' ? null : { ust: '#0e1219', ufuk: '#1b2029', parilti: '#272d38', yakin: '#161a22', havuz: '#2b313c' };
   function glc(h) { var c = new T.Color(h); return 'vec3(' + c.r.toFixed(4) + ',' + c.g.toFixed(4) + ',' + c.b.toFixed(4) + ')'; }
   if (ORTAM) DAY_CLEAR = new T.Color(ORTAM.ufuk);
 
@@ -447,6 +447,7 @@ function koltukIc() {
     '  float h = normalize(vD).y;',
     '  vec3 c = mix(' + glc(ORTAM.ufuk) + ', ' + glc(ORTAM.ust) + ', smoothstep(0.0, 0.55, h));',
     '  c = mix(c, ' + glc(ORTAM.ufuk) + ', 1.0 - smoothstep(-0.2, 0.0, h));',
+    '  c = mix(c, ' + glc(ORTAM.parilti) + ', exp(-abs(h) * 9.0));',     /* ufukta yumuşak açık geçiş: keskin çizgi yok */
     '  c *= mix(vec3(1.0), vec3(0.06,0.075,0.15), uNight);',
     '  c = mix(c, pow(c, vec3(2.2)), uLin); gl_FragColor = vec4(mix(uClearC, c, uMix), 1.0);',
     '}'
@@ -498,6 +499,7 @@ function koltukIc() {
     '  float r = length((vW.xz - vec2(0.0, ' + gz((ZF + ZR) / 2).toFixed(2) + ')) * vec2(1.0, 0.55));',
     '  vec3 c = mix(' + glc(ORTAM.yakin) + ', ' + glc(ORTAM.ufuk) + ', smoothstep(8.0, 220.0, r));',
     '  c = mix(c, ' + glc(ORTAM.havuz) + ', 1.0 - smoothstep(2.5, 13.0, r));',
+    '  c = mix(c, ' + glc(ORTAM.parilti) + ', smoothstep(120.0, 2500.0, length(vW.xz - uCam.xz)));',     /* uzak zemin ufuk tonuna erir */
     '  c *= mix(vec3(1.0), vec3(0.06,0.075,0.15), uNight);',
     '  c = mix(c, pow(c, vec3(2.2)), uLin);',
     '  gl_FragColor = vec4(c, uAlpha);',
