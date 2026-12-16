@@ -201,7 +201,7 @@ async function yukle3d({ telefon }) {
   const getir = async (adres) => {
     const inme = fetch(adres).then((r) => { if (!r.ok) throw new Error('model ' + r.status); return r.arrayBuffer(); });
     const veri = await Promise.race([inme, new Promise((ok) => setTimeout(() => ok(null), Math.max(0, tavan - Date.now())))]);
-    if (!veri) return null;   // süre doldu: 2D yedek (eski davranış)
+    if (!veri || ts !== Infinity) return null;   // süre doldu ya da 2D yedek çoktan başladı: ayrıştırma animasyonu takmasın
     return new Promise((ok, hata) => yukleyici.parse(veri, adres.slice(0, adres.lastIndexOf('/') + 1), ok, hata));
   };
   let g = null, yeni = ARAC === 'tourismo';
@@ -362,7 +362,7 @@ async function yukle3d({ telefon }) {
   // dokularını ve geometrisini ancak araç kadraja girerken hazırlıyordu; geçişin başında 0,2–1,3 sn'lik kare takılması buydu
   // (ölçüm: site-hazirlik/anasayfa/akicilik/OKU.md). Gölgelendiriciler paralel derlenir (ana iş parçacığı kilitlenmez),
   // sonra araç kadraj ortasındayken bir kare görünmez tuvale çizilir (doku + geometri yüklemesi). Görünen ilk kare değişmez.
-  if (yeni) try {   // eski araçta davranış main ile aynı kalsın
+  if (yeni && ts === Infinity) try {   // eski araçta davranış main ile aynı kalsın; 2D yedek başladıysa ısıtma yapılmaz (sahne zaten atılacak)
     await renderer.compileAsync(sahne, cam);
     sahne.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if (m.map) renderer.initTexture(m.map); }); });
     api.yerlestir(0.5, 0); renderer.render(sahne, cam); api.yerlestir(0, 0);
