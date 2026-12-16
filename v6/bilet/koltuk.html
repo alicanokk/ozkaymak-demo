@@ -405,6 +405,11 @@ function koltukIc() {
   renderer.shadowMap.enabled = false;            /* gölge haritası yok: ilk karede derlenecek gölgelendirici sayısı az kalır */
   var NIGHT_CLEAR = new T.Color(0x070a12), DAY_CLEAR = new T.Color(0xbcd2ee), tmpC = new T.Color();
   renderer.setClearColor(NIGHT_CLEAR, 1);
+  /* ?ortam=a|b: sade stüdyo ortamı (bozkır, tepeler, güneş diski yok; otobüs altında yumuşak ışık havuzu + temas gölgesi).
+     a = açık nötr, b = koyu nötr. Parametresiz: bugünkü bozkır (değişmedi). */
+  var ORTAM = { a: { ust: '#e7e9ed', ufuk: '#d8dbe0', yakin: '#cdd0d5', havuz: '#e3e5e9' }, b: { ust: '#0e1219', ufuk: '#1b2029', yakin: '#161a22', havuz: '#2b313c' } }[qs('ortam')] || null;
+  function glc(h) { var c = new T.Color(h); return 'vec3(' + c.r.toFixed(4) + ',' + c.g.toFixed(4) + ',' + c.b.toFixed(4) + ')'; }
+  if (ORTAM) DAY_CLEAR = new T.Color(ORTAM.ufuk);
 
   var scene = new T.Scene();
   var cam = new T.PerspectiveCamera(35, 1, 0.3, 6000);
@@ -436,6 +441,16 @@ function koltukIc() {
       '}'
     ].join('\n')
   });
+  if (ORTAM) skyMat.fragmentShader = [
+    'uniform vec3 uSun; uniform vec3 uClearC; uniform float uBoost, uMix, uLin, uNight; varying vec3 vD;',
+    'void main(){',
+    '  float h = normalize(vD).y;',
+    '  vec3 c = mix(' + glc(ORTAM.ufuk) + ', ' + glc(ORTAM.ust) + ', smoothstep(0.0, 0.55, h));',
+    '  c = mix(c, ' + glc(ORTAM.ufuk) + ', 1.0 - smoothstep(-0.2, 0.0, h));',
+    '  c *= mix(vec3(1.0), vec3(0.06,0.075,0.15), uNight);',
+    '  c = mix(c, pow(c, vec3(2.2)), uLin); gl_FragColor = vec4(mix(uClearC, c, uMix), 1.0);',
+    '}'
+  ].join('\n');
   var sky = new T.Mesh(new T.SphereGeometry(3000, 32, 16), skyMat);
   sky.renderOrder = -10; sky.frustumCulled = false;
   scene.add(sky); sky.visible = false;
@@ -477,6 +492,17 @@ function koltukIc() {
       '}'
     ].join('\n')
   });
+  if (ORTAM) yerMat.fragmentShader = [
+    'uniform float uTime, uLin, uNight, uAlpha; uniform vec3 uCam; varying vec3 vW;',
+    'void main(){',
+    '  float r = length((vW.xz - vec2(0.0, ' + gz((ZF + ZR) / 2).toFixed(2) + ')) * vec2(1.0, 0.55));',
+    '  vec3 c = mix(' + glc(ORTAM.yakin) + ', ' + glc(ORTAM.ufuk) + ', smoothstep(8.0, 220.0, r));',
+    '  c = mix(c, ' + glc(ORTAM.havuz) + ', 1.0 - smoothstep(2.5, 13.0, r));',
+    '  c *= mix(vec3(1.0), vec3(0.06,0.075,0.15), uNight);',
+    '  c = mix(c, pow(c, vec3(2.2)), uLin);',
+    '  gl_FragColor = vec4(c, uAlpha);',
+    '}'
+  ].join('\n');
   var yerG = new T.PlaneGeometry(9000, 9000, 1, 1); yerG.rotateX(-Math.PI / 2);
   var yer = new T.Mesh(yerG, yerMat); yer.position.y = YER; yer.frustumCulled = false; yer.renderOrder = -6; yer.visible = false; scene.add(yer);
   var tepeMat = new T.ShaderMaterial({
@@ -1102,7 +1128,7 @@ function koltukIc() {
     ledGuncelle(gk);
     skyMat.uniforms.uMix.value = v; skyMat.uniforms.uNight.value = gk; skyMat.uniforms.uClearC.value.copy(tmpC); sky.visible = v > 0.003;
     yerMat.uniforms.uAlpha.value = v; yerMat.uniforms.uNight.value = gk; yer.visible = v > 0.003; yerMat.depthWrite = v > 0.99;
-    tepeMat.uniforms.uAlpha.value = v; tepeMat.uniforms.uNight.value = gk; tepe.visible = v > 0.003;
+    tepeMat.uniforms.uAlpha.value = v; tepeMat.uniforms.uNight.value = gk; tepe.visible = !ORTAM && v > 0.003;
     direkMat.opacity = v; direkMat.color.copy(lin('#5d5a54')).multiplyScalar(1 - 0.85 * gk);
     golgeMat.opacity = v * (1 - gk); yerGolge.visible = v > 0.003;
     susuGuncelle(); lambaGuncelle();
