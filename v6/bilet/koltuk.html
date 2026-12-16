@@ -754,7 +754,7 @@ function koltukIc() {
      inemezse (404, çevrimdışı) kod gövdesi yedek kalır. Geçiş: çatı opaklığıyla birlikte piksel piksel (titreşimsiz) karışım,
      iki gövde aynı pikselde hiç üst üste çizilmez. Paketsiz (main) ve meshopt paketli dosya ikisi de açılır.
      ===================================================================== */
-  var DIS_MODEL = '../model/tourismo-dis.glb?v=20261215z';     /* v6/js/01-giris.js MODEL_YENI ile aynı adres (önbellek ortak) */
+  var DIS_MODEL = '../model/tourismo-dis.glb?v=20261216mo';     /* açılışın (origin/acilis-yavas-ag, birlikte yayına girer) MODEL_YENI adresiyle aynı: önbellek ortak. Paketsiz dosya da bu adresle açılır */
   var MESHOPT = '../../premium/vendor/meshopt_decoder.module.js?v=20261207tema';
   var DIS_BEKLE_SINIR = 15000;     /* ilk basışta en fazla bu kadar beklenir; aşılırsa kod gövdesiyle açılır, model gelince yumuşakça geçer */
   var DISM = { durum: 0, kok: null, vaat: null, aktif: false, g: { v: 1 }, bekle: false, f: -1, gizli: false, mats: [] };
@@ -785,7 +785,8 @@ function koltukIc() {
     var es = new T.Scene();
     es.add(new T.Mesh(new T.SphereGeometry(50, 32, 16), new T.ShaderMaterial({
       side: T.BackSide, depthWrite: false,
-      vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      /* açılışta otobüs −90° döndürülmüş (ön +x); burada ön −z: gökyüzü (güneş lekesi) otobüse göre aynı yöne gelsin diye döndürülür */
+      vertexShader: 'varying vec3 p; void main(){ float a = ' + glf(DIS_TON.envDon) + '; p = normalize(vec3(cos(a)*position.x + sin(a)*position.z, position.y, -sin(a)*position.x + cos(a)*position.z)); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       fragmentShader: ['varying vec3 p; void main(){',
         '  float h = p.y;',
         '  vec3 ust = vec3(.06,.10,.26), orta = vec3(.55,.42,.55), ufuk = vec3(1.4,.72,.38), alt = vec3(.05,.06,.10);',
@@ -799,9 +800,42 @@ function koltukIc() {
     pm.dispose();
     return rt.texture;
   }
-  /* ton: koltuk sahnesinin ışıkları (r128, eski birimler) ve gündüzdeki doğrusal son işlem açılışınkinden parlak; yan panel, jant ve cam
-     açılış karesine (acilis_d_02.9: panel ≈ 192, jant ≈ 150, cam 27) göre ölçülerek: boya ×0,8 (panel ≈ 198), yansıma açılıştaki 0,7 */
-  var DIS_TON = { boya: 0.8, env: 0.7 };
+  /* Açılışın (v6/js/01-giris.js) ışık kurulumu birebir, yalnız dış görünümde (karışım oranı f ile; f = 0 iken plan/kabin ışığı hiç değişmez):
+     yarıküre 0x8fa6ff / 0x30243a 0,5; anahtar 0xffb878 1,5 (−16, 6, 18); dolgu 0x7088e0 0,9 (16, 5, 20); ortam yansıması 0,7; ACES, pozlama 0,95.
+     Açılış güncel three (fiziksel birimler, renkler sRGB): r128'in eski biriminde şiddet / π, renk doğrusala çevrilir. Açılışta otobüs −90°
+     döndürülmüş (ön +x): ışık konumları otobüse göre aynı yöne çevrilir (y ekseninde +90°: (x, z) → (z, −x)). */
+  var DIS_TON = { boya: 1.0, env: 0.7, envDon: -Math.PI / 2, pozlama: 0.95 };
+  var ACILIS_ISIK = { hemi: lin('#8fa6ff'), hemiG: lin('#30243a'), hemiI: 0.5 / Math.PI,
+    anahtar: lin('#ffb878'), anahtarI: 1.5 / Math.PI, anahtarP: new T.Vector3(18, 6, 16),
+    dolgu: lin('#7088e0'), dolguI: 0.9 / Math.PI, dolguP: new T.Vector3(20, 5, -16) };
+  var ISIK0 = null, isikTmp = new T.Vector3();
+  function disIsik() {      /* gunduz() taban değerleri ISIK0'a yazar; burada f kadar açılışın ışığına karıştırılır */
+    if (!ISIK0) return;
+    var f = Math.max(0, DISM.f);
+    hemi.color.copy(ISIK0.hc).lerp(ACILIS_ISIK.hemi, f); hemi.groundColor.copy(ISIK0.hg).lerp(ACILIS_ISIK.hemiG, f); hemi.intensity = lerp(ISIK0.hi, ACILIS_ISIK.hemiI, f);
+    sun.color.copy(ISIK0.sc).lerp(ACILIS_ISIK.anahtar, f); sun.intensity = lerp(ISIK0.si, ACILIS_ISIK.anahtarI, f);
+    sun.position.copy(ISIK0.sp).lerp(isikTmp.copy(ACILIS_ISIK.anahtarP).normalize().multiplyScalar(90), f);
+    moon.color.copy(ISIK0.mc).lerp(ACILIS_ISIK.dolgu, f); moon.intensity = lerp(ISIK0.mi, ACILIS_ISIK.dolguI, f);
+    moon.position.copy(ISIK0.mp).lerp(ACILIS_ISIK.dolguP, f);
+    acesU.value = postAcik ? f : 0;
+    if (finishPass) finishPass.uniforms.uVig.value = lerp(lerp(0.5, 0.22, DAY.v), 0, f);     /* açılışta vinyet yok: yakın karede gövde kenarı kararmasın */
+  }
+  /* ACES yalnız Tourismo malzemelerinde (son işlem gündüzde doğrusal; ortam/zemin aynı kalır). Son işlem yoksa renderer zaten ACES yapar. */
+  var acesU = { value: 0 }, pozU = { value: DIS_TON.pozlama };
+  var ACES_GLSL = '\nuniform float uDAces, uDPoz; vec3 dRrt(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }\n' +
+    'vec3 dAces(vec3 c){ const mat3 I = mat3(vec3(0.59719,0.07600,0.02840), vec3(0.35458,0.90834,0.13383), vec3(0.04823,0.01566,0.83777));' +
+    ' const mat3 O = mat3(vec3(1.60475,-0.10208,-0.00327), vec3(-0.53108,1.10813,-0.07276), vec3(-0.07367,-0.00605,1.07602));' +
+    ' c *= uDPoz / 0.6; c = I * c; c = dRrt(c); c = O * c; return clamp(c, 0.0, 1.0); }';
+  function acesYama(m) {
+    var ob = m.onBeforeCompile, k0 = m.customProgramCacheKey.call(m);
+    m.customProgramCacheKey = function () { return k0 + '|aT'; };
+    m.onBeforeCompile = function (sh, r) {
+      ob.call(m, sh, r); sh.uniforms.uDAces = acesU; sh.uniforms.uDPoz = pozU;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + ACES_GLSL)
+        .replace('#include <tonemapping_fragment>', '#include <tonemapping_fragment>\n  gl_FragColor.rgb = mix(gl_FragColor.rgb, dAces(gl_FragColor.rgb), uDAces);');
+    };
+    m.needsUpdate = true;
+  }
   function disKur(gltf) {
     var g = gltf.scene, env = null, aniz = Math.min(8, renderer.capabilities.getMaxAnisotropy()), gor = {};
     try { env = disOrtamHaritasi(); } catch (x) { }
@@ -818,7 +852,7 @@ function koltukIc() {
       if (m.name === 'paint00') { m.roughness = 0.3; if ('clearcoat' in m) { m.clearcoat = 1; m.clearcoatRoughness = 0.06; } }
       if (env) { m.envMap = env; m.envMapIntensity = DIS_TON.env; }
       if (m.color && m.type !== 'MeshBasicMaterial') { m.color.multiplyScalar(DIS_TON.boya); m.userData.c0 = m.color.clone(); DISM.mats.push(m); }
-      kesitYama(m, 'tdis'); gecisYama(m, true);
+      kesitYama(m, 'tdis'); gecisYama(m, true); acesYama(m);
     });
     var b = new T.Box3().setFromObject(g);
     /* kabinle aynı eksen (ön −z, metre): boyuna orta, kod gövdesinin ortasına; tekerlek altı yola */
@@ -866,7 +900,7 @@ function koltukIc() {
   function disGecisKare() {
     var f = (DISM.aktif && DISM.durum === 2 && DISM.kok) ? roofMats[0].opacity * DISM.g.v : 0;
     if (f !== DISM.f) {
-      DISM.f = f; gecisU.value = f;
+      DISM.f = f; gecisU.value = f; disIsik();
       if (DISM.kok) DISM.kok.visible = f > 0.001;
     }
     var tam = f >= 0.999;
@@ -1248,6 +1282,9 @@ function koltukIc() {
     hemi.intensity = lerp(0.55, 0.62, v) * (1 - 0.82 * gk) + 0.03 * gk;
     sun.color.copy(cNight.sun).lerp(cDay.sun, v); sun.intensity = lerp(1.35, 2.1, v) * (1 - 0.95 * gk);
     moon.intensity = lerp(0.75, 0.0, v) + 0.07 * gk;
+    ISIK0 = ISIK0 || { hc: new T.Color(), hg: new T.Color(), sc: new T.Color(), mc: new T.Color(), sp: sun.position.clone(), mp: moon.position.clone() };
+    ISIK0.hc.copy(hemi.color); ISIK0.hg.copy(hemi.groundColor); ISIK0.hi = hemi.intensity; ISIK0.sc.copy(sun.color); ISIK0.si = sun.intensity; ISIK0.mc.copy(moon.color); ISIK0.mi = moon.intensity;
+    if (DISM.f > 0) disIsik();
     /* iç mekân (pişmiş doku): planda loş, içeride gerçek renk; gece ışığında lacivert ve loş */
     var ik = lerp(0.42, 1.0, v) * (1 - 0.7 * gk); tintC.setRGB(1 - 0.42 * gk, 1 - 0.3 * gk, 1.0);
     icMats.forEach(function (m) { m.color.copy(m.userData.c0).multiplyScalar(ik).multiply(tintC); });
@@ -1269,6 +1306,7 @@ function koltukIc() {
     susuGuncelle(); lambaGuncelle();
     if (bloomPass) { bloomPass.strength = lerp(0.62, 0.06, v) + 0.25 * gk; bloomPass.threshold = lerp(0.3, 0.92, v) - 0.3 * gk; }
     if (finishPass) { finishPass.uniforms.uVig.value = lerp(0.5, 0.22, v); finishPass.uniforms.uExp.value = lerp(1.05, 1.0, v) * (1 + 0.2 * gk); finishPass.uniforms.uTon.value = 1 - v; }
+    if (DISM.f > 0) disIsik();     /* vinyet dış görünümde açılıştaki gibi yok (yukarıdaki satır her gunduz çağrısında yeniden yazar) */
   }
 
   /* ---------- Son işlem: HDR -> hareket bulanıklığı -> ton eşleme + sRGB ----------
