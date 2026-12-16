@@ -700,7 +700,7 @@
    "telefonlar": [
     {
      "yazi": "0 312 309 05 15 - ( Dahili):75403",
-     "tel": "tel:0312309051575403"
+     "tel": null
     }
    ],
    "eposta": [],
@@ -3020,7 +3020,7 @@
    "telefonlar": [
     {
      "yazi": "3325826555",
-     "tel": "tel:3325826555"
+     "tel": null
     }
    ],
    "eposta": [],
