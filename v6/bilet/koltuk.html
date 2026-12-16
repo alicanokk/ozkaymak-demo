@@ -57,6 +57,8 @@ body.koltuk-sayfa { position: fixed; inset: 0; width: 100%; overscroll-behavior:
 .et { position: absolute; left: 0; top: 0; will-change: transform; white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
 .et-bolum { color: rgba(242, 244, 248, .8); font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; padding: 4px 10px 4px 12px; border-radius: 999px; background: rgba(7, 9, 16, .74); border: 1px solid rgba(242, 244, 248, .14); }
 .et-sira { color: rgba(242, 244, 248, .8); font-size: 10.5px; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 6px; background: rgba(7, 9, 16, .66); }
+/* 2026-12-17: koltuklarda numara etiketi var; sıra numarası koltuk numarasıyla karışmasın diye soluk ve çerçevesiz (maket A'daki gibi) */
+.et-sira { color: rgba(242, 244, 248, .42); font-weight: 600; background: none; padding: 0 4px; }
 .et-yer { color: rgba(242, 244, 248, .5); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
 .et-yolcu { width: 26px; height: 26px; margin: -44px 0 0 -13px; border-radius: 50%; background: var(--k-krem); color: #0a0d16; display: grid; place-items: center; font-size: 13px; box-shadow: 0 0 18px rgba(238, 241, 247, .55); }
 .et-yolcu::after { content: ''; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--k-krem); border-bottom: 0; }
@@ -1791,12 +1793,13 @@ function koltukIc() {
     }
     var host = $('etiketler');
     var eskiler = host.querySelectorAll('.et-yolcu'); for (i = 0; i < eskiler.length; i++) host.removeChild(eskiler[i]);
-    glowKonum = nos.map(function (no) {
+    /* tek yolcuda balon yok: koltuğun numara etiketi zaten kırmızı (NK); çok yolcuda balon yolcu sırasını gösterir, etiketin üstünde */
+    glowKonum = (nPax === 1 ? [] : nos).map(function (no) {
       var s = K.bul(no), el = document.createElement('div');
       el.className = 'et et-yolcu' + (nPax === 1 ? ' tek' : '');
       el.textContent = nPax === 1 ? s.no : (S.secim[no] + 1);
       host.appendChild(el);
-      return { el: el, pos: new T.Vector3(s.x, 1.42, s.z + 0.3) };
+      return { el: el, pos: new T.Vector3(s.x, 1.72, s.z + 0.3) };
     });
     sonImza = '';
   }
@@ -1829,6 +1832,140 @@ function koltukIc() {
       ekle('et-sira', String(r), function (land) { return land ? { x: -BW, y: YER, z: K.z(r) + 0.12, yer: 'alt', ek: 0 } : { x: -BW, y: 0.2, z: K.z(r) + 0.12, yer: 'sol', ek: 0 }; })
         .kural = function () { return mod === 'plan'; };
     });
+  })();
+  /* ---------- Koltuk numaraları (2026-12-17 Alican: numara seçmeden görünsün; maket A) ----------
+     Her koltuğun sırtlığının üstünde ekrana dönük yuvarlak etiket: beyaz daire, lacivert numara (maket A). Numara ve konum
+     yalnız düzen verisinden (K: Ozk.kabin, duzen/duzen-*.json); rehber, ikram dolabı, kapı boşluğu K'da yok, etiket almaz.
+     Çizim: TEK doku atlası (her koltuk x 4 durum) + TEK ağ (35 dörtgen, tepe gölgelendiricisinde ekrana dönük), tek çizim çağrısı.
+     Ayrı sahnede, ana kare (ve art işlem) bittikten sonra çizilir: parlama (bloom) etiketi yaymaz, renkler atlastaki gibi kalır.
+     Durum: boş = beyaz, seçili = kırmızı, üstünde = kırmızı halka, dolu = soluk gri. Koltuktan bakışta önündeki koltuk
+     sırtlığının arkasında kalan etiket gizlenir (ışın, her karede dörtte biri), kendi koltuğunun etiketi gizli.
+     Etikete tıklamak o koltuğu açar (nkAltinda); etiket dışındaki tık koltuğa olduğu gibi gider. */
+  var NK = (function () {
+    var L = K.koltuklar, n = L.length, HUC = 64, SUT = 8, SAT = Math.ceil(n / SUT), DUR = 4;
+    var tuval = document.createElement('canvas'); tuval.width = SUT * HUC; tuval.height = SAT * HUC * DUR;
+    var RENK = [   /* [zemin, halka, yazı] : 0 boş, 1 seçili, 2 üstünde, 3 dolu */
+      ['#ffffff', 'rgba(10,13,22,.85)', '#16264a'], ['#db1f1c', '#ffffff', '#ffffff'], ['#ffffff', '#db1f1c', '#b8191a'], ['rgba(150,156,170,.62)', 'rgba(10,13,22,.5)', 'rgba(20,24,34,.85)']];
+    function atlasCiz() {
+      var g = tuval.getContext('2d'); g.clearRect(0, 0, tuval.width, tuval.height);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      for (var d = 0; d < DUR; d++) for (var i = 0; i < n; i++) {
+        var cx = (i % SUT) * HUC + HUC / 2, cy = (d * SAT + Math.floor(i / SUT)) * HUC + HUC / 2, t = String(L[i].no);
+        g.beginPath(); g.arc(cx, cy, HUC / 2 - 3, 0, Math.PI * 2); g.fillStyle = RENK[d][0]; g.fill();
+        g.lineWidth = d === 2 ? 5 : 3; g.strokeStyle = RENK[d][1]; g.stroke();
+        g.font = '800 ' + (t.length > 1 ? 36 : 40) + 'px Montserrat, system-ui, "Segoe UI", sans-serif'; g.fillStyle = RENK[d][2];
+        g.fillText(t, cx, cy + 2);
+      }
+    }
+    atlasCiz();
+    var doku = new T.CanvasTexture(tuval); doku.generateMipmaps = false; doku.minFilter = T.LinearFilter; doku.magFilter = T.LinearFilter;
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { atlasCiz(); doku.needsUpdate = true; }); } catch (x) { }
+    var mrk = new Float32Array(n * 4 * 3), kos = new Float32Array(n * 4 * 2), uv = new Float32Array(n * 4 * 2), gor = new Float32Array(n * 4), idx = [];
+    var KOSE = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], POS = [];
+    /* etiketin koltuktaki yeri: planda ve bölümde maket A ile aynı noktalar (PR #23 formülü: sırtlığın arkası), koltuktan
+       bakışta baş yastığının üstü; tekli 3 cm koridora */
+    function ankraj(s, p, grup, land) {
+      var x = s.x - (s.taraf === 'tekli' ? 0.03 : 0);
+      if (grup === 'plan') return land ? p.set(x, 1.0, s.z + 0.3) : p.set(x, 0.95, s.z + 0.4);
+      return grup === 'bolum' ? p.set(x, 0.95, s.z + 0.3) : p.set(x, 1.42, s.z + 0.25);     /* bakışta baş yastığının (1,28) üstü: öndeki koltuğun ekranını örtmesin */
+    }
+    var ankrajAnahtar = '';
+    function ankrajYenile(grup, land) {
+      var a = grup + (land ? 1 : 0); if (a === ankrajAnahtar) return; ankrajAnahtar = a;
+      L.forEach(function (s, i) { var p = ankraj(s, POS[i], grup, land); for (var c = 0; c < 4; c++) mrk.set([p.x, p.y, p.z], (i * 4 + c) * 3); });
+      geo.attributes.position.needsUpdate = true;
+    }
+    L.forEach(function (s, i) {
+      var p = ankraj(s, new T.Vector3(), 'plan', true); POS.push(p);
+      for (var c = 0; c < 4; c++) { mrk.set([p.x, p.y, p.z], (i * 4 + c) * 3); kos.set(KOSE[c], (i * 4 + c) * 2); gor[i * 4 + c] = 1; }
+      idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 2, i * 4 + 3, i * 4);
+    });
+    var geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(mrk, 3)); geo.setAttribute('aKose', new T.BufferAttribute(kos, 2));
+    var aUv = new T.BufferAttribute(uv, 2), aGor = new T.BufferAttribute(gor, 1); aUv.setUsage(T.DynamicDrawUsage); aGor.setUsage(T.DynamicDrawUsage);
+    geo.setAttribute('aUv', aUv); geo.setAttribute('aGor', aGor); geo.setIndex(idx);
+    var U = { map: { value: doku }, uRes: { value: new T.Vector2(800, 600) }, uPx: { value: 24 }, uK: { value: 0 }, uMin: { value: 1 }, uMax: { value: 1 }, uA: { value: 0 } };
+    var mat = new T.ShaderMaterial({
+      uniforms: U, transparent: true, depthTest: false, depthWrite: false,
+      vertexShader: 'attribute vec2 aKose; attribute vec2 aUv; attribute float aGor; uniform vec2 uRes; uniform float uPx, uK, uMin, uMax; varying vec2 vUv; varying float vG;' +
+        'void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vec4 c = projectionMatrix * mv; float d = max(0.05, -mv.z);' +
+        ' float s = uPx * (uK > 0.0 ? clamp(uK / d, uMin, uMax) : 1.0); c.xy += aKose * 2.0 * s / uRes * c.w;' +
+        ' vUv = aUv + (aKose + 0.5) * vec2(' + (1 / SUT).toFixed(6) + ', ' + (1 / (SAT * DUR)).toFixed(6) + '); vG = aGor; gl_Position = (mv.z < -0.05 && aGor > 0.0) ? c : vec4(2.0, 2.0, 2.0, 1.0); }',
+      fragmentShader: 'uniform sampler2D map; uniform float uA; varying vec2 vUv; varying float vG; void main(){ vec4 t = texture2D(map, vUv); float a = t.a * vG * uA; if (a < 0.01) discard; gl_FragColor = vec4(t.rgb, a); }'
+    });
+    var ag = new T.Mesh(geo, mat); ag.frustumCulled = false;
+    var sahneNK = new T.Scene(); sahneNK.add(ag);
+    var durum = new Int8Array(n).fill(-1), gorH = new Float32Array(n).fill(1), engel = {}, say = 0, ray = new T.Raycaster(), yon = new T.Vector3(), ortu = [];
+    var ekr = [];   /* son karedeki ekran konumları (tık için) */
+    function durumAta(i, d) {
+      if (durum[i] === d) return; durum[i] = d;
+      var u0 = (i % SUT) / SUT, v0 = 1 - ((d * SAT + Math.floor(i / SUT)) + 1) / (SAT * DUR);   /* doku y'si ters (flipY) */
+      for (var c = 0; c < 4; c++) uv.set([u0, v0], (i * 4 + c) * 2);
+      aUv.needsUpdate = true;
+    }
+    function gorAta(i, v) { if (gorH[i] === v) return; gorH[i] = v; for (var c = 0; c < 4; c++) gor[i * 4 + c] = v; aGor.needsUpdate = true; }
+    var acik = 0;
+    function guncelle(dt) {
+      var bakli = mod === 'bak' || mod === 'gecis', on = (mod === 'plan' || mod === 'bolum' || bakli) && !EX.gec && DIS.v < 0.35 && glbHazir;
+      acik += ((on ? 1 : 0) - acik) * Math.min(1, dt * 10); if (acik < 0.01) acik = on ? acik : 0;
+      U.uA.value = acik; ag.visible = acik > 0.001;
+      if (!ag.visible) { ekr.length = 0; return; }
+      var mob = SW < 760;
+      if (mod !== 'gecis') ankrajYenile(mod === 'plan' ? 'plan' : mod === 'bolum' ? 'bolum' : 'bak', landscape());     /* geçişte yer değişmez */
+      U.uRes.value.set(SW, SH); U.uPx.value = mob ? 18 : 24;     /* daire çapı (CSS px); yazı çapın ~%56'sı: telefonda ~10 px, masaüstünde ~13 px */
+      if (mod === 'bolum') { U.uK.value = 3.4; U.uMin.value = 0.85; U.uMax.value = 1.3; }
+      else if (bakli && mod !== 'plan') { U.uK.value = 3.2; U.uMin.value = 0.78; U.uMax.value = 1.15; }
+      else { U.uK.value = 0; }
+      if (bakli && !ortu.length) for (var no in koltukMesh) ortu.push(koltukMesh[no]);
+      var dilim = (++say) % 4, kam = cam.position;
+      if (say % 6 === 1) uiOku();
+      ekr.length = 0;
+      for (var i = 0; i < n; i++) {
+        var s = L[i], d = koltukDurumu(s);
+        durumAta(i, d === 'sec' || d === 'odak' ? 1 : d === 'hover' ? 2 : d === 'dolu' ? 3 : 0);
+        var g = 1;
+        if (bakli) {
+          if (s.no === S.bakilan || kam.distanceTo(POS[i]) > 12) g = 0;
+          else {
+            if (engel[s.no] === undefined || (i % 4) === dilim) {
+              var uz = kam.distanceTo(POS[i]); yon.copy(POS[i]).sub(kam).normalize(); ray.set(kam, yon); ray.far = uz - 0.12;
+              var h = ray.intersectObjects(ortu, false); engel[s.no] = h.length > 0 && h[0].object !== koltukMesh[s.no];
+            }
+            if (engel[s.no]) g = 0;
+          }
+        } else engel = {};
+        if (g) { var p = ekrana(POS[i]); if (p.z >= 1 || uiAltinda(p.x, p.y)) g = 0; else if (!bakli) ekr.push({ s: s, x: p.x, y: p.y }); }
+        gorAta(i, g);
+      }
+      nkYaricap = U.uPx.value * (mod === 'bolum' ? 1.0 : 1) / 2;
+    }
+    var nkYaricap = 12, uiR = [], UI_ID = ['ustBar', 'gor', 'arac', 'bakis', 'kart', 'ipucuAlt'];
+    /* sayfanın düğmeleri, kartı ve ipucu çipi etiketin üstündeyse etiket gizlenir (yazı yazının altında kalıp karışmasın) */
+    function uiOku() {
+      var sr = sahne.getBoundingClientRect(); uiR.length = 0;
+      UI_ID.forEach(function (id) {
+        var e = $(id); if (!e || e.hidden || (id === 'ipucuAlt' && !e.classList.contains('goster'))) return;
+        var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) return;
+        if (id === 'ustBar') { uiR.push({ l: -1e4, t: -1e4, r: 1e4, b: e.getBoundingClientRect().bottom - sr.top }); return; }
+        var q = e.getBoundingClientRect(); if (q.width && q.height) uiR.push({ l: q.left - sr.left, t: q.top - sr.top, r: q.right - sr.left, b: q.bottom - sr.top });
+      });
+    }
+    function uiAltinda(x, y) {
+      var m = nkYaricap * 0.8;
+      for (var i = 0; i < uiR.length; i++) { var c = uiR[i]; if (x > c.l - m && x < c.r + m && y > c.t - m && y < c.b + m) return true; }
+      return false;
+    }
+    /* ekran noktasının altındaki etiket (en yakını, dairenin içi) -> koltuk */
+    function altinda(cx, cy) {
+      var r = sahne.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, en = null, ed = 1e9, R = nkYaricap * 0.95;
+      for (var i = 0; i < ekr.length; i++) { var dx = x - ekr[i].x, dy = y - ekr[i].y, dd = dx * dx + dy * dy; if (dd < R * R && dd < ed) { ed = dd; en = ekr[i].s; } }
+      return en;
+    }
+    function ciz() {
+      if (!ag.visible) return;
+      var ac = renderer.autoClear; renderer.autoClear = false; renderer.render(sahneNK, cam); renderer.autoClear = ac;
+    }
+    return { guncelle: guncelle, ciz: ciz, altinda: altinda, POS: POS, ekr: ekr, U: U, ag: ag, durum: durum, gor: gorH, atlas: tuval };
   })();
   var vtmp = new T.Vector3(), kutuV = new T.Vector3();
   function ekrana(p) { vtmp.copy(p).project(cam); return { x: (vtmp.x * 0.5 + 0.5) * SW, y: (-vtmp.y * 0.5 + 0.5) * SH, z: vtmp.z }; }
@@ -2064,12 +2201,12 @@ function koltukIc() {
     if (e.pointerType !== 'touch') {
       if (mod === 'plan') {
         var b = bolumBulNokta(e.clientX, e.clientY);
-        var s = yakinMi() ? koltukBul(e.clientX, e.clientY) : null;
+        var s = NK.altinda(e.clientX, e.clientY) || (yakinMi() ? koltukBul(e.clientX, e.clientY) : null);
         bolumVurgu(b); if (!b) sahne.classList.remove('imlec-sec');
         hoverAyarla(s, e.clientX, e.clientY);
         if (b) sahne.classList.add('imlec-sec');
       } else if (mod === 'bolum') {
-        var s2 = koltukBul(e.clientX, e.clientY);
+        var s2 = NK.altinda(e.clientX, e.clientY) || koltukBul(e.clientX, e.clientY);
         hoverAyarla(s2, e.clientX, e.clientY); sahne.classList.toggle('imlec-sec', !!s2 && !S.dolu.has(s2.no));
       }
     }
@@ -2093,6 +2230,8 @@ function koltukIc() {
   }
   function tik(e) {
     if (mod === 'plan') {
+      var sn = NK.altinda(e.clientX, e.clientY);     /* numara etiketine tık: o koltuk (etiket koltuğun kendi üstünde) */
+      if (sn) { if (!doluMu(sn)) koltugaIn(sn); return; }
       if (yutanVar) { koltukBul(e.clientX, e.clientY); if (sonYut) return; }     /* rehber/dolap: tık hiçbir şey başlatmaz */
       var s = (yakinMi() || e.pointerType === 'touch') ? koltukBul(e.clientX, e.clientY) : null;
       if (s && yakinMi()) { if (!doluMu(s)) koltugaIn(s); return; }
@@ -2100,7 +2239,7 @@ function koltukIc() {
       if (b) { dalis(b); return; }
       if (s) { var bb = bolumOf(s); if (bb) dalis(bb); }
     } else if (mod === 'bolum') {
-      var s2 = koltukBul(e.clientX, e.clientY);
+      var s2 = NK.altinda(e.clientX, e.clientY) || koltukBul(e.clientX, e.clientY);
       if (s2 && !doluMu(s2)) koltugaIn(s2);
     }
   }
@@ -2479,7 +2618,7 @@ function koltukIc() {
     selGlows.forEach(function (g) { if (g.userData.s) { g.scale.set(sz, sz, 1); g.material.opacity = gorun ? (mod === 'bolum' ? 0.32 : 0.55) : 0; } });
     hoverGlow.scale.set(sz * 0.9, sz * 0.9, 1);
     hoverGlow.visible = hoverGlow.visible && gorun;
-    etiketGuncelle(); if (susu.visible) susuGuncelle();
+    etiketGuncelle(); NK.guncelle(dt); if (susu.visible) susuGuncelle();
     dizEtGuncelle();
     /* sefer haritası ekranları saniyede bir yenilenir */
     ifeSay += dt; if (ifeSay > 1.0 && mod === 'bak') { ifeSay = 0; ifeCiz(); }
@@ -2494,6 +2633,7 @@ function koltukIc() {
     onceki.px = rig.px; onceki.py = rig.py; onceki.pz = rig.pz; onceki.tx = rig.tx; onceki.ty = rig.ty; onceki.tz = rig.tz;
     if (!ilkKare) { try { performance.mark('k-render0'); } catch (x) { } }
     if (postAcik) { finishPass.uniforms.uT.value = (tZ % 7); composer.render(dt); } else renderer.render(scene, cam);
+    NK.ciz();     /* koltuk numaraları: ana kareden sonra, ayrı sahne */
     if (!ilkKare) {
       try { performance.mark('k-render1'); } catch (x) { } ilkKare = true;
       /* ilk canlı kare çizildi: poster hemen kalkar; GLB inene kadar yalnız yükleme çipi kalır */
@@ -2828,7 +2968,7 @@ function koltukIc() {
   window.__sahne = { scene: scene, cam: cam, renderer: renderer };
   window.__koltuk = {
     koltugaIn: koltugaIn, planaGec: planaGec, planaDon: planaDon,
-    S: S, rig: rig, look: look, bol: bol, yutKutu: yutKutu, plan: plan, BOLUMLER: BOLUMLER, FIYAT: FIYAT, poseB: poseB, K: K, REC: REC, KAB: KAB,
+    NK: NK, S: S, rig: rig, look: look, bol: bol, yutKutu: yutKutu, plan: plan, BOLUMLER: BOLUMLER, FIYAT: FIYAT, poseB: poseB, K: K, REC: REC, KAB: KAB,
     get mod() { return mod; }, get postAcik() { return postAcik; }, get blur() { return blurAcik; }, get glb() { return glbHazir; },
     dalis: function (id, anlik) { dalis(bolumBul(id), anlik); },
     disUcak: disUcakAc, disUcakKapat: disUcakKapat, tur: turBaslat, EX: EX, TUR: TUR, disKoltuk: disDegistir, DIS: DIS, doluMu: doluMu,
