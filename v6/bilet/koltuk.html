@@ -1623,8 +1623,8 @@ function koltukIc() {
   var TUR = { aktif: false, i: 0, tm: null, tw: null };
   function exPoz() {
     var cp = Math.cos(EX.pitch), ty = 0.35, cz = ORTA_Z;
-    /* önden/arkadan en yakında (7 m) kamera ön cama 0,8 m kalıyordu: kadraj tek koyu yüzey. Uçlara doğru en yakın uzaklık 10,5 m'ye açılır */
-    var uc = Math.cos(EX.yaw) * cp, d = Math.max(EX.d, 7 + 3.5 * uc * uc);
+    /* en yakın uzaklık her yönden 10,5 m (önden 7 m'de kamera ön cama 0,8 m kalıyordu: kadraj tek koyu yüzey) */
+    var d = Math.max(EX.d, 10.5);
     return { px: Math.sin(EX.yaw) * cp * d, py: ty + Math.sin(EX.pitch) * d, pz: cz + Math.cos(EX.yaw) * cp * d, tx: 0, ty: ty, tz: cz, fov: PLAN_FOV, near: 0.3 };
   }
   function exMesafe() { return landscape() ? 25 : 36; }
@@ -2337,7 +2337,7 @@ function koltukIc() {
       if (mod === 'plan') { var lim = dSinir(); plan.gd = clamp(pinch.gd * pinch.d0 / pinchMesafe(), lim.min, lim.max); }
       else if (mod === 'bolum') bol.zoom = clamp(pinch.zm * pinch.d0 / pinchMesafe(), 0.6, 1.6);
       else if (mod === 'bak') look.tfov = clamp(pinch.fov * pinch.d0 / pinchMesafe(), 50, 85);
-      else if (mod === 'disuc') EX.gd = clamp(pinch.exd * pinch.d0 / pinchMesafe(), 7, 40);
+      else if (mod === 'disuc') EX.gd = clamp(pinch.exd * pinch.d0 / pinchMesafe(), 10.5, 40);
       return;
     }
     if (drag && ptrs[e.pointerId]) {
@@ -2409,7 +2409,7 @@ function koltukIc() {
   }
   cv.addEventListener('wheel', function (e) {
     if (mod === 'plan') { e.preventDefault(); var lim = dSinir(); plan.gd = clamp(plan.gd * Math.exp(e.deltaY * 0.0012), lim.min, lim.max); }
-    else if (mod === 'disuc') { e.preventDefault(); EX.gd = clamp(EX.gd * Math.exp(e.deltaY * 0.001), 7, 40); }
+    else if (mod === 'disuc') { e.preventDefault(); EX.gd = clamp(EX.gd * Math.exp(e.deltaY * 0.001), 10.5, 40); }
     else if (mod === 'bolum') { e.preventDefault(); bol.zoom = clamp(bol.zoom * Math.exp(e.deltaY * 0.001), 0.6, 1.6); }
     else if (mod === 'bak') { e.preventDefault(); look.tfov = clamp(look.tfov + e.deltaY * 0.03, 50, 85); }
   }, { passive: false });
