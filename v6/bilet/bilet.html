@@ -129,8 +129,8 @@
 </div></main>
 <script src="veri-ozellik.js"></script>
 <script src="ozet-ek.js?v=20261214sd"></script>
-<script src="duzen/duzenler.js?v=20261216or2"></script>
-<script src="ortak.js?v=20261216or2"></script>
+<script src="duzen/duzenler.js?v=20261217no2"></script>
+<script src="ortak.js?v=20261217no2"></script>
 <script src="oteller.js?v=20261208oda"></script>
 <script>
 (function () {
@@ -188,9 +188,13 @@
     if (!img || !kb.kimlik) return;
     if (!kb.kesitGorseli) { img.parentNode.innerHTML = '<p style="margin:0;padding:24px;text-align:center">Yeni koltuk düzeninin görseli hazırlanıyor.</p>'; return; }
     if (kb.kesitGorseli === 'sema' && T.kabinSema) {     /* üstten şema veriden çizilir, seçilen koltuk(lar) işaretli */
-      var nolar = d.koltuklar.map(function (x) { return x.koltuk; });
+      /* arşivden açılan eski bilet başka numaralamayla alınmış olabilir (17 Aralık öncesi 4…41): numara bu şemada başka
+         koltuğu gösterir; o zaman şema işaretsiz çizilir, bilet üstündeki numara satıldığı gibi kalır */
+      var ayni = d.koltukNumara === kb.numaraKimlik;
+      var nolar = ayni ? d.koltuklar.map(function (x) { return x.koltuk; }) : [];
       img.parentNode.classList.add('sema');
-      img.parentNode.innerHTML = '<div class="dikey">' + T.kabinSema(nolar, 'dikey') + '</div><div class="yatay">' + T.kabinSema(nolar, 'yatay') + '</div>';
+      img.parentNode.innerHTML = '<div class="dikey">' + T.kabinSema(nolar, 'dikey') + '</div><div class="yatay">' + T.kabinSema(nolar, 'yatay') + '</div>' +
+        (ayni || !d.koltuklar.length ? '' : '<p class="sema-not" style="margin:8px 0 0;font-size:13px">Bu bilet önceki koltuk numaralarıyla alındı; koltuk şemada işaretlenmedi.</p>');
       return;
     }
     if (img.getAttribute('src') !== kb.kesitGorseli) img.setAttribute('src', kb.kesitGorseli);

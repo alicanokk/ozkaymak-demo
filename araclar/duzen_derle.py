@@ -58,20 +58,54 @@ def numaralama_hatalari(v):
             hata.append('%s: numara tekrarı' % ad)
         if len(nm) != len(sat):
             hata.append('%s: %d numara, %d satılabilir koltuk' % (ad, len(nm), len(sat)))
-    yok = v.get('bu_aracta_yok')
-    if yok is not None and etkin in nms:
-        etkin_no = set(nms[etkin].values())
-        if set(yok) & etkin_no:
-            hata.append('bu_aracta_yok etkin numaralarla kesişiyor: %s' % sorted(set(yok) & etkin_no))
-        if len(set(yok)) != len(yok):
-            hata.append('bu_aracta_yok içinde tekrar var')
-        if etkin_no | set(yok) != set(range(1, 42)):
-            hata.append('etkin numaralar + bu_aracta_yok, 1..41 değil')
-        yer = v.get('bu_aracta_yok_yer') or {}
-        for n in yok:
-            if str(n) not in yer:
-                hata.append('bu_aracta_yok_yer: %s için yer yok' % n)
+    # bu_aracta_yok: numaralama başına liste ({ad: [...]}). Her numaralamada numaralar + atlanan numaralar = 1..en büyük,
+    # kesişme yok (eskiden tek liste ve sabit 1..41 kuralıydı: numaralama değişince doğrulayıcı hata veriyordu).
+    yok_tum = v.get('bu_aracta_yok')
+    if yok_tum is not None and not isinstance(yok_tum, dict):
+        hata.append('bu_aracta_yok numaralama adıyla anahtarlı olmalı ({ad: [numaralar]})')
+        yok_tum = None
+    yer_tum = v.get('bu_aracta_yok_yer') or {}
+    if yok_tum is not None:
+        for ad in yok_tum:
+            if ad not in nms:
+                hata.append('bu_aracta_yok: bilinmeyen numaralama %s' % ad)
+        for ad, nm in nms.items():
+            yok = yok_tum.get(ad)
+            if yok is None:
+                hata.append('bu_aracta_yok: %s için liste yok (boşsa [] yaz)' % ad)
+                continue
+            nolar = set(n for n in nm.values() if isinstance(n, int))
+            if set(yok) & nolar:
+                hata.append('%s: bu_aracta_yok numaralarla kesişiyor: %s' % (ad, sorted(set(yok) & nolar)))
+            if len(set(yok)) != len(yok):
+                hata.append('%s: bu_aracta_yok içinde tekrar var' % ad)
+            tum = nolar | set(yok)
+            if tum and tum != set(range(1, max(tum) + 1)):
+                hata.append('%s: numaralar + bu_aracta_yok, 1..%d kesintisiz değil (eksik: %s)'
+                            % (ad, max(tum), sorted(set(range(1, max(tum) + 1)) - tum)))
+            yer = yer_tum.get(ad) or {}
+            for n in yok:
+                if str(n) not in yer:
+                    hata.append('%s: bu_aracta_yok_yer içinde %s için yer yok' % (ad, n))
+    # tercih_id / tur_id: koltuk kimliğiyle yazılır, numaraya derleyici çevirir
+    satset = set(sat)
+    for alan in ('tercih_id', 'tur_id'):
+        liste = v.get(alan)
+        if liste is None:
+            continue
+        duz = [x for g in liste for x in (g if isinstance(g, list) else [g])]
+        for kid in duz:
+            if kid not in satset:
+                hata.append('%s: %r satılabilir koltuk kimliği değil' % (alan, kid))
     return hata
+
+
+def kimlikten_numara(v, nm):
+    """tercih_id / tur_id (koltuk kimliği) -> tercih / tur (etkin numara). Kaynakta varsa numara listesi ezilir."""
+    if v.get('tercih_id') is not None:
+        v['tercih'] = [nm[k] for k in v['tercih_id']]
+    if v.get('tur_id') is not None:
+        v['tur'] = [[nm[k] for k in g] for g in v['tur_id']]
 
 
 def numaralama_isle(v):
@@ -87,6 +121,7 @@ def numaralama_isle(v):
             k['no'] = None
     if v.get('rehber'):
         v['rehber']['no'] = None
+    kimlikten_numara(v, nm)
     return hata
 
 

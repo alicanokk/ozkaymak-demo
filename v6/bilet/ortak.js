@@ -234,6 +234,8 @@
       model: V.model_yolu || null, kesitGorseli: V.kesit_gorseli || null,
       kapilar: V.kapilar || [], rehber: V.rehber || null, sahne: V.sahne || null,
       tercih: V.tercih || [], tur: V.tur || [], semaEk: semaEk,
+      /* numara kimliği: kayıtlı seçim/e-bilet hangi numaralamayla yazıldı (numaralama değişince eski numara başka koltuğu gösterir) */
+      numaraKimlik: duzen.kimlik + ':' + (V.etkin_numaralama || 'sabit'),
       hazir: !eksik.length, eksik: eksik
     };
   })();
@@ -462,6 +464,7 @@
     d.sefer = ornekSefer(d.arama);
     d.yolcular = ornekYolcular(d.arama);
     d.koltuklar = ornekKoltuklar(d);
+    d.koltukNumara = kabin.numaraKimlik;
     d.ekstralar = { bagaj: [0], yemek: [null], sigorta: false };
     d.pnr = 'OZ7K2Q';
     d.toplam = toplam(d).toplam;
@@ -476,6 +479,7 @@
     return bellek ? JSON.parse(JSON.stringify(bellek)) : null;
   }
   function kaydet(d) {
+    if (d && typeof d === 'object') d.koltukNumara = kabin.numaraKimlik;   /* al() eski numaralamadan kalanı düşürdü: kalan seçim bu numaralamaya ait */
     bellek = JSON.parse(JSON.stringify(d));
     try { sessionStorage.setItem(ANAHTAR, JSON.stringify(d)); } catch (e) { /* sessizce geç */ }
   }
@@ -494,6 +498,9 @@
     }
     var d = normalizeEt(oku());
     var degisti = false;
+    /* başka numaralamadan kalmış seçim (ör. 17 Aralık öncesi 4…41 ya da ?duzen= değişti): numara aynı olsa da başka koltuğu
+       gösterir; numara kimliği uymuyorsa seçim tümüyle düşer (yeniden seçilir ya da örnekle dolar), sayfa çökmez */
+    if (d.koltuklar.length && d.koltukNumara !== kabin.numaraKimlik) { d.koltuklar = []; degisti = true; }
     /* başka düzenden kalmış koltuk numarası (ör. bayrak değişti): bu düzende yoksa seçimden düşer */
     if (d.koltuklar.length) {
       var gecerli = d.koltuklar.filter(function (k) { return k && kabin.bul(k.koltuk); });
