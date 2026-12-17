@@ -272,8 +272,8 @@ html[data-duzen=tourismo] #bakis [data-b=arka] { display: none; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="duzen/duzenler.js?v=20261217no1"></script>
-<script src="ortak.js?v=20261217no1"></script>
+<script src="duzen/duzenler.js?v=20261217no2"></script>
+<script src="ortak.js?v=20261217no2"></script>
 <script src="veri-ozellik.js"></script>
 <script>
 /* =====================================================================
@@ -1905,7 +1905,7 @@ function koltukIc() {
     function ankraj(s, p, grup, land) {
       var x = s.x - (s.taraf === 'tekli' ? 0.03 : 0);
       if (grup === 'plan') return land ? p.set(x, 1.0, s.z + 0.3) : p.set(x, 0.95, s.z + 0.4);
-      return grup === 'bolum' ? p.set(x, 0.95, s.z + 0.3) : p.set(x, 1.42, s.z + 0.25);     /* bakışta baş yastığının (1,28) üstü: öndeki koltuğun ekranını örtmesin */
+      return grup === 'bolum' ? p.set(x, 0.95, s.z + 0.3) : p.set(x, 1.22, s.z + 0.25);     /* bakışta baş yastığının üst kenarı (1,28'in hemen altı): etiket koltuğun üstünde durur, havada asılı kalmaz; ekranın üstünde kalır */
     }
     var ankrajAnahtar = '';
     function ankrajYenile(grup, land) {
@@ -1933,7 +1933,78 @@ function koltukIc() {
     });
     var ag = new T.Mesh(geo, mat); ag.frustumCulled = false;
     var sahneNK = new T.Scene(); sahneNK.add(ag);
-    var durum = new Int8Array(n).fill(-1), gorH = new Float32Array(n).fill(1), engel = {}, say = 0, ray = new T.Raycaster(), yon = new T.Vector3(), ortu = [];
+    /* gölgelendirici ve doku yüklemesi açılışta (poster altındayken) yapılsın: ilk görünür karede takılma olmasın */
+    try { renderer.compile(sahneNK, cam); renderer.initTexture(doku); } catch (x) { }
+    var durum = new Int8Array(n).fill(-1), gorH = new Float32Array(n).fill(1), say = 0;
+    /* Örtme: etiket yalnız koltuğu görünüyorsa görünür. Eskiden üçgen düzeyinde ışın (35 koltuk ağı, ~123 bin üçgen) atılıyordu:
+       390 + CPU 4x'te karede ~17 ms (2026-12-17 ölçüm, sonra2/kok_neden_isin.json) ve açılış geçişinde takılma. Şimdi glb'den bir kez
+       çıkarılan basit kutular (her koltuğa sırtlık + oturak kutusu, rehber koltuğu, ikram dolabı, gövdenin arka kapağı ve yan
+       duvarların cam altı) ile kamera -> etiket doğru parçası kesişimi (kutu başına birkaç çarpma). Kendi koltuğunun kutuları sayılmaz. */
+    var ORT = null, ARKA = null;     /* ORT: [{x0,y0,z0,x1,y1,z1,no}]; ARKA: eğik arka kapağın yüksekliğe göre iç yüz z'si */
+    /* doğru parçası arka kapağın arkasından (iç yüzün ötesinden) geçiyor mu: her yükseklik diliminde parçanın o dilimdeki
+       uçlarına bakılır (z doğrusal olduğu için uçlar yeter; sıyırarak geçen bakış da yakalanır) */
+    function arkadaMi(a, p) {
+      if (!ARKA) return false; var A = ARKA, h = (A.y1 - A.y0) / A.K, dy = p.y - a.y;
+      for (var q = 0; q < A.K; q++) {
+        var yA = A.y0 + q * h, yB = yA + h, t0, t1;
+        if (Math.abs(dy) < 1e-9) { if (a.y < yA || a.y > yB) continue; t0 = 0; t1 = 1; }
+        else { t0 = (yA - a.y) / dy; t1 = (yB - a.y) / dy; if (t0 > t1) { var w = t0; t0 = t1; t1 = w; } }
+        t0 = Math.max(t0, 0.01); t1 = Math.min(t1, 0.99); if (t0 > t1) continue;
+        for (var e = 0; e < 2; e++) {
+          var t = e ? t1 : t0, x = a.x + (p.x - a.x) * t;
+          if (x >= A.x0 && x <= A.x1 && a.z + (p.z - a.z) * t > A.z[q]) return true;
+        }
+      }
+      return false;
+    }
+    function ortuKur() {
+      ORT = []; var b = new T.Box3();
+      function kutu(o, no) {
+        b.setFromObject(o); if (b.isEmpty()) return;
+        var x0 = b.min.x + 0.03, x1 = b.max.x - 0.03, zA = b.max.z, y1 = b.max.y - 0.02;
+        ORT.push({ x0: x0, x1: x1, y0: 0.42, y1: 1.02, z0: zA - 0.26, z1: zA - 0.02, no: no });         /* sırtlık (arkası +z), omuz hizasına kadar tam en */
+        ORT.push({ x0: x0 + 0.12, x1: x1 - 0.12, y0: 1.02, y1: y1, z0: zA - 0.26, z1: zA - 0.02, no: no });   /* baş yastığı: daha dar */
+        ORT.push({ x0: x0, x1: x1, y0: b.min.y, y1: 0.5, z0: b.min.z + 0.04, z1: b.max.z - 0.04, no: no });   /* oturak + ayak */
+      }
+      for (var k in koltukMesh) kutu(koltukMesh[k], +k);
+      gorunur.forEach(function (o) { if (!o.userData.yut) return; b.setFromObject(o); if (!b.isEmpty()) ORT.push({ x0: b.min.x, x1: b.max.x, y0: b.min.y, y1: b.max.y, z0: b.min.z, z1: b.max.z, no: -1 }); });
+      /* arka kapak: glb'deki 'arka' ağının kutusu, koltukların arkasında kalan dış dilimi (son sıranın etiketi kutunun içine düşmesin);
+         ağ yoksa gövde ölçüsünden */
+      var zKol = -1e9; for (var k2 in koltukMesh) { b.setFromObject(koltukMesh[k2]); zKol = Math.max(zKol, b.max.z); }
+      var arka = scene.getObjectByName('arka');
+      if (arka && arka.isMesh) {
+        /* arka kapak eğik: iç yüzünün z'si yüksekliğe göre değişir. Ağın köşelerinden 16 yükseklik diliminde iç yüz z'si (en küçük z) çıkarılır */
+        b.setFromObject(arka); arka.updateMatrixWorld(); var ps = arka.geometry.attributes.position, v = new T.Vector3(), K = 16;
+        ARKA = { y0: b.min.y, y1: b.max.y, x0: b.min.x, x1: b.max.x, z: new Float32Array(K).fill(1e9), K: K };
+        for (var q = 0; q < ps.count; q++) {
+          v.fromBufferAttribute(ps, q).applyMatrix4(arka.matrixWorld);
+          var bi = Math.min(K - 1, Math.max(0, Math.floor((v.y - ARKA.y0) / (ARKA.y1 - ARKA.y0) * K)));
+          if (v.z < ARKA.z[bi]) ARKA.z[bi] = v.z;
+        }
+        for (q = 0; q < K; q++) if (ARKA.z[q] > 1e8) ARKA.z[q] = q ? ARKA.z[q - 1] : b.max.z;
+        /* koltuk yüksekliğinde (sırt üstü 1,3 m'ye kadar) koltuk sırtının içine giren köşeler sayılmaz; üstteki çatı kenarı (içe kıvrık) olduğu gibi kalır */
+        for (q = 0; q < K; q++) if (ARKA.y0 + (q + 1) * (ARKA.y1 - ARKA.y0) / K <= 1.3) ARKA.z[q] = Math.max(ARKA.z[q], zKol + 0.02);
+      } else ORT.push({ x0: -BW, x1: BW, y0: YB, y1: YT, z0: gz(ZR) - 0.12, z1: gz(ZR), no: -1 });
+      ORT.push({ x0: -BW, x1: -BW + 0.1, y0: YB, y1: 0.78, z0: gz(ZF), z1: gz(ZR), no: -1 });           /* yan duvarlar, cam altı */
+      ORT.push({ x0: BW - 0.1, x1: BW, y0: YB, y1: 0.78, z0: gz(ZF), z1: gz(ZR), no: -1 });
+    }
+    /* kamera (a) -> nokta (p) doğru parçası, t < tSon içinde kutuya giriyor mu (dilim yöntemi) */
+    function eksen(a, d, k0, k1, t) {
+      if (Math.abs(d) < 1e-9) return a >= k0 && a <= k1;
+      var u = (k0 - a) / d, v = (k1 - a) / d, w; if (u > v) { w = u; u = v; v = w; }
+      if (u > t[0]) t[0] = u; if (v < t[1]) t[1] = v; return t[0] <= t[1];
+    }
+    var tt = [0, 1];
+    function kesiyor(a, p, q, tSon) {
+      tt[0] = 0; tt[1] = tSon;
+      return eksen(a.x, p.x - a.x, q.x0, q.x1, tt) && eksen(a.y, p.y - a.y, q.y0, q.y1, tt) && eksen(a.z, p.z - a.z, q.z0, q.z1, tt);
+    }
+    function ortuluMu(no, a, p) {
+      if (arkadaMi(a, p)) return true;
+      var uz = a.distanceTo(p), tSon = Math.max(0, (uz - 0.06) / uz);
+      for (var j = 0; j < ORT.length; j++) { var q = ORT[j]; if (q.no !== no && q.no !== gizliKoltuk && kesiyor(a, p, q, tSon)) return true; }     /* bakışta kendi koltuğu gizli: örtmez */
+      return false;
+    }
     var ekr = [];   /* son karedeki ekran konumları (tık için) */
     function durumAta(i, d) {
       if (durum[i] === d) return; durum[i] = d;
@@ -1944,7 +2015,8 @@ function koltukIc() {
     function gorAta(i, v) { if (gorH[i] === v) return; gorH[i] = v; for (var c = 0; c < 4; c++) gor[i * 4 + c] = v; aGor.needsUpdate = true; }
     var acik = 0;
     function guncelle(dt) {
-      var bakli = mod === 'bak' || mod === 'gecis', on = (mod === 'plan' || mod === 'bolum' || bakli) && !EX.gec && DIS.v < 0.35 && glbHazir;
+      /* geçişte (kamera uçarken) etiket söner, varınca yeniden belirir: yarı saydam tavan/duvar üstünde yüzmesin */
+      var bakli = mod === 'bak', on = (mod === 'plan' || mod === 'bolum' || bakli) && !EX.gec && DIS.v < 0.35 && glbHazir;
       acik += ((on ? 1 : 0) - acik) * Math.min(1, dt * 10); if (acik < 0.01) acik = on ? acik : 0;
       U.uA.value = acik; ag.visible = acik > 0.001;
       if (!ag.visible) { ekr.length = 0; return; }
@@ -1954,30 +2026,30 @@ function koltukIc() {
       if (mod === 'bolum') { U.uK.value = 3.4; U.uMin.value = 0.85; U.uMax.value = 1.3; }
       else if (bakli && mod !== 'plan') { U.uK.value = 3.2; U.uMin.value = 0.78; U.uMax.value = 1.15; }
       else { U.uK.value = 0; }
-      if (bakli && !ortu.length) for (var no in koltukMesh) ortu.push(koltukMesh[no]);
-      var dilim = (++say) % 4, kam = cam.position;
-      if (say % 6 === 1) uiOku();
+      if (!ORT && mod !== 'plan') ortuKur();
+      var kam = cam.position, ortVar = mod !== 'plan';     /* planda kesit tavanı ve duvarları kaldırır: örtme yok */
+      /* kamera ve etiket yeri değişmediyse örtme sonucu önbellekten (bölümde ve bakışta kamera çoğu zaman durur) */
+      var ortTaze = !kamSon.equals(kam) || ankrajAnahtar !== ankSon || gizliKoltuk !== gizSon || mod !== modSon;
+      if (ortTaze) { kamSon.copy(kam); ankSon = ankrajAnahtar; gizSon = gizliKoltuk; modSon = mod; }
+      if ((++say) % 30 === 1 || mod !== sonMod) { uiOku(); sonMod = mod; }
       ekr.length = 0;
       for (var i = 0; i < n; i++) {
         var s = L[i], d = koltukDurumu(s);
         durumAta(i, d === 'sec' || d === 'odak' ? 1 : d === 'hover' ? 2 : d === 'dolu' ? 3 : 0);
         var g = 1;
         if (bakli) {
-          if (s.no === S.bakilan || kam.distanceTo(POS[i]) > 12) g = 0;
-          else {
-            if (engel[s.no] === undefined || (i % 4) === dilim) {
-              var uz = kam.distanceTo(POS[i]); yon.copy(POS[i]).sub(kam).normalize(); ray.set(kam, yon); ray.far = uz - 0.12;
-              var h = ray.intersectObjects(ortu, false); engel[s.no] = h.length > 0 && h[0].object !== koltukMesh[s.no];
-            }
-            if (engel[s.no]) g = 0;
-          }
-        } else engel = {};
-        if (g) { var p = ekrana(POS[i]); if (p.z >= 1 || uiAltinda(p.x, p.y)) g = 0; else if (!bakli) ekr.push({ s: s, x: p.x, y: p.y }); }
-        gorAta(i, g);
+          /* koltuktan bakış: kendi koltuğu yok; uzak etiketler 3,5 m'den 5 m'ye solar (havada asılı uzak sayılar kalmasın) */
+          g = s.no === S.bakilan ? 0 : 1 - smooth(3.5, 5.0, kam.distanceTo(POS[i]));
+        }
+        if (ortVar && ortTaze) ortB[i] = ortuluMu(s.no, kam, POS[i]) ? 1 : 0;
+        if (g > 0 && ortVar && ortB[i]) g = 0;
+        if (g > 0) { var p = ekrana(POS[i]); if (p.z >= 1 || uiAltinda(p.x, p.y)) g = 0; else if (!bakli) ekr.push({ s: s, x: p.x, y: p.y }); }
+        gorAta(i, Math.round(g * 20) / 20);
       }
       nkYaricap = U.uPx.value * (mod === 'bolum' ? 1.0 : 1) / 2;
     }
-    var nkYaricap = 12, uiR = [], UI_ID = ['ustBar', 'gor', 'arac', 'bakis', 'kart', 'ipucuAlt'];
+    var kamSon = new T.Vector3(1e9, 0, 0), ankSon = '', gizSon = -1, modSon = '', ortB = new Uint8Array(n);
+    var sonMod = '', nkYaricap = 12, uiR = [], UI_ID = ['ustBar', 'gor', 'arac', 'bakis', 'kart', 'ipucuAlt'];
     /* sayfanın düğmeleri, kartı ve ipucu çipi etiketin üstündeyse etiket gizlenir (yazı yazının altında kalıp karışmasın) */
     function uiOku() {
       var sr = sahne.getBoundingClientRect(); uiR.length = 0;
@@ -2003,7 +2075,7 @@ function koltukIc() {
       if (!ag.visible) return;
       var ac = renderer.autoClear; renderer.autoClear = false; renderer.render(sahneNK, cam); renderer.autoClear = ac;
     }
-    return { guncelle: guncelle, ciz: ciz, altinda: altinda, POS: POS, ekr: ekr, U: U, ag: ag, durum: durum, gor: gorH, atlas: tuval };
+    return { ort: function () { return ORT; }, arka: function () { return ARKA; }, ortuluMu: ortuluMu, guncelle: guncelle, ciz: ciz, altinda: altinda, POS: POS, ekr: ekr, U: U, ag: ag, durum: durum, gor: gorH, atlas: tuval };
   })();
   var vtmp = new T.Vector3(), kutuV = new T.Vector3();
   function ekrana(p) { vtmp.copy(p).project(cam); return { x: (vtmp.x * 0.5 + 0.5) * SW, y: (-vtmp.y * 0.5 + 0.5) * SH, z: vtmp.z }; }
