@@ -779,7 +779,7 @@ function koltukIc() {
   hull.traverse(function (o) { if (o.isMesh && HULL_MATS.indexOf(o.material) < 0) HULL_MATS.push(o.material); });
   HULL_MATS.forEach(function (m) { gecisYama(m, false); });
   /* açılışın ortam yansıması (v6/js/01-giris.js «şafak gökyüzü»): yalnız Tourismo malzemelerine bağlanır */
-  function disOrtamHaritasi() {
+  function disGokSahnesi() {
     var es = new T.Scene();
     es.add(new T.Mesh(new T.SphereGeometry(50, 32, 16), new T.ShaderMaterial({
       side: T.BackSide, depthWrite: false,
@@ -794,6 +794,9 @@ function koltukIc() {
         '  #include <encodings_fragment>',     /* r128 PMREM hedefi RGBE kodlu: kodlamasız yazılırsa yansıma patlar (bembeyaz gövde) */
         '}'].join('\n')
     })));
+    return es;
+  }
+  function disOrtamHaritasi(es) {
     var pm = new T.PMREMGenerator(renderer), rt = pm.fromScene(es, 0.02);
     pm.dispose();
     return rt.texture;
@@ -834,9 +837,18 @@ function koltukIc() {
     };
     m.needsUpdate = true;
   }
+  /* Ağır adımlar ayrı görevlerde (arada kare çizilir); her yeni gölgelendirici önce arka planda derlenir (PSC), sonra kullanılır */
   function disKur(gltf) {
-    var g = gltf.scene, env = null, aniz = Math.min(8, renderer.capabilities.getMaxAnisotropy()), gor = {};
-    try { env = disOrtamHaritasi(); } catch (x) { }
+    try { performance.mark('d-parse'); } catch (x) { }
+    var es = disGokSahnesi();
+    return new Promise(function (ok) { setTimeout(function () { pmremIsit(es, ok); }, 0); }).then(function () {
+      return new Promise(function (ok) { setTimeout(function () { var env = null; try { env = disOrtamHaritasi(es); } catch (x) { } try { performance.mark('d-env'); } catch (x) { } ok(env); }, 0); });
+    }).then(function (env) {
+      return new Promise(function (ok) { setTimeout(function () { disKur2(gltf, env).then(ok); }, 0); });
+    });
+  }
+  function disKur2(gltf, env) {
+    var g = gltf.scene, aniz = Math.min(8, renderer.capabilities.getMaxAnisotropy()), gor = {};
     var ICERI = /^(interior|leather|kokpit|paspas|wood)$/;     /* dış modelin iç parçaları: kabin glb ile çakışmasın, görünmez (cam opak) */
     var CAM = new T.MeshBasicMaterial({ color: lin('#1b1b1c'), toneMapped: false, side: T.DoubleSide });   /* açılıştaki gibi opak koyu cam */
     kesitYama(CAM, 'tdisCam'); gecisYama(CAM, true);
@@ -858,9 +870,16 @@ function koltukIc() {
     var k = new T.Group(); k.name = 'tourismo_dis'; k.visible = false; k.add(g); scene.add(k);
     DISM.kok = k; disTon(DAY.v);
     return new Promise(function (ok) {
-      derle([k], function () {
-        if (renderer.initTexture) k.traverse(function (o) { if (o.isMesh && o.material.map) { try { renderer.initTexture(o.material.map); } catch (x) { } } });
-        ok();
+      derleP([k], function () {
+        try { performance.mark('d-derle'); } catch (x) { }
+        /* dokular GPU'ya tek tek, her biri ayrı görevde */
+        var dk = [], gd = {};
+        if (renderer.initTexture) k.traverse(function (o) { if (o.isMesh) ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap'].forEach(function (a) { var t = o.material[a]; if (t && !gd[t.uuid]) { gd[t.uuid] = 1; dk.push(t); } }); });
+        (function d() {
+          var t0 = performance.now();
+          while (dk.length && performance.now() - t0 < 8) { try { renderer.initTexture(dk.shift()); } catch (x) { } }
+          if (dk.length) setTimeout(d, 0); else ok();
+        })();
       });
     });
   }
@@ -868,17 +887,52 @@ function koltukIc() {
     try { return new Function('u', 'return import(u)')(new URL(MESHOPT, location.href).href).then(function (md) { var d = md && md.MeshoptDecoder; return d && d.ready ? d.ready.then(function () { return d; }) : d; }, function () { return null; }); }
     catch (x) { return Promise.resolve(null); }
   }
+  /* meshopt çözme önceden, küçük görevlere bölünmüş (aynı çözücü; GLTFLoader sonra hazır sonucu kopyalar). Her tampon görünümü
+     ayrı görevde işlensin diye ready her soruluşta bir sonraki göreve ertelenir: ayrıştırma tek uzun görev olmaz. */
+  function meshoptOnCoz(buf, md) {
+    if (!md) return Promise.resolve(null);
+    var hazir = {}, is = [], bin = null;
+    try {
+      var dv = new DataView(buf), jl = dv.getUint32(12, true);
+      var js = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl)));
+      bin = new Uint8Array(buf, 20 + jl + 8, dv.getUint32(20 + jl, true));
+      (js.bufferViews || []).forEach(function (bv) {
+        var e = bv.extensions && bv.extensions.EXT_meshopt_compression, b = e && js.buffers[e.buffer];
+        if (e && b && b.uri === undefined) is.push(e);
+      });
+    } catch (x) { is = []; }
+    var anahtar = function (o, l, n, st) { return o + ':' + l + ':' + n + ':' + st; };
+    var dc = Object.create(md);
+    Object.defineProperty(dc, 'ready', { get: function () { return md.ready.then(function () { return new Promise(function (r) { setTimeout(r, 0); }); }); } });
+    dc.decodeGltfBuffer = function (hedef, n, st, kay, mod, flt) {
+      var h = hazir[anahtar(kay.byteOffset, kay.byteLength, n, st)];
+      if (h) hedef.set(h); else md.decodeGltfBuffer(hedef, n, st, kay, mod, flt);
+    };
+    return new Promise(function (ok) {
+      (function adim() {
+        var t0 = performance.now();
+        while (is.length && performance.now() - t0 < 8) {
+          var e = is.shift(), o = e.byteOffset || 0, out = new Uint8Array(e.count * e.byteStride);
+          try { md.decodeGltfBuffer(out, e.count, e.byteStride, new Uint8Array(bin.buffer, bin.byteOffset + o, e.byteLength), e.mode, e.filter); hazir[anahtar(o, e.byteLength, e.count, e.byteStride)] = out; } catch (x) { }
+        }
+        if (is.length) setTimeout(adim, 0); else ok(dc);
+      })();
+    });
+  }
   function disModelYukle() {
     if (DISM.vaat) return DISM.vaat;
     DISM.durum = 1;
     try { performance.mark('d-basla'); } catch (x) { }
     var adres = new URL(DIS_MODEL, location.href).href, klasor = adres.slice(0, adres.lastIndexOf('/') + 1);
     DISM.vaat = Promise.all([
-      fetch(adres, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('dış model ' + r.status); return r.arrayBuffer(); }),
-      meshoptGetir()
+      fetch(adres, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('dış model ' + r.status); return r.arrayBuffer(); }).then(function (b) { try { performance.mark('d-ag'); } catch (x) { } return b; }),
+      meshoptGetir().then(function (d) { try { performance.mark('d-mo'); } catch (x) { } return d; })
     ]).then(function (a) {
       try { performance.mark('d-indi'); } catch (x) { }
-      return new Promise(function (ok, no) { var ld = new T.GLTFLoader(); if (a[1] && ld.setMeshoptDecoder) ld.setMeshoptDecoder(a[1]); ld.parse(a[0], klasor, ok, no); });
+      return meshoptOnCoz(a[0], a[1]).then(function (dc) {
+        try { performance.mark('d-coz'); } catch (x) { }
+        return new Promise(function (ok, no) { var ld = new T.GLTFLoader(); if (dc && ld.setMeshoptDecoder) ld.setMeshoptDecoder(dc); ld.parse(a[0], klasor, ok, no); });
+      });
     }).then(disKur).then(function () {
       DISM.durum = 2; try { performance.mark('d-hazir'); } catch (x) { }
     }).catch(function (e) {
@@ -2557,7 +2611,7 @@ function koltukIc() {
      Bunun yerine her malzeme kendi küçük görevinde (aynı ışık düzeniyle) derlenir; görevler arasında tarayıcı nefes alır,
      poster ve yükleme çipi canlı kalır. Programlar önbelleğe girer, ilk çizimde yeniden derlenmez. */
   var DERLE_ISIK = [new T.HemisphereLight(), new T.DirectionalLight(), new T.DirectionalLight()];
-  function derle(sahneler, cb) {
+  function derle(sahneler, cb, kuru) {
     var is = [], gor = {};
     sahneler.forEach(function (sc) {
       var post = !!sc.userData.post;
@@ -2581,14 +2635,64 @@ function koltukIc() {
         ts.add(ob);
         /* program anahtarı çizim hedefinin kodlamasına bağlı: son işlem açıksa sahne ara hedefe çizilir */
         var rtD = postAcik && composer ? composer.renderTarget1 : null;
+        if (kuru) PSC.acik = true;
         try {
           renderer.setRenderTarget(rtD); renderer.compile(ts, cam);
           if (it.post && rtD) { renderer.setRenderTarget(null); renderer.compile(ts, cam); }
         } catch (x) { }
+        PSC.acik = false;
         renderer.setRenderTarget(null);
       }
       if (i < is.length) setTimeout(adim, 0); else cb();
     })();
+  }
+  /* ---------- Arka planda gölgelendirici derleme (KHR_parallel_shader_compile) ----------
+     r128 her yeni programın bağlama sonucunu hemen sorar: ilk ziyarette (sürücü önbelleği boş) ana iş parçacığı program başına
+     yüzlerce ms kilitleniyordu. Kuru koşu: aynı derleme yolu çalışır, linkProgram'dan hemen sonra kesilir (sonuç sorulmaz, GPU arka
+     planda derler); hepsi bitince gerçek derleme aynı kaynakla önbellekten gelir. Uzantı yoksa eski yol. */
+  var PSC = (function () {
+    var gl = renderer.getContext(), ext = gl.getExtension('KHR_parallel_shader_compile');
+    var o = { ext: ext, acik: false, bekleyen: [], durum: {}, DUR: { psc: 1 } };
+    if (!ext) return o;
+    var kaynak = new WeakMap(), bagli = new WeakMap(), ss = gl.shaderSource, as = gl.attachShader, lp = gl.linkProgram;
+    gl.shaderSource = function (s, k) { if (o.acik) kaynak.set(s, k); return ss.call(gl, s, k); };
+    gl.attachShader = function (p, s) { if (o.acik) { var a = bagli.get(p) || []; a.push(s); bagli.set(p, a); } return as.call(gl, p, s); };
+    gl.linkProgram = function (p) {
+      if (!o.acik) return lp.call(gl, p);
+      var a = bagli.get(p) || [], an = a.map(function (s) { return kaynak.get(s) || ''; }).join('\u0000'), d = o.durum[an];
+      if (d === 2) return lp.call(gl, p);                   /* derlenmiş: gerçek bağlama (önbellekten) */
+      if (d !== 1) { lp.call(gl, p); o.durum[an] = 1; o.bekleyen.push({ p: p, s: a, k: an }); }
+      throw o.DUR;                                          /* sonucu sorma: three bu programı saklamaz, sonra yeniden kurar */
+    };
+    return o;
+  })();
+  function pscBekle(cb) {
+    var gl = renderer.getContext(), t0 = performance.now();
+    (function k() {
+      var b = PSC.bekleyen, i, son = gl.isContextLost() || performance.now() - t0 > 8000;     /* bağlam yitti ya da çok uzadı: beklemeyi bırak, gerçek derleme yine çalışır */
+      if (!son) for (i = 0; i < b.length; i++) if (!gl.getProgramParameter(b[i].p, PSC.ext.COMPLETION_STATUS_KHR)) { setTimeout(k, 16); return; }
+      b.forEach(function (x) { gl.getProgramParameter(x.p, gl.LINK_STATUS); PSC.durum[x.k] = 2; x.s.forEach(function (s) { gl.deleteShader(s); }); gl.deleteProgram(x.p); });
+      PSC.bekleyen = []; cb();
+    })();
+  }
+  function derleP(sahneler, cb) {
+    if (!PSC.ext) return derle(sahneler, cb);
+    derle(sahneler, function () { pscBekle(function () { derle(sahneler, cb); }); }, true);
+  }
+  /* PMREM'in programları (bulanıklaştırma, arka kutu, gökyüzü) PMREMGenerator'ın kendi koşullarıyla: RGBE hedef, ton eşleme yok */
+  function pmremIsit(es, cb) {
+    if (!PSC.ext) return cb();
+    var rt = new T.WebGLRenderTarget(4, 4, { magFilter: T.NearestFilter, minFilter: T.NearestFilter, generateMipmaps: false, type: T.UnsignedByteType, format: T.RGBAFormat, encoding: T.RGBEEncoding, depthBuffer: false });
+    var kam = new T.PerspectiveCamera(90, 1, 0.1, 100), kutu = new T.Scene(), eski = renderer.getRenderTarget(), tm = renderer.toneMapping, oe = renderer.outputEncoding;
+    kutu.add(new T.Mesh(new T.BoxGeometry(), new T.MeshBasicMaterial({ side: T.BackSide, depthWrite: false, depthTest: false })));
+    PSC.acik = true;
+    try { new T.PMREMGenerator(renderer).dispose(); } catch (x) { }
+    try { renderer.toneMapping = T.NoToneMapping; renderer.outputEncoding = T.LinearEncoding; renderer.setRenderTarget(rt); } catch (x) { }
+    try { renderer.compile(kutu, kam); } catch (x) { }
+    try { renderer.compile(es, kam); } catch (x) { }
+    PSC.acik = false;
+    renderer.setRenderTarget(eski); renderer.toneMapping = tm; renderer.outputEncoding = oe; rt.dispose();
+    pscBekle(cb);
   }
   function postSahnesi() {
     var ds = new T.Scene(), q = new T.PlaneGeometry(2, 2); ds.userData.post = true;
