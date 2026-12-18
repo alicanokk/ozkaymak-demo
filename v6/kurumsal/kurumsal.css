@@ -89,3 +89,5 @@ html[data-tema="acik"] .kr-resim-bos { background: radial-gradient(80% 120% at 8
 /* 390 px: uzun adres, e-posta ve tek parça sözcükler satır kırarak sığar (metin kısaltılmaz) */
 .kr-metin, .kr-metin a, .kr-onay, .kr-hizmet-metin, .kr-detay .sy-h2, .sy-kirinti span, .sy-kirinti a { overflow-wrap: anywhere; word-break: normal; }
 .kr-metin sup { line-height: 0; }
+/* h2'ye dönen madde/form başlıkları (Hizmetlerimiz, Şikayet/Öneri formu): premium «.ek-sayfa h2» büyük boyutu ezilir, görünüm h3'teki gibi kalır */
+.ek-sayfa h2.kr-h3 { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.25; letter-spacing: -.01em; }
