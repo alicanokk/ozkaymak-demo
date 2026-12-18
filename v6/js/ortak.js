@@ -99,11 +99,13 @@ function temaKur() {
 
 // ---------- Üst menü ----------
 const BIL = (y) => new URL(y, SATIS).href;
+const KURUMSAL = new URL('../kurumsal/', import.meta.url).href;
 const MENU = [
   { ad: 'Kabin', ana: '#icerde' },
   { ad: 'Hatlar', ana: '#hatlar' },
   { ad: 'Filo', ana: '#filo' },
-  { ad: 'Kurumsal', ana: '#kurumsal' },
+  // Kurumsal: ana sayfada eskisi gibi bölüm bağlantısı (v6.js onu «Hizmetler» yapar; bant yerleşimi değişmesin), öteki sayfalarda Kurumsal sayfası.
+  { ad: 'Kurumsal', ana: '#kurumsal', url: KURUMSAL, s: 'kurumsal' },
   null,
   { ad: 'Biletim', url: BIL('sorgula.html') },
   { ad: 'Otobüsüm nerede', url: BIL('takip.html') },
@@ -181,10 +183,12 @@ function bayrakYerles(ust, rozet) {
 }
 
 function ustHtml(anaSayfa, aktif) {
-  const bag = (m) => (m.url || m.ana);
+  const bag = (m) => (anaSayfa && m.ana ? m.ana : (m.url || m.ana));
   const cur = (m) => (m.s && m.s === aktif ? ' aria-current="page"' : '');
   const menu = MENU.filter((m) => !(m && m.dar && m.s !== aktif)).map((m) => (m ? `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>` : '<span class="ayrac" aria-hidden="true"></span>')).join('');
-  const mobil = [...MENU.filter(Boolean), ...MOBIL_EK].map((m) => `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>`).join('');
+  // ana sayfada Kurumsal öğesi bölüm bağlantısı olarak kalır; mobil menüye Kurumsal sayfası ayrıca eklenir.
+  const mobil = [...MENU.filter(Boolean), ...MOBIL_EK].flatMap((m) => (anaSayfa && m.ana && m.url ? [m, { ad: m.ad, url: m.url }] : [m]))
+    .map((m) => `<a href="${anaSayfa && m.ana ? m.ana : (m.url || m.ana)}"${cur(m)}>${m.ad}</a>`).join('');
   return `
   <a class="logo" href="${anaSayfa ? '#yolculuk' : '#02-acilis'}" aria-label="Özkaymak ana sayfa"><img src="${adres('img/ozkaymak_logo.png')}" alt="Özkaymak" width="135" height="27"></a>
   <nav class="menu" aria-label="Ana menü">${menu}</nav>
@@ -233,6 +237,7 @@ function altHtml(anaSayfa) {
     <div>
       <h4>Özkaymak</h4>
       <ul>
+        <li><a href="${KURUMSAL}">Kurumsal</a></li>
         <li><a href="#06-hikaye">Hikâye</a></li>
         <li><a href="#05-rakamlar">Rakamlarla Özkaymak</a></li>
         <li><a href="#07-hizmetler">Hizmetler</a></li>
