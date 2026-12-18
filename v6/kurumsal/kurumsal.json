@@ -1,0 +1,666 @@
+{
+ "kaynak_tarih": "2026-12-18T15:31:37+03:00",
+ "kurumsal": {
+  "kirinti": [
+   "ANA SAYFA",
+   "KURUMSAL"
+  ],
+  "baslik": "KURUMSAL",
+  "kaynak": "https://www.ozkaymak.com.tr/kurumsal.php",
+  "menu": [
+   {
+    "ad": "Tarihçemiz",
+    "sayfa": "kurumsal_tarihcemiz.php",
+    "id": "tarihcemiz",
+    "kaynak": "https://www.ozkaymak.com.tr/kurumsal_tarihcemiz.php"
+   },
+   {
+    "ad": "Misyon & Vizyon",
+    "sayfa": "kurumsal_misyon-vizyon.php",
+    "id": "misyon-vizyon",
+    "kaynak": "https://www.ozkaymak.com.tr/kurumsal_misyon-vizyon.php"
+   },
+   {
+    "ad": "Hizmetlerimiz",
+    "sayfa": "kurumsal_hizmetlerimiz.php",
+    "id": "hizmetlerimiz",
+    "kaynak": "https://www.ozkaymak.com.tr/kurumsal_hizmetlerimiz.php"
+   },
+   {
+    "ad": "Şikayet/Öneri",
+    "sayfa": "kurumsal_sikayet-oneri.php",
+    "id": "sikayet-oneri",
+    "kaynak": "https://www.ozkaymak.com.tr/kurumsal_sikayet-oneri.php"
+   },
+   {
+    "ad": "Haberler",
+    "sayfa": "kurumsal_haberler.php",
+    "id": "haberler",
+    "kaynak": "https://www.ozkaymak.com.tr/kurumsal_haberler.php"
+   },
+   {
+    "ad": "Makaleler",
+    "sayfa": "kurumsal_makaleler.php",
+    "id": "makaleler",
+    "kaynak": "https://www.ozkaymak.com.tr/kurumsal_makaleler.php"
+   },
+   {
+    "ad": "Belgelerimiz",
+    "sayfa": "kurumsal_belgelerimiz.php",
+    "id": "belgelerimiz",
+    "kaynak": "https://www.ozkaymak.com.tr/kurumsal_belgelerimiz.php"
+   }
+  ],
+  "kartlar": [
+   {
+    "baslik": "TARİHÇEMİZ",
+    "devam": "DEVAMI",
+    "id": "tarihcemiz",
+    "gorsel": null
+   },
+   {
+    "baslik": "MİSYON & VİZYON",
+    "devam": "DEVAMI",
+    "id": "misyon-vizyon",
+    "gorsel": null
+   },
+   {
+    "baslik": "HİZMETLERİMİZ",
+    "devam": "DEVAMI",
+    "id": "hizmetlerimiz",
+    "gorsel": {
+     "src": "img/kart-hizmetlerimiz.webp",
+     "en": 667,
+     "boy": 207,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_245/1583247955_1.jpg"
+    }
+   },
+   {
+    "baslik": "ŞİKAYET/ÖNERİ",
+    "devam": "DEVAMI",
+    "id": "sikayet-oneri",
+    "gorsel": {
+     "src": "img/kart-sikayet-oneri.webp",
+     "en": 720,
+     "boy": 378,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_259/1589203035_1.jpg"
+    }
+   },
+   {
+    "baslik": "HABERLER",
+    "devam": "DEVAMI",
+    "id": "haberler",
+    "gorsel": {
+     "src": "img/kart-haberler.webp",
+     "en": 720,
+     "boy": 378,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_266/1589203238_1.jpg"
+    }
+   },
+   {
+    "baslik": "MAKALELER",
+    "devam": "DEVAMI",
+    "id": "makaleler",
+    "gorsel": {
+     "src": "img/kart-makaleler.webp",
+     "en": 720,
+     "boy": 378,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_275/1589202761_1.jpg"
+    }
+   },
+   {
+    "baslik": "BELGELERİMİZ",
+    "devam": "DEVAMI",
+    "id": "belgelerimiz",
+    "gorsel": null
+   }
+  ]
+ },
+ "tarihcemiz": {
+  "kirinti": [
+   "ANA SAYFA",
+   "KURUMSAL",
+   "TARİHÇEMİZ"
+  ],
+  "baslik": "TARİHÇEMİZ",
+  "kaynak": "https://www.ozkaymak.com.tr/kurumsal_tarihcemiz.php",
+  "html": "<p>63 yıla uzanan bir süre, insan ömrüne ve nesillere yayıldığında, önemli bir zaman sürecidir. Özkaymak Ailesi de, çalışanı emeklisi… yaşayanı; Hak’kın rahmetine kavuşanı ile hep bir Aile olmayı bilmiş, acısı ile tatlısı ile ticari faaliyetlerinde de Aile kurumu gibi bu günlere erişmiştir. İşte bizi mutlu eden, gururlandıran bu tespit ile; 1960 yıllarında başlayan Karayolu ile Yolcu ve Yük Taşımacılığı sektöründe yer alışımız, bugün Türkiye sathın da 3500 kişinin çalıştığı ve günlük ortalama 5000 Yolcunun taşındığı bir noktaya gelmiştir.</p><p>1974 yılında Konya’mızın ilk belgeli konaklama tesisi olan ÖZKAYMAK PARK OTEL, turizm sektöründeki ilk kıvılcım olmuş ve bugün, Antalya merkez, Kemer ve Alanya’da dördü 5 yıldızlı, biri 4 yıldızlı 5 turistik tesis ve Konya’da 2 nitelikli tesisimiz ile Ülke ekonomisinde önemli bir yeri olan, ‘’bacasız sanayi’’ de, 3500 yatağa ulaşan kapasitesi ile ülkemizin zincir otel anlamında ilk on grubu içersinde yerini almıştır. Ülkemizde, kapasitesi ve önemi ile birlikte sadece 2 adet bulunan Stratejik önemi haiz Krom - Magnezit ve Refrakter üretimi ile sanayi sektörüne giren grubumuz, ülke ve dünya ekonomisinde ciddi bir yeri olan bu alanda, sanayicilik ve madencilik faaliyetlerinin başarılı bir sentezini azimle hayata geçirmiştir.</p><p>PSA Grubu bünyesinde bulunan Peugeot, Opel, Citroen Otomobillerinin Dünya da 2.ci Türkiye’de ilk ve tek Satış, Servis ve Yedek Parça Konya ve çevresi Ana bayiliği ile de hizmet faaliyetlerine ayrı bir renk katan grubumuz, zaten yakın olduğu bir sektörde farklı ve yenilikçi politikalar ile, vatandaşlarımıza en iyiyi sunma gayretine devam etmektedir. TV yayıncılığı, iştigal konularımız ile mütenasip muhtelif bayilik hizmetlerimiz ve Sigorta Acenteliği hem hemşerilerimize örnek hizmet sunmak, hem de Konya’mızın ve çevresinin hiçbir yenilikten ve gelişmeden yoksun kalmaması amaçlanmıştır.</p><p>Hizmette devamlılık esastır. Başarı ise ulaşılması zor olmayan, ama korunması güç olan bir olgudur. İşte bu gerçeğin inancı içersinde, en iyiyi ve güzeli sunmada tüm Özkaymak camiası bütün gücü ile hemşerilerimizin ve tüm Türkiye’nin hizmetinde olacaktır. Nice yeni yatırım ve hizmetler ile huzurunuzda olabilmek dileğiyle…</p><p><strong>Hedef ve İlkeler</strong></p><p>Müşteri odaklı çalışma ilkesi hedef edinerek, insan kaynaklarına gereken önemi vermek gelişimin kaynak yaratmaktan geçtiğini unutmamak iş ahlakını ve dürüstlüğünü “olmazsa olmaz” koşul haline getirmek en temel ilkelerimizdendir. Müşterilerimiz velinimetimizdir. En önemli sermayemiz, insan kaynağımızdır. Özkaymak Turizm; Bünyesinde bulundurduğu şirketlerle, şehrimizin ve ülkesinin ekonomisine kattığı değerin 450 çalışanıyla birlikte haklı gururunu yaşamaktadır.</p>",
+  "sirketler": {
+   "baslik": "ŞİRKETLERİMİZ",
+   "liste": [
+    {
+     "href": "https://www.konyakrom.com/",
+     "alt": "Konya Krom Magnezit",
+     "gorsel": {
+      "src": "img/sirket-1.webp",
+      "en": 205,
+      "boy": 97,
+      "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_280/1583424469_1.png"
+     }
+    },
+    {
+     "href": "https://ozkaymakpeugeot.com",
+     "alt": "Peugeot",
+     "gorsel": {
+      "src": "img/sirket-2.webp",
+      "en": 205,
+      "boy": 97,
+      "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_604/1593438192_1.png"
+     }
+    },
+    {
+     "href": "https://www.ozkaymakopel.com/",
+     "alt": "Opel",
+     "gorsel": {
+      "src": "img/sirket-3.webp",
+      "en": 205,
+      "boy": 97,
+      "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_282/1583424680_1.png"
+     }
+    },
+    {
+     "href": "http://www.ozkaymakcitroen.com/",
+     "alt": "Citroën",
+     "gorsel": {
+      "src": "img/sirket-4.webp",
+      "en": 205,
+      "boy": 97,
+      "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_605/1593438216_1.png"
+     }
+    }
+   ]
+  }
+ },
+ "misyon-vizyon": {
+  "kirinti": [
+   "ANA SAYFA",
+   "KURUMSAL",
+   "MİSYON & VİZYON"
+  ],
+  "baslik": "MİSYON & VİZYON",
+  "kaynak": "https://www.ozkaymak.com.tr/kurumsal_misyon-vizyon.php",
+  "html": "<p><strong>MİSYONUMUZ</strong></p><p>- Yüksek standartlı, kaliteli hizmet sunarak müşteri memnuniyetini en üst seviyeye çıkarmak.</p><p>-Güvenli ve konforlu yolculuk için tüm önlemleri almak ve gelişimi sürekli kılmak.</p><p>-Yolcularımızın zamanına, haklarına ve görüşlerine saygı duymak.</p><p>Çalışanlarımızın motivasyonu ve moral değerlerini arttırarak yeniliğe duyarlı, işinde uzman tüm çalışanlarıyla takım halinde Özkaymak Turizm’i sürekli daha iyiye taşımak.</p><p>İnsanlığa, çevreye ve evrensel değerlere olan sorumluluklarımızı yerine getirmek.</p><p><strong>VİZYONUMUZ</strong></p><p>-Karayolu yolcu taşımacılığı sektöründe Cumhuriyetimizin kurucusu Gazi Mustafa Kemal Atatürk’ü o günün taşıma aracı olan Fayton ile taşıyan firma kimliğiyle; güvenirliği, üstün hizmet ve ürün kalitesi, sürekli konforu, zamanında ve güvenli ulaşım ile sektörde her zaman tercih edilen, aranılan referans marka olmak.</p><p>-Koşulsuz müşteri memnuniyeti sağlamak.</p><p>-Farklılıklar yaratarak kalıcı üstünlükler sağlamak.</p><p><strong>KALİTE POLİTİKAMIZ</strong></p><p>-Yolcularımızın memnuniyeti için Güvenli, Konforlu ve Rahat yolculuk imkânı sağlamak.</p><p>-Gelişen Teknolojiye ve Çağa uyum sağlamak ve her geçen gün kendimizi yenilemek.</p><p>-Yıllardır Sevgiyle, Güvenle ilesiyle kusursuz hizmet vermek.</p><p><strong>HEDEFLERİMİZ</strong></p><p>-Ulusal Karayolu Yolcu Taşımacılığında mükemmele ulaşmak için toplam kalite, hizmet ve yaşam tarzımızda sürekli iyileşme ve gelişme çabası olmak.</p><p>-Yolcularımızın koşulsuz memnuniyeti, çalışanların motivasyonu ve mutluluğu.</p><p>-Tüm ilişkilerimizde saygılı, içten, adaletli, dürüst ve şeffaf bir yapı içerisinde olmak.</p>"
+ },
+ "hizmetlerimiz": {
+  "kirinti": [
+   "ANA SAYFA",
+   "KURUMSAL",
+   "HİZMETLERİMİZ"
+  ],
+  "baslik": "HİZMETLERİMİZ",
+  "kaynak": "https://www.ozkaymak.com.tr/kurumsal_hizmetlerimiz.php",
+  "maddeler": [
+   {
+    "baslik": "BİLET İPTALİ VE DEĞİŞİKLİĞİ",
+    "html": "<p>E-biletlerde hareket saatinden 3 saat öncesine kadar bilet iptal işlemi yapılabilmektedir.</p><p>Şube biletlerinde hareket saatinden 6 saat öncesine kadar bilet değişim işlemi yapılabilmektedir.</p><p>Şube biletlerinde hareket saatinden 12 saat öncesine kadar bilet iptal işlemi yapılabilmektedir.</p><p>Bilet suretleri şubeye teslim edilerek iptal işlemi gerçekleştirilir.</p><p>Veya 6 ay geçerli olmak üzere AÇIK BİLET düzenlenir.</p>",
+    "gorsel": {
+     "src": "img/kart-hizmetlerimiz.webp",
+     "en": 667,
+     "boy": 207,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_245/1583247955_1.jpg"
+    }
+   },
+   {
+    "baslik": "ÇOCUK VE ENGELLİ BİLETİ",
+    "html": "<p>Kara Yolu Taşıma mevzuatına göre, 6 yaş ve üzeri tüm yolcuların ayrı koltukta seyahat etmesi zorunludur. 6 ile 12 yaş arası yolcular için Ulaştırma Bakanlığı tarafından düzenlenen ücret tarifesi üzerinden % 30 indirimli olarak uygulanmaktadır. Yasal indirim kategorisine giren biletlerin satın alma işlemlerini şubelerimizden yapabilirsiniz.</p><p>Kara Yolu Taşıma mevzuatına göre, en az % 40 oranında engelli olduğunu belgeleyen yolcular için bilet ücreti, Ulaştırma Bakanlığı tarafından düzenlenen ücret tarifesi üzerinden % 30 indirimli olarak uygulanmaktadır. Yasal indirim kategorisine giren biletlerin satın alma işlemlerini şubelerimizden yapabilirsiniz.</p>",
+    "gorsel": null
+   },
+   {
+    "baslik": "GENEL BAGAJ KURALLARI",
+    "html": "<p>Kara Yolu Taşıma mevzuatına göre, 30 kilogramı aşan bagajlardan ek bagaj ücreti alınmaktadır. Yasalar çerçevesinde; bagajlarda kıymetli evrak, kıymetli eşya (para, altın, döviz, mücevher, elektronik eşya vs.) taşınması firma sorumluluğunda değildir. Bu nevi eşyaların müşteri tarafından bagajda taşınması konusunda firmaya yazılı talep halinde; (firma bu nevi eşyaları taşıyıp taşımama konusunda insiyatif sahibidir) ancak firma tarafından verilecek yazı ile olabilir. Yazılı tutanak olmayan taşımalarda talep reddedilmiş sayılır. Tutanaklandırılmamış bagajların kaybı halinde en fazla bilet tutarının iki misli ücret ödenir.</p>",
+    "gorsel": {
+     "src": "img/hizmet-3.webp",
+     "en": 667,
+     "boy": 207,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_248/1583247991_1.jpg"
+    }
+   },
+   {
+    "baslik": "YASAK ÜRÜNLER",
+    "html": "<p>Kara Yolu Taşıma mevzuatına göre, araçlarda zehirli, yanıcı, patlayıcı, akıcı ve ağır kokulu eşya taşınamaz. Böyle durumlarda bilet iptal işlemi gerçekleştirilmektedir.</p><p><strong>EVCİL HAYVAN TAŞINMASI</strong></p><p>Kara Yolu Taşıma mevzuatına göre, evcil hayvan taşınması, araçların yalnızca bagaj bölümlerinde, kendi özel kafeslerinde (koli, çanta vb. ürünler içerisinde taşıma yapılamaz), veteriner tarafından uyutulmuş bir şekilde, bölgelerdeki otogar yetkililerinden imza karşılığında (evcil hayvanlarda meydana gelebilecek herhangi bir olumsuz durumdan firmanın sorumlu olmayacağına dair bir yazıyla) gerçekleşebilmektedir.</p>",
+    "gorsel": {
+     "src": "img/hizmet-4.webp",
+     "en": 667,
+     "boy": 207,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_249/1583248008_1.jpg"
+    }
+   },
+   {
+    "baslik": "YOLCU SoRUMLULUKLARI",
+    "html": "<p>Yolcu taşımaları biletsiz yapılamaz.6 yaş ve üzeri çocuklar ayrı koltuklarda seyahat etmesi ve bilet düzenlenmesi zorunludur.</p><p>Yolcular seyahat süresince biletleri yanlarında bulundurmak zorundadır. Biletinizi alınız, doğruluğunu kontrol ediniz ve yanınızda bulundurunuz.</p><p>Yolcular taşımacının güvenlik yönünden almış olduğu tedbirlere uymak zorundadırlar.</p><p>Yolcular trafiğin seyir ve güvenliğini tehlikeye düşürecek,diğer yolcuları rahatsız edecek,genel ahlaka ve adaba aykırı tutum ve davranışlarda bulunamaz.Taşıtının teknik donanımını olumsuz etkileyecek hiçbir elektronik cihazı kullanamaz.</p><p>Terminal ve ara duraklar ile trafiğin izin verdiği yerler dışında yolcu indirilip bindirilemez. Kurallara aykırı indirme ve bindirme talebinde bulunmayınız.</p>",
+    "gorsel": null
+   }
+  ]
+ },
+ "sikayet-oneri": {
+  "kirinti": [
+   "ANA SAYFA",
+   "KURUMSAL",
+   "ŞİKAYET/ÖNERİ"
+  ],
+  "baslik": "ŞİKAYET/ÖNERİ",
+  "form_baslik": "ŞİKAYET/ÖNERİ FORMU",
+  "kaynak": "https://www.ozkaymak.com.tr/kurumsal_sikayet-oneri.php",
+  "alanlar": [
+   {
+    "etiket": "Ad Soyad *",
+    "ad": "adsoyad",
+    "tip": "text"
+   },
+   {
+    "etiket": "Telefon *",
+    "ad": "telefon",
+    "tip": "tel"
+   },
+   {
+    "etiket": "Konu *",
+    "ad": "konu",
+    "tip": "text"
+   },
+   {
+    "etiket": "E-Posta *",
+    "ad": "email",
+    "tip": "email"
+   },
+   {
+    "etiket": "Şikayet/Öneriniz *",
+    "ad": "mesaj",
+    "tip": "textarea"
+   }
+  ],
+  "onay": {
+   "bag": "Aydınlatma Metni",
+   "href": "https://www.ozkaymak.com.tr/bilgilendirme_kisisel-verilerin-korunmasi.php?belge=bilgilendirme-ziyaretci-sabit-hat-aydinlatma-metni#aydinlatma-metinleri",
+   "ek": "'ni okudum, bilgi sahibiyim."
+  },
+  "zorunlu_not": "(*) İle işaretli alanların doldurulması zorunludur",
+  "dugme": "GÖNDER"
+ },
+ "haberler": {
+  "kirinti": [
+   "ANA SAYFA",
+   "KURUMSAL",
+   "HABERLER"
+  ],
+  "baslik": "HABERLER",
+  "kaynak": "https://www.ozkaymak.com.tr/kurumsal_haberler.php",
+  "liste": [
+   {
+    "slug": "yeni-web-sitemiz-yayinda",
+    "baslik": "YENI WEB SITEMIZ YAYINDA",
+    "ozet": "Özkaymak Turizm Yeni Sitemiz Yayında.www.ozkaymak.com.tr...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/haber-detay.php?slug=yeni-web-sitemiz-yayinda",
+    "detay_baslik": "YENI WEB SITEMIZ YAYINDA",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "HABERLER",
+     "YENI WEB SITEMIZ YAYINDA"
+    ],
+    "gorsel": {
+     "src": "img/haber-1.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_594/1589207464_1.jpg"
+    },
+    "html": "<p>Özkaymak Turizm Yeni Sitemiz Yayında.</p><p>www.ozkaymak.com.tr</p>"
+   },
+   {
+    "slug": "yeni-sefelerimiz-icin-aciklama",
+    "baslik": "YENI SEFELERIMIZ İÇIN AÇIKLAMA",
+    "ozet": "Yönetim kurulumuzun aldığı kararlar dorultusunda hedeflenen yeni 25 güzergah için seferlerimiz 10.06.2020 tarihinden itibaren başlayacaktır.Saygılarımızla....",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/haber-detay.php?slug=yeni-sefelerimiz-icin-aciklama",
+    "detay_baslik": "YENI SEFELERIMIZ İÇIN AÇIKLAMA",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "HABERLER",
+     "YENI SEFELERIMIZ İÇIN AÇIKLAMA"
+    ],
+    "gorsel": {
+     "src": "img/haber-2.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_592/1589207346_1.jpg"
+    },
+    "html": "<p>Yönetim kurulumuzun aldığı kararlar dorultusunda hedeflenen yeni 25 güzergah için seferlerimiz 10.06.2020 tarihinden itibaren başlayacaktır.</p><p>Saygılarımızla.</p>"
+   },
+   {
+    "slug": "yeni-21-araclarimiz",
+    "baslik": "YENI 2+1 ARAÇLARIMIZ",
+    "ozet": "Artık seyahatlerin daha konforlu olması açısında geliştirilen teknolojiler ile yolcularına en iyi deneyimi yaşatan 2+1 otobüslerimiz siz değerli yolcularımızın hizmetinde....",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/haber-detay.php?slug=yeni-21-araclarimiz",
+    "detay_baslik": "YENI 2+1 ARAÇLARIMIZ",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "HABERLER",
+     "YENI 2+1 ARAÇLARIMIZ"
+    ],
+    "gorsel": {
+     "src": "img/haber-3.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_591/1589207199_1.jpg"
+    },
+    "html": "<p>Artık seyahatlerin daha konforlu olması açısında geliştirilen teknolojiler ile yolcularına en iyi deneyimi yaşatan 2+1 otobüslerimiz siz değerli yolcularımızın hizmetinde.</p>"
+   },
+   {
+    "slug": "emniyet-kemeri-hayat-kurtarir",
+    "baslik": "EMNIYET KEMERI HAYAT KURTARIR",
+    "ozet": "Dünya'da yaşanılan ölümlerin bir çoğunun trafik kazaları olduğunu hepimiz biliriz. Trafik kazalarında ölüm sebeplerinin fazla olmasının en büyük nedeni ise emniyet kemeri kullanılmamasıdır.Dolayısı il...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/haber-detay.php?slug=emniyet-kemeri-hayat-kurtarir",
+    "detay_baslik": "EMNIYET KEMERI HAYAT KURTARIR",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "HABERLER",
+     "EMNIYET KEMERI HAYAT KURTARIR"
+    ],
+    "gorsel": {
+     "src": "img/haber-4.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_589/1589207034_1.jpg"
+    },
+    "html": "<p>Dünya'da yaşanılan ölümlerin bir çoğunun trafik kazaları olduğunu hepimiz biliriz. Trafik kazalarında ölüm sebeplerinin fazla olmasının en büyük nedeni ise emniyet kemeri kullanılmamasıdır.</p><p>Dolayısı ile sevdiklerinizi üzmemek ve hayatınızı daha güvenli yaşayabilmeniz adına seyahatlerinizde emniyet kemeri kullanınız.</p>"
+   },
+   {
+    "slug": "haber-test3",
+    "baslik": "RAHIM ÖZKAYMAK VEFAT ETTI!",
+    "ozet": "Şirketimiz kurucusu ve yönetim kurulu başkanı Rahim Özkaymak'ı kaybetmenin derin üzüntüsünü yaşıyoruz.Rahim Özkaymak'a Allah Rahmet, sevenlerine başsağlığı diliyoruz....",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/haber-detay.php?slug=haber-test3",
+    "detay_baslik": "RAHIM ÖZKAYMAK VEFAT ETTI!",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "HABERLER",
+     "RAHIM ÖZKAYMAK VEFAT ETTI!"
+    ],
+    "gorsel": null,
+    "html": "<p>Şirketimiz kurucusu ve yönetim kurulu başkanı Rahim Özkaymak'ı kaybetmenin derin üzüntüsünü yaşıyoruz.</p><p>Rahim Özkaymak'a Allah Rahmet, sevenlerine başsağlığı diliyoruz.</p>"
+   },
+   {
+    "slug": "haber-test-2",
+    "baslik": "SELeCT HOTEL'DE YENI YIL EĞLENCESI",
+    "ozet": "Şirketimize bağlı Özkaymak Select Hotel'de yıl başı için hazırlanan eğlence programı dolu dizgin geliyor.Sizde şimdi geç kalmadan rezervasyonunuzu yapın, bu yılbaşında unutulmaz bir gece yaşayın....",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/haber-detay.php?slug=haber-test-2",
+    "detay_baslik": "SELeCT HOTEL'DE YENI YIL EĞLENCESI",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "HABERLER",
+     "SELeCT HOTEL'DE YENI YIL EĞLENCESI"
+    ],
+    "gorsel": {
+     "src": "img/haber-6.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_272/1589206201_1.jpg"
+    },
+    "html": "<p>Şirketimize bağlı Özkaymak Select Hotel'de yıl başı için hazırlanan eğlence programı dolu dizgin geliyor.</p><p>Sizde şimdi geç kalmadan rezervasyonunuzu yapın, bu yılbaşında unutulmaz bir gece yaşayın.</p>"
+   },
+   {
+    "slug": "haber-test-1",
+    "baslik": "DAİMA BAYRAK AŞKINA",
+    "ozet": "Ülkemiz geçirdiği bu zor dönemlerinde daima devletimizin yanında olmaktan gurur duyuyor, bu vatan uğruna herşeyden vazgeçileceğimizi tekrardan belirtmek isteriz.Ne Mutlu Türk'üm Diyene!...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/haber-detay.php?slug=haber-test-1",
+    "detay_baslik": "DAİMA BAYRAK AŞKINA",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "HABERLER",
+     "DAİMA BAYRAK AŞKINA"
+    ],
+    "gorsel": {
+     "src": "img/haber-7.webp",
+     "en": 378,
+     "boy": 194,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_271/1583416182_1.jpg"
+    },
+    "html": "<p>Ülkemiz geçirdiği bu zor dönemlerinde daima devletimizin yanında olmaktan gurur duyuyor, bu vatan uğruna herşeyden vazgeçileceğimizi tekrardan belirtmek isteriz.</p><p>Ne Mutlu Türk'üm Diyene!</p>"
+   },
+   {
+    "slug": "konyadan-turkiyeye",
+    "baslik": "KONYA'DAN TÜRKIYE'YE",
+    "ozet": "Konya'dan bu yola başlayan Özkaymak Turizm, ülkenn dört bir yanına yolcu taşımaktan gurur duyuyoruz.Yeni seferlerim ile daha fazla yolcuyu sevdiklerine ulaştırmak adına her geçen gün daha çok gelişiyo...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/haber-detay.php?slug=konyadan-turkiyeye",
+    "detay_baslik": "KONYA'DAN TÜRKIYE'YE",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "HABERLER",
+     "KONYA'DAN TÜRKIYE'YE"
+    ],
+    "gorsel": {
+     "src": "img/haber-8.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_267/1583413740_1.jpg"
+    },
+    "html": "<p>Konya'dan bu yola başlayan Özkaymak Turizm, ülkenn dört bir yanına yolcu taşımaktan gurur duyuyoruz.</p><p>Yeni seferlerim ile daha fazla yolcuyu sevdiklerine ulaştırmak adına her geçen gün daha çok gelişiyor ve çalışıyoruz.</p>"
+   }
+  ]
+ },
+ "makaleler": {
+  "kirinti": [
+   "ANA SAYFA",
+   "KURUMSAL",
+   "MAKALELER"
+  ],
+  "baslik": "MAKALELER",
+  "kaynak": "https://www.ozkaymak.com.tr/kurumsal_makaleler.php",
+  "liste": [
+   {
+    "slug": "kuzalan-selalesi",
+    "baslik": "KUZALAN ŞELALESİ",
+    "ozet": "Karadeniz mavinin ve yeşilin her tonunu bizlere sunan, birbirinden güzel doğal güzellikleri barındıran gezilmesi gereken bir bölge. Fındığı ile nam salmış ilimiz Giresun içerisinde bulunan Kuzalan Şel...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/makale-detay.php?slug=kuzalan-selalesi",
+    "detay_baslik": "KUZALAN ŞELALESİ",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "MAKALELER",
+     "KUZALAN ŞELALESİ"
+    ],
+    "gorsel": {
+     "src": "img/makale-1.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_588/1589202371_1.jpg"
+    }
+   },
+   {
+    "slug": "kamp-kurulasi-yerler",
+    "baslik": "KAMP KURULASI YERLER",
+    "ozet": "Çadır ve kamp malzemesi satışlarındaki yükseliş, düşük maliyetle, doğayla baş başa tatil yapmak isteyenlerin sayısının arttığını gösteriyor. Ancak kamp yapmanın da incelikleri var. Tecrübeli olanlar i...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/makale-detay.php?slug=kamp-kurulasi-yerler",
+    "detay_baslik": "KAMP KURULASI YERLER",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "MAKALELER",
+     "KAMP KURULASI YERLER"
+    ],
+    "gorsel": null
+   },
+   {
+    "slug": "eviniz-gibi-koza-han",
+    "baslik": "EVİNİZ GİBİ; KOZA HAN",
+    "ozet": "Koza Han 15. yüzyıl sonlarında II. Bayezid tarafından mimar Abdül ula bin Pulat Şah'a İstanbul'daki eserlerine vakıf olarak Bursa'da yaptırılmış handır.Ulu Cami ile Orhan Cami arasında bulunan yapının...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/makale-detay.php?slug=eviniz-gibi-koza-han",
+    "detay_baslik": "EVİNİZ GİBİ; KOZA HAN",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "MAKALELER",
+     "EVİNİZ GİBİ; KOZA HAN"
+    ],
+    "gorsel": {
+     "src": "img/makale-3.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_586/1589200151_1.jpg"
+    }
+   },
+   {
+    "slug": "duden-selalesi",
+    "baslik": "DÜDEN ŞELALESİ",
+    "ozet": "Kepez İlçe sınırları içerisinde, Varsak Mahallesi’nde bulunmaktadır. Düden Şelalesi çeşitli kaynaklarda, İskender Şelalesi ve Yukarı Düden Şelalesi olarak da geçmektedir. Aynı zamanda halk arasında Dü...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/makale-detay.php?slug=duden-selalesi",
+    "detay_baslik": "DÜDEN ŞELALESİ",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "MAKALELER",
+     "DÜDEN ŞELALESİ"
+    ],
+    "gorsel": {
+     "src": "img/makale-4.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_585/1589199979_1.jpg"
+    }
+   },
+   {
+    "slug": "devasa-kayalarda-tarih",
+    "baslik": "DEVASA KAYALARDA TARİH",
+    "ozet": "Sümela Manastırı, Trabzon ili, Maçka ilçesi, Altındere vadisi sınırları içerisinde yer alan (Antik Yunanca adı: Panagia) deresinin batı yamaçlarında Kara (Antik Yunanca adı: Mela) tepesi üzerinde deni...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/makale-detay.php?slug=devasa-kayalarda-tarih",
+    "detay_baslik": "DEVASA KAYALARDA TARİH",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "MAKALELER",
+     "DEVASA KAYALARDA TARİH"
+    ],
+    "gorsel": {
+     "src": "img/makale-5.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_584/1589199854_1.jpg"
+    }
+   },
+   {
+    "slug": "baskentin-kalesi",
+    "baslik": "BAŞKENT'İN KALESİ",
+    "ozet": "Ankara Kalesi, Ankara'nın Altındağ ilçesinde bulunan tarihi bir kale. Ne zaman yapıldığı kesin olarak bilinmemekle birlikte MÖ 2. yüzyıl başında Galatların Ankara'ya yerleşmeleri sırasında kalenin var...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/makale-detay.php?slug=baskentin-kalesi",
+    "detay_baslik": "BAŞKENT'İN KALESİ",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "MAKALELER",
+     "BAŞKENT'İN KALESİ"
+    ],
+    "gorsel": {
+     "src": "img/makale-6.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_583/1589199774_1.jpg"
+    }
+   },
+   {
+    "slug": "test-makale2",
+    "baslik": "7 TEPE İSTANBUL",
+    "ozet": "Asırlardır dilden dile gelen 'Yedi Tepeli İstanbul' cümlesi ne anlama geliyor? Nerede bu 7 tepe? İstanbul denilince ilk akla gelen şeylerden biri şüphesiz İstanbul‘un Yedi Tepesi’dir. İstanbul Belediy...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/makale-detay.php?slug=test-makale2",
+    "detay_baslik": "7 TEPE İSTANBUL",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "MAKALELER",
+     "7 TEPE İSTANBUL"
+    ],
+    "gorsel": {
+     "src": "img/makale-7.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_277/1589199376_1.jpg"
+    }
+   },
+   {
+    "slug": "test-makale",
+    "baslik": "AMASYA'NIN SİHRİ",
+    "ozet": "Amasya, Karadeniz Bölgesi'nde Amasya ilinin merkezi olan kenttir. 2019 yılı itibarıyla toplam 337.813 nüfusa sahiptir. Merkez ilçe ise 120.550 nüfusa sahiptir.[kaynak belirtilmeli]Orta Karadeniz Bölüm...",
+    "devam": "DEVAMI",
+    "kaynak": "https://www.ozkaymak.com.tr/makale-detay.php?slug=test-makale",
+    "detay_baslik": "AMASYA'NIN SİHRİ",
+    "kirinti": [
+     "ANA SAYFA",
+     "KURUMSAL",
+     "MAKALELER",
+     "AMASYA'NIN SİHRİ"
+    ],
+    "gorsel": {
+     "src": "img/makale-8.webp",
+     "en": 720,
+     "boy": 351,
+     "kaynak": "https://www.ozkaymak.com.tr/dosyalar/page_276/1589199474_1.jpg"
+    }
+   }
+  ]
+ },
+ "belgelerimiz": {
+  "kirinti": [
+   "ANA SAYFA",
+   "KURUMSAL",
+   "BELGELERİMİZ"
+  ],
+  "baslik": "BELGELERİMİZ",
+  "kaynak": "https://www.ozkaymak.com.tr/kurumsal_belgelerimiz.php",
+  "liste": [
+   {
+    "ad": "Yetki Belgemiz",
+    "boyut": "(211 Kb)",
+    "href": "https://www.ozkaymak.com.tr/dosyalar/page_32/attachment/ltd-d1-yetki-belgesi.jpg",
+    "tur": "jpg"
+   },
+   {
+    "ad": "Fiyat Tarifesi",
+    "boyut": "(2 Mb)",
+    "href": "https://www.ozkaymak.com.tr/dosyalar/page_32/attachment/ozkaymak-turizm-ltd_-sti_-fiyat-tarifesi.pdf",
+    "tur": "pdf"
+   },
+   {
+    "ad": "Zaman Tarifesi - Karaman/Burdur",
+    "boyut": "(361 Kb)",
+    "href": "https://www.ozkaymak.com.tr/dosyalar/page_32/attachment/62173-ozkaymak-turizm-zaman-tarifesi-karaman-burdur.pdf",
+    "tur": "pdf"
+   },
+   {
+    "ad": "Zaman Tarifesi - Ankara/Karaman",
+    "boyut": "(307 Kb)",
+    "href": "https://www.ozkaymak.com.tr/dosyalar/page_32/attachment/62169-ozkaymak-turizm-zaman-tarifesi-ankara-karaman.pdf",
+    "tur": "pdf"
+   },
+   {
+    "ad": "Zaman Tarifesi - İstanbul/Mersin",
+    "boyut": "(661 Kb)",
+    "href": "https://www.ozkaymak.com.tr/dosyalar/page_32/attachment/62155-ozkaymak-turizm-zaman-tarifesi-istanbul-mersin.pdf",
+    "tur": "pdf"
+   },
+   {
+    "ad": "Zaman Tarifesi - Ankara/Anamur",
+    "boyut": "(424 Kb)",
+    "href": "https://www.ozkaymak.com.tr/dosyalar/page_32/attachment/62154-ozkaymak-turizm-zaman-tarifesi-ankara-anamur.pdf",
+    "tur": "pdf"
+   }
+  ]
+ }
+}

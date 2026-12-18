@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurumsal | Özkaymak</title>
+<meta name="description" content="Özkaymak kurumsal: tarihçemiz, misyon ve vizyon, hizmetlerimiz, şikayet/öneri, haberler, makaleler ve belgelerimiz.">
+<meta name="theme-color" content="#0b1430">
+<meta name="robots" content="noindex, nofollow">
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu'){document.documentElement.setAttribute('data-tema',t);if(t==='acik'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}}}catch(e){}</script>
+<link rel="icon" href="../../premium/img/ozkaymak_favicon.png">
+<link rel="preload" href="../../premium/fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../premium/css/stil.css?v=20261207tema">
+<link rel="stylesheet" href="../../premium/css/sayfalar.css?v=20261207tema">
+<link rel="stylesheet" href="../css/temel.css?v=20261213bf">
+<link rel="stylesheet" href="../css/tema-acik.css?v=20261207tema">
+<link rel="stylesheet" href="../seyahat/seyahat.css?v=20261216sy2">
+<link rel="stylesheet" href="kurumsal.css?v=20261218kr">
+</head>
+<body class="v6 ek-sayfa" data-sayfa="kurumsal">
+<header class="ust"></header>
+
+<main>
+  <section class="sy-bas" aria-labelledby="sy-h1">
+    <div class="v6-kap">
+      <nav class="sy-kirinti" aria-label="Konum" id="kr-kirinti"><a href="../index.html" data-ana>Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">Kurumsal</span></nav>
+      <p class="v6-etiket">Özkaymak</p>
+      <h1 id="sy-h1" class="sy-h1">Kurumsal</h1>
+      <nav class="sy-sekmeler" aria-label="Kurumsal bölümleri" id="kr-sekmeler">
+        <a href="#tarihcemiz" data-sekme="tarihcemiz">Tarihçemiz</a>
+        <a href="#misyon-vizyon" data-sekme="misyon-vizyon">Misyon &amp; Vizyon</a>
+        <a href="#hizmetlerimiz" data-sekme="hizmetlerimiz">Hizmetlerimiz</a>
+        <a href="#sikayet-oneri" data-sekme="sikayet-oneri">Şikayet/Öneri</a>
+        <a href="#haberler" data-sekme="haberler">Haberler</a>
+        <a href="#makaleler" data-sekme="makaleler">Makaleler</a>
+        <a href="#belgelerimiz" data-sekme="belgelerimiz">Belgelerimiz</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Kurumsal (genel: 7 bölüm kartı) -->
+  <section class="sy-panel" id="p-kurumsal" data-panel="kurumsal" aria-labelledby="kr-h-genel" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="kr-h-genel"></h2>
+      <div class="kr-izgara" id="kr-kartlar"></div>
+    </div>
+  </section>
+
+  <!-- Tarihçemiz -->
+  <section class="sy-panel" id="p-tarihcemiz" data-panel="tarihcemiz" aria-labelledby="kr-h-tarihce" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="kr-h-tarihce"></h2>
+      <div class="sy-metin kr-metin" id="kr-tarihce"></div>
+      <h3 class="kr-h3" id="kr-h-sirket"></h3>
+      <ul class="kr-logolar" id="kr-sirketler"></ul>
+    </div>
+  </section>
+
+  <!-- Misyon & Vizyon -->
+  <section class="sy-panel" id="p-misyon-vizyon" data-panel="misyon-vizyon" aria-labelledby="kr-h-misyon" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="kr-h-misyon"></h2>
+      <div class="sy-metin kr-metin" id="kr-misyon"></div>
+    </div>
+  </section>
+
+  <!-- Hizmetlerimiz -->
+  <section class="sy-panel" id="p-hizmetlerimiz" data-panel="hizmetlerimiz" aria-labelledby="kr-h-hizmet" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="kr-h-hizmet"></h2>
+      <div class="kr-hizmetler" id="kr-hizmetler"></div>
+    </div>
+  </section>
+
+  <!-- Şikayet/Öneri -->
+  <section class="sy-panel" id="p-sikayet-oneri" data-panel="sikayet-oneri" aria-labelledby="kr-h-sikayet" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="kr-h-sikayet"></h2>
+      <form class="kr-form" id="kr-form" novalidate aria-labelledby="kr-h-form">
+        <h3 class="kr-h3 kr-form-bas" id="kr-h-form"></h3>
+        <div class="kr-form-izgara">
+          <div class="kr-form-sol" id="kr-alan-sol"></div>
+          <div class="kr-form-sag" id="kr-alan-sag"></div>
+        </div>
+        <label class="kr-onay"><input type="checkbox" name="aydinlatma" value="1" required><span id="kr-onay-metin"></span></label>
+        <p class="kr-zorunlu" id="kr-zorunlu"></p>
+        <div class="kr-gonder"><button type="submit" class="dugme" id="kr-dugme"></button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Haberler (liste + #haberler/<slug> ayrıntı) -->
+  <section class="sy-panel" id="p-haberler" data-panel="haberler" aria-labelledby="kr-h-haber" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="kr-h-haber"></h2>
+      <div class="kr-izgara" id="kr-haberler"></div>
+      <article class="kr-detay" id="kr-haber-detay" hidden></article>
+    </div>
+  </section>
+
+  <!-- Makaleler -->
+  <section class="sy-panel" id="p-makaleler" data-panel="makaleler" aria-labelledby="kr-h-makale" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="kr-h-makale"></h2>
+      <div class="kr-izgara" id="kr-makaleler"></div>
+    </div>
+  </section>
+
+  <!-- Belgelerimiz -->
+  <section class="sy-panel" id="p-belgelerimiz" data-panel="belgelerimiz" aria-labelledby="kr-h-belge" hidden>
+    <div class="v6-kap">
+      <h2 class="sy-h2" id="kr-h-belge"></h2>
+      <ul class="kr-belgeler" id="kr-belgeler"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+<script type="module" src="kurumsal.js?v=20261218kr"></script>
+</body>
+</html>
