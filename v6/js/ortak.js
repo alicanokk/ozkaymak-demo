@@ -104,8 +104,8 @@ const MENU = [
   { ad: 'Kabin', ana: '#icerde' },
   { ad: 'Hatlar', ana: '#hatlar' },
   { ad: 'Filo', ana: '#filo' },
-  // Kurumsal: her sayfada (ana sayfa geniş ekran menüsü dahil) Kurumsal sayfası. ana: '#kurumsal' yalnız ana sayfa telefon menüsünde
-  // eskisi gibi «Hizmetler» bağlantısı olarak kalır (v6.js V6_BAG '#kurumsal' → '#07-hizmetler'); bkz. mobil listesi.
+  // Kurumsal: öteki sayfalarda Kurumsal sayfası. Ana sayfada (geniş ekran ve telefon menüsü) önce eskisi gibi '#kurumsal' bölüm
+  // bağlantısı (v6.js V6_BAG onu «Hizmetler» → '#07-hizmetler' yapar), hemen arkasından ayrı öğe olarak Kurumsal sayfası gelir.
   { ad: 'Kurumsal', ana: '#kurumsal', url: KURUMSAL, s: 'kurumsal' },
   null,
   { ad: 'Biletim', url: BIL('sorgula.html') },
@@ -186,13 +186,19 @@ function bayrakYerles(ust, rozet) {
 function ustHtml(anaSayfa, aktif) {
   const bag = (m) => (m.url || m.ana);
   const cur = (m) => (m.s && m.s === aktif ? ' aria-current="page"' : '');
-  const menu = MENU.filter((m) => !(m && m.dar && m.s !== aktif)).map((m) => (m ? `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>` : '<span class="ayrac" aria-hidden="true"></span>')).join('');
+  // ana sayfa: Hizmetler (bölüm) + Kurumsal (sayfa) ikilisi
+  const ikile = (m) => (anaSayfa && m && m.ana && m.url ? [{ ad: m.ad, ana: m.ana }, { ad: m.ad, url: m.url }] : [m]);
+  const menu = MENU.filter((m) => !(m && m.dar && m.s !== aktif)).flatMap(ikile).map((m) => (m ? `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>` : '<span class="ayrac" aria-hidden="true"></span>')).join('');
+  // Ana sayfada öğe bir fazla (Hizmetler + Kurumsal). Geniş ekran menüsü 1181 px'ten başlar; bayrak menünün solundaki boşluğa göre
+  // boylandığı için menü toplam genişliği main'dekinden büyük olmasın diye aralık 22 px'ten gerektiği kadar (en az 11,9 px) daralır;
+  // bayrak en büyük boyunda (230 px) kalacak yer olduğunda (≈1518 px ve üstü) 22 px'e döner. Yazı boyu ve öğeler değişmez.
+  const menuStil = anaSayfa ? ' style="gap: clamp(11.9px, calc((100vw - 1320px) / 9), 22px)"' : '';
   // ana sayfada Kurumsal öğesi bölüm bağlantısı olarak kalır; mobil menüye Kurumsal sayfası ayrıca eklenir.
   const mobil = [...MENU.filter(Boolean), ...MOBIL_EK].flatMap((m) => (anaSayfa && m.ana && m.url ? [m, { ad: m.ad, url: m.url }] : [m]))
     .map((m) => `<a href="${anaSayfa && m.ana ? m.ana : (m.url || m.ana)}"${cur(m)}>${m.ad}</a>`).join('');
   return `
   <a class="logo" href="${anaSayfa ? '#yolculuk' : '#02-acilis'}" aria-label="Özkaymak ana sayfa"><img src="${adres('img/ozkaymak_logo.png')}" alt="Özkaymak" width="135" height="27"></a>
-  <nav class="menu" aria-label="Ana menü">${menu}</nav>
+  <nav class="menu" aria-label="Ana menü"${menuStil}>${menu}</nav>
   <div class="ust-sag">
     ${BAYRAK}
     <button type="button" class="tema-dugme" data-tema-dugme aria-label="Açık temaya geç" aria-pressed="false" title="Açık temaya geç">${IKON_GUNES}${IKON_AY}</button>

@@ -1,7 +1,7 @@
 // v6 «Seyahat Bilgileri»: Servislerimiz, Şubelerimiz, Yolcu Hakları.
 // Veri: subeler.json + bilgiler.json (ikisi de gercek-site-envanter/betik/seyahat_veri_uret.py ile üretilir; elle düzenlenmez).
 // Değerler kaynaktan birebir gösterilir: boş alan çizilmez, biçim düzeltilmez.
-import { ustAltKur, esc, IKON, $, $$ } from '../js/ortak.js?v=20261218kr2';
+import { ustAltKur, esc, IKON, $, $$ } from '../js/ortak.js?v=20261219km';
 
 ustAltKur();
 // Ortak menüdeki ana sayfa bölüm bağlantıları (#hatlar vb.) bu sayfada ana sayfaya gitsin.
