@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../css/temel.css?v=20261213bf">
 <link rel="stylesheet" href="../css/tema-acik.css?v=20261207tema">
 <link rel="stylesheet" href="../seyahat/seyahat.css?v=20261216sy2">
-<link rel="stylesheet" href="kurumsal.css?v=20261218kr">
+<link rel="stylesheet" href="kurumsal.css?v=20261218kr2">
 </head>
 <body class="v6 ek-sayfa" data-sayfa="kurumsal">
 <header class="ust"></header>
@@ -65,19 +65,17 @@
   </section>
 
   <!-- Hizmetlerimiz -->
-  <section class="sy-panel" id="p-hizmetlerimiz" data-panel="hizmetlerimiz" aria-labelledby="kr-h-hizmet" hidden>
+  <section class="sy-panel" id="p-hizmetlerimiz" data-panel="hizmetlerimiz" aria-label="Hizmetlerimiz" hidden>
     <div class="v6-kap">
-      <h2 class="sy-h2" id="kr-h-hizmet"></h2>
-      <div class="kr-hizmetler" id="kr-hizmetler"></div>
+      <div class="kr-hizmetler kr-ilk" id="kr-hizmetler"></div>
     </div>
   </section>
 
   <!-- Şikayet/Öneri -->
-  <section class="sy-panel" id="p-sikayet-oneri" data-panel="sikayet-oneri" aria-labelledby="kr-h-sikayet" hidden>
+  <section class="sy-panel" id="p-sikayet-oneri" data-panel="sikayet-oneri" aria-labelledby="kr-h-form" hidden>
     <div class="v6-kap">
-      <h2 class="sy-h2" id="kr-h-sikayet"></h2>
-      <form class="kr-form" id="kr-form" novalidate aria-labelledby="kr-h-form">
-        <h3 class="kr-h3 kr-form-bas" id="kr-h-form"></h3>
+      <form class="kr-form kr-ilk" id="kr-form" novalidate aria-labelledby="kr-h-form">
+        <h2 class="kr-h3 kr-form-bas" id="kr-h-form"></h2>
         <div class="kr-form-izgara">
           <div class="kr-form-sol" id="kr-alan-sol"></div>
           <div class="kr-form-sag" id="kr-alan-sag"></div>
@@ -103,6 +101,7 @@
     <div class="v6-kap">
       <h2 class="sy-h2" id="kr-h-makale"></h2>
       <div class="kr-izgara" id="kr-makaleler"></div>
+      <article class="kr-detay" id="kr-makale-detay" hidden></article>
     </div>
   </section>
 
@@ -116,6 +115,6 @@
 </main>
 
 <footer class="alt"></footer>
-<script type="module" src="kurumsal.js?v=20261218kr"></script>
+<script type="module" src="kurumsal.js?v=20261218kr2"></script>
 </body>
 </html>

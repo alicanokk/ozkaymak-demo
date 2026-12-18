@@ -2,7 +2,7 @@
 // Veri: kurumsal.json (site-hazirlik/kurumsal/betik/kurumsal_veri_uret.py ile kaydedilmiş kaynak sayfalardan üretilir; elle düzenlenmez).
 // Metinler kaynaktan birebir; gövde HTML'i üretimde izinli etiketlere süzülmüştür (p, strong, em, a, sup, br, h3/h4).
 // Görseli konmayan (kişi yüzü / kişisel veri) öğelerde yalnız boş zemin çizilir. Sayfa ve sekme kalıbı: ../seyahat/.
-import { ustAltKur, esc, $, $$, bildir } from '../js/ortak.js?v=20261218kr';
+import { ustAltKur, esc, $, $$, bildir } from '../js/ortak.js?v=20261218kr2';
 
 ustAltKur();
 // Ortak menüdeki ana sayfa bölüm bağlantıları (#hatlar vb.) bu sayfada ana sayfaya gitsin.
@@ -31,7 +31,7 @@ function kirinti(yol) {
   $('#kr-kirinti').innerHTML = p.join('');
 }
 
-// ---------- sekmeler: #tarihcemiz … #belgelerimiz; #haberler/<slug> haber ayrıntısı; boş/bilinmeyen adres = genel görünüm ----------
+// ---------- sekmeler: #tarihcemiz … #belgelerimiz; #haberler/<slug> ve #makaleler/<slug> ayrıntı; boş/bilinmeyen adres = genel görünüm ----------
 let V = null;
 function sekmeGoster(ilk) {
   const [h, alt] = decodeURIComponent(location.hash.slice(1)).split('/');
@@ -42,22 +42,24 @@ function sekmeGoster(ilk) {
   if (ak) { const n = ak.parentElement; n.scrollLeft = ak.offsetLeft - (n.clientWidth - ak.offsetWidth) / 2; }
   const yol = [{ ad: 'Kurumsal', href: '#' }];
   if (s !== 'kurumsal') yol.push({ ad: AD[s], href: '#' + s });
-  if (s === 'haberler' && V) {
-    const d = haberDetay(alt);
+  if ((s === 'haberler' || s === 'makaleler') && V) {
+    const d = detay(s, alt);
     if (d) yol.push({ ad: d.detay_baslik });
   }
   kirinti(yol);
-  if (!ilk && s === 'haberler' && alt) $('#p-haberler').scrollIntoView({ block: 'start' });
+  if (!ilk && (s === 'haberler' || s === 'makaleler') && alt) $('#p-' + s).scrollIntoView({ block: 'start' });
 }
 addEventListener('hashchange', () => sekmeGoster(false));
 sekmeGoster(true);
 
-function haberDetay(slug) {
-  const L = $('#kr-haberler'), D = $('#kr-haber-detay');
-  const d = slug && V.haberler.liste.find((x) => x.slug === slug);
-  L.hidden = !!d; D.hidden = !d; $('#kr-h-haber').hidden = !!d;
+// Ayrıntı: haberler (8) ve gövdesi demoda olan makaleler (Vikipedi kaynaklı 4); gövdesi olmayan makale adresi listeye düşer.
+const KAP = { haberler: ['#kr-haberler', '#kr-haber-detay', '#kr-h-haber'], makaleler: ['#kr-makaleler', '#kr-makale-detay', '#kr-h-makale'] };
+function detay(tur, slug) {
+  const [l, dd, hh] = KAP[tur], L = $(l), D = $(dd);
+  const d = slug && V[tur].liste.find((x) => x.slug === slug && x.html);
+  L.hidden = !!d; D.hidden = !d; $(hh).hidden = !!d;
   if (!d) return null;
-  D.innerHTML = `<a class="kr-geri" href="#haberler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>${esc(AD.haberler)}</span></a>`
+  D.innerHTML = `<a class="kr-geri" href="#${tur}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>${esc(AD[tur])}</span></a>`
     + (d.gorsel ? resim(d.gorsel, 'kr-detay-resim') : '')
     + `<h2 class="sy-h2">${esc(d.detay_baslik)}</h2><div class="sy-metin kr-metin"></div>`;
   govde($('.kr-metin', D), d.html);
@@ -65,7 +67,7 @@ function haberDetay(slug) {
 }
 
 // ---------- veri ----------
-fetch(new URL('kurumsal.json?v=20261218kr', import.meta.url)).then((r) => { if (!r.ok) throw new Error('kurumsal.json ' + r.status); return r.json(); }).then((K) => {
+fetch(new URL('kurumsal.json?v=20261218kr2', import.meta.url)).then((r) => { if (!r.ok) throw new Error('kurumsal.json ' + r.status); return r.json(); }).then((K) => {
   V = K;
   // genel
   $('#kr-h-genel').textContent = K.kurumsal.baslik;
@@ -83,13 +85,11 @@ fetch(new URL('kurumsal.json?v=20261218kr', import.meta.url)).then((r) => { if (
   govde($('#kr-misyon'), K['misyon-vizyon'].html);
 
   // Hizmetlerimiz
-  $('#kr-h-hizmet').textContent = K.hizmetlerimiz.baslik;
-  $('#kr-hizmetler').innerHTML = K.hizmetlerimiz.maddeler.map((m) => `<article class="kr-hizmet">${resim(m.gorsel)}<div class="kr-hizmet-ic"><h3 class="kr-h3">${esc(m.baslik)}</h3><div class="kr-hizmet-metin"></div></div></article>`).join('');
+  $('#kr-hizmetler').innerHTML = K.hizmetlerimiz.maddeler.map((m) => `<article class="kr-hizmet">${resim(m.gorsel)}<div class="kr-hizmet-ic"><h2 class="kr-h3">${esc(m.baslik)}</h2><div class="kr-hizmet-metin"></div></div></article>`).join('');
   $$('.kr-hizmet-metin').forEach((el, i) => govde(el, K.hizmetlerimiz.maddeler[i].html));
 
   // Şikayet/Öneri (demo: form hiçbir yere gönderilmez)
   const S = K['sikayet-oneri'];
-  $('#kr-h-sikayet').textContent = S.baslik;
   $('#kr-h-form').textContent = S.form_baslik;
   const alan = (a) => `<label class="kr-alan"><span class="kr-etiket">${esc(a.etiket)}</span>${a.tip === 'textarea'
     ? `<textarea name="${esc(a.ad)}" rows="4" required></textarea>`
@@ -110,9 +110,9 @@ fetch(new URL('kurumsal.json?v=20261218kr', import.meta.url)).then((r) => { if (
   $('#kr-h-haber').textContent = K.haberler.baslik;
   $('#kr-haberler').innerHTML = K.haberler.liste.map((x) => `<a class="kr-kart kr-kart-yazi" href="#haberler/${esc(x.slug)}">${resim(x.gorsel)}<span class="kr-kart-ic"><span class="kr-kart-bas">${esc(x.baslik)}</span><span class="kr-ozet">${esc(x.ozet)}</span><span class="kr-devam">${esc(x.devam)}</span></span></a>`).join('');
 
-  // Makaleler (gövdeler başka sitelerden alıntı: DEVAMI kaynaktaki sayfaya gider)
+  // Makaleler: Vikipedi kaynaklı 4 makalenin gövdesi demoda (#makaleler/<slug>); öteki 4'ü üçüncü taraf telifli metin, DEVAMI kaynaktaki sayfaya gider.
   $('#kr-h-makale').textContent = K.makaleler.baslik;
-  $('#kr-makaleler').innerHTML = K.makaleler.liste.map((x) => `<a class="kr-kart kr-kart-yazi" href="${esc(x.kaynak)}"${DIS}>${resim(x.gorsel)}<span class="kr-kart-ic"><span class="kr-kart-bas">${esc(x.baslik)}</span><span class="kr-ozet">${esc(x.ozet)}</span><span class="kr-devam">${esc(x.devam)}${IKON_DIS}</span></span></a>`).join('');
+  $('#kr-makaleler').innerHTML = K.makaleler.liste.map((x) => `<a class="kr-kart kr-kart-yazi" ${x.html ? `href="#makaleler/${esc(x.slug)}"` : `href="${esc(x.kaynak)}"${DIS}`}>${resim(x.gorsel)}<span class="kr-kart-ic"><span class="kr-kart-bas">${esc(x.baslik)}</span><span class="kr-ozet">${esc(x.ozet)}</span><span class="kr-devam">${esc(x.devam)}${x.html ? '' : IKON_DIS}</span></span></a>`).join('');
 
   // Belgelerimiz (dosyalar kaynaktaki adreste açılır; demoya kopyalanmadı)
   $('#kr-h-belge').textContent = K.belgelerimiz.baslik;

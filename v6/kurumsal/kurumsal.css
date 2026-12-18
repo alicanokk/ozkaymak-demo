@@ -67,7 +67,7 @@ html[data-tema="acik"] .kr-resim-bos { background: radial-gradient(80% 120% at 8
 @media (max-width: 480px) { .kr-form-sol { grid-template-columns: 1fr; } }
 
 /* Haber ayrıntısı (DEVAMI tıklanınca panel başına kayılır; sabit üst çubuğun altında kalmasın) */
-#p-haberler { scroll-margin-top: 76px; }
+#p-haberler, #p-makaleler { scroll-margin-top: 76px; }
 .kr-detay { max-width: 78ch; }
 .kr-geri { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 22px; padding: 7px 14px 7px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; background: rgba(127,156,255,.1); color: var(--sy-vurgu); border: 1px solid rgba(127,156,255,.25); }
 .kr-geri:hover { background: rgba(127,156,255,.2); }
@@ -83,3 +83,9 @@ html[data-tema="acik"] .kr-resim-bos { background: radial-gradient(80% 120% at 8
 .kr-belge > svg:last-child { flex: none; width: 15px; height: 15px; margin-left: auto; color: var(--v6-soluk); }
 .kr-belge-ad { min-width: 0; font-weight: 700; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
 .kr-belge-ad small { display: block; margin-top: 3px; font-weight: 600; font-size: 12.5px; color: var(--v6-soluk); }
+
+/* Kaynakta bölüm başlığı olmayan sekmeler (Hizmetlerimiz, Şikayet/Öneri): içerik panelin başından başlar */
+.kr-hizmetler.kr-ilk, .kr-form.kr-ilk { margin-top: 0; }
+/* 390 px: uzun adres, e-posta ve tek parça sözcükler satır kırarak sığar (metin kısaltılmaz) */
+.kr-metin, .kr-metin a, .kr-onay, .kr-hizmet-metin, .kr-detay .sy-h2, .sy-kirinti span, .sy-kirinti a { overflow-wrap: anywhere; word-break: normal; }
+.kr-metin sup { line-height: 0; }
