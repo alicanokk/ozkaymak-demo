@@ -66,7 +66,8 @@ html[data-tema="acik"] .kr-resim-bos { background: radial-gradient(80% 120% at 8
 @media (max-width: 760px) { .kr-form-izgara { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .kr-form-sol { grid-template-columns: 1fr; } }
 
-/* Haber ayrıntısı */
+/* Haber ayrıntısı (DEVAMI tıklanınca panel başına kayılır; sabit üst çubuğun altında kalmasın) */
+#p-haberler { scroll-margin-top: 76px; }
 .kr-detay { max-width: 78ch; }
 .kr-geri { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 22px; padding: 7px 14px 7px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; background: rgba(127,156,255,.1); color: var(--sy-vurgu); border: 1px solid rgba(127,156,255,.25); }
 .kr-geri:hover { background: rgba(127,156,255,.2); }
