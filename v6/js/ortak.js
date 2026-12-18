@@ -104,7 +104,8 @@ const MENU = [
   { ad: 'Kabin', ana: '#icerde' },
   { ad: 'Hatlar', ana: '#hatlar' },
   { ad: 'Filo', ana: '#filo' },
-  // Kurumsal: ana sayfada eskisi gibi bölüm bağlantısı (v6.js onu «Hizmetler» yapar; bant yerleşimi değişmesin), öteki sayfalarda Kurumsal sayfası.
+  // Kurumsal: her sayfada (ana sayfa geniş ekran menüsü dahil) Kurumsal sayfası. ana: '#kurumsal' yalnız ana sayfa telefon menüsünde
+  // eskisi gibi «Hizmetler» bağlantısı olarak kalır (v6.js V6_BAG '#kurumsal' → '#07-hizmetler'); bkz. mobil listesi.
   { ad: 'Kurumsal', ana: '#kurumsal', url: KURUMSAL, s: 'kurumsal' },
   null,
   { ad: 'Biletim', url: BIL('sorgula.html') },
@@ -183,7 +184,7 @@ function bayrakYerles(ust, rozet) {
 }
 
 function ustHtml(anaSayfa, aktif) {
-  const bag = (m) => (anaSayfa && m.ana ? m.ana : (m.url || m.ana));
+  const bag = (m) => (m.url || m.ana);
   const cur = (m) => (m.s && m.s === aktif ? ' aria-current="page"' : '');
   const menu = MENU.filter((m) => !(m && m.dar && m.s !== aktif)).map((m) => (m ? `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>` : '<span class="ayrac" aria-hidden="true"></span>')).join('');
   // ana sayfada Kurumsal öğesi bölüm bağlantısı olarak kalır; mobil menüye Kurumsal sayfası ayrıca eklenir.
