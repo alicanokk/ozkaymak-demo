@@ -690,7 +690,7 @@
     { ad: 'Otobüsüm nerede', href: 'takip.html' },
     { ad: 'Hatlar', href: '../#03-harita' },
     { ad: 'Kurumsal', href: '../kurumsal/' },
-    { ad: 'İletişim', href: '../#09-alt' }
+    { ad: 'İletişim', href: '../iletisim/' }
   ];
 
   function hedefBul(el, yedekSec, onEkle) {
