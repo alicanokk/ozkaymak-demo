@@ -1,0 +1,30 @@
+/* v6 «Üyelik İşlemleri» (yalnız görünüş). Alan, onay kutusu ve düğmeler kurumsal.css (kr-alan, kr-onay) ve premium .dugme ile aynı.
+   Kaynaktaki gibi ortada tek kart: kullanıcı simgesi, başlık, iki sütun alan, altta ana düğme + «Üye Misiniz ?» + ikincil düğme. Sınıflar «uy-» önekli. */
+.uy-kart { position: relative; max-width: 760px; margin: 0 auto; padding: clamp(20px, 3vw, 36px); border-radius: 24px; border: 1px solid var(--sy-kart-cizgi); background: var(--sy-kart); color: var(--sy-yazi); }
+.uy-demo { margin: 0 0 22px; padding: 12px 16px; border-radius: 14px; border: 1px dashed rgba(255, 196, 120, .55); background: rgba(255, 170, 60, .08); font-size: 13.5px; line-height: 1.5; color: var(--sy-ikincil); }
+.uy-demo b { color: var(--sy-yazi); }
+html[data-tema="acik"] .uy-demo { border-color: rgba(164, 82, 12, .45); background: rgba(194, 99, 26, .07); }
+.uy-simge { display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 50%; border: 1px solid var(--sy-kart-cizgi); background: var(--sy-tablo-bas); color: var(--sy-vurgu); }
+.uy-simge svg { width: 32px; height: 32px; }
+.uy-bas { margin: 0 0 22px; text-align: center; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; letter-spacing: .02em; font-weight: 800; color: var(--sy-yazi); }
+.ek-sayfa h2.uy-bas { font-size: clamp(20px, 2vw, 26px); }
+.uy-alanlar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 560px) { .uy-alanlar { grid-template-columns: 1fr; } .uy-etiket-bos { display: none; } }
+.uy-etiket-bos { min-height: 1.3em; }
+.uy-alan select { width: 100%; min-height: 54px; padding: 14px 40px 14px 16px; border-radius: 16px; border: 1px solid var(--sy-kart-cizgi); background-color: var(--sy-tablo-bas); color: var(--sy-yazi); font: 500 16px "Montserrat", sans-serif; outline: none; -webkit-appearance: none; appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; color-scheme: dark; }
+html[data-tema="acik"] .uy-alan select { color-scheme: light; }
+.uy-alan select:focus { border-color: rgba(127,156,255,.6); box-shadow: 0 0 0 4px rgba(127,156,255,.14); }
+.uy-hatali input { border-color: rgba(227, 60, 60, .75); }
+.uy-hata { font-size: 12.5px; font-weight: 600; color: #ff8a8a; }
+html[data-tema="acik"] .uy-hata { color: #b3261e; }
+.uy-unut { margin: 12px 0 0; text-align: right; font-size: 13.5px; }
+.uy-unut a { color: var(--sy-vurgu); font-weight: 700; text-decoration: none; }
+.uy-unut a:hover { text-decoration: underline; }
+.uy-not { margin: 12px 0 0; font-size: 13px; color: var(--v6-soluk); }
+.uy-onay { margin-top: 14px; }
+.uy-alt { margin-top: 26px; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.uy-dugme { min-width: 220px; letter-spacing: .08em; }
+.uy-alt-yazi { margin: 6px 0 0; font-size: 14px; color: var(--sy-ikincil); }
+.uy-alt-dugme { min-width: 220px; letter-spacing: .08em; }
+.uy-form a:focus-visible, .uy-form :is(input, select, button):focus-visible { outline: 3px solid var(--v6-safak); outline-offset: 2px; }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Üyelik İşlemleri | Özkaymak</title>
+<meta name="description" content="Özkaymak üyelik işlemleri: giriş yap, üye ol, şifremi unuttum (tanıtım demosu, gerçek üyelik yok).">
+<meta name="theme-color" content="#0b1430">
+<meta name="robots" content="noindex, nofollow">
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu'){document.documentElement.setAttribute('data-tema',t);if(t==='acik'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}}}catch(e){}</script>
+<link rel="icon" href="../../premium/img/ozkaymak_favicon.png">
+<link rel="preload" href="../../premium/fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../premium/css/stil.css?v=20261207tema">
+<link rel="stylesheet" href="../../premium/css/sayfalar.css?v=20261207tema">
+<link rel="stylesheet" href="../css/temel.css?v=20261213bf">
+<link rel="stylesheet" href="../css/tema-acik.css?v=20261219iy">
+<link rel="stylesheet" href="../seyahat/seyahat.css?v=20261216sy2">
+<link rel="stylesheet" href="../kurumsal/kurumsal.css?v=20261218kr3">
+<link rel="stylesheet" href="uyelik.css?v=20261219iy">
+</head>
+<body class="v6 ek-sayfa" data-sayfa="uyelik">
+<header class="ust"></header>
+
+<main>
+  <section class="sy-bas" aria-labelledby="sy-h1">
+    <div class="v6-kap">
+      <nav class="sy-kirinti" aria-label="Konum" id="uy-kirinti"><a href="../index.html" data-ana>Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">Üyelik İşlemleri</span></nav>
+      <p class="v6-etiket">Özkaymak</p>
+      <h1 id="sy-h1" class="sy-h1">Üyelik İşlemleri</h1>
+      <nav class="sy-sekmeler" aria-label="Üyelik İşlemleri" id="uy-sekmeler">
+        <a href="#giris-yap" data-sekme="giris-yap">Giriş Yap</a>
+        <a href="#uye-ol" data-sekme="uye-ol">Üye Ol</a>
+        <a href="#sifremi-unuttum" data-sekme="sifremi-unuttum">Şifremi Unuttum</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sy-panel" aria-label="Üyelik formu">
+    <div class="v6-kap">
+      <!-- Yalnız görünüş: gerçek üyelik yok. Hiçbir alan gönderilmez, localStorage/çerez dahil hiçbir yere yazılmaz; parola alanları gönderimde boşaltılır. -->
+      <div class="uy-kart" id="uy-kart">
+        <p class="uy-demo" role="note"><b>Tanıtım demosu: gerçek üyelik yok.</b> Bu ekrana yazılanlar (parola dahil) hiçbir yere gönderilmez ve saklanmaz.</p>
+        <span class="uy-simge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <div id="uy-formlar"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+<script type="module" src="uyelik.js?v=20261219iy"></script>
+</body>
+</html>
