@@ -1,0 +1,107 @@
+{
+ "kaynak": "https://www.ozkaymak.com.tr/iletisim.php",
+ "kirinti": [
+  "ANA SAYFA",
+  "İLETİŞİM"
+ ],
+ "merkez": {
+  "baslik": "MERKEZ",
+  "satirlar": [
+   [
+    {
+     "m": "Konya Şehirlerarası Otobüs Terminali No: 23-24 Selçuklu / KONYA / TÜRKİYE",
+     "href": "https://goo.gl/maps/ZHroaB2G532oprK7A",
+     "dis": true
+    }
+   ],
+   [
+    {
+     "m": "Telefon: "
+    },
+    {
+     "m": "444 42 06",
+     "href": "tel:4444206"
+    }
+   ],
+   [
+    {
+     "m": "Fax: 0 332 265 04 34"
+    }
+   ],
+   [
+    {
+     "m": "Whatsapp : "
+    },
+    {
+     "m": "0549 620 06 42",
+     "href": "https://wa.me/905496200642",
+     "dis": true
+    },
+    {
+     "m": " | "
+    },
+    {
+     "m": "0549 741 66 25",
+     "href": "https://wa.me/905497416625",
+     "dis": true
+    }
+   ],
+   [
+    {
+     "m": "E-mail : "
+    },
+    {
+     "m": "seyahat@ozkaymak.com.tr",
+     "href": "mailto:seyahat@ozkaymak.com.tr"
+    }
+   ]
+  ]
+ },
+ "form": {
+  "baslik": "İLETİŞİM FORMU",
+  "alanlar": [
+   {
+    "etiket": "Adınız Soyadınız",
+    "ad": "adsoyad",
+    "tip": "text",
+    "genis": false
+   },
+   {
+    "etiket": "Telefon",
+    "ad": "telefon",
+    "tip": "tel",
+    "genis": false
+   },
+   {
+    "etiket": "Konu",
+    "ad": "konu",
+    "tip": "text",
+    "genis": false
+   },
+   {
+    "etiket": "E-Posta",
+    "ad": "email",
+    "tip": "email",
+    "genis": false
+   },
+   {
+    "etiket": "Mesajınız",
+    "ad": "mesaj",
+    "tip": "textarea",
+    "genis": true
+   }
+  ],
+  "onay": {
+   "bag": "Aydınlatma Metni",
+   "href_kaynak": "bilgilendirme_kisisel-verilerin-korunmasi.php?belge=bilgilendirme-ziyaretci-sabit-hat-aydinlatma-metni#aydinlatma-metinleri",
+   "href": "#ziyaretci-sabit-hat-aydinlatma-metni",
+   "ek": "'ni okudum, bilgi sahibiyim."
+  },
+  "dugme": "GÖNDER"
+ },
+ "harita": {
+  "kaynak_iframe": "https://maps.google.com/maps?q=37.9513713,32.5075605&hl=tr-TR;z=14&output=embed",
+  "enlem": "37.9513713",
+  "boylam": "32.5075605"
+ }
+}

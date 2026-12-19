@@ -1,0 +1,24 @@
+/* v6 «İletişim». Bileşenler seyahat.css (sy-*) ve kurumsal.css (kr-form, kr-alan, kr-onay) ile aynı; burada yalnız sayfa yerleşimi.
+   Kaynaktaki gibi solda MERKEZ bilgileri, sağda İLETİŞİM FORMU (2×2 alan + tam genişlik mesaj). Sınıflar «il-» önekli. */
+.il-izgara { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .il-izgara { grid-template-columns: 1fr; } }
+
+.il-merkez { padding: clamp(18px, 2.4vw, 28px); border-radius: 22px; border: 1px solid var(--sy-kart-cizgi); background: var(--sy-kart); min-width: 0; }
+.il-satirlar { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.il-satirlar li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.55; color: var(--sy-ikincil); min-width: 0; }
+.il-satirlar li > svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--v6-soluk); }
+.il-satirlar li > span { min-width: 0; overflow-wrap: anywhere; }
+.il-satirlar a { color: var(--sy-yazi); font-weight: 650; text-decoration: none; border-bottom: 1px solid var(--sy-kart-cizgi); }
+.il-satirlar a:hover { color: var(--sy-vurgu); }
+.il-merkez .sy-harita { margin-top: 20px; }
+
+.il-form { margin-top: 0; max-width: none; }
+.il-alanlar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.il-alanlar .il-genis { grid-column: 1 / -1; }
+.il-alanlar textarea { min-height: 120px; }
+@media (max-width: 480px) { .il-alanlar { grid-template-columns: 1fr; } }
+.il-demo { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--v6-soluk); }
+/* kaynakta düğme sağda */
+.il-gonder { text-align: right; }
+@media (max-width: 480px) { .il-gonder { text-align: center; } }
+.il-merkez a:focus-visible { outline: 3px solid var(--v6-safak); outline-offset: 2px; }

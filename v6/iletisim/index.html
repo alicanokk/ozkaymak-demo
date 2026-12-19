@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İletişim | Özkaymak</title>
+<meta name="description" content="Özkaymak iletişim: merkez adresi, telefon, WhatsApp, e-posta ve iletişim formu.">
+<meta name="theme-color" content="#0b1430">
+<meta name="robots" content="noindex, nofollow">
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu'){document.documentElement.setAttribute('data-tema',t);if(t==='acik'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}}}catch(e){}</script>
+<link rel="icon" href="../../premium/img/ozkaymak_favicon.png">
+<link rel="preload" href="../../premium/fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../premium/css/stil.css?v=20261207tema">
+<link rel="stylesheet" href="../../premium/css/sayfalar.css?v=20261207tema">
+<link rel="stylesheet" href="../css/temel.css?v=20261213bf">
+<link rel="stylesheet" href="../css/tema-acik.css?v=20261219iy">
+<link rel="stylesheet" href="../seyahat/seyahat.css?v=20261216sy2">
+<link rel="stylesheet" href="../kurumsal/kurumsal.css?v=20261218kr3">
+<link rel="stylesheet" href="iletisim.css?v=20261219iy">
+</head>
+<body class="v6 ek-sayfa" data-sayfa="iletisim">
+<header class="ust"></header>
+
+<main>
+  <section class="sy-bas" aria-labelledby="sy-h1">
+    <div class="v6-kap">
+      <nav class="sy-kirinti" aria-label="Konum"><a href="../index.html" data-ana>Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">İletişim</span></nav>
+      <p class="v6-etiket">Özkaymak</p>
+      <h1 id="sy-h1" class="sy-h1">İletişim</h1>
+    </div>
+  </section>
+
+  <section class="sy-panel" aria-label="İletişim bilgileri ve formu">
+    <div class="v6-kap il-izgara">
+      <!-- MERKEZ: kaynaktaki satırlar ve bağlantılar (iletisim.json) -->
+      <div class="il-merkez" id="il-merkez">
+        <h2 class="kr-h3" id="il-h-merkez"></h2>
+        <ul class="il-satirlar" id="il-satirlar"></ul>
+        <a class="sy-harita" id="il-harita" target="_blank" rel="noopener" hidden></a>
+      </div>
+      <!-- İLETİŞİM FORMU (tanıtım demosu: hiçbir yere gönderilmez, hiçbir yere yazılmaz) -->
+      <form class="kr-form il-form" id="il-form" novalidate onsubmit="return false" aria-labelledby="il-h-form">
+        <h2 class="kr-h3 kr-form-bas" id="il-h-form"></h2>
+        <div class="il-alanlar" id="il-alanlar"></div>
+        <label class="kr-onay"><input type="checkbox" name="aydinlatma" value="1" required><span id="il-onay-metin"></span></label>
+        <p class="il-demo" role="note">Tanıtım demosu: bu form hiçbir yere gönderilmez, yazılanlar saklanmaz.</p>
+        <div class="kr-gonder il-gonder"><button type="submit" class="dugme" id="il-dugme"></button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="alt"></footer>
+<script type="module" src="iletisim.js?v=20261219iy"></script>
+</body>
+</html>
