@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Özkaymak · 1960'tan beri yolda</title>
+<meta name="description" content="Özkaymak: şehirlerarası yolcu taşımacılığı. Hatlar, YHT bağlantısı, oteller ve bilet.">
+<meta name="theme-color" content="#0b1430">
+<script>try{var t=localStorage.getItem('ozk-tema');if(t==='acik'||t==='koyu'){document.documentElement.setAttribute('data-tema',t);if(t==='acik'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}}}catch(e){}</script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../premium/img/ozkaymak_favicon.png">
+<link rel="preload" href="../premium/fontlar/Montserrat-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../premium/css/stil.css?v=20261207tema">
+<link rel="stylesheet" href="../premium/css/sayfalar.css?v=20261207tema">
+<link rel="stylesheet" href="css/temel.css?v=20261207tema">
+<link rel="stylesheet" href="css/01-giris.css?v=20261207tema">
+<link rel="stylesheet" href="css/02-acilis.css?v=20261207c">
+<link rel="stylesheet" href="css/03-harita.css?v=20261207otel">
+<link rel="stylesheet" href="css/04-yht.css?v=20261207tema">
+<link rel="stylesheet" href="css/05-rakamlar.css?v=20261207tema">
+<link rel="stylesheet" href="css/06-hikaye.css?v=20261207tema">
+<link rel="stylesheet" href="css/07-hizmetler.css?v=20261207tema">
+<link rel="stylesheet" href="css/08-deneyim.css?v=20261207tema">
+<link rel="stylesheet" href="css/09-alt.css?v=20261207tema">
+<link rel="stylesheet" href="css/asistan.css?v=20261207otel">
+<link rel="stylesheet" href="css/tema-acik.css?v=20261207tema">
+<script type="importmap">{ "imports": { "three": "../premium/vendor/three.module.min.js" } }</script>
+</head>
+<body class="v6">
+<section id="01-giris" class="v6-bolum g01-giris" role="dialog" aria-label="Özkaymak giriş animasyonu" aria-modal="false">
+<script>
+(function () {
+  var r = document.documentElement;
+  try { if (sessionStorage.getItem('v6-giris-oynadi')) { r.classList.add('g01-bitti'); return; } } catch (e) {}
+  r.classList.add('g01-kilit');
+  try {
+    // WebGL yoksa model ön yüklenmez (kullanılmayan preload uyarısı çıkmasın)
+    var c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+    if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = '../premium/model/tourismo.glb'; l.crossOrigin = 'anonymous'; document.head.appendChild(l);
+      var m = document.createElement('link'); m.rel = 'modulepreload'; m.href = '../premium/vendor/three.module.min.js'; document.head.appendChild(m);
+    }
+  } catch (e) {}
+})();
+</script>
+  <div class="g01-gok" aria-hidden="true"></div>
+  <div class="g01-tepeler" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 220V150C90 126 170 104 260 118c80 12 120 40 210 34 100-6 150-62 260-70 96-7 150 36 250 46 110 10 170-40 270-44 100-4 140 20 190 36V220Z" fill="#0b1226"/><path d="M0 220V182c120-22 210-8 320 4 120 12 180-18 300-14 130 4 180 30 320 26 130-4 200-30 300-24 80 4 140 14 200 26V220Z" fill="#0a0f20"/></svg>
+  </div>
+  <div class="g01-yol2d" aria-hidden="true"></div>
+  <canvas class="g01-tuval" aria-hidden="true"></canvas>
+  <div class="g01-isik" aria-hidden="true"></div>
+  <div class="g01-logo">
+    <img src="img/01-logo.png" alt="Özkaymak" width="810" height="159" decoding="async">
+    <span class="g01-slogan">1960'tan beri</span>
+  </div>
+  <button type="button" class="g01-atla">Atla <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 2.5v11l6-5.5zM9.5 2.5v11l6-5.5z" fill="currentColor"/></svg></button>
+</section>
+<section id="02-acilis" class="v6-bolum a02-bolum" aria-labelledby="a02-baslik">
+  <div class="a02-yol" aria-hidden="true">
+    <div class="a02-isik"></div>
+    <div class="a02-sahne"><div class="a02-plan"></div></div>
+  </div>
+  <div class="v6-kap a02-ic">
+    <span class="v6-etiket">Özkaymak · 1960'tan beri yolda</span>
+    <h1 id="a02-baslik" class="a02-h1">Yola çıkmak<br>bu kadar rahat.</h1>
+    <p class="v6-govde a02-alt">Özkaymak ile şehirler arası yolculuk. Biletini hemen bul.</p>
+    <form class="a02-form" id="a02-form" autocomplete="off">
+      <label class="a02-alan">
+        <span>Nereden</span>
+        <select id="a02-nereden" name="nereden" aria-label="Nereden"></select>
+      </label>
+      <button type="button" class="a02-degis" id="a02-degis" aria-label="Kalkış ve varışı değiştir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg>
+      </button>
+      <label class="a02-alan">
+        <span>Nereye</span>
+        <select id="a02-nereye" name="nereye" aria-label="Nereye"></select>
+      </label>
+      <label class="a02-alan">
+        <span>Tarih</span>
+        <input type="date" id="a02-tarih" name="tarih" aria-label="Tarih">
+      </label>
+      <button type="submit" class="a02-ara">Ara</button>
+    </form>
+    <p class="a02-ebilet"><a href="bilet/sorgula.html">E-biletini mi arıyorsun? PNR ile bul &rarr;</a></p>
+    <p class="a02-ebilet" style="margin-top:0"><a href="bilet/takip.html">Otobüsüm nerede? &rarr;</a></p>
+  </div>
+  <div class="a02-kay" aria-hidden="true"><span></span></div>
+</section>
+<section id="03-harita" class="v6-bolum h03-bolum" aria-label="Türkiye haritası: Özkaymak hatları">
+  <div class="h03-pist">
+    <div class="h03-sahne">
+      <div class="h03-tuval" id="h03-tuval">
+        <div class="h03-etkler" id="h03-etkler"></div>
+      </div>
+      <div class="h03-vin" aria-hidden="true"></div>
+      <div class="h03-baslik">
+        <span class="v6-etiket">Hat ağı</span>
+        <h2 class="h03-h2">Türkiye'nin<br><em>dört bir yanına</em></h2>
+        <p class="h03-alt">Her şehirden hatlar ışık gibi yayılır. Bir kalkış şehrine dokun, varışını seç.</p>
+      </div>
+      <div class="h03-kaydir" aria-hidden="true"><span>Kaydır</span><i></i></div>
+      <aside class="h03-panel" id="h03-panel" aria-label="Kalkış ve varış seçimi">
+        <div class="h03-cip" id="h03-cip" role="group" aria-label="Kalkış şehri"></div>
+        <div class="h03-icerik" id="h03-icerik" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section id="04-yht" class="v6-bolum y04-bolum" aria-labelledby="y04-baslik">
+  <img class="y04-fon" src="img/04-akdeniz.webp" alt="" loading="lazy" decoding="async">
+  <div class="v6-kap">
+    <header class="y04-bas">
+      <span class="v6-etiket v6-belir">YHT + Özkaymak</span>
+      
+      <h2 id="y04-baslik" class="v6-h2 v6-belir">YHT + Otobüs<br><em>Akdeniz bağlantısı ile daha yakın</em></h2>
+      <p class="v6-govde v6-belir">YHT seferleri ile Konya aktarmalı Seydişehir, Manavgat, Alanya ve Antalya'ya otobüsle daha hızlı ulaşım sağlayabilirsiniz.</p>
+    </header>
+    <div class="y04-izgara">
+      <figure class="y04-harita" aria-label="Türkiye haritasında YHT ve Özkaymak rotası">
+        <svg class="y04-svg" viewBox="120 40 360 360" role="img" aria-labelledby="y04-svg-baslik">
+          <title id="y04-svg-baslik">Ankara ve İstanbul'dan Yüksek Hızlı Tren ile Konya'ya, Konya'dan Özkaymak otobüsüyle Seydişehir, Manavgat, Alanya ve Antalya'ya giden rota.</title>
+          <defs>
+            <radialGradient id="y04-solma" cx=".5" cy=".55" r=".62"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+            <mask id="y04-maske"><rect x="120" y="40" width="360" height="360" fill="url(#y04-solma)"/></mask>
+          </defs>
+          <g class="y04-kara" mask="url(#y04-maske)">
+            <path d="M28.0,135.0 L39.6,123.0 L79.3,112.8 L111.9,115.2 L158.5,114.0 L200.5,94.8 L177.2,87.0 L163.2,79.2 L163.2,64.8 L223.8,66.0 L270.4,60.0 L312.4,33.0 L359.0,18.0 L435.9,18.0 L445.2,16.2 L480.2,36.0 L501.2,60.0 L531.5,69.0 L596.7,81.0 L657.3,78.0 L699.3,72.0 L741.3,48.0 L801.9,48.0 L834.5,72.0 L843.8,132.0 L895.1,156.0 L876.5,174.0 L867.1,240.0 L881.1,276.0 L895.1,306.0 L783.2,312.0 L727.3,312.0 L671.3,330.0 L587.4,324.0 L517.5,330.0 L512.8,366.0 L484.8,387.0 L480.2,354.0 L494.2,339.0 L466.2,342.0 L419.6,330.0 L391.6,360.0 L345.0,372.0 L321.7,372.0 L298.4,348.0 L270.4,331.2 L237.8,325.2 L228.4,351.0 L223.8,366.0 L186.5,369.0 L163.2,340.8 L121.2,334.8 L83.9,318.0 L74.6,294.0 L37.3,243.0 L60.6,231.0 L51.3,198.0 L23.3,168.0 L28.0,135.0 Z"/>
+            <path d="M20.5,94.2 L35.0,63.0 L35.0,36.0 L46.6,21.0 L79.3,13.2 L111.9,19.2 L160.8,63.6 L156.2,78.0 L111.9,78.0 L88.6,79.8 L51.3,112.8 L28.0,135.0 L20.5,94.2 Z"/>
+          </g>
+          <text class="y04-deniz" x="150" y="392">AKDENİZ</text>
+          <text class="y04-deniz" x="196" y="54">KARADENİZ</text>
+          <g class="y04-yollar" fill="none" stroke-linecap="round">
+            <path class="y04-iz y04-iz--tren" d="M338,142 Q336,206 321.2,265.8"/>
+            <path class="y04-iz y04-iz--tren" id="y04-tren-ist" d="M157.6,77.4 Q196,118 229.4,151.2 Q290,206 321.2,265.8"/>
+            <path class="y04-iz y04-iz--ozk" id="y04-ozk-ana" d="M321.2,265.8 Q300,276 291.4,292.8 Q280,312 272.3,330.6"/>
+            <path class="y04-iz y04-iz--ozk" d="M272.3,330.6 Q286,334 298.4,345.6"/>
+            <path class="y04-iz y04-iz--ozk" d="M272.3,330.6 Q254,322 238.2,324.6"/>
+          </g>
+          <g class="y04-sehirler">
+            <g class="y04-sehir y04-sehir--ana" transform="translate(338 142)"><circle r="5"/><text x="10" y="-8">Ankara</text></g>
+            <g class="y04-sehir y04-sehir--ana" transform="translate(157.6 77.4)"><circle r="5"/><text x="10" y="-9">İstanbul</text></g>
+            <g class="y04-sehir y04-sehir--kucuk" transform="translate(229.4 151.2)"><circle r="3"/><text x="-8" y="4" text-anchor="end">Eskişehir</text></g>
+            <g class="y04-sehir y04-sehir--konya" transform="translate(321.2 265.8)"><circle class="y04-hale" r="7"/><circle class="y04-hale y04-hale--2" r="7"/><circle class="y04-nokta" r="7"/><circle class="y04-ic" r="3"/><text x="14" y="5">Konya</text><text class="y04-not" x="14" y="19">aktarma</text></g>
+            <g class="y04-sehir y04-sehir--o" transform="translate(291.4 292.8)"><circle r="4"/><text x="-9" y="2" text-anchor="end">Seydişehir</text></g>
+            <g class="y04-sehir y04-sehir--o" transform="translate(272.3 330.6)"><circle r="4"/><text x="-2" y="19" text-anchor="end">Manavgat</text></g>
+            <g class="y04-sehir y04-sehir--o y04-sehir--varis" transform="translate(298.4 345.6)"><circle r="5"/><text x="10" y="16">Alanya</text></g>
+            <g class="y04-sehir y04-sehir--o y04-sehir--varis" transform="translate(238.2 324.6)"><circle r="5"/><text x="-9" y="-6" text-anchor="end">Antalya</text></g>
+          </g>
+          <circle class="y04-tren-nokta" r="5" cx="338" cy="142"/>
+          <circle class="y04-otobus-nokta" r="5" cx="321.2" cy="265.8"/>
+        </svg>
+        <figcaption class="y04-not-alt">Şehirler gerçek konumunda; çizgiler güzergâhı temsil eder.</figcaption>
+      </figure>
+      <div class="y04-yan">
+        <ol class="y04-adim">
+          <li class="y04-adim__tren v6-belir"><span class="y04-no">1</span><div><b>Hızlı trenle Konya'ya</b><span>YHT seferleriyle Konya'ya gelin.</span></div></li>
+          <li class="y04-adim__konya v6-belir"><span class="y04-no">2</span><div><b>Konya'da Özkaymak'a aktarma</b><span>Aktarma noktası Konya.</span></div></li>
+          <li class="y04-adim__ozk v6-belir"><span class="y04-no">3</span><div><b>Özkaymak ile Akdeniz'e</b><span>Seydişehir, Manavgat, Alanya, Antalya.</span></div></li>
+        </ol>
+        <img class="y04-konya" src="img/04-konya.webp" alt="Konya, Mevlana Müzesi" width="720" height="351" loading="lazy" decoding="async">
+        <div class="y04-eylem v6-belir">
+          <a class="y04-dugme" id="y04-bilet" href="#">YHT aktarmalı bilet ara <span aria-hidden="true">→</span></a>
+          <p>Tren ayağı TCDD Taşımacılık'ın Yüksek Hızlı Tren seferleriyle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="05-rakamlar" class="v6-bolum v6-bolum--acik r05-bolum" aria-labelledby="r05-baslik">
+  <div class="v6-kap">
+    <span class="v6-etiket v6-belir">Rakamlarla Özkaymak</span>
+    <h2 id="r05-baslik" class="v6-h2 v6-belir">Türkiye'nin dört bir yanına uzanan bir ağ.</h2>
+    <ul class="r05-liste">
+      <li class="r05-oge r05-oge--buyuk v6-belir"><b class="r05-sayi" data-r05="1960" data-ek="" data-ayrac="0">1960</b><span class="r05-ad">İlk seferler</span></li>
+      <li class="r05-oge v6-belir"><b class="r05-sayi" data-r05="420" data-ek="+">420+</b><span class="r05-ad">Yönlü hat</span></li>
+      <li class="r05-oge v6-belir"><b class="r05-sayi" data-r05="106">106</b><span class="r05-ad">Durak</span></li>
+      <li class="r05-oge v6-belir"><b class="r05-sayi" data-r05="181">181</b><span class="r05-ad">Şube ve acente</span></li>
+      <li class="r05-oge v6-belir"><b class="r05-sayi" data-r05="16" data-ek="+">16+</b><span class="r05-ad">Kalkış noktası</span></li>
+    </ul>
+  </div>
+</section>
+<section id="06-hikaye" class="v6-bolum k06-bolum" aria-labelledby="k06-baslik">
+  <div class="v6-kap">
+    <header class="k06-bas">
+      <span class="v6-etiket v6-belir">Hikâye</span>
+      <h2 id="k06-baslik" class="v6-h2 v6-belir">1952'den bugüne,<br>hep yolda.</h2>
+    </header>
+    <div class="k06-izgara">
+      <div class="k06-foto-kap" aria-hidden="true">
+        <div class="k06-foto-sticky">
+          <img class="k06-foto k06-foto--on" data-k="0" src="img/06-1952.webp" alt="Özkaymak arşivi: Atatürk'ün Konya ziyareti, faytonun sahibi ve sürücüsü Mevlüt Özkaymak" width="720" height="514" decoding="async">
+          <img class="k06-foto" data-k="1" src="img/06-1960.webp" alt="" width="720" height="351" loading="lazy" decoding="async">
+          <img class="k06-foto" data-k="2" src="img/06-1974.webp" alt="" width="900" height="647" loading="lazy" decoding="async">
+          <img class="k06-foto" data-k="3" src="img/06-2020.webp" alt="" width="1100" height="616" loading="lazy" decoding="async">
+          <img class="k06-foto" data-k="4" src="img/06-bugun.webp" alt="Özkaymak otobüsü" width="1600" height="594" loading="lazy" decoding="async">
+          <span class="k06-yil-buyuk">1952</span>
+        </div>
+      </div>
+      <ol class="k06-liste">
+        <li class="k06-madde k06-aktif" data-k="0"><b>1952</b><h3>Karoseriyle başladı.</h3><p>Rahim Özkaymak, karoserciliğe başladı.</p></li>
+        <li class="k06-madde" data-k="1"><b>1960</b><h3>İlk seferler.</h3><p>İstanbul, Ankara, Adana ve İzmir'e yolcu taşımacılığı başladı.</p></li>
+        <li class="k06-madde" data-k="2"><b>1974</b><h3>Turizme ilk adım.</h3><p>Özkaymak Park Otel açıldı; grup turizme adım attı.</p></li>
+        <li class="k06-madde" data-k="3"><b>2020</b><h3>25 yeni güzergâh.</h3><p>25 yeni güzergâhta seferler başladı.</p></li>
+        <li class="k06-madde" data-k="4"><b>Bugün</b><h3>Yol devam ediyor.</h3><p>106 durak, 420+ yönlü hat ve 181 şube ve acenteyle yoldayız.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section id="07-hizmetler" class="v6-bolum v6-bolum--acik s07-bolum" aria-labelledby="s07-baslik">
+  <div class="v6-kap">
+    <div class="s07-ust">
+      <div>
+        <span class="v6-etiket v6-belir">Hizmetler</span>
+        <h2 class="v6-h2 v6-belir" id="s07-baslik">Yolun ötesinde<br>de Özkaymak.</h2>
+      </div>
+      <p class="v6-govde v6-belir">Bilet, konforlu yolculuk ve yedi otel. Yolda da otelde de aynı adın güvencesi.</p>
+    </div>
+
+    <ol class="s07-liste">
+      <li class="s07-hizmet v6-belir">
+        <span class="s07-no">01</span>
+        <h3>Bilet</h3>
+        <p>Bileti internetten ya da şubeden alırsın. E-bilet 3 saat öncesine kadar iptal edilir; açık bilet 6 ay geçerlidir.</p>
+        <a class="s07-bag" href="#02-acilis">Bilet ara <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="s07-hizmet v6-belir">
+        <span class="s07-no">02</span>
+        <h3>Konforlu yolculuk</h3>
+        <p>2+1 koltuk düzeni, 220 V priz, koltuk arkası ekran ve sınırsız internet.</p>
+        <a class="s07-bag" href="#08-deneyim">Yolculuğu gör <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="s07-hizmet v6-belir">
+        <span class="s07-no">03</span>
+        <h3>YHT bağlantısı</h3>
+        <p>Hızlı trenle otobüsü birleştiren bağlantılı seyahat.</p>
+        <a class="s07-bag" href="#04-yht">Bağlantıyı gör <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="s07-hizmet v6-belir">
+        <span class="s07-no">04</span>
+        <h3>Oteller</h3>
+        <p>Konya, Antalya, Kemer ve Alanya'da yedi Özkaymak oteli.</p>
+        <a class="s07-bag" href="#s07-oteller">Otelleri gör <span aria-hidden="true">→</span></a>
+      </li>
+    </ol>
+  </div>
+
+  <div class="s07-otel-alan" id="s07-oteller">
+    <div class="v6-kap s07-otel-bas">
+      <div>
+        <span class="v6-etiket v6-belir">Özkaymak Otelleri</span>
+        <h3 class="s07-otel-baslik v6-belir">Yedi otel, dört yerde.</h3>
+      </div>
+      <div class="s07-kontrol v6-belir">
+        <span class="s07-say" aria-live="polite"><b data-s07-sira>1</b> / 7</span>
+        <button type="button" class="s07-ok" data-s07-geri aria-label="Önceki otel">←</button>
+        <button type="button" class="s07-ok" data-s07-ileri aria-label="Sonraki otel">→</button>
+      </div>
+    </div>
+
+    <ul class="s07-serit" data-s07-serit tabindex="0" aria-label="Özkaymak otelleri, yatay kaydırılır">
+      <li class="s07-kart">
+        <div class="s07-foto"><img src="img/07-select.webp" alt="Özkaymak Select Resort Hotel, havuzlar, su kaydırakları ve deniz" width="768" height="960" loading="lazy" decoding="async"></div>
+        <div class="s07-ic">
+          <span class="s07-yer">Avsallar, Alanya</span>
+          <h4>Select Resort</h4>
+          <p>İç ve dış havuz, çocuk havuzu, su kaydırağı, spa ve tenis. Aile odalarıyla tatil oteli.</p>
+          <ul class="s07-etiket-liste"><li>Havuz</li><li>Spa</li><li>Tenis</li><li>Aile odası</li></ul>
+          <a class="s07-git" href="https://select.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Otel sayfası <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+      <li class="s07-kart">
+        <div class="s07-foto"><img src="img/07-incekum.webp" alt="Özkaymak İncekum Hotel, havuz ve şezlonglar" width="768" height="960" loading="lazy" decoding="async"></div>
+        <div class="s07-ic">
+          <span class="s07-yer">Avsallar, Alanya</span>
+          <h4>İncekum</h4>
+          <p>Aile odaklı otel. Deniz manzaralı odalar, aile odaları, restoran ve spa.</p>
+          <ul class="s07-etiket-liste"><li>Deniz manzarası</li><li>Spa</li><li>Aile odası</li></ul>
+          <a class="s07-git" href="https://incekum.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Otel sayfası <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+      <li class="s07-kart">
+        <div class="s07-foto"><img src="img/07-falez.webp" alt="Özkaymak Falez Hotel, Antalya sahili ve dağlar" width="768" height="960" loading="lazy" decoding="async"></div>
+        <div class="s07-ic">
+          <span class="s07-yer">Muratpaşa, Antalya</span>
+          <h4>Falez</h4>
+          <p>Şehir merkezinde. Açık ve kapalı havuz, spa, tenis ve 600 kişilik toplantı salonu.</p>
+          <ul class="s07-etiket-liste"><li>Havuz</li><li>Spa</li><li>Tenis</li><li>Toplantı salonu</li></ul>
+          <a class="s07-git" href="https://falez.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Otel sayfası <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+      <li class="s07-kart">
+        <div class="s07-foto"><img src="img/07-otem.webp" alt="Özkaymak Otem Hotel, havuz ve kaydırak, havadan görünüm" width="768" height="960" loading="lazy" decoding="async"></div>
+        <div class="s07-ic">
+          <span class="s07-yer">Kemer, Antalya</span>
+          <h4>Otem</h4>
+          <p>Denize sıfır konumda, Kemer'de. Restoran ve bar.</p>
+          <ul class="s07-etiket-liste"><li>Denize sıfır</li><li>Restoran &amp; bar</li></ul>
+          <a class="s07-git" href="https://otem.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Otel sayfası <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+      <li class="s07-kart">
+        <div class="s07-foto"><img src="img/07-marina.webp" alt="Özkaymak Marina Hotel, gün batımında havuz ve kaydırak" width="768" height="960" loading="lazy" decoding="async"></div>
+        <div class="s07-ic">
+          <span class="s07-yer">Kemer, Antalya</span>
+          <h4>Marina</h4>
+          <p>Kemer'de. Deniz manzaralı odalar, aile odaları, restoran ve bar.</p>
+          <ul class="s07-etiket-liste"><li>Deniz manzarası</li><li>Aile odası</li><li>Restoran &amp; bar</li></ul>
+          <a class="s07-git" href="https://marina.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Otel sayfası <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+      <li class="s07-kart">
+        <div class="s07-foto"><img src="img/07-park.webp" alt="Özkaymak Park Otel, bina cephesi" width="768" height="960" loading="lazy" decoding="async"></div>
+        <div class="s07-ic">
+          <span class="s07-yer">Selçuklu, Konya</span>
+          <h4>Park</h4>
+          <p>1974'te açıldı. Konya'nın ilk belgeli konaklama tesisi. Restoran ve bar.</p>
+          <ul class="s07-etiket-liste"><li>Konya'nın ilk belgeli oteli</li><li>Restoran &amp; bar</li></ul>
+          <a class="s07-git" href="https://park.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Otel sayfası <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+      <li class="s07-kart">
+        <div class="s07-foto"><img src="img/07-konya.webp" alt="Özkaymak Konya Hotel, giriş cephesi" width="768" height="960" loading="lazy" decoding="async"></div>
+        <div class="s07-ic">
+          <span class="s07-yer">Selçuklu, Konya</span>
+          <h4>Konya</h4>
+          <p>Fitness, hamam ve sauna. Restoran ve bar.</p>
+          <ul class="s07-etiket-liste"><li>Fitness</li><li>Hamam</li><li>Sauna</li><li>Restoran &amp; bar</li></ul>
+          <a class="s07-git" href="https://konya.ozkaymakhotels.com.tr/" target="_blank" rel="noopener">Otel sayfası <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+<section id="08-deneyim" class="v6-bolum v6-bolum--acik d08-bolum" aria-labelledby="d08-baslik">
+  <div class="v6-kap d08-izgara">
+    <div class="d08-gorseller">
+      <figure class="d08-ana v6-belir">
+        <img src="img/08-kabin.webp" width="660" height="702" loading="lazy" decoding="async" alt="Özkaymak otobüsünde kırmızı koltuklu kabin">
+      </figure>
+      <figure class="d08-ikinci v6-belir">
+        <img src="img/08-yol.webp" width="560" height="700" loading="lazy" decoding="async" alt="Özkaymak otobüsü">
+      </figure>
+    </div>
+    <div class="d08-metin">
+      <span class="v6-etiket v6-belir">Yolculuk deneyimi</span>
+      <h2 id="d08-baslik" class="v6-h2 v6-belir">Yolculuk<br>koltukta başlar.</h2>
+      <p class="v6-govde v6-belir">2+1 koltuk düzeni, koltuk arkasında ekran ve priz.</p>
+      <ul class="d08-liste">
+        <li class="v6-belir"><b>2+1</b><span>Koltuk düzeni</span></li>
+        <li class="v6-belir"><b>Ekran</b><span>Koltuk arkasında</span></li>
+        <li class="v6-belir"><b>220 V</b><span>Priz</span></li>
+        <li class="v6-belir"><b>Sınırsız</b><span>İnternet</span></li>
+      </ul>
+      <a class="d08-dugme v6-belir" id="d08-bilet" href="bilet/seferler.html">Sefer seç <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  
+  <div class="v6-kap d08-deneme v6-belir">
+    <div class="d08-deneme-bas">
+      <span class="v6-etiket">Koltuğunu dene</span>
+      <h3>Koltuğuna otur, ekranı aç, koltuğu yatır.</h3>
+      <ul class="d08-rozet"><li>Koltuk arkası ekran</li><li>Koltuğu yatır</li><li>Güneş hangi tarafta</li></ul>
+    </div>
+    <div class="d08-cerceve" id="d08-cerceve">
+      <button type="button" class="d08-baslat" id="d08-baslat">3D kabini aç <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="d08-tam" id="d08-tam" target="_blank" rel="noopener">Tam ekranda aç</a>
+    </div>
+  </div>
+</section>
+<section id="09-alt" class="v6-bolum b09-bolum" aria-labelledby="b09-baslik">
+  <div class="v6-kap">
+    <div class="b09-ust">
+      <span class="v6-etiket v6-belir">Bize ulaş</span>
+      <h2 id="b09-baslik" class="v6-h2 v6-belir">Yolda da yanındayız.</h2>
+    </div>
+    <div class="b09-izgara">
+      <a class="b09-kart v6-belir" id="b09-uygulama" target="_blank" rel="noopener">
+        <i class="b09-ikon" data-ikon="play"></i>
+        <span class="b09-ad">Mobil uygulama</span>
+        <strong class="b09-deger">Google Play'den indir</strong>
+        <em class="b09-git">Aç</em>
+      </a>
+      <a class="b09-kart v6-belir" id="b09-cagri">
+        <i class="b09-ikon" data-ikon="tel"></i>
+        <span class="b09-ad">Çağrı merkezi</span>
+        <strong class="b09-deger" id="b09-cagri-no"></strong>
+        <em class="b09-git">Ara</em>
+      </a>
+      <a class="b09-kart v6-belir" id="b09-wa" target="_blank" rel="noopener">
+        <i class="b09-ikon" data-ikon="wa"></i>
+        <span class="b09-ad">WhatsApp</span>
+        <strong class="b09-deger" id="b09-wa-no"></strong>
+        <em class="b09-git">Yaz</em>
+      </a>
+    </div>
+  </div>
+</section>
+<script type="module" src="js/v6.js?v=20261207ht"></script>
+<script type="module" src="js/01-giris.js?v=20261207ht"></script>
+<script type="module" src="js/02-acilis.js?v=20261207ht"></script>
+<script src="bilet/oteller.js?v=20261207otel3"></script>
+<script type="module" src="js/03-harita.js?v=20261207otel"></script>
+<script type="module" src="js/04-yht.js?v=20261207ht"></script>
+<script type="module" src="js/05-rakamlar.js?v=20261207ht"></script>
+<script type="module" src="js/06-hikaye.js?v=20261207ht"></script>
+<script type="module" src="js/07-hizmetler.js?v=20261207ht"></script>
+<script type="module" src="js/08-deneyim.js?v=20261207ht"></script>
+<script type="module" src="js/09-alt.js?v=20261207ht"></script>
+<script type="module" src="js/asistan.js?v=20261207otel4"></script>
+</body>
+</html>
