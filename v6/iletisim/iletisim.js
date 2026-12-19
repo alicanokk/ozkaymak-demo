@@ -2,7 +2,7 @@
 // Veri: iletisim.json (site-hazirlik/iletisim-yasal/betik/veri_uret.py ile kaydedilmiş kaynak sayfadan üretilir; elle düzenlenmez).
 // Form tanıtım demosudur: hiçbir yere gönderilmez, depolamaya (localStorage/çerez) yazılmaz; Kurumsal'daki Şikayet/Öneri formuyla aynı davranış.
 // Kaynaktaki gömülü Google Haritası (iframe) yerine aynı koordinata «Haritada aç» bağlantısı: sayfa açılırken üçüncü taraf isteği/çerezi olmasın.
-import { ustAltKur, esc, IKON, $, $$, bildir } from '../js/ortak.js?v=20261219iy';
+import { ustAltKur, esc, IKON, $, $$, bildir } from '../js/ortak.js?v=20261219iy2';
 
 ustAltKur();
 // Ortak menüdeki ana sayfa bölüm bağlantıları (#hatlar vb.) bu sayfada ana sayfaya gitsin.

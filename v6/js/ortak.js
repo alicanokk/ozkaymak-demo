@@ -117,7 +117,7 @@ const MENU = [
   // dar: masaüstü satırında yalnız kendi sayfasında görünür (ana sayfa bandındaki bayrak/menü yerleşimi değişmesin); her genişlikte mobil menüde ve alt bilgide var.
   { ad: 'Seyahat Bilgileri', url: new URL('../seyahat/', import.meta.url).href, s: 'seyahat', dar: true },
   { ad: 'İletişim', url: ILETISIM_S, s: 'iletisim' },
-  // mobil: geniş ekran satırında yazı olarak yok (sağ gruptaki .uye-bag simgesi, sığdığında: uyeYerles); mobil menüde İletişim'in hemen arkasında (gerçek sitedeki sıra).
+  // mobil: geniş ekran satırında yazı olarak yok (.uye-bag simgesi yalnız bayrağa dokunmadan sığdığında: uyeYerles); mobil menüde İletişim'in hemen arkasında (gerçek sitedeki sıra).
   { ad: 'Üyelik İşlemleri', url: UYELIK, s: 'uyelik', mobil: true },
 ];
 const MOBIL_EK = [
@@ -188,18 +188,28 @@ function bayrakYerles(ust, rozet) {
   addEventListener('load', yerles);
 }
 
-// «Üyelik İşlemleri» simgesi (sağ grup): geniş ekranda yalnız menü ile «Tanıtım demosu» rozeti arasında simgeye (40 px + 10 px aralık)
-// ve en az 20 px boşluğa yer varken görünür; logo/rozet sıkışmaz, yazı küçülmez, öğe kalkmaz. Bayrak bundan SONRA kalan boşluğa göre boylanır
-// (bu yüzden bayrakYerles'ten önce kurulur: resize/load dinleyicileri sırayla çalışır). Sığmadığı genişlikte giriş alt bilgide ve mobil menüde.
+// «Üyelik İşlemleri» simgesi: akışta YER KAPLAMAZ (mutlak konum), böylece menü, logo, rozet, sağ grup ve bayrak main'dekiyle aynı yerde ve
+// boyda kalır. Simge, bayrağın (en büyük, kaydırılmamış boyunun) sağ kenarı ile menünün ilk bağlantısı arasında iki yanda 16 px boşlukla 40 px'e
+// yer varsa menünün hemen soluna oturur; yoksa gizlenir. Bayrağın boyu bayrakYerles() ile aynı formülle hesaplanır (bayrak geçişte olduğu için
+// ölçülmez). Bayrakla aynı resize/load sırasında, ondan SONRA çalışır. Gizliyken üyeliğe alt bilgiden ve mobil menüden ulaşılır.
 function uyeYerles(ust, rozet) {
   const u = $('.uye-bag', ust);
   if (!u) return;
+  const BOS = 16, EN = 230, MIN = 60, ORAN = 2.32, S = 40;
   const yerles = () => {
     u.classList.remove('uye-sigdi');
-    const mn = $('.menu', ust);
+    ['left', 'top'].forEach((k) => { u.style[k] = ''; });
+    const mn = $('.menu a', ust);
     if (!matchMedia('(min-width: 1181px)').matches || !mn) return;
-    const bos = mn.getBoundingClientRect().left - rozet.getBoundingClientRect().right;
-    if (bos >= 40 + 10 + 20) u.classList.add('uye-sigdi');
+    const mr = mn.getBoundingClientRect(), r = rozet.getBoundingClientRect();
+    if (!mr.width || !r.width) return;
+    const w = Math.min(EN, Math.floor(mr.left - r.right - 2 * BOS));
+    const bayrakSag = w >= MIN && !matchMedia('(max-width: 575px)').matches ? r.right + BOS + Math.round(Math.min(Math.round(w / ORAN), 100) * ORAN) : r.right;
+    if (mr.left - bayrakSag < BOS + S + BOS) return;
+    u.classList.add('uye-sigdi');
+    const op = (u.offsetParent || ust).getBoundingClientRect(), ub = ust.getBoundingClientRect();
+    u.style.left = (mr.left - BOS - S - op.left) + 'px';
+    u.style.top = (ub.top + (ub.height - S) / 2 - op.top) + 'px';
   };
   yerles();
   addEventListener('resize', yerles);
@@ -399,8 +409,8 @@ export function ustAltKur({ anaSayfa = false } = {}) {
     d.textContent = "Tanıtım demosu";
     const logo = $('.logo', ust);
     if (logo) logo.after(d); else ust.prepend(d);
-    uyeYerles(ust, d);
     bayrakYerles(ust, d);
+    uyeYerles(ust, d);
   }
   temaKur();
   cerezKur();

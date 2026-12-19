@@ -11,13 +11,15 @@
 html[data-tema="acik"] .tema-gunes { display: none; }
 html[data-tema="acik"] .tema-ay { display: block; }
 
-/* ---------- Üyelik İşlemleri simgesi (sağ grup, tema düğmesinin solunda; 2026-12-19) ----------
-   Gerçek sitede «Üyelik İşlemleri» ana menünün en sağında (İletişim'in arkasında). Geniş ekran satırına yazı olarak sığmaz (1181 px'te menü ile
-   «Tanıtım demosu» rozeti arası 20,5 px). Simge 40 px + 10 px aralık ister; js/ortak.js uyeYerles() yalnız menü–rozet arası en az 20 px
-   kalacaksa .uye-sigdi ekler (ana sayfada ≈1231 px, Kurumsal/İletişim/Bilgilendirme/Üyelik'te ≈1208 px, Seyahat'te ≈1395 px ve üstü).
-   Sığmayan genişlikte alt bilgide (Yolculuk) ve 1180 px ve altında mobil menüde. Görünüm premium/css/sayfalar.css .uye-bag (40 px yuvarlak). */
-.ust-ek .uye-bag { display: none; flex: none; }
-.ust-ek .uye-bag.uye-sigdi { display: grid; }
+/* ---------- Üyelik İşlemleri simgesi (2026-12-19) ----------
+   Gerçek sitede «Üyelik İşlemleri» ana menünün en sağında. Geniş ekran satırına sığmaz; simge akışta yer kaplamaz (position: absolute), menü,
+   logo, rozet, sağ grup ve bayrak main'dekiyle aynı yerde ve boyda kalır. js/ortak.js uyeYerles() simgeyi yalnız bayrağın sağı ile menünün
+   ilk bağlantısı arasında 16 + 40 + 16 px yer varsa menünün soluna koyar (.uye-sigdi). Ölçülen görünme aralıkları (1 px adım, 2026-12-19):
+   ana sayfa 1234–1253 ve 1571+; Kurumsal/İletişim/Bilgilendirme/Üyelik 1212–1231 ve 1458+; Seyahat 1347–1366 ve 1593+
+   (ilk dar aralıkta bayrak main'de de gizli, simge onun boş yerinde durur). Tablo: site-hazirlik/iletisim-yasal/olcum/bayrak2.md.
+   Görünmediği genişlikte üyelik alt bilgide (Yolculuk) ve 1180 px ve altında mobil menüde. Görünüm premium/css/sayfalar.css .uye-bag (40 px). */
+.ust-ek .uye-bag { display: none; }
+.ust-ek .uye-bag.uye-sigdi { display: grid; position: absolute; z-index: 61; margin: 0; }
 @media (max-width: 1180px) { .ust-ek .uye-bag.uye-sigdi { display: none; } }
 .uye-bag[aria-current="page"] { border-color: var(--kirmizi); }
 .uye-bag:focus-visible { outline: 3px solid var(--v6-safak); outline-offset: 1px; }
