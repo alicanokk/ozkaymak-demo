@@ -4,7 +4,7 @@
 //   #on-bilgilendirme-formu | #mesafeli-satis-sozlesmesi | #kullanim-sartlari → tek metinli sayfalar
 // Veri: bilgilendirme.json (site-hazirlik/iletisim-yasal/betik/veri_uret.py ile kaydedilmiş kaynak sayfalardan üretilir; elle düzenlenmez).
 // Metinler kaynaktan birebir (yazım hataları ve {person} gibi yer tutucular dahil); HTML üretimde izinli etiketlere süzülmüştür.
-import { ustAltKur, esc, $, $$ } from '../js/ortak.js?v=20261219iy2';
+import { ustAltKur, esc, $, $$ } from '../js/ortak.js?v=20261219iy3';
 
 ustAltKur();
 // Ortak menüdeki ana sayfa bölüm bağlantıları (#hatlar vb.) bu sayfada ana sayfaya gitsin.

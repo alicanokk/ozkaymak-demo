@@ -3,7 +3,7 @@
 // Gerçek üyelik YOK: hiçbir istek atılmaz (fetch/XHR/form gönderimi yok), localStorage/sessionStorage/çerez yazılmaz,
 // parola alanları gönderimde hemen boşaltılır (tarayıcı «parolayı kaydet» önermesin), yazım denetimi kapalı (metin dış servise gitmesin).
 // Şifremi Unuttum'un kaynaktaki 2. adımı (doğrulama kodu + yeni şifre) yalnız sunucu yanıtıyla açıldığı için burada gösterilmez.
-import { ustAltKur, esc, $, $$, bildir } from '../js/ortak.js?v=20261219iy2';
+import { ustAltKur, esc, $, $$, bildir } from '../js/ortak.js?v=20261219iy3';
 
 ustAltKur();
 // Ortak menüdeki ana sayfa bölüm bağlantıları (#hatlar vb.) bu sayfada ana sayfaya gitsin.

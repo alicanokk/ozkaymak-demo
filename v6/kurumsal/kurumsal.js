@@ -2,7 +2,7 @@
 // Veri: kurumsal.json (site-hazirlik/kurumsal/betik/kurumsal_veri_uret.py ile kaydedilmiş kaynak sayfalardan üretilir; elle düzenlenmez).
 // Metinler kaynaktan birebir; gövde HTML'i üretimde izinli etiketlere süzülmüştür (p, strong, em, a, sup, br, h3/h4).
 // Görseli konmayan (kişi yüzü / kişisel veri) öğelerde yalnız boş zemin çizilir. Sayfa ve sekme kalıbı: ../seyahat/.
-import { ustAltKur, esc, $, $$, bildir } from '../js/ortak.js?v=20261219iy2';
+import { ustAltKur, esc, $, $$, bildir } from '../js/ortak.js?v=20261219iy3';
 
 ustAltKur();
 // Ortak menüdeki ana sayfa bölüm bağlantıları (#hatlar vb.) bu sayfada ana sayfaya gitsin.

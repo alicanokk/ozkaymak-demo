@@ -17,10 +17,11 @@ html[data-tema="acik"] .tema-ay { display: block; }
    ilk bağlantısı arasında 16 + 40 + 16 px yer varsa menünün soluna koyar (.uye-sigdi). Ölçülen görünme aralıkları (1 px adım, 2026-12-19):
    ana sayfa 1234–1253 ve 1571+; Kurumsal/İletişim/Bilgilendirme/Üyelik 1212–1231 ve 1458+; Seyahat 1347–1366 ve 1593+
    (ilk dar aralıkta bayrak main'de de gizli, simge onun boş yerinde durur). Tablo: site-hazirlik/iletisim-yasal/olcum/bayrak2.md.
+   Öğe ortak.js'ten satır içi display:none ile gelir (eski CSS önbellekte kalsa da yer kaplamaz); görünür yapan yalnız buradaki !important.
    Görünmediği genişlikte üyelik alt bilgide (Yolculuk) ve 1180 px ve altında mobil menüde. Görünüm premium/css/sayfalar.css .uye-bag (40 px). */
 .ust-ek .uye-bag { display: none; }
-.ust-ek .uye-bag.uye-sigdi { display: grid; position: absolute; z-index: 61; margin: 0; }
-@media (max-width: 1180px) { .ust-ek .uye-bag.uye-sigdi { display: none; } }
+.ust-ek .uye-bag.uye-sigdi { display: grid !important; position: absolute; z-index: 61; margin: 0; }
+@media (max-width: 1180px) { .ust-ek .uye-bag.uye-sigdi { display: none !important; } }
 .uye-bag[aria-current="page"] { border-color: var(--kirmizi); }
 .uye-bag:focus-visible { outline: 3px solid var(--v6-safak); outline-offset: 1px; }
 html[data-tema="acik"] .uye-bag { color: #0d1226; }

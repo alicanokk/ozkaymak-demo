@@ -192,6 +192,8 @@ function bayrakYerles(ust, rozet) {
 // boyda kalır. Simge, bayrağın (en büyük, kaydırılmamış boyunun) sağ kenarı ile menünün ilk bağlantısı arasında iki yanda 16 px boşlukla 40 px'e
 // yer varsa menünün hemen soluna oturur; yoksa gizlenir. Bayrağın boyu bayrakYerles() ile aynı formülle hesaplanır (bayrak geçişte olduğu için
 // ölçülmez). Bayrakla aynı resize/load sırasında, ondan SONRA çalışır. Gizliyken üyeliğe alt bilgiden ve mobil menüden ulaşılır.
+// Öğe satır içi «display:none; position:absolute» ile gelir: önbellekte eski tema-acik.css kalsa bile (premium/css/sayfalar.css .uye-bag
+// display:grid verir) akışa girmez, bayrağı küçültmez; yalnız yeni tema-acik.css .uye-sigdi kuralı (!important) onu görünür yapar.
 function uyeYerles(ust, rozet) {
   const u = $('.uye-bag', ust);
   if (!u) return;
@@ -235,7 +237,7 @@ function ustHtml(anaSayfa, aktif) {
   <nav class="menu" aria-label="Ana menü"${menuStil}>${menu}</nav>
   <div class="ust-sag">
     ${BAYRAK}
-    <a class="uye-bag" href="${UYELIK}" aria-label="Üyelik İşlemleri" title="Üyelik İşlemleri"${aktif === 'uyelik' ? ' aria-current="page"' : ''}>${IKON.uye}</a>
+    <a class="uye-bag" style="display:none;position:absolute" href="${UYELIK}" aria-label="Üyelik İşlemleri" title="Üyelik İşlemleri"${aktif === 'uyelik' ? ' aria-current="page"' : ''}>${IKON.uye}</a>
     <button type="button" class="tema-dugme" data-tema-dugme aria-label="Açık temaya geç" aria-pressed="false" title="Açık temaya geç">${IKON_GUNES}${IKON_AY}</button>
     <a class="dugme dugme-kucuk bilet-baglanti" href="${anaSayfa ? '#bilet' : biletAdresi()}">Bilet al</a>
     <button type="button" class="menu-dugme" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu"><span></span></button>
