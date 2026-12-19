@@ -1,5 +1,5 @@
 // 04 YHT: kaydırdıkça önce tren çizgisi (mavi ışık), Konya'da parlama, sonra Özkaymak çizgisi (şafak turuncusu) çizilir.
-import { biletAdresi } from './ortak.js?v=20261219km';
+import { biletAdresi } from './ortak.js?v=20261219iy3';
 const kok = document.getElementById('04-yht');
 if (kok) {
   const a = kok.querySelector('#y04-bilet'); if (a) a.href = biletAdresi({ nereden: 'Konya', nereye: 'Antalya' });

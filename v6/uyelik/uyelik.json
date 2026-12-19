@@ -1,0 +1,173 @@
+{
+ "giris-yap": {
+  "kaynak": "https://www.ozkaymak.com.tr/uyelik-islemleri_giris-yap.php",
+  "baslik": "GİRİŞ YAP",
+  "alanlar": [
+   {
+    "id": "g-eposta",
+    "tip": "text",
+    "etiket": "E-posta",
+    "hata": "Boş veya hatalı kontrol ediniz."
+   },
+   {
+    "id": "g-parola",
+    "tip": "password",
+    "etiket": "Parola",
+    "hata": "En az 4 karakterden Oluşmalıdır."
+   }
+  ],
+  "onaylar": [],
+  "not": null,
+  "unuttum": {
+   "m": "Şifrenizi mi Unuttunuz ?",
+   "href": "#sifremi-unuttum"
+  },
+  "dugme": "GİRİŞ YAP",
+  "alt_yazi": "Üye Değil Misiniz ?",
+  "alt_dugme": {
+   "m": "ÜYE OL",
+   "href": "#uye-ol"
+  },
+  "uyarilar": []
+ },
+ "uye-ol": {
+  "kaynak": "https://www.ozkaymak.com.tr/uyelik-islemleri_uye-ol.php",
+  "baslik": "ÜYE OL",
+  "alanlar": [
+   {
+    "id": "k-ad",
+    "tip": "text",
+    "etiket": "Ad",
+    "hata": "Boş bırakılamaz."
+   },
+   {
+    "id": "k-soyad",
+    "tip": "text",
+    "etiket": "Soyad",
+    "hata": "Boş bırakılamaz."
+   },
+   {
+    "id": "k-tc",
+    "tip": "text",
+    "etiket": "T.C. Kimlik No",
+    "maxlength": 11,
+    "hata": "Boş veya hatalı kontrol ediniz."
+   },
+   {
+    "id": "k-eposta",
+    "tip": "text",
+    "etiket": "E-Posta",
+    "hata": "Boş veya hatalı kontrol ediniz."
+   },
+   {
+    "id": "k-telefon",
+    "tip": "text",
+    "etiket": "Telefon",
+    "hata": "Boş veya hatalı kontrol ediniz."
+   },
+   {
+    "id": "k-cinsiyet",
+    "tip": "select",
+    "etiket": null,
+    "secenekler": [
+     {
+      "deger": "female",
+      "ad": "Kadın"
+     },
+     {
+      "deger": "male",
+      "ad": "Erkek"
+     }
+    ]
+   },
+   {
+    "id": "k-parola",
+    "tip": "password",
+    "etiket": "Şifre",
+    "hata": "En az 6 karakterden Oluşmalıdır."
+   },
+   {
+    "id": "k-parola2",
+    "tip": "password",
+    "etiket": "Şifre Tekrar",
+    "hata": "Boş veya hatalı kontrol ediniz."
+   }
+  ],
+  "onaylar": [
+   {
+    "id": "k-sozlesme-onay",
+    "parca": [
+     {
+      "m": "Kullanım Şartları",
+      "href": "#kullanim-sartlari",
+      "href_kaynak": "bilgilendirme_kullanim-sartlari.php"
+     },
+     {
+      "m": "'nı ve "
+     },
+     {
+      "m": "Gizlilik ve Çerez Politikası",
+      "href": "#gizlilik-ve-cerez-politikasi",
+      "href_kaynak": "bilgilendirme_kisisel-verilerin-korunmasi.php?belge=bilgilendirme-gizlilik-ve-cerez-politikasi"
+     },
+     {
+      "m": "'nı okudum ve onaylıyorum."
+     }
+    ]
+   },
+   {
+    "id": "k-aydinlatma-onay",
+    "parca": [
+     {
+      "m": "Üye Aydınlatma Metni",
+      "href": "#uye-aydinlatma-metni",
+      "href_kaynak": "bilgilendirme_kisisel-verilerin-korunmasi.php?belge=bilgilendirme-uye-aydinlatma-metni#formlarda-kullanilan-metinler"
+     },
+     {
+      "m": "'ni okudum, bilgi sahibiyim."
+     }
+    ]
+   }
+  ],
+  "not": null,
+  "unuttum": null,
+  "dugme": "ÜYE OL",
+  "alt_yazi": "Üye Misiniz ?",
+  "alt_dugme": {
+   "m": "GİRİŞ YAP",
+   "href": "#giris-yap"
+  },
+  "uyarilar": [
+   {
+    "metin": "Devam etmek için sözleşmeleri onaylamanız gerekmektedir.",
+    "baslik": "Sözleşme Onayı"
+   },
+   {
+    "metin": "Devam etmek için Üye Aydınlatma Metni hakkında bilgi sahibi olduğunuzu belirtmeniz gerekmektedir.",
+    "baslik": "Aydınlatma Metni"
+   }
+  ]
+ },
+ "sifremi-unuttum": {
+  "kaynak": "https://www.ozkaymak.com.tr/uyelik-islemleri_sifremi-unuttum.php",
+  "baslik": "ŞİFREMİ UNUTTUM",
+  "alanlar": [
+   {
+    "id": "s-eposta",
+    "tip": "text",
+    "etiket": "E-Posta",
+    "hata": "Boş veya hatalı kontrol ediniz."
+   }
+  ],
+  "onaylar": [],
+  "not": "*Doğrulama kodu almak için kayıtlı e-posta adresinizi yazınız.",
+  "unuttum": null,
+  "dugme": "KOD GÖNDER",
+  "alt_yazi": null,
+  "alt_dugme": {
+   "m": "GİRİŞ YAP",
+   "href": "#giris-yap"
+  },
+  "uyarilar": []
+ }
+}

@@ -100,6 +100,9 @@ function temaKur() {
 // ---------- Üst menü ----------
 const BIL = (y) => new URL(y, SATIS).href;
 const KURUMSAL = new URL('../kurumsal/', import.meta.url).href;
+const ILETISIM_S = new URL('../iletisim/', import.meta.url).href;     // İletişim sayfası (gerçek sitedeki iletisim.php)
+const BILGI = new URL('../bilgilendirme/', import.meta.url).href;     // Bilgilendirme: KVKK, Gizlilik ve Çerez, Ön Bilgilendirme, Mesafeli Satış, Kullanım Şartları
+const UYELIK = new URL('../uyelik/', import.meta.url).href;           // Üyelik İşlemleri: yalnız görünüş (tanıtım demosu, veri gönderilmez/saklanmaz)
 const MENU = [
   { ad: 'Kabin', ana: '#icerde' },
   { ad: 'Hatlar', ana: '#hatlar' },
@@ -113,7 +116,9 @@ const MENU = [
   { ad: 'Oteller', ana: '#s07-oteller' },
   // dar: masaüstü satırında yalnız kendi sayfasında görünür (ana sayfa bandındaki bayrak/menü yerleşimi değişmesin); her genişlikte mobil menüde ve alt bilgide var.
   { ad: 'Seyahat Bilgileri', url: new URL('../seyahat/', import.meta.url).href, s: 'seyahat', dar: true },
-  { ad: 'İletişim', ana: '#09-alt' },
+  { ad: 'İletişim', url: ILETISIM_S, s: 'iletisim' },
+  // mobil: geniş ekran satırında yazı olarak yok (.uye-bag simgesi yalnız bayrağa dokunmadan sığdığında: uyeYerles); mobil menüde İletişim'in hemen arkasında (gerçek sitedeki sıra).
+  { ad: 'Üyelik İşlemleri', url: UYELIK, s: 'uyelik', mobil: true },
 ];
 const MOBIL_EK = [
   { ad: 'YHT aktarma', ana: '#04-yht' },
@@ -183,12 +188,43 @@ function bayrakYerles(ust, rozet) {
   addEventListener('load', yerles);
 }
 
+// «Üyelik İşlemleri» simgesi: akışta YER KAPLAMAZ (mutlak konum), böylece menü, logo, rozet, sağ grup ve bayrak main'dekiyle aynı yerde ve
+// boyda kalır. Simge, bayrağın (en büyük, kaydırılmamış boyunun) sağ kenarı ile menünün ilk bağlantısı arasında iki yanda 16 px boşlukla 40 px'e
+// yer varsa menünün hemen soluna oturur; yoksa gizlenir. Bayrağın boyu bayrakYerles() ile aynı formülle hesaplanır (bayrak geçişte olduğu için
+// ölçülmez). Bayrakla aynı resize/load sırasında, ondan SONRA çalışır. Gizliyken üyeliğe alt bilgiden ve mobil menüden ulaşılır.
+// Öğe satır içi «display:none; position:absolute» ile gelir: önbellekte eski tema-acik.css kalsa bile (premium/css/sayfalar.css .uye-bag
+// display:grid verir) akışa girmez, bayrağı küçültmez; yalnız yeni tema-acik.css .uye-sigdi kuralı (!important) onu görünür yapar.
+function uyeYerles(ust, rozet) {
+  const u = $('.uye-bag', ust);
+  if (!u) return;
+  const BOS = 16, EN = 230, MIN = 60, ORAN = 2.32, S = 40;
+  const yerles = () => {
+    u.classList.remove('uye-sigdi');
+    ['left', 'top'].forEach((k) => { u.style[k] = ''; });
+    const mn = $('.menu a', ust);
+    if (!matchMedia('(min-width: 1181px)').matches || !mn) return;
+    const mr = mn.getBoundingClientRect(), r = rozet.getBoundingClientRect();
+    if (!mr.width || !r.width) return;
+    const w = Math.min(EN, Math.floor(mr.left - r.right - 2 * BOS));
+    const bayrakSag = w >= MIN && !matchMedia('(max-width: 575px)').matches ? r.right + BOS + Math.round(Math.min(Math.round(w / ORAN), 100) * ORAN) : r.right;
+    if (mr.left - bayrakSag < BOS + S + BOS) return;
+    u.classList.add('uye-sigdi');
+    const op = (u.offsetParent || ust).getBoundingClientRect(), ub = ust.getBoundingClientRect();
+    u.style.left = (mr.left - BOS - S - op.left) + 'px';
+    u.style.top = (ub.top + (ub.height - S) / 2 - op.top) + 'px';
+  };
+  yerles();
+  addEventListener('resize', yerles);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(yerles);
+  addEventListener('load', yerles);
+}
+
 function ustHtml(anaSayfa, aktif) {
   const bag = (m) => (m.url || m.ana);
   const cur = (m) => (m.s && m.s === aktif ? ' aria-current="page"' : '');
   // ana sayfa: Hizmetler (bölüm) + Kurumsal (sayfa) ikilisi
   const ikile = (m) => (anaSayfa && m && m.ana && m.url ? [{ ad: m.ad, ana: m.ana }, { ad: m.ad, url: m.url }] : [m]);
-  const menu = MENU.filter((m) => !(m && m.dar && m.s !== aktif)).flatMap(ikile).map((m) => (m ? `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>` : '<span class="ayrac" aria-hidden="true"></span>')).join('');
+  const menu = MENU.filter((m) => !(m && (m.mobil || (m.dar && m.s !== aktif)))).flatMap(ikile).map((m) => (m ? `<a href="${bag(m)}"${cur(m)}>${m.ad}</a>` : '<span class="ayrac" aria-hidden="true"></span>')).join('');
   // Ana sayfada öğe bir fazla (Hizmetler + Kurumsal). Geniş ekran menüsü 1181 px'ten başlar; bayrak menünün solundaki boşluğa göre
   // boylandığı için menü toplam genişliği main'dekinden büyük olmasın diye aralık 22 px'ten gerektiği kadar (en az 11,9 px) daralır;
   // bayrak en büyük boyunda (230 px) kalacak yer olduğunda (≈1518 px ve üstü) 22 px'e döner. Yazı boyu ve öğeler değişmez.
@@ -201,6 +237,7 @@ function ustHtml(anaSayfa, aktif) {
   <nav class="menu" aria-label="Ana menü"${menuStil}>${menu}</nav>
   <div class="ust-sag">
     ${BAYRAK}
+    <a class="uye-bag" style="display:none;position:absolute" href="${UYELIK}" aria-label="Üyelik İşlemleri" title="Üyelik İşlemleri"${aktif === 'uyelik' ? ' aria-current="page"' : ''}>${IKON.uye}</a>
     <button type="button" class="tema-dugme" data-tema-dugme aria-label="Açık temaya geç" aria-pressed="false" title="Açık temaya geç">${IKON_GUNES}${IKON_AY}</button>
     <a class="dugme dugme-kucuk bilet-baglanti" href="${anaSayfa ? '#bilet' : biletAdresi()}">Bilet al</a>
     <button type="button" class="menu-dugme" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu"><span></span></button>
@@ -238,6 +275,7 @@ function altHtml(anaSayfa) {
         <li><a href="#08-deneyim">Kabin ve koltuk</a></li>
         <li><a href="#s07-oteller">Oteller</a></li>
         <li><a href="${BIL('sorgula.html')}">Biletim</a></li>
+        <li><a href="${UYELIK}">Üyelik İşlemleri</a></li>
         <li><a href="${new URL('../seyahat/', import.meta.url).href}">Seyahat Bilgileri</a></li>
       </ul>
     </div>
@@ -264,6 +302,11 @@ function altHtml(anaSayfa) {
   <div class="alt-taban">
     <span>Özkaymak · Tanıtım çalışması</span>
     <nav aria-label="Yasal">
+      <a href="${BILGI}#kisisel-verilerin-korunmasi">Kişisel Verilerin Korunması</a>
+      <a href="${BILGI}#gizlilik-ve-cerez-politikasi">Gizlilik ve Çerez Politikası</a>
+      <a href="${BILGI}#on-bilgilendirme-formu">Ön Bilgilendirme Formu</a>
+      <a href="${BILGI}#mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a>
+      <a href="${BILGI}#kullanim-sartlari">Kullanım Şartları</a>
       <button type="button" data-cerez-ac>Çerez tercihleri</button>
     </nav>
   </div>`;
@@ -369,6 +412,7 @@ export function ustAltKur({ anaSayfa = false } = {}) {
     const logo = $('.logo', ust);
     if (logo) logo.after(d); else ust.prepend(d);
     bayrakYerles(ust, d);
+    uyeYerles(ust, d);
   }
   temaKur();
   cerezKur();
